@@ -1,0 +1,21 @@
+{
+  "name": "yizhan-buhuang",
+  "version": "0.2.0",
+  "description": "《驿站不慌》独立主工程 — Cocos Creator 3.8.8（微信 / 抖音小游戏）",
+  "uuid": "8c5d9a1b-2f3e-4b71-9c6d-1e4a7f8b2c01",
+  "creator": {
+    "version": "3.8.8"
+  },
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test \".typecheck/tests/**/*.test.js\"",
+    "calibrate": "tsc -p tsconfig.test.json && node tools/calibrate.mjs",
+    "simulate": "tsc -p tsconfig.test.json && node tools/simulate.mjs",
+    "prop-impact": "tsc -p tsconfig.test.json && node tools/prop_impact.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

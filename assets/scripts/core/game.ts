@@ -1,0 +1,888 @@
+/**
+ * 对局状态机（v3.5 · 打包发货 + 7 种难度装置 + 清仓立即打包）。
+ *
+ * 核心循环：识别 →（必要时扫码 / 称重）→ 拖放 → 凑满整列 → 打包清空（爽点）→ 连锁加倍。
+ *
+ * 本类不依赖 DOM 与引擎，可直接在 Node 中驱动做单元测试与批量模拟。
+ */
+
+import {
+  ALERT_AT,
+  BASE_SCORE,
+  BREATH_DURATION,
+  FAST_PLACE_MULT,
+  FAST_PLACE_PROGRESS,
+  FLOW_COMBO_STEP,
+  FLOW_DURATION,
+  HELPER_COUNT,
+  OVERFLOW_LIMIT,
+  PACK_BASE,
+  PACK_CHAIN_WINDOW,
+  PROP_LIMIT,
+  RELAX_INTERVAL_RATE,
+  REVIVE_BREATH_DURATION,
+  RUSH_WAVE_THRESHOLD,
+  SCAN_DURATION,
+  SCALE_DURATION,
+  URGENT_PLACE_MULT,
+  URGENT_RATIO,
+  URGENT_TIMEOUT_PENALTY,
+  WRAP_DURATION,
+  chainMultiplier,
+  comboMultiplier,
+  effectiveSpawnInterval,
+  waveRateAt,
+} from './levels';
+import { Rng } from './rng';
+import { MAX_SLOTS_CAP, NO_BUFFS, type StationBuffs } from './meta';
+import { canPack, canPlace, isLocked, packZone, packageSlots, push, startWrap, tickRescue, tickWrap } from './shelf';
+import {
+  PACKAGE_SIZE,
+  type Grade,
+  type LevelConfig,
+  type Mode,
+  type PackEvent,
+  type Package,
+  type PackageKind,
+  type Phase,
+  type PlaceResult,
+  type PropKind,
+  type PropResult,
+  type ReturnResult,
+  type ScaleSlot,
+  type ScanResult,
+  type Settlement,
+  type WeighResult,
+  type WrapResult,
+  type Zone,
+} from './types';
+
+/** 放回传送带时的一次性进度缓冲（占 beltTime 的比例）。 */
+const RELEASE_GRACE = 0.2;
+
+/** 抛锚：传送带停顿 3 秒。 */
+const STALL_DURATION = 3;
+/** 催件：指定分区的兜底出库速度 ×2，持续 10 秒。 */
+const URGE_DURATION = 10;
+const URGE_SPEEDUP = 2;
+
+const ALL_KINDS: PackageKind[] = [
+  'normal',
+  'large',
+  'fragile',
+  'obscured',
+  'overweight',
+  'urgent',
+  'return',
+];
+
+export interface GameEventLog {
+  time: number;
+  text: string;
+}
+
+export class Game {
+  readonly level: LevelConfig;
+  readonly mode: Mode;
+  readonly rng: Rng;
+  readonly buffs: StationBuffs;
+  /** 本局生效的每区货架格数（受 6 格布局硬上限约束）。 */
+  readonly slotsPerZone: number;
+  /** 本局溢出失败上限（3..5；不影响 S 级溢出 ≤1 判定）。 */
+  readonly overflowLimit: number;
+  /** 本局「打包台」大件缩格剩余次数。 */
+  shrinkLargeLeft: number;
+  /** 本局遇到过的包裹类型（结算时用于图鉴解锁）。 */
+  readonly encounteredKinds = new Set<PackageKind>();
+
+  zones: Zone[] = [];
+  belt: Package[] = [];
+  /** 磅秤槽位（超重件称重中；null 表示空闲）。 */
+  scaleSlot: ScaleSlot | null = null;
+
+  time = 0;
+  score = 0;
+  placeScore = 0;
+  packScore = 0;
+  combo = 0;
+  maxCombo = 0;
+  overflow = 0;
+  placed = 0;
+  wrong = 0;
+  rejected = 0;
+  packs = 0;
+  /** 本局退货件投入异常箱次数。 */
+  returnsHandled = 0;
+  /** 本局各道具已使用次数。 */
+  propsUsed: Record<PropKind, number> = { breath: 0, clear: 0, helper: 0 };
+  /** 「帮手」剩余可自动上架件数。 */
+  helperLeft = 0;
+  chain = 0;
+  maxChain = 0;
+  phase: Phase = 'playing';
+  settlement: Settlement | null = null;
+
+  /** 本局是否已使用过「爆仓复活」（每局最多 1 次）。 */
+  revived = false;
+  /** 本局极速精准上架次数（统计与爽感反馈）。 */
+  fastPlacements = 0;
+
+  /** 打包事件队列，供渲染层播放动画。 */
+  packEvents: PackEvent[] = [];
+  /** 事件日志，供 UI 弹窗展示。 */
+  log: GameEventLog[] = [];
+
+  private spawnTimer = 0;
+  private spawnedCount = 0;
+  private clerkTimer = 0;
+  private nextId = 1;
+  private nextBelt = 0;
+  private firedEvents = new Set<number>();
+  private urgeLeft = new Map<number, number>();
+  private stallLeft = 0;
+  private lastPackAt = -999;
+  private flowLeft = 0;
+
+  constructor(
+    level: LevelConfig,
+    seed = 1,
+    mode: Mode = 'challenge',
+    buffs: StationBuffs = NO_BUFFS,
+  ) {
+    this.level = level;
+    this.mode = mode;
+    this.rng = new Rng(seed);
+    this.buffs = buffs;
+    this.slotsPerZone = Math.min(MAX_SLOTS_CAP, level.slotsPerZone + buffs.extraSlots);
+    this.overflowLimit = Math.max(OVERFLOW_LIMIT, buffs.overflowLimit);
+    this.shrinkLargeLeft = buffs.shrinkLargeCharges;
+
+    for (let i = 0; i < level.zones; i++) {
+      this.zones.push({
+        index: i,
+        slots: this.slotsPerZone,
+        items: [],
+        rescueTimer: 0,
+        packCount: 0,
+        lastPackAt: -999,
+      });
+    }
+
+    // 开局预置货架：把首次打包压到开局 2–3 秒内，解决「前摇太长」。
+    for (const entry of level.prefill ?? []) {
+      const zone = this.zones[entry.zone];
+      if (!zone) continue;
+      for (const kind of entry.kinds) {
+        this.encounteredKinds.add(kind);
+        push(zone, {
+          id: this.nextId++,
+          kind,
+          zone: entry.zone,
+          progress: 0,
+          belt: 0,
+          dragging: false,
+          graced: false,
+          revealed: true,
+          scanningLeft: 0,
+        });
+      }
+    }
+  }
+
+  /** 本关传送带数量（1 或 2）。 */
+  get beltCount(): 1 | 2 {
+    return this.level.belts === 2 ? 2 : 1;
+  }
+
+  /** 本关是否启用超重件（磅秤）。 */
+  get hasOverweight(): boolean {
+    return (this.level.packageMix.overweight ?? 0) > 0;
+  }
+
+  /** 本关是否启用退货件（异常箱）。 */
+  get hasReturn(): boolean {
+    return (this.level.packageMix.return ?? 0) > 0;
+  }
+
+  /** 本关是否启用面单遮挡（扫码枪）。 */
+  get hasObscured(): boolean {
+    return (this.level.packageMix.obscured ?? 0) > 0;
+  }
+
+  /** 教学关不失败（仅溢出不判负，评级仍照常判定）。 */
+  get noFail(): boolean {
+    return this.level.type === 'tutorial';
+  }
+
+  /** 当前波次倍率。 */
+  get waveRate(): number {
+    return waveRateAt(this.level.waves, this.time, this.level.duration);
+  }
+
+  /** 当前有效到达间隔（秒）。解压模式与「传送带改造」均会放慢。 */
+  get spawnInterval(): number {
+    const base = effectiveSpawnInterval(this.level.spawnInterval, this.waveRate) * this.buffs.spawnSlowRate;
+    return this.mode === 'relax' ? base * RELAX_INTERVAL_RATE : base;
+  }
+
+  /** 当前反应窗口 beltTime（秒）= 7 × 有效到达间隔（双带亦按单带计）。 */
+  get beltTime(): number {
+    return 7 * this.spawnInterval;
+  }
+
+  get stalled(): boolean {
+    return this.stallLeft > 0;
+  }
+
+  /** 剩余时间（秒）。解压模式无计时，返回 Infinity。 */
+  get timeLeft(): number {
+    if (this.mode === 'relax') return Infinity;
+    return Math.max(0, this.level.duration - this.time);
+  }
+
+  /** 顺手（充能）状态剩余时间。 */
+  get flowLeftTime(): number {
+    return Math.max(0, this.flowLeft);
+  }
+
+  /** 是否处于顺手狂热状态。 */
+  get inFlow(): boolean {
+    return this.flowLeft > 0;
+  }
+
+  /** 是否处于爆单高峰期（波次到达率 ≥ 1.35×）。 */
+  get rushActive(): boolean {
+    return this.mode === 'challenge' && this.waveRate >= RUSH_WAVE_THRESHOLD;
+  }
+
+  /** 是否可通过看广告「爆仓复活」（仅限挑战模式因溢出失败且尚未复活过）。 */
+  get canRevive(): boolean {
+    return (
+      this.mode === 'challenge' &&
+      this.phase === 'settled' &&
+      Boolean(this.settlement?.failed) &&
+      !this.revived &&
+      this.time < this.level.duration
+    );
+  }
+
+  /**
+   * 爆仓复活：清空传送带积压、重置溢出计数、赠送 6 秒紧急喘息并恢复对局。
+   * 每局最多使用 1 次，由上层广告额度池 `RunAdQuota.consume('revive')` 守门。
+   */
+  revive(): boolean {
+    if (!this.canRevive) return false;
+    this.revived = true;
+    this.belt = [];
+    this.overflow = 0;
+    this.stallLeft = Math.max(this.stallLeft, REVIVE_BREATH_DURATION);
+    this.phase = 'playing';
+    this.settlement = null;
+    this.log.push({ time: this.time, text: `⚡ 紧急复活！清空传送带并暂停 ${REVIVE_BREATH_DURATION} 秒` });
+    return true;
+  }
+
+  /** 是否处于爆仓警报（距失败仅剩 1 格容错）。 */
+  get alert(): boolean {
+    return this.overflow >= Math.max(ALERT_AT, this.overflowLimit - 1);
+  }
+
+  isUrged(zoneIndex: number): boolean {
+    return (this.urgeLeft.get(zoneIndex) ?? 0) > 0;
+  }
+
+  /** 推进对局。dt 单位为秒。 */
+  update(dt: number): void {
+    if (this.phase !== 'playing') return;
+
+    this.time += dt;
+    if (this.flowLeft > 0) this.flowLeft = Math.max(0, this.flowLeft - dt);
+
+    this.fireEvents();
+
+    // 扫码倒计时推进（不受传送带停顿影响，扫码 0.6s 后显形）
+    this.advanceScanning(dt);
+
+    // 抛锚 / 喘息只吞掉它实际覆盖的时间，剩余时间仍需推进传送带。
+    let remaining = dt;
+    if (this.stallLeft > 0) {
+      const used = Math.min(this.stallLeft, remaining);
+      this.stallLeft -= used;
+      remaining -= used;
+    }
+    if (remaining > 0) this.advanceBelt(remaining);
+
+    // 磅秤称重推进：完成后自动飞入正确分区（计连击、满列即打包）
+    this.advanceScale(dt);
+
+    this.autoPlaceByHelper();
+    this.advanceClerk(dt);
+
+    this.advanceRescue(dt);
+
+    for (const [zone, left] of this.urgeLeft) {
+      const next = left - dt;
+      if (next <= 0) this.urgeLeft.delete(zone);
+      else this.urgeLeft.set(zone, next);
+    }
+
+    if (this.mode === 'challenge') {
+      if (this.overflow >= this.overflowLimit && !this.noFail) {
+        this.settle(true);
+        return;
+      }
+      if (this.time >= this.level.duration) this.settle(false);
+    }
+  }
+
+  /** 解压模式：玩家主动结束。 */
+  end(): void {
+    if (this.phase === 'playing') this.settle(false);
+  }
+
+  private advanceScanning(dt: number): void {
+    for (const pkg of this.belt) {
+      if (pkg.scanningLeft > 0) {
+        pkg.scanningLeft = Math.max(0, pkg.scanningLeft - dt);
+        if (pkg.scanningLeft === 0) {
+          pkg.revealed = true;
+        }
+      }
+    }
+  }
+
+  private advanceScale(dt: number): void {
+    if (!this.scaleSlot) return;
+    if (this.scaleSlot.timeLeft > 0) {
+      this.scaleSlot.timeLeft = Math.max(0, this.scaleSlot.timeLeft - dt);
+    }
+    if (this.scaleSlot.timeLeft > 0) return;
+
+    const pkg = this.scaleSlot.pkg;
+    const zone = this.zones[pkg.zone];
+    if (!zone || !canPlace(zone, PACKAGE_SIZE[pkg.kind])) {
+      // 若目标列正被易碎件冻结，暂留磅秤等待解冻，绝不丢件
+      return;
+    }
+    this.scaleSlot = null;
+    this.commitShelfPlacement(pkg, zone, true);
+  }
+
+  private advanceBelt(dt: number): void {
+    const interval = this.spawnInterval;
+    this.spawnTimer += dt;
+    while (this.spawnTimer >= interval) {
+      this.spawnTimer -= interval;
+      this.spawn();
+    }
+
+    const step = dt / this.beltTime;
+    const remain: Package[] = [];
+    for (const pkg of this.belt) {
+      // 急件倒计时推进（拖起时也持续计时，制造紧迫感；喘息/抛锚已跳过 advanceBelt）
+      if (pkg.kind === 'urgent' && pkg.urgentLeft !== undefined) {
+        pkg.urgentLeft = Math.max(0, pkg.urgentLeft - dt);
+        if (pkg.urgentLeft <= 0) {
+          // 急件超时：扣 50 分、连击清零、按溢出处理（策划案 3.5）
+          this.score = Math.max(0, this.score - URGENT_TIMEOUT_PENALTY);
+          this.combo = 0;
+          this.overflow += 1;
+          this.log.push({ time: this.time, text: `急件超时！-${URGENT_TIMEOUT_PENALTY} 分` });
+          continue;
+        }
+      }
+
+      // 被拖起的包裹暂停移动；松手被弹回后从原位继续。
+      if (!pkg.dragging) {
+        pkg.progress += step;
+      }
+
+      if (pkg.progress >= 1) {
+        this.overflow += 1;
+      } else {
+        remain.push(pkg);
+      }
+    }
+    this.belt = remain;
+  }
+
+  /** 推进易碎件主动缠泡泡纸（普通 0.4s，顺手狂热期间 ×2 加速只需 0.2s）与兜底自动加固。 */
+  private advanceRescue(dt: number): void {
+    const wrapDt = this.inFlow ? dt * 2 : dt;
+    for (const zone of this.zones) {
+      const wrappedNow = tickWrap(zone, wrapDt);
+      const speedup = this.isUrged(zone.index) ? URGE_SPEEDUP : 1;
+      const rescuedNow = wrappedNow ? false : tickRescue(zone, dt, this.level.rescueInterval / speedup);
+      if ((wrappedNow || rescuedNow) && canPack(zone)) {
+        this.doPack(zone, false);
+      }
+    }
+  }
+
+  private spawn(): void {
+    this.spawnedCount += 1;
+    const mix = this.level.packageMix;
+    const weights = ALL_KINDS.map((k) => mix[k] ?? 0);
+    // 第 4 关易碎教学：保证第 2 件必出易碎件，避免随机占比低导致玩家久等不到教学触发
+    const forceFragile = this.level.tutorial === 'fragile' && this.spawnedCount === 2;
+    const kind: PackageKind = forceFragile ? 'fragile' : ALL_KINDS[this.rng.weighted(weights)];
+    this.encounteredKinds.add(kind);
+    const zone = kind === 'return' ? -1 : this.rng.int(0, this.level.zones);
+    const belt = this.beltCount === 2 ? this.nextBelt : 0;
+    if (this.beltCount === 2) this.nextBelt = 1 - this.nextBelt;
+
+    const urgentWindow =
+      kind === 'urgent' ? Number((this.beltTime * URGENT_RATIO).toFixed(3)) : undefined;
+    // 扫码枪设施：遮挡件出场自动显形概率
+    const autoRevealed =
+      kind === 'obscured' &&
+      this.buffs.autoRevealChance > 0 &&
+      this.rng.next() < this.buffs.autoRevealChance;
+
+    this.belt.push({
+      id: this.nextId++,
+      kind,
+      zone,
+      progress: 0,
+      belt,
+      dragging: false,
+      graced: false,
+      revealed: kind !== 'obscured' || autoRevealed,
+      scanningLeft: 0,
+      urgentLeft: urgentWindow,
+      urgentTotal: urgentWindow,
+    });
+  }
+
+  /**
+   * 局外「店员」设施（策划案 5.2）：
+   * - 按间隔（4.0 / 2.5 / 1.8 秒）自动分拣最靠前的**普通件**
+   * - 不处理任何特殊件；不计连击（不增加也不破坏连击）
+   */
+  private advanceClerk(dt: number): void {
+    if (this.buffs.clerkInterval <= 0) return;
+    this.clerkTimer += dt;
+    if (this.clerkTimer < this.buffs.clerkInterval) return;
+
+    const idx = this.belt.findIndex(
+      (p) => p.kind === 'normal' && !p.dragging && canPlace(this.zones[p.zone], 1),
+    );
+    if (idx < 0) return;
+
+    this.clerkTimer = 0;
+    const pkg = this.belt[idx];
+    this.belt.splice(idx, 1);
+    const zone = this.zones[pkg.zone];
+    push(zone, pkg);
+    this.placed += 1;
+
+    // 店员不计连击：维持当前连击数，仅给基础放置分
+    const flowMult = this.inFlow ? 2 : 1;
+    const placeGain = Math.round(BASE_SCORE * comboMultiplier(this.combo) * flowMult);
+    this.score += placeGain;
+    this.placeScore += placeGain;
+
+    if (canPack(zone)) {
+      this.doPack(zone, false);
+    }
+  }
+
+  private fireEvents(): void {
+    const events = this.level.events;
+    for (let i = 0; i < events.length; i++) {
+      if (this.firedEvents.has(i)) continue;
+      const ev = events[i];
+      if (this.time < ev.at * this.level.duration) continue;
+      this.firedEvents.add(i);
+      this.applyEvent(ev.kind, ev.zone);
+    }
+  }
+
+  private applyEvent(kind: string, zoneIndex?: number): void {
+    const z = zoneIndex ?? 0;
+    if (kind === 'urge') {
+      this.urgeLeft.set(z, URGE_DURATION);
+      this.log.push({ time: this.time, text: `${z + 1} 号区有人来催件了！` });
+    } else if (kind === 'stall') {
+      this.stallLeft = Math.max(this.stallLeft, STALL_DURATION);
+      this.log.push({ time: this.time, text: '快递车抛锚，喘口气。' });
+    } else if (kind === 'group') {
+      // 团购到货：立即为该列免费打包一次（正面事件）。
+      const zone = this.zones[z];
+      if (zone.items.length > 0 && !isLocked(zone)) {
+        this.doPack(zone, true);
+        this.log.push({ time: this.time, text: `${z + 1} 号区团购到货，直接发货！` });
+      }
+    }
+  }
+
+  setDragging(id: number, dragging: boolean): void {
+    const pkg = this.belt.find((p) => p.id === id);
+    if (pkg) pkg.dragging = dragging;
+  }
+
+  /**
+   * 把包裹放回传送带（玩家取消投放）。
+   * 给予一次性进度缓冲（回退 20% beltTime），每件仅一次防止刷时间。
+   */
+  releaseToBelt(id: number): void {
+    const pkg = this.belt.find((p) => p.id === id);
+    if (!pkg) return;
+    pkg.dragging = false;
+    if (!pkg.graced) {
+      pkg.graced = true;
+      pkg.progress = Math.max(0, pkg.progress - RELEASE_GRACE);
+    }
+  }
+
+  // ---------- 装置交互：扫码枪 / 磅秤 / 异常箱（策划案 3.5） ----------
+
+  /**
+   * 缠泡泡纸加固（方案 C）：点击被易碎件锁住的货架，0.4s 后完成加固并解锁；
+   * 若该列已满，加固完成瞬间在 `advanceRescue()` 自动触发整列打包。
+   */
+  wrap(zoneIndex: number): WrapResult {
+    if (this.phase !== 'playing') return { ok: false, reason: 'not_playing' };
+    const zone = this.zones[zoneIndex];
+    if (!zone) return { ok: false, reason: 'no_target' };
+    const r = startWrap(zone, WRAP_DURATION);
+    if (r === 'ok') return { ok: true };
+    return { ok: false, reason: r };
+  }
+
+  /**
+   * 扫码枪：对面单遮挡件启动 0.6s 扫码显形（扫码期间传送带不暂停）。
+   */
+  scan(id: number): ScanResult {
+    if (this.phase !== 'playing') return { ok: false, reason: 'not_playing' };
+    const pkg = this.belt.find((p) => p.id === id);
+    if (!pkg) return { ok: false, reason: 'not_found' };
+    if (pkg.kind !== 'obscured') return { ok: false, reason: 'not_obscured' };
+    if (pkg.revealed) return { ok: false, reason: 'already_revealed' };
+    if (pkg.scanningLeft > 0) return { ok: false, reason: 'already_scanning' };
+    pkg.scanningLeft = SCAN_DURATION;
+    return { ok: true };
+  }
+
+  /**
+   * 磅秤：把超重件放入磅秤称重（0.8s），完成后自动飞入正确分区并计连击。
+   */
+  weigh(id: number): WeighResult {
+    if (this.phase !== 'playing') return { ok: false, reason: 'not_playing' };
+    if (this.scaleSlot !== null) return { ok: false, reason: 'scale_busy' };
+    const idx = this.belt.findIndex((p) => p.id === id);
+    if (idx < 0) return { ok: false, reason: 'not_found' };
+    const pkg = this.belt[idx];
+    if (pkg.kind !== 'overweight') return { ok: false, reason: 'not_overweight' };
+    pkg.dragging = false;
+    this.belt.splice(idx, 1);
+    this.scaleSlot = { pkg, timeLeft: SCALE_DURATION, total: SCALE_DURATION };
+    return { ok: true };
+  }
+
+  /**
+   * 异常箱：处理退货件。计放置分与连击，但**不触发打包、不计打包链**（策划案 3.5）。
+   */
+  disposeReturn(id: number): ReturnResult {
+    if (this.phase !== 'playing') {
+      return { accepted: false, reason: 'not_playing', gain: 0, comboBroken: false };
+    }
+    const idx = this.belt.findIndex((p) => p.id === id);
+    if (idx < 0) {
+      return { accepted: false, reason: 'not_found', gain: 0, comboBroken: false };
+    }
+    const pkg = this.belt[idx];
+    pkg.dragging = false;
+    if (pkg.kind !== 'return') {
+      this.combo = 0;
+      this.wrong += 1;
+      return { accepted: false, reason: 'not_return', gain: 0, comboBroken: true };
+    }
+
+    this.belt.splice(idx, 1);
+    this.placed += 1;
+    this.returnsHandled += 1;
+    const gain = this.grantPlaceScore(false);
+    return { accepted: true, gain, comboBroken: false };
+  }
+
+  // ---------- 局内道具（策划案 5.1 / 5.1.4 方案 B） ----------
+
+  /** 某道具本局剩余可用次数。 */
+  propLeft(kind: PropKind): number {
+    return Math.max(0, PROP_LIMIT[kind] - this.propsUsed[kind]);
+  }
+
+  /** 是否处于「帮手」自动上架生效中。 */
+  get helperActive(): boolean {
+    return this.helperLeft > 0;
+  }
+
+  /**
+   * 使用道具：
+   * - **喘息**：传送带暂停 10 秒（与抛锚取较大值不累加）。
+   * - **清仓（v3.5 方案 B）**：指定非空列**立即打包发货**（计分、计打包链、计打包次数、触发动画，并可立即解冻易碎列）。
+   * - **帮手**：接下来 3 件自动正确处理（含遮挡自动显形、超重自动上架、退货投入异常箱）。
+   */
+  useProp(kind: PropKind, zoneIndex?: number): PropResult {
+    if (this.phase !== 'playing') return { ok: false, reason: 'not_playing' };
+    if (this.propLeft(kind) <= 0) return { ok: false, reason: 'limit' };
+
+    if (kind === 'breath') {
+      this.stallLeft = Math.max(this.stallLeft, BREATH_DURATION);
+      // 喘息同时触发 6 秒顺手狂热 ×2：清空传送带绝不亏分，反手打出一波翻盘高分！
+      this.flowLeft = Math.max(this.flowLeft, 6);
+      this.propsUsed.breath += 1;
+      this.log.push({ time: this.time, text: '⏸ 喘息救场：传送带暂停 10 秒 + 6 秒得分 ×2！' });
+      return { ok: true };
+    }
+
+    if (kind === 'clear') {
+      const zone = zoneIndex === undefined ? undefined : this.zones[zoneIndex];
+      if (!zone) return { ok: false, reason: 'no_target' };
+      if (zone.items.length === 0) return { ok: false, reason: 'nothing_to_clear' };
+      const packGain = this.doPack(zone, true);
+      this.propsUsed.clear += 1;
+      this.log.push({ time: this.time, text: `清仓打包：${zoneIndex! + 1} 号区直接发货 +${packGain}` });
+      return { ok: true, zone: zoneIndex, packGain };
+    }
+
+    // helper
+    this.helperLeft += HELPER_COUNT;
+    this.propsUsed.helper += 1;
+    this.log.push({ time: this.time, text: `帮手：接下来 ${HELPER_COUNT} 件自动处理` });
+    return { ok: true };
+  }
+
+  /**
+   * 「帮手」自动处理：按序扫描传送带，自动处理第一件当前可上架（或退货）的包裹。
+   * 避免因队首包裹的目标列被冻结而卡死后面可正常上架的包裹；每帧最多处理一件。
+   */
+  private autoPlaceByHelper(): void {
+    if (this.helperLeft <= 0) return;
+    for (const pkg of this.belt) {
+      if (pkg.dragging) continue;
+
+      if (pkg.kind === 'return') {
+        const rr = this.disposeReturn(pkg.id);
+        if (rr.accepted) {
+          this.helperLeft -= 1;
+          return;
+        }
+        continue;
+      }
+
+      const zone = this.zones[pkg.zone];
+      const willShrink = pkg.kind === 'large' && !pkg.shrunk && this.shrinkLargeLeft > 0;
+      const need = willShrink ? 1 : packageSlots(pkg);
+      if (!zone || !canPlace(zone, need)) continue;
+
+      // 帮手自动显形遮挡件并直接上架超重件
+      if (pkg.kind === 'obscured' && !pkg.revealed) {
+        pkg.revealed = true;
+        pkg.scanningLeft = 0;
+      }
+      const r = this.place(pkg.id, pkg.zone, true);
+      if (r.accepted || r.reason === 'wrong_zone') {
+        this.helperLeft -= 1;
+        return;
+      }
+    }
+  }
+
+  /**
+   * 尝试把包裹放入指定分区。
+   * - wrong_zone（含把退货件拖到货架）：清连击；
+   * - no_space / locked / unrevealed / needs_weigh：不清连击、不计错误。
+   */
+  place(id: number, zoneIndex: number, auto = false): PlaceResult {
+    const none: PlaceResult = {
+      accepted: false,
+      gain: 0,
+      comboBroken: false,
+      packed: false,
+      packGain: 0,
+      auto,
+    };
+    if (this.phase !== 'playing') return none;
+    const idx = this.belt.findIndex((p) => p.id === id);
+    if (idx < 0) return none;
+    const pkg = this.belt[idx];
+    pkg.dragging = false;
+
+    // 退货件不属于任何货架分区
+    if (pkg.kind === 'return') {
+      this.combo = 0;
+      this.wrong += 1;
+      return { ...none, reason: 'wrong_zone', comboBroken: true };
+    }
+
+    // 面单遮挡未扫码显形（手动拖放需先扫码）
+    if (!auto && pkg.kind === 'obscured' && !pkg.revealed) {
+      this.rejected += 1;
+      return { ...none, reason: 'unrevealed' };
+    }
+
+    // 超重件手动拖放必须先经磅秤
+    if (!auto && pkg.kind === 'overweight') {
+      this.rejected += 1;
+      return { ...none, reason: 'needs_weigh' };
+    }
+
+    if (zoneIndex !== pkg.zone) {
+      this.combo = 0;
+      this.wrong += 1;
+      return { ...none, reason: 'wrong_zone', comboBroken: true };
+    }
+
+    const zone = this.zones[zoneIndex];
+    const willShrink = pkg.kind === 'large' && !pkg.shrunk && this.shrinkLargeLeft > 0;
+    const size = willShrink ? 1 : packageSlots(pkg);
+    if (!canPlace(zone, size)) {
+      this.rejected += 1;
+      return { ...none, reason: isLocked(zone) ? 'locked' : 'no_space' };
+    }
+
+    if (willShrink) {
+      pkg.shrunk = true;
+      this.shrinkLargeLeft -= 1;
+    }
+
+    this.belt.splice(idx, 1);
+    return this.commitShelfPlacement(pkg, zone, auto);
+  }
+
+  /** 统一执行货架入列、连击计分与满列打包。 */
+  private commitShelfPlacement(pkg: Package, zone: Zone, auto: boolean): PlaceResult {
+    push(zone, pkg);
+    this.placed += 1;
+
+    const fast = !auto && pkg.progress > 0 && pkg.progress <= FAST_PLACE_PROGRESS;
+    if (fast) this.fastPlacements += 1;
+    const placeGain = this.grantPlaceScore(pkg.kind === 'urgent', fast);
+
+    let packed = false;
+    let packGain = 0;
+    if (canPack(zone)) {
+      packed = true;
+      packGain = this.doPack(zone, false);
+    }
+
+    return { accepted: true, gain: placeGain, comboBroken: false, packed, packGain, auto, fast };
+  }
+
+  /** 累加连击、顺手充能并返回放置得分（急件 ×1.5，极速手速 ×1.25）。 */
+  private grantPlaceScore(isUrgent: boolean, isFast = false): number {
+    this.combo += 1;
+    if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+    if (this.combo % FLOW_COMBO_STEP === 0) {
+      this.flowLeft = FLOW_DURATION;
+      this.log.push({ time: this.time, text: '🔥 顺手狂热！得分 ×2 · 泡泡纸加速 ×2' });
+    }
+    const flowMult = this.inFlow ? 2 : 1;
+    const urgentMult = isUrgent ? URGENT_PLACE_MULT : 1;
+    const fastMult = isFast ? FAST_PLACE_MULT : 1;
+    const placeGain = Math.round(BASE_SCORE * urgentMult * fastMult * comboMultiplier(this.combo) * flowMult);
+    this.score += placeGain;
+    this.placeScore += placeGain;
+    return placeGain;
+  }
+
+  /**
+   * 执行打包：整列清空并计分。
+   * free 为 true 表示事件（团购）或清仓道具触发的立即打包（同样计分、计打包链）。
+   */
+  private doPack(zone: Zone, free: boolean): number {
+    const chain = this.time - this.lastPackAt <= PACK_CHAIN_WINDOW ? this.chain + 1 : 1;
+    this.chain = chain;
+    if (chain > this.maxChain) this.maxChain = chain;
+    this.lastPackAt = this.time;
+    zone.lastPackAt = this.time;
+
+    const chainMult = chainMultiplier(chain);
+    const comboMult = comboMultiplier(this.combo);
+    const flowMult = this.inFlow ? 2 : 1;
+    const alertMult = this.alert ? 2 : 1;
+    const sizeMult = zone.slots / 3;
+    const gain = Math.round(PACK_BASE * sizeMult * chainMult * comboMult * flowMult * alertMult);
+
+    const count = packZone(zone);
+    this.packs += 1;
+    this.score += gain;
+    this.packScore += gain;
+    this.packEvents.push({
+      zone: zone.index,
+      at: this.time,
+      gain,
+      chain,
+      count,
+      multipliers: { chain: chainMult, combo: comboMult, flow: flowMult, alert: alertMult },
+    });
+    void free;
+    return gain;
+  }
+
+  private settle(failed: boolean): void {
+    this.phase = 'settled';
+    if (this.mode === 'relax') {
+      this.settlement = {
+        score: this.score,
+        grade: 'C',
+        stars: 0,
+        cleared: false,
+        failed: false,
+        maxCombo: this.maxCombo,
+        overflow: this.overflow,
+        placed: this.placed,
+        wrong: this.wrong,
+        rejected: this.rejected,
+        packs: this.packs,
+        maxChain: this.maxChain,
+        placeScore: this.placeScore,
+        packScore: this.packScore,
+        duration: this.time,
+        propsUsed: { ...this.propsUsed },
+        shortfall: 0,
+        packsNeeded: 0,
+      };
+      return;
+    }
+
+    const { grade, stars } = failed ? { grade: 'C' as Grade, stars: 0 } : this.evaluate();
+    const cleared = !failed && grade !== 'C';
+
+    const bLine = this.level.targetScore * 0.6;
+    const shortfall = cleared ? 0 : Math.max(0, Math.ceil(bLine - this.score));
+    const avgPack = this.packs > 0 ? this.packScore / this.packs : PACK_BASE * (this.level.slotsPerZone / 3);
+    const packsNeeded = shortfall > 0 ? Math.max(1, Math.ceil(shortfall / Math.max(1, avgPack))) : 0;
+
+    this.settlement = {
+      score: this.score,
+      grade,
+      stars,
+      cleared,
+      failed,
+      maxCombo: this.maxCombo,
+      overflow: this.overflow,
+      placed: this.placed,
+      wrong: this.wrong,
+      rejected: this.rejected,
+      packs: this.packs,
+      maxChain: this.maxChain,
+      placeScore: this.placeScore,
+      packScore: this.packScore,
+      duration: this.time,
+      propsUsed: { ...this.propsUsed },
+      shortfall,
+      packsNeeded,
+    };
+  }
+
+  private evaluate(): { grade: Grade; stars: number } {
+    const target = this.level.targetScore;
+    if (this.score >= target * 1.5 && this.overflow <= 1) return { grade: 'S', stars: 3 };
+    if (this.score >= target) return { grade: 'A', stars: 2 };
+    if (this.score >= target * 0.6) return { grade: 'B', stars: 1 };
+    return { grade: 'C', stars: 0 };
+  }
+}
