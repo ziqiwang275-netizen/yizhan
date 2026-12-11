@@ -27,15 +27,31 @@ import {
   URGENT_PLACE_MULT,
   URGENT_RATIO,
   URGENT_TIMEOUT_PENALTY,
+  VIP_COMBO_STEP,
+  VIP_PACK_BONUS_RATE,
+  VIP_PLACE_MULT,
   WRAP_DURATION,
   chainMultiplier,
   comboMultiplier,
   effectiveSpawnInterval,
   waveRateAt,
 } from './levels';
+import { getSortTheme, pickZoneItem, type SortTheme } from './categories';
+import { dailyWaveNumber, dailyWaveRateAt, isDailyWaveSurge } from './daily';
 import { Rng } from './rng';
 import { MAX_SLOTS_CAP, NO_BUFFS, type StationBuffs } from './meta';
-import { canPack, canPlace, isLocked, packZone, packageSlots, push, startWrap, tickRescue, tickWrap } from './shelf';
+import {
+  availableSlots,
+  canPack,
+  canPlace,
+  isLocked,
+  packZone,
+  packageSlots,
+  push,
+  startWrap,
+  tickRescue,
+  tickWrap,
+} from './shelf';
 import {
   PACKAGE_SIZE,
   type Grade,
@@ -126,6 +142,10 @@ export class Game {
   revived = false;
   /** 本局极速精准上架次数（统计与爽感反馈）。 */
   fastPlacements = 0;
+  /** 本局生成的金色 VIP 万能包裹数。 */
+  vipSpawned = 0;
+  /** 本局成功上架的金色 VIP 万能包裹数。 */
+  vipPlaced = 0;
 
   /** 打包事件队列，供渲染层播放动画。 */
   packEvents: PackEvent[] = [];
@@ -134,9 +154,11 @@ export class Game {
 
   private spawnTimer = 0;
   private spawnedCount = 0;
+  private pendingVip = 0;
   private clerkTimer = 0;
   private nextId = 1;
   private nextBelt = 0;
+  private readonly itemRng: Rng;
   private firedEvents = new Set<number>();
   private urgeLeft = new Map<number, number>();
   private stallLeft = 0;
@@ -152,6 +174,8 @@ export class Game {
     this.level = level;
     this.mode = mode;
     this.rng = new Rng(seed);
+    // 独立子随机数流用于抽取单品图标：保证同种子 100% 复现，且绝不扰动原有包裹种类与分区序列
+    this.itemRng = new Rng((seed ^ 0x517cc1b7) >>> 0);
     this.buffs = buffs;
     this.slotsPerZone = Math.min(MAX_SLOTS_CAP, level.slotsPerZone + buffs.extraSlots);
     this.overflowLimit = Math.max(OVERFLOW_LIMIT, buffs.overflowLimit);
@@ -174,6 +198,7 @@ export class Game {
       if (!zone) continue;
       for (const kind of entry.kinds) {
         this.encounteredKinds.add(kind);
+        const item = this.resolveItemDisplay(kind, entry.zone);
         push(zone, {
           id: this.nextId++,
           kind,
@@ -184,9 +209,21 @@ export class Game {
           graced: false,
           revealed: true,
           scanningLeft: 0,
+          ...(item ? { itemIcon: item.icon, itemName: item.name } : {}),
         });
       }
     }
+  }
+
+  /** 本关的分拣分类主题（Ch1–2 片区，Ch3–4 品类，Ch5–10 单品归类）。 */
+  get sortTheme(): SortTheme {
+    return getSortTheme(this.level.sortTheme);
+  }
+
+  private resolveItemDisplay(kind: PackageKind, zone: number): { icon: string; name: string } | null {
+    if (zone < 0 || kind === 'return' || kind === 'vip') return null;
+    if ((this.level.sortTheme ?? 'region') === 'region') return null;
+    return pickZoneItem(this.level.sortTheme, zone, this.itemRng);
   }
 
   /** 本关传送带数量（1 或 2）。 */
@@ -214,9 +251,17 @@ export class Game {
     return this.level.type === 'tutorial';
   }
 
-  /** 当前波次倍率。 */
+  /** 当前波次倍率（每日无尽模式按存活时长阶梯递增并穿插爆单峰值）。 */
   get waveRate(): number {
+    if (this.mode === 'daily') {
+      return dailyWaveRateAt(this.time, this.level.spawnInterval);
+    }
     return waveRateAt(this.level.waves, this.time, this.level.duration);
+  }
+
+  /** 每日无尽当前波次编号（从 1 开始，非无尽模式恒为 1）。 */
+  get dailyWave(): number {
+    return this.mode === 'daily' ? dailyWaveNumber(this.time) : 1;
   }
 
   /** 当前有效到达间隔（秒）。解压模式与「传送带改造」均会放慢。 */
@@ -234,9 +279,9 @@ export class Game {
     return this.stallLeft > 0;
   }
 
-  /** 剩余时间（秒）。解压模式无计时，返回 Infinity。 */
+  /** 剩余时间（秒）。解压与每日无尽模式无固定时长，返回 Infinity。 */
   get timeLeft(): number {
-    if (this.mode === 'relax') return Infinity;
+    if (this.mode !== 'challenge') return Infinity;
     return Math.max(0, this.level.duration - this.time);
   }
 
@@ -250,19 +295,22 @@ export class Game {
     return this.flowLeft > 0;
   }
 
-  /** 是否处于爆单高峰期（波次到达率 ≥ 1.35×）。 */
+  /** 是否处于爆单高峰期（挑战模式到达率 ≥ 1.35×；每日无尽处于波次峰值阶段）。 */
   get rushActive(): boolean {
+    if (this.mode === 'daily') {
+      return isDailyWaveSurge(this.time) || this.waveRate >= RUSH_WAVE_THRESHOLD;
+    }
     return this.mode === 'challenge' && this.waveRate >= RUSH_WAVE_THRESHOLD;
   }
 
-  /** 是否可通过看广告「爆仓复活」（仅限挑战模式因溢出失败且尚未复活过）。 */
+  /** 是否可通过看广告「爆仓复活」（挑战 / 每日无尽模式因溢出失败且尚未复活过）。 */
   get canRevive(): boolean {
     return (
-      this.mode === 'challenge' &&
+      (this.mode === 'challenge' || this.mode === 'daily') &&
       this.phase === 'settled' &&
       Boolean(this.settlement?.failed) &&
       !this.revived &&
-      this.time < this.level.duration
+      (this.mode === 'daily' || this.time < this.level.duration)
     );
   }
 
@@ -326,12 +374,12 @@ export class Game {
       else this.urgeLeft.set(zone, next);
     }
 
-    if (this.mode === 'challenge') {
+    if (this.mode === 'challenge' || this.mode === 'daily') {
       if (this.overflow >= this.overflowLimit && !this.noFail) {
         this.settle(true);
         return;
       }
-      if (this.time >= this.level.duration) this.settle(false);
+      if (this.mode === 'challenge' && this.time >= this.level.duration) this.settle(false);
     }
   }
 
@@ -423,11 +471,36 @@ export class Game {
     this.spawnedCount += 1;
     const mix = this.level.packageMix;
     const weights = ALL_KINDS.map((k) => mix[k] ?? 0);
-    // 第 4 关易碎教学：保证第 2 件必出易碎件，避免随机占比低导致玩家久等不到教学触发
-    const forceFragile = this.level.tutorial === 'fragile' && this.spawnedCount === 2;
-    const kind: PackageKind = forceFragile ? 'fragile' : ALL_KINDS[this.rng.weighted(weights)];
+    // 新装置首秀关教学保底：第 2 件固定刷出对应新装置包裹，确保开局数秒内即稳定触发时停教学
+    let forcedKind: PackageKind | null = null;
+    if (this.spawnedCount === 2) {
+      const tut = this.level.tutorial;
+      if (
+        tut === 'large' ||
+        tut === 'fragile' ||
+        tut === 'obscured' ||
+        tut === 'overweight' ||
+        tut === 'urgent' ||
+        tut === 'return'
+      ) {
+        forcedKind = tut;
+      } else if (tut === 'dual_belt') {
+        // 双传送带首秀（L51）：第 2 件自然落在下带（belt=1），固定出普通件避免扫码/称重干扰教学体验
+        forcedKind = 'normal';
+      }
+    }
+    let kind: PackageKind;
+    if (forcedKind) {
+      kind = forcedKind;
+    } else if (this.pendingVip > 0) {
+      this.pendingVip -= 1;
+      kind = 'vip';
+      this.vipSpawned += 1;
+    } else {
+      kind = ALL_KINDS[this.rng.weighted(weights)];
+    }
     this.encounteredKinds.add(kind);
-    const zone = kind === 'return' ? -1 : this.rng.int(0, this.level.zones);
+    const zone = kind === 'return' || kind === 'vip' ? -1 : this.rng.int(0, this.level.zones);
     const belt = this.beltCount === 2 ? this.nextBelt : 0;
     if (this.beltCount === 2) this.nextBelt = 1 - this.nextBelt;
 
@@ -439,6 +512,7 @@ export class Game {
       this.buffs.autoRevealChance > 0 &&
       this.rng.next() < this.buffs.autoRevealChance;
 
+    const item = this.resolveItemDisplay(kind, zone);
     this.belt.push({
       id: this.nextId++,
       kind,
@@ -451,6 +525,7 @@ export class Game {
       scanningLeft: 0,
       urgentLeft: urgentWindow,
       urgentTotal: urgentWindow,
+      ...(item ? { itemIcon: item.icon, itemName: item.name } : {}),
     });
   }
 
@@ -672,6 +747,17 @@ export class Game {
         continue;
       }
 
+      if (pkg.kind === 'vip') {
+        const bestZone = this.pickBestVipZone();
+        if (bestZone < 0) continue;
+        const r = this.place(pkg.id, bestZone, true);
+        if (r.accepted) {
+          this.helperLeft -= 1;
+          return;
+        }
+        continue;
+      }
+
       const zone = this.zones[pkg.zone];
       const willShrink = pkg.kind === 'large' && !pkg.shrunk && this.shrinkLargeLeft > 0;
       const need = willShrink ? 1 : packageSlots(pkg);
@@ -729,13 +815,14 @@ export class Game {
       return { ...none, reason: 'needs_weigh' };
     }
 
-    if (zoneIndex !== pkg.zone) {
+    if (pkg.kind !== 'vip' && zoneIndex !== pkg.zone) {
       this.combo = 0;
       this.wrong += 1;
       return { ...none, reason: 'wrong_zone', comboBroken: true };
     }
 
     const zone = this.zones[zoneIndex];
+    if (!zone) return none;
     const willShrink = pkg.kind === 'large' && !pkg.shrunk && this.shrinkLargeLeft > 0;
     const size = willShrink ? 1 : packageSlots(pkg);
     if (!canPlace(zone, size)) {
@@ -747,9 +834,28 @@ export class Game {
       pkg.shrunk = true;
       this.shrinkLargeLeft -= 1;
     }
+    if (pkg.kind === 'vip') {
+      pkg.zone = zoneIndex;
+      this.vipPlaced += 1;
+    }
 
     this.belt.splice(idx, 1);
     return this.commitShelfPlacement(pkg, zone, auto);
+  }
+
+  /** 为 VIP 万能件挑出最优目标列：优先挑选差 1 件即可打包且未锁定的列。 */
+  pickBestVipZone(): number {
+    let bestIdx = -1;
+    let bestNeed = Infinity;
+    for (const z of this.zones) {
+      if (!canPlace(z, 1)) continue;
+      const need = availableSlots(z);
+      if (need < bestNeed) {
+        bestNeed = need;
+        bestIdx = z.index;
+      }
+    }
+    return bestIdx;
   }
 
   /** 统一执行货架入列、连击计分与满列打包。 */
@@ -759,7 +865,8 @@ export class Game {
 
     const fast = !auto && pkg.progress > 0 && pkg.progress <= FAST_PLACE_PROGRESS;
     if (fast) this.fastPlacements += 1;
-    const placeGain = this.grantPlaceScore(pkg.kind === 'urgent', fast);
+    const isVip = pkg.kind === 'vip';
+    const placeGain = this.grantPlaceScore(pkg.kind === 'urgent', fast, isVip);
 
     let packed = false;
     let packGain = 0;
@@ -768,21 +875,31 @@ export class Game {
       packGain = this.doPack(zone, false);
     }
 
-    return { accepted: true, gain: placeGain, comboBroken: false, packed, packGain, auto, fast };
+    return { accepted: true, gain: placeGain, comboBroken: false, packed, packGain, auto, fast, vip: isVip };
   }
 
-  /** 累加连击、顺手充能并返回放置得分（急件 ×1.5，极速手速 ×1.25）。 */
-  private grantPlaceScore(isUrgent: boolean, isFast = false): number {
+  /** 累加连击、顺手充能与高连击 VIP 惊喜预约，并返回放置得分（急件 ×1.5，VIP ×2.0，极速手速 ×1.25）。 */
+  private grantPlaceScore(isUrgent: boolean, isFast = false, isVip = false): number {
     this.combo += 1;
     if (this.combo > this.maxCombo) this.maxCombo = this.combo;
+    if (this.combo % VIP_COMBO_STEP === 0) {
+      const hasVipOnBelt = this.belt.some((p) => p.kind === 'vip');
+      if (!hasVipOnBelt && this.pendingVip < 1) {
+        this.pendingVip += 1;
+        this.log.push({ time: this.time, text: '👑 高连击惊喜！金色 VIP 万能包裹来袭！' });
+      }
+    }
     if (this.combo % FLOW_COMBO_STEP === 0) {
       this.flowLeft = FLOW_DURATION;
       this.log.push({ time: this.time, text: '🔥 顺手狂热！得分 ×2 · 泡泡纸加速 ×2' });
     }
     const flowMult = this.inFlow ? 2 : 1;
     const urgentMult = isUrgent ? URGENT_PLACE_MULT : 1;
+    const vipMult = isVip ? VIP_PLACE_MULT : 1;
     const fastMult = isFast ? FAST_PLACE_MULT : 1;
-    const placeGain = Math.round(BASE_SCORE * urgentMult * fastMult * comboMultiplier(this.combo) * flowMult);
+    const placeGain = Math.round(
+      BASE_SCORE * urgentMult * vipMult * fastMult * comboMultiplier(this.combo) * flowMult,
+    );
     this.score += placeGain;
     this.placeScore += placeGain;
     return placeGain;
@@ -793,7 +910,14 @@ export class Game {
    * free 为 true 表示事件（团购）或清仓道具触发的立即打包（同样计分、计打包链）。
    */
   private doPack(zone: Zone, free: boolean): number {
-    const chain = this.time - this.lastPackAt <= PACK_CHAIN_WINDOW ? this.chain + 1 : 1;
+    // 设施打包链补偿：货架扩容（单列需件增多）与传送带改造（到达间隔放慢）会拉长两次打包的自然间隔，
+    // 按同等比例放宽打包链窗口，确保花钱升级设施绝不因断链变成负收益（无设施时恒等于 PACK_CHAIN_WINDOW）。
+    const addedSlots = Math.max(0, this.slotsPerZone - this.level.slotsPerZone);
+    const slotRatio =
+      addedSlots > 0 && this.level.slotsPerZone > 0 ? this.slotsPerZone / this.level.slotsPerZone : 1;
+    const slowCompMult = Math.max(1, this.buffs.spawnSlowRate);
+    const chainWindow = PACK_CHAIN_WINDOW * slotRatio * slowCompMult;
+    const chain = this.time - this.lastPackAt <= chainWindow ? this.chain + 1 : 1;
     this.chain = chain;
     if (chain > this.maxChain) this.maxChain = chain;
     this.lastPackAt = this.time;
@@ -804,7 +928,13 @@ export class Game {
     const flowMult = this.inFlow ? 2 : 1;
     const alertMult = this.alert ? 2 : 1;
     const sizeMult = zone.slots / 3;
-    const gain = Math.round(PACK_BASE * sizeMult * chainMult * comboMult * flowMult * alertMult);
+    const expandMult = 1 + addedSlots * 0.12;
+    const baseGain = Math.round(
+      PACK_BASE * sizeMult * expandMult * slowCompMult * chainMult * comboMult * flowMult * alertMult,
+    );
+    const hasVip = zone.items.some((item) => item.kind === 'vip');
+    const vipBonus = hasVip ? Math.round(baseGain * VIP_PACK_BONUS_RATE) : 0;
+    const gain = baseGain + vipBonus;
 
     const count = packZone(zone);
     this.packs += 1;
@@ -817,6 +947,7 @@ export class Game {
       chain,
       count,
       multipliers: { chain: chainMult, combo: comboMult, flow: flowMult, alert: alertMult },
+      ...(vipBonus > 0 ? { vipBonus } : {}),
     });
     void free;
     return gain;
@@ -824,13 +955,13 @@ export class Game {
 
   private settle(failed: boolean): void {
     this.phase = 'settled';
-    if (this.mode === 'relax') {
+    if (this.mode === 'relax' || this.mode === 'daily') {
       this.settlement = {
         score: this.score,
         grade: 'C',
         stars: 0,
         cleared: false,
-        failed: false,
+        failed: this.mode === 'daily' ? failed : false,
         maxCombo: this.maxCombo,
         overflow: this.overflow,
         placed: this.placed,
@@ -844,6 +975,7 @@ export class Game {
         propsUsed: { ...this.propsUsed },
         shortfall: 0,
         packsNeeded: 0,
+        vipPlaced: this.vipPlaced,
       };
       return;
     }
@@ -875,6 +1007,7 @@ export class Game {
       propsUsed: { ...this.propsUsed },
       shortfall,
       packsNeeded,
+      vipPlaced: this.vipPlaced,
     };
   }
 

@@ -1,0 +1,18 @@
+# Cocos Creator generated directories
+/.creator/
+/library/
+/temp/
+/local/
+/build/
+/profiles/
+
+# Local TypeScript check & test outputs
+/.typecheck/
+
+# Node dependencies
+/node_modules/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log

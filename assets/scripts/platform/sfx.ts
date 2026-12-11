@@ -150,6 +150,40 @@ class CartoonSfx {
     this.tone(587.33, 880, 0.16, 'sine', 0.16, 0);
     this.tone(880, 1318.51, 0.22, 'triangle', 0.15, 0.09);
   }
+
+  /** 金色 VIP 万能包裹登场：璀璨高音星光琶音。 */
+  playVipSpawn(): void {
+    const notes = [783.99, 987.77, 1174.66, 1567.98];
+    notes.forEach((hz, i) => this.tone(hz, hz * 1.03, 0.18, 'sine', 0.14, i * 0.045));
+  }
+
+  /** 金色 VIP 万能包裹落位：厚实金币铃音和弦。 */
+  playVipPlace(): void {
+    this.tone(659.25, 987.77, 0.15, 'triangle', 0.18, 0);
+    this.tone(987.77, 1318.51, 0.2, 'sine', 0.17, 0.055);
+    this.tone(1567.98, 1760, 0.24, 'sine', 0.14, 0.11);
+  }
+
+  /** 街机连包大字呼号（DOUBLE / TRIPLE / QUADRA / UNSTOPPABLE）：重低音砸屏 + 霓虹铜管升调。 */
+  playArcadeCallout(tier: number): void {
+    const t = Math.max(1, Math.min(4, tier));
+    const boost = 1 + (t - 1) * 0.14;
+    this.tone(180 * boost, 95, 0.14, 'triangle', 0.24, 0);
+    this.tone(523.25 * boost, 659.25 * boost, 0.16, 'sawtooth', 0.09, 0.03);
+    this.tone(783.99 * boost, 1046.5 * boost, 0.24, 'triangle', 0.17, 0.08);
+    if (t >= 3) {
+      this.tone(1318.51 * boost, 1567.98 * boost, 0.28, 'sine', 0.16, 0.14);
+    }
+  }
+
+  /** 连击里程碑斜向斩击播报（10 COMBO! / 20 ON FIRE!）：疾速激光斩击 + 亮星闪铃。 */
+  playComboMilestone(tier: number): void {
+    const t = Math.max(1, Math.min(4, tier));
+    const boost = 1 + (t - 1) * 0.12;
+    this.tone(420 * boost, 1480 * boost, 0.13, 'sine', 0.15, 0);
+    this.tone(880 * boost, 1318.51 * boost, 0.19, 'triangle', 0.16, 0.06);
+    this.tone(1318.51 * boost, 1760 * boost, 0.22, 'sine', 0.14, 0.12);
+  }
 }
 
 export const sfx = new CartoonSfx();

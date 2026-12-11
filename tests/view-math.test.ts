@@ -3,7 +3,13 @@ import { describe, it } from 'node:test';
 import { MOCK_AD_BACKEND, RunAdQuota, setAdBackend } from '../assets/scripts/platform/ad';
 import {
   APP_ROOT_OFFSET,
+  chainCalloutFor,
+  comboMilestoneFor,
+  comboPulseScale,
+  grabPopScale,
   inRect,
+  slamBannerCurve,
+  squashStretchScale,
   toLocalPoint,
   toLocalRect,
   uiLocationToDesign,
@@ -104,5 +110,83 @@ describe('激励广告单局额度池（platform/ad.ts）', () => {
     assert.equal(quota.remainingTotal(), 3);
 
     setAdBackend(MOCK_AD_BACKEND);
+  });
+});
+
+describe('Q 弹压扁回弹与抓起弹性曲线（view/coord.ts）', () => {
+  it('squashStretchScale 依次经历压扁、过冲拉长并最终收敛到 (1, 1)', () => {
+    // 压扁峰值阶段（t ≈ 0.24 → age = 0.067s）
+    const squashed = squashStretchScale(0.067, 0.28, 1);
+    assert.equal(squashed.done, false);
+    assert.ok(squashed.sx > 1.2, `压扁时横向应拉宽，实际 ${squashed.sx}`);
+    assert.ok(squashed.sy < 0.8, `压扁时纵向应压低，实际 ${squashed.sy}`);
+
+    // 过冲拉长阶段（t ≈ 0.58 → age = 0.165s）
+    const stretched = squashStretchScale(0.165, 0.28, 1);
+    assert.equal(stretched.done, false);
+    assert.ok(stretched.sx < 0.96, `回弹时横向应收窄，实际 ${stretched.sx}`);
+    assert.ok(stretched.sy > 1.08, `回弹时纵向应拉长，实际 ${stretched.sy}`);
+
+    // 动画结束后精确归位
+    const end = squashStretchScale(0.3, 0.28, 1);
+    assert.deepEqual(end, { sx: 1, sy: 1, done: true });
+
+    // 同列轻度共振（amp=0.35）幅度小于主落位
+    const ripple = squashStretchScale(0.067, 0.28, 0.35);
+    assert.ok(ripple.sx > 1 && ripple.sx < squashed.sx);
+    assert.ok(ripple.sy < 1 && ripple.sy > squashed.sy);
+  });
+
+  it('grabPopScale 在抓起瞬间弹性弹出并稳定在 1.07', () => {
+    const mid = grabPopScale(0.08, 0.16);
+    assert.ok(mid.sy > 1.12, '抓起中段应略微向上弹长');
+    const steady = grabPopScale(0.2, 0.16);
+    assert.deepEqual(steady, { sx: 1.07, sy: 1.07 });
+  });
+});
+
+describe('街机连包大字呼号与连击里程碑斩击（view/coord.ts）', () => {
+  it('chainCalloutFor 正确映射 DOUBLE / TRIPLE / QUADRA / UNSTOPPABLE 与 VIP JACKPOT', () => {
+    assert.equal(chainCalloutFor(1, false), null);
+    assert.equal(chainCalloutFor(1, true)?.headline, 'VIP JACKPOT!');
+    assert.equal(chainCalloutFor(2, false)?.headline, 'DOUBLE!');
+    assert.equal(chainCalloutFor(3, false)?.headline, 'TRIPLE!');
+    assert.equal(chainCalloutFor(4, false)?.headline, 'QUADRA!');
+    assert.equal(chainCalloutFor(5, false)?.headline, 'UNSTOPPABLE!');
+    assert.equal(chainCalloutFor(8, true)?.headline, 'UNSTOPPABLE!');
+  });
+
+  it('comboMilestoneFor 仅在 10 / 20 / 30 / 50 / 75 / 100 等里程碑触发', () => {
+    assert.equal(comboMilestoneFor(9), null);
+    assert.equal(comboMilestoneFor(10)?.headline, '10 COMBO!');
+    assert.equal(comboMilestoneFor(15), null);
+    assert.equal(comboMilestoneFor(20)?.headline, '20 ON FIRE!');
+    assert.equal(comboMilestoneFor(30)?.headline, '30 LEGENDARY!');
+    assert.equal(comboMilestoneFor(50)?.headline, '50 GODLIKE!');
+    assert.equal(comboMilestoneFor(75)?.headline, '75 GODLIKE!');
+    assert.equal(comboMilestoneFor(100)?.headline, '100 GODLIKE!');
+    assert.equal(comboMilestoneFor(101), null);
+  });
+
+  it('slamBannerCurve 与 comboPulseScale 满足砸屏、扫光、淡出与脉冲收敛', () => {
+    const start = slamBannerCurve(0.01, 1.0);
+    assert.equal(start.done, false);
+    assert.ok(start.scale > 1.7, `起手应从大缩放砸落，实际 ${start.scale}`);
+
+    const hold = slamBannerCurve(0.4, 1.0);
+    assert.equal(hold.scale, 1.0);
+    assert.equal(hold.alpha, 1);
+    assert.ok(hold.sweep > 0 && hold.sweep < 1, '停留期应处于横向扫光进程中');
+
+    const fade = slamBannerCurve(0.9, 1.0);
+    assert.ok(fade.alpha < 0.7 && fade.liftY > 0, '尾段应上浮淡出');
+
+    const end = slamBannerCurve(1.05, 1.0);
+    assert.equal(end.done, true);
+    assert.equal(end.alpha, 0);
+
+    // HUD 连击脉冲
+    assert.ok(comboPulseScale(0.12, 0.28) > 1.25, '中段脉冲应明显放大');
+    assert.equal(comboPulseScale(0.35, 0.28), 1);
   });
 });

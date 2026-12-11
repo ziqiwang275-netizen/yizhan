@@ -16,8 +16,8 @@ import { BOT_PROFILES, simulateLevel } from '../.typecheck/assets/scripts/core/b
 import { LEVELS } from '../.typecheck/assets/scripts/core/levels.js';
 
 const RUNS = Number(process.env.RUNS ?? 80);
-/** 只看代表性关卡，避免全 60 关耗时过长。 */
-const SAMPLE = (process.env.LEVELS ?? '1,3,5,8,10,15,20,25,30,35,40,45,50,55,60')
+/** 只看代表性关卡，避免全 99 关耗时过长。 */
+const SAMPLE = (process.env.LEVELS ?? '1,3,5,8,10,15,20,25,30,35,40,45,50,55,60,70,80,90,99')
   .split(',')
   .map(Number);
 

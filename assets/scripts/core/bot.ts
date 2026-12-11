@@ -75,8 +75,8 @@ export function simulate(
     return roll / 0x7fffffff;
   };
 
-  // 解压模式无结束条件，固定模拟等同挑战模式时长的量。
-  const maxTime = mode === 'relax' ? level.duration : Infinity;
+  // 解压模式与每日无尽模式没有固定结束时间，为批量模拟设置安全上限。
+  const maxTime = mode === 'relax' ? level.duration : mode === 'daily' ? 300 : Infinity;
 
   while (game.phase === 'playing' && game.time < maxTime) {
     game.update(dt);
@@ -134,7 +134,18 @@ export function simulate(
         continue;
       }
 
-      // 4. 其余件（普通 / 大件 / 易碎 / 已显形遮挡 / 急件）：拖入目标货架
+      // 4. VIP 万能件：优先投入最接近打包的未锁定货架
+      if (pkg.kind === 'vip') {
+        const bestZone = game.pickBestVipZone();
+        if (bestZone >= 0) {
+          const r = game.place(pkg.id, bestZone);
+          nextFreeAt = game.time + profile.dragTime;
+          if (r.accepted) done.add(pkg.id);
+        }
+        continue;
+      }
+
+      // 5. 其余件（普通 / 大件 / 易碎 / 已显形遮挡 / 急件）：拖入目标货架
       let target = pkg.zone;
       if (!corrected.has(pkg.id) && profile.errorRate > 0 && rand() < profile.errorRate) {
         target = (pkg.zone + 1) % level.zones;

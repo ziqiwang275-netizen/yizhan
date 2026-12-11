@@ -7,8 +7,9 @@
  * targetScore 由 tools/simulate.mjs 的模拟结果校准（见 README）。
  */
 
+import { sortThemeForChapter } from './categories';
 import { TUNING } from './tuning';
-import type { EventKind, LevelConfig, LevelEvent, PackageKind, Wave } from './types';
+import type { EventKind, LevelConfig, LevelEvent, PackageKind, SortThemeId, Wave } from './types';
 
 /** 传送带单带容量（件）：1080px ÷ 140px 包裹图标，取整。 */
 export const BELT_CAPACITY = 7;
@@ -70,7 +71,7 @@ export const BREATH_PRICE = 50;
 /** 每日免费喘息次数。 */
 export const BREATH_FREE_DAILY = 1;
 
-/** 章节首通奖励好评（6 章 × 100 = 600，见 6.1）。 */
+/** 章节首通奖励好评（10 章 × 100 = 1000）。 */
 export const CHAPTER_CLEAR_PRAISE = 100;
 
 /** 挑战模式溢出上限（满则失败）。 */
@@ -108,6 +109,18 @@ export const RUSH_WAVE_THRESHOLD = 1.35;
 
 /** 爆仓复活赠送的紧急喘息时长（秒）。 */
 export const REVIVE_BREATH_DURATION = 6;
+
+/** 高连击触发金色「VIP 万能包裹」的连击步长（每满 10 连击奖励 1 件 VIP 万能件）。 */
+export const VIP_COMBO_STEP = 10;
+
+/** 金色 VIP 万能包裹放置分倍率（×2.0）。 */
+export const VIP_PLACE_MULT = 2.0;
+
+/** 含 VIP 万能包裹的货架触发打包时的额外黄金赏金比例（+50%）。 */
+export const VIP_PACK_BONUS_RATE = 0.5;
+
+/** 每日无尽爆单每波时长（秒）。 */
+export const DAILY_WAVE_SECONDS = 30;
 
 /** 解压模式的到达间隔倍率（>1 更慢）。 */
 export const RELAX_INTERVAL_RATE = 1.5;
@@ -289,11 +302,11 @@ const CH1_RAW: Omit<LevelConfig, 'rescueInterval'>[] = [
     tutorial: 'pack', prefill: prefillOne(3),
   },
   {
-    // 引入大件 + 首次中段小高峰
+    // 引入大件 + 首次中段小高峰（大件首秀时停教学）
     id: 3, chapter: 1, type: 'normal', duration: 55,
     zones: 3, slotsPerZone: 4, spawnInterval: 1.22,
     targetScore: 0, packageMix: WITH_LARGE, waves: WAVES_L3, events: NO_EVENTS,
-    prefill: prefillOne(4),
+    tutorial: 'large', prefill: prefillOne(4),
   },
   {
     // 第 4 关「爆仓挑战」：首道高潮卡点（易碎件 12% + 双爆单高峰 1.36×/1.42×），道具价值显著拉开。
@@ -381,6 +394,8 @@ export function getRelaxTier(key: string): RelaxTier {
 /** 把节奏档位包装成一份关卡配置，供 Game 使用。 */
 export function relaxLevel(tierKey: string): LevelConfig {
   const t = getRelaxTier(tierKey);
+  const sortTheme: SortThemeId =
+    t.key === 'easy' ? 'region' : t.key === 'mild' ? 'promo' : 'mega';
   return {
     id: 0,
     chapter: 0,
@@ -395,12 +410,13 @@ export function relaxLevel(tierKey: string): LevelConfig {
     waves: [],
     events: [],
     label: t.label,
+    sortTheme,
     prefill: [{ zone: 0, kinds: new Array<PackageKind>(t.slotsPerZone - 1).fill('normal') }],
     rescueInterval: rescueIntervalFor({ spawnInterval: t.spawnInterval, waves: [] }),
   };
 }
 
-// ---------- 第 11–60 关：按公式生成，难度逐关提高 ----------
+// ---------- 第 11–99 关：按公式生成，难度沿 10 章平滑递进 ----------
 
 /** 线性插值。 */
 function lerp(a: number, b: number, t: number): number {
@@ -408,41 +424,44 @@ function lerp(a: number, b: number, t: number): number {
 }
 
 /**
- * 第 11–60 关的参数公式。
+ * 第 11–99 关的参数公式（第 2–10 章；第 10 章为 9 关，第 99 关为终极总 Boss）。
  *
- * 难度沿四个维度逐关递增：
- * 1. 到达间隔：1.00 s → 0.45 s（第 21 关起按 0.985 指数衰减）
- * 2. 分区与格数：4×4 → 6×6
- * 3. 装置占比：大件 12% → 22%，易碎件 3% → 10%
- * 4. 波次峰值与事件频率：峰值 ×1.15 → ×1.45，事件 0 → 2 次
- *
- * 注：面单遮挡、超重件、急件、退货件、双传送带尚未实装，
- * 因此本表只用普通件 / 大件 / 易碎件。装置实装后需重新落表并校准。
+ * 难度沿四个维度逐章递增：
+ * 1. 到达间隔：1.06 s → 0.46 s（严格保障峰值 beltTime ≥ 2.0s 硬约束）
+ * 2. 分区与格数：4×4 → 6×6（第 61 关起 6 区全开）
+ * 3. 7 大装置全线引入：L14 遮挡、L24 超重、L33 急件、L42 退货、L51 双传送带
+ * 4. 波次峰值与事件频率：峰值 ×1.36 → ×1.48，事件 0 → 3 次
  */
 function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
   const chapter = Math.ceil(n / 10);
   const inChapter = ((n - 1) % 10) + 1;
-  const t = (n - 11) / 49; // 0..1，跨第 11–60 关
+  const t = (n - 11) / 88; // 0..1，跨第 11–99 关
 
-  // 到达间隔按「高手极限可无道具通关、普通/熟练需巧用道具或驿站升级破局」精调：
-  // 严格保证最慢峰值 beltTime = 7 × (0.68 / 1.44) = 3.31s ≥ 2.0s。
+  // 到达间隔按 10 章 99 关平滑延展：
+  // 终章底部精准锁在 0.68s（高手无道具极限通关率 30%–50%，绝不倒挂），
+  // 普通/熟练玩家需依靠驿站升级与道具救场攻克中后期高潮关卡。
+  // 最慢峰值（L99）beltTime = 7 × (0.68 / 1.44) = 3.31s ≥ 2.0s。
   const spawnInterval =
-    n <= 20 ? lerp(1.06, 0.96, (n - 11) / 9)
-    : n <= 30 ? lerp(0.95, 0.86, (n - 21) / 9)
-    : n <= 40 ? lerp(0.85, 0.78, (n - 31) / 9)
-    : n <= 50 ? lerp(0.77, 0.72, (n - 41) / 9)
-    : lerp(0.71, 0.68, (n - 51) / 9);
+    n <= 20 ? lerp(1.06, 1.01, (n - 11) / 9)
+    : n <= 30 ? lerp(1.00, 0.95, (n - 21) / 9)
+    : n <= 40 ? lerp(0.94, 0.89, (n - 31) / 9)
+    : n <= 50 ? lerp(0.88, 0.84, (n - 41) / 9)
+    : n <= 60 ? lerp(0.83, 0.79, (n - 51) / 9)
+    : n <= 70 ? lerp(0.78, 0.75, (n - 61) / 9)
+    : n <= 80 ? lerp(0.74, 0.72, (n - 71) / 9)
+    : n <= 90 ? lerp(0.71, 0.69, (n - 81) / 9)
+    : lerp(0.69, 0.68, (n - 91) / 8);
 
   const zones = n <= 35 ? 4 : n <= 55 ? 5 : 6;
   const slotsPerZone = n <= 25 ? 4 : n <= 55 ? 5 : 6;
-  const duration = Math.round(lerp(95, 145, t) / 5) * 5;
+  const duration = Math.round(lerp(95, 150, t) / 5) * 5;
 
   const large = Number(lerp(0.11, 0.16, t).toFixed(3));
   const fragile = Number(lerp(0.08, 0.12, t).toFixed(3));
-  const obscured = n >= 14 ? Number(lerp(0.09, 0.14, (n - 14) / 46).toFixed(3)) : 0;
-  const overweight = n >= 24 ? Number(lerp(0.07, 0.11, (n - 24) / 36).toFixed(3)) : 0;
-  const urgent = n >= 33 ? Number(lerp(0.08, 0.13, (n - 33) / 27).toFixed(3)) : 0;
-  const ret = n >= 42 ? Number(lerp(0.07, 0.11, (n - 42) / 18).toFixed(3)) : 0;
+  const obscured = n >= 14 ? Number(lerp(0.09, 0.14, (n - 14) / 85).toFixed(3)) : 0;
+  const overweight = n >= 24 ? Number(lerp(0.07, 0.11, (n - 24) / 75).toFixed(3)) : 0;
+  const urgent = n >= 33 ? Number(lerp(0.08, 0.13, (n - 33) / 66).toFixed(3)) : 0;
+  const ret = n >= 42 ? Number(lerp(0.07, 0.11, (n - 42) / 57).toFixed(3)) : 0;
   const normal = Number(
     Math.max(0.2, 1 - large - fragile - obscured - overweight - urgent - ret).toFixed(3),
   );
@@ -467,19 +486,31 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
     { at: 0.72, rate: peak },
   ];
 
-  // 事件：前 15 关无，之后 1 次，第 31 关起 2 次
+  // 事件：前 14 关无，15–30 关 1 次，31–70 关 2 次，71–99 关 3 次
   const events: LevelEvent[] = [];
   if (n >= 15) {
     const kinds: EventKind[] = ['urge', 'stall', 'group'];
-    events.push({ at: 0.3, kind: kinds[n % 3], zone: n % zones });
+    events.push({ at: n >= 71 ? 0.25 : 0.3, kind: kinds[n % 3], zone: n % zones });
   }
   if (n >= 31) {
     const kinds: EventKind[] = ['stall', 'urge', 'group'];
-    events.push({ at: 0.65, kind: kinds[(n + 1) % 3], zone: (n + 2) % zones });
+    events.push({ at: n >= 71 ? 0.55 : 0.65, kind: kinds[(n + 1) % 3], zone: (n + 2) % zones });
+  }
+  if (n >= 71) {
+    const kinds: EventKind[] = ['group', 'urge', 'stall'];
+    events.push({ at: 0.8, kind: kinds[(n + 2) % 3], zone: (n + 4) % zones });
   }
 
   const type: LevelConfig['type'] =
-    inChapter === 10 ? 'boss' : inChapter === 5 ? 'rush' : 'normal';
+    n === TOTAL_LEVELS || inChapter === 10 ? 'boss' : inChapter === 5 ? 'rush' : 'normal';
+
+  const tutorial: LevelConfig['tutorial'] =
+    n === 14 ? 'obscured'
+    : n === 24 ? 'overweight'
+    : n === 33 ? 'urgent'
+    : n === 42 ? 'return'
+    : n === 51 ? 'dual_belt'
+    : undefined;
 
   return {
     id: n,
@@ -494,6 +525,7 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
     packageMix,
     waves,
     events,
+    ...(tutorial ? { tutorial } : {}),
     prefill: prefillOne(slotsPerZone),
   };
 }
@@ -511,27 +543,40 @@ function assemble(lv: Omit<LevelConfig, 'rescueInterval'>): LevelConfig {
   const useTuning = lv.type !== 'tutorial';
   return {
     ...lv,
+    sortTheme: lv.sortTheme ?? sortThemeForChapter(lv.chapter),
     rescueInterval: rescueIntervalFor(lv),
     targetScore: useTuning && t ? t.targetScore : lv.targetScore,
     clearRate: t ? t.clearRate : lv.clearRate,
   };
 }
 
-/** 全部 60 关（第 1–10 关手工配置，第 11–60 关公式生成）。 */
+/** 总关卡数（10 章共 99 关；第 1–9 章每章 10 关，第 10 章 9 关以 L99 为终极总 Boss）。 */
+export const TOTAL_LEVELS = 99;
+
+/** 总章节数。 */
+export const CHAPTER_COUNT = 10;
+
+/** 全关卡满星章上限（99 × 3 = 297）。 */
+export const MAX_STARS = TOTAL_LEVELS * 3;
+
+/** 全部 99 关（第 1–10 关手工配置，第 11–99 关公式生成）。 */
 export const LEVELS: LevelConfig[] = [
   ...CH1_RAW,
-  ...Array.from({ length: 50 }, (_, i) => buildLater(i + 11)),
+  ...Array.from({ length: TOTAL_LEVELS - CH1_RAW.length }, (_, i) => buildLater(i + 11)),
 ].map(assemble);
 
 /** 第 1 章 10 关（保留导出，供测试与文档引用）。 */
 export const CHAPTER_1: LevelConfig[] = LEVELS.slice(0, 10);
 
-/** 某章的 10 关。 */
+/** 某章的全部关卡（第 1–9 章 10 关，第 10 章 9 关）。 */
 export function chapterLevels(chapter: number): LevelConfig[] {
   return LEVELS.filter((l) => l.chapter === chapter);
 }
 
-export const CHAPTER_COUNT = 6;
+/** 某章的 Boss 关 ID（第 1–9 章为 ch×10，第 10 章为 99）。 */
+export function chapterBossLevelId(chapter: number): number {
+  return Math.min(TOTAL_LEVELS, chapter * 10);
+}
 
 export function getLevel(id: number): LevelConfig | undefined {
   return LEVELS.find((l) => l.id === id);

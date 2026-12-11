@@ -21,58 +21,59 @@ import {
 } from 'cc';
 import { toLocalPoint, toLocalRect, uiLocationToDesign, type Point2D } from './coord';
 
-export const INK = '#301E16';
+export const INK = '#1A1730';
 export const OUTLINE = 6;
 
 /**
- * v2 清新绘本糖果卡通色板：
- * - 上墙：晴空蓝白玻璃橱窗（通透明快）
- * - 中段：柔和暖奶白墙面（让彩色精品货柜与 3D 包裹高对比跳出）
- * - 传送带：深青石板橡胶带 + 奶白金属护栏
- * - 货柜：奶白桦木框 + 分区马卡龙高饱和招牌
+ * v3 全新原创美术体系 ·「星夜急便屋」（动漫夜市手绘卡通风）：
+ * - 彻底跳出浅黄/浅蓝常规框架，采用深邃暮夜靛蓝（#1F2347）作氛围画布
+ * - 前景以暖橘灯笼光、奶白发光货舱、高饱和糖果霓虹色形成极强明暗与冷暖对比
+ * - 轮廓线改用深靛紫墨线（#1A1730），色彩更通透、更有动画电影质感
  */
 export const PAL = {
-  wall: '#E8F4FF',
-  wallShade: '#D3EAFF',
-  wallMint: '#FFF9F0',
-  wallMintShade: '#F6ECDC',
-  floor: '#F3DFC1',
-  floorShade: '#E5CA9F',
-  wood: '#FFFDF8',
-  woodDark: '#E6D6C2',
+  wall: '#1E2246',
+  wallShade: '#171A38',
+  wallMint: '#252B52',
+  wallMintShade: '#1D2244',
+  floor: '#2F2744',
+  floorShade: '#231C36',
+  wood: '#FFF8EE',
+  woodDark: '#E3D5C5',
   woodLight: '#FFFFFF',
-  woodDeep: '#F2E7D8',
-  belt: '#394A5A',
-  beltDark: '#2B3A48',
-  roller: '#E6EEF5',
-  rail: '#DCE6F0',
-  cardboard: '#F7C272',
-  cardboardShade: '#D9933F',
-  cardboardLight: '#FFE3B0',
-  tape: '#FFF8EA',
-  fragile: '#69CEFA',
-  fragileShade: '#359BD1',
-  large: '#F48C52',
-  largeShade: '#C75E28',
-  primary: '#FF6B4A',
-  primaryDark: '#D9482B',
-  secondary: '#24BFA0',
-  secondaryDark: '#14937A',
-  danger: '#F5435A',
-  dangerDark: '#C41E36',
-  gold: '#FFC832',
-  goldDark: '#DE9800',
-  flow: '#8363FF',
-  flowDark: '#5B3ED6',
-  sky: '#3AA6EB',
-  skyDark: '#1E7EC4',
+  woodDeep: '#2A2F57',
+  belt: '#202642',
+  beltDark: '#161A30',
+  roller: '#FFE194',
+  rail: '#343D69',
+  cardboard: '#FFA85C',
+  cardboardShade: '#DF7A32',
+  cardboardLight: '#FFD29E',
+  tape: '#FFF4DA',
+  fragile: '#52E0FF',
+  fragileShade: '#1DA9D4',
+  large: '#D46B3E',
+  largeShade: '#9B421E',
+  primary: '#FF5C77',
+  primaryDark: '#CF3351',
+  secondary: '#1FD6A8',
+  secondaryDark: '#0FA380',
+  danger: '#FF3E5E',
+  dangerDark: '#C41A3B',
+  gold: '#FFD038',
+  goldDark: '#E09700',
+  flow: '#A46BFF',
+  flowDark: '#743CD9',
+  sky: '#36C2FF',
+  skyDark: '#1289CC',
+  lantern: '#FF8533',
+  lanternGlow: '#FFE27A',
   white: '#FFFFFF',
-  cream: '#FFFBF3',
-  paper: '#FFFFFF',
-  inkSoft: '#7D6A5E',
+  cream: '#FFF9F0',
+  paper: '#FFFDF9',
+  inkSoft: '#6C6785',
 } as const;
 
-/** 分区专属绘本糖果主题色（招牌顶篷、货柜内舱浅底色、进度珠、包裹色环四位一体）。 */
+/** 分区专属霓虹糖果主题色（发光招牌 + 奶白分拣舱柔和内光 + 能量格 + 包裹徽章联动）。 */
 export interface ZoneTheme {
   accent: string;
   accentDark: string;
@@ -84,45 +85,53 @@ export interface ZoneTheme {
 
 export const ZONE_THEMES: readonly ZoneTheme[] = [
   {
-    accent: '#FF6B6B',
-    accentDark: '#D64246',
-    tint: '#FFF2F2',
-    bay: '#FDE8E6',
-    bayShadow: '#F2CFCB',
-    light: '#FFA8A8',
-  }, // 东区 · 草莓珊瑚红
+    accent: '#FF5C7C',
+    accentDark: '#CC2F52',
+    tint: '#FFF1F5',
+    bay: '#FFF5F7',
+    bayShadow: '#F5D6DF',
+    light: '#FFA3B6',
+  }, // 东区 · 霓虹樱桃粉
   {
-    accent: '#2AA9E6',
-    accentDark: '#167FB8',
-    tint: '#EFF9FF',
-    bay: '#E2F3FD',
-    bayShadow: '#C2E1F4',
-    light: '#84D6FA',
-  }, // 西区 · 晴空天蓝
+    accent: '#18C9D4',
+    accentDark: '#0C93A1',
+    tint: '#ECFDFF',
+    bay: '#F1FCFD',
+    bayShadow: '#CBEFF3',
+    light: '#7CF0F7',
+  }, // 西区 · 赛博青碧蓝
   {
-    accent: '#FFB020',
-    accentDark: '#D48200',
+    accent: '#FFBA26',
+    accentDark: '#D18600',
     tint: '#FFF9E8',
-    bay: '#FDF3D7',
-    bayShadow: '#EEDCA8',
-    light: '#FFD97D',
-  }, // 南区 · 芒果阳光黄
+    bay: '#FFFBF0',
+    bayShadow: '#F5E4B8',
+    light: '#FFE082',
+  }, // 南区 · 灯笼琥珀金
   {
-    accent: '#8D62FF',
-    accentDark: '#633AD6',
-    tint: '#F5F0FF',
-    bay: '#ECE4FD',
-    bayShadow: '#D4C5F5',
-    light: '#C2A8FF',
-  }, // 北区 · 葡萄香芋紫
+    accent: '#A16BFF',
+    accentDark: '#6F3AD6',
+    tint: '#F6F0FF',
+    bay: '#F8F4FF',
+    bayShadow: '#DFD0FA',
+    light: '#CFB2FF',
+  }, // 北区 · 星夜紫罗兰
   {
-    accent: '#2EC27E',
-    accentDark: '#1A945B',
-    tint: '#EDFAF3',
-    bay: '#E0F6EA',
-    bayShadow: '#BFE8D2',
-    light: '#82E5B4',
-  }, // 中区 · 青提薄荷绿
+    accent: '#32D483',
+    accentDark: '#179E5C',
+    tint: '#EEFCF4',
+    bay: '#F2FDF7',
+    bayShadow: '#C7F0D9',
+    light: '#86F0BA',
+  }, // 中区 · 荧光抹茶绿
+  {
+    accent: '#FF8A3D',
+    accentDark: '#CC5814',
+    tint: '#FFF5EC',
+    bay: '#FFF8F2',
+    bayShadow: '#F5DBC4',
+    light: '#FFC294',
+  }, // 郊区 · 暖橘落日橙
 ];
 
 export function zoneTheme(index: number): ZoneTheme {
@@ -512,6 +521,19 @@ export function hazard(
       INK,
     );
   }
+}
+
+/** 柔和动漫霓虹光晕圆（用于灯笼光、星芒光与能量灯）。 */
+export function softGlowCircle(
+  g: Graphics,
+  cx: number,
+  cy: number,
+  radius: number,
+  hex: string,
+  maxAlpha = 70,
+): void {
+  fillCircle(g, cx, cy, radius, hex, Math.round(maxAlpha * 0.45));
+  fillCircle(g, cx, cy, radius * 0.65, hex, maxAlpha);
 }
 
 /** 地面投影椭圆。 */

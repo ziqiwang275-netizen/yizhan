@@ -17,239 +17,395 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 1
   },
   "2": {
-    "targetScore": 7800,
-    "clearRate": 0.68
+    "targetScore": 8700,
+    "clearRate": 0.73
   },
   "3": {
-    "targetScore": 13100,
-    "clearRate": 0.6
+    "targetScore": 15600,
+    "clearRate": 0.59
   },
   "4": {
-    "targetScore": 14900,
-    "clearRate": 0.54
+    "targetScore": 17500,
+    "clearRate": 0.53
   },
   "5": {
-    "targetScore": 19300,
-    "clearRate": 0.52
+    "targetScore": 22900,
+    "clearRate": 0.53
   },
   "6": {
-    "targetScore": 21300,
-    "clearRate": 0.44
+    "targetScore": 26500,
+    "clearRate": 0.46
   },
   "7": {
-    "targetScore": 25500,
-    "clearRate": 0.27
+    "targetScore": 30500,
+    "clearRate": 0.31
   },
   "8": {
-    "targetScore": 25100,
-    "clearRate": 0.25
-  },
-  "9": {
-    "targetScore": 29800,
-    "clearRate": 0.25
-  },
-  "10": {
-    "targetScore": 30200,
-    "clearRate": 0.25
-  },
-  "11": {
-    "targetScore": 33100,
-    "clearRate": 0.29
-  },
-  "12": {
-    "targetScore": 34700,
+    "targetScore": 31600,
     "clearRate": 0.26
   },
-  "13": {
-    "targetScore": 35700,
-    "clearRate": 0.25
-  },
-  "14": {
+  "9": {
     "targetScore": 37900,
     "clearRate": 0.25
   },
+  "10": {
+    "targetScore": 38500,
+    "clearRate": 0.25
+  },
+  "11": {
+    "targetScore": 40000,
+    "clearRate": 0.32
+  },
+  "12": {
+    "targetScore": 40800,
+    "clearRate": 0.3
+  },
+  "13": {
+    "targetScore": 41800,
+    "clearRate": 0.29
+  },
+  "14": {
+    "targetScore": 42300,
+    "clearRate": 0.25
+  },
   "15": {
-    "targetScore": 39100,
+    "targetScore": 45000,
     "clearRate": 0.25
   },
   "16": {
-    "targetScore": 37500,
+    "targetScore": 41100,
     "clearRate": 0.25
   },
   "17": {
-    "targetScore": 41900,
+    "targetScore": 46500,
     "clearRate": 0.25
   },
   "18": {
-    "targetScore": 42200,
+    "targetScore": 46700,
     "clearRate": 0.25
   },
   "19": {
-    "targetScore": 42000,
+    "targetScore": 44000,
     "clearRate": 0.25
   },
   "20": {
-    "targetScore": 46600,
+    "targetScore": 48700,
     "clearRate": 0.25
   },
   "21": {
-    "targetScore": 47600,
+    "targetScore": 49100,
     "clearRate": 0.25
   },
   "22": {
-    "targetScore": 44900,
+    "targetScore": 46300,
     "clearRate": 0.25
   },
   "23": {
-    "targetScore": 48900,
+    "targetScore": 54300,
     "clearRate": 0.25
   },
   "24": {
-    "targetScore": 52400,
+    "targetScore": 54500,
     "clearRate": 0.25
   },
   "25": {
-    "targetScore": 50000,
+    "targetScore": 50800,
     "clearRate": 0.25
   },
   "26": {
-    "targetScore": 47900,
+    "targetScore": 48500,
     "clearRate": 0.25
   },
   "27": {
-    "targetScore": 47400,
+    "targetScore": 48600,
     "clearRate": 0.25
   },
   "28": {
-    "targetScore": 45000,
-    "clearRate": 0.24
+    "targetScore": 46300,
+    "clearRate": 0.25
   },
   "29": {
-    "targetScore": 52700,
-    "clearRate": 0.23
+    "targetScore": 50500,
+    "clearRate": 0.25
   },
   "30": {
-    "targetScore": 52100,
-    "clearRate": 0.21
+    "targetScore": 50700,
+    "clearRate": 0.25
   },
   "31": {
-    "targetScore": 48900,
-    "clearRate": 0.2
+    "targetScore": 51300,
+    "clearRate": 0.25
   },
   "32": {
-    "targetScore": 72400,
-    "clearRate": 0.17
+    "targetScore": 53600,
+    "clearRate": 0.25
   },
   "33": {
-    "targetScore": 76900,
-    "clearRate": 0.08
+    "targetScore": 56400,
+    "clearRate": 0.25
   },
   "34": {
-    "targetScore": 78100,
-    "clearRate": 0.07
+    "targetScore": 53700,
+    "clearRate": 0.25
   },
   "35": {
-    "targetScore": 80700,
-    "clearRate": 0.05
+    "targetScore": 56700,
+    "clearRate": 0.25
   },
   "36": {
-    "targetScore": 82400,
-    "clearRate": 0.05
+    "targetScore": 59100,
+    "clearRate": 0.25
   },
   "37": {
-    "targetScore": 80200,
-    "clearRate": 0.05
+    "targetScore": 56200,
+    "clearRate": 0.25
   },
   "38": {
-    "targetScore": 88000,
-    "clearRate": 0.05
+    "targetScore": 58900,
+    "clearRate": 0.25
   },
   "39": {
-    "targetScore": 91100,
-    "clearRate": 0.05
+    "targetScore": 63500,
+    "clearRate": 0.25
   },
   "40": {
+    "targetScore": 60800,
+    "clearRate": 0.25
+  },
+  "41": {
+    "targetScore": 62300,
+    "clearRate": 0.24
+  },
+  "42": {
+    "targetScore": 60800,
+    "clearRate": 0.24
+  },
+  "43": {
+    "targetScore": 56800,
+    "clearRate": 0.24
+  },
+  "44": {
+    "targetScore": 58700,
+    "clearRate": 0.24
+  },
+  "45": {
+    "targetScore": 62100,
+    "clearRate": 0.23
+  },
+  "46": {
+    "targetScore": 58900,
+    "clearRate": 0.23
+  },
+  "47": {
+    "targetScore": 64100,
+    "clearRate": 0.19
+  },
+  "48": {
+    "targetScore": 66200,
+    "clearRate": 0.17
+  },
+  "49": {
+    "targetScore": 64900,
+    "clearRate": 0.18
+  },
+  "50": {
+    "targetScore": 83700,
+    "clearRate": 0.14
+  },
+  "51": {
+    "targetScore": 88700,
+    "clearRate": 0.1
+  },
+  "52": {
+    "targetScore": 83500,
+    "clearRate": 0.11
+  },
+  "53": {
+    "targetScore": 87300,
+    "clearRate": 0.08
+  },
+  "54": {
+    "targetScore": 88900,
+    "clearRate": 0.07
+  },
+  "55": {
+    "targetScore": 90700,
+    "clearRate": 0.06
+  },
+  "56": {
+    "targetScore": 85300,
+    "clearRate": 0.05
+  },
+  "57": {
+    "targetScore": 86600,
+    "clearRate": 0.05
+  },
+  "58": {
+    "targetScore": 84900,
+    "clearRate": 0.05
+  },
+  "59": {
+    "targetScore": 87200,
+    "clearRate": 0.05
+  },
+  "60": {
+    "targetScore": 90200,
+    "clearRate": 0.05
+  },
+  "61": {
     "targetScore": 89000,
     "clearRate": 0.05
   },
-  "41": {
-    "targetScore": 92400,
+  "62": {
+    "targetScore": 89000,
     "clearRate": 0.05
   },
-  "42": {
-    "targetScore": 87100,
+  "63": {
+    "targetScore": 98600,
     "clearRate": 0.05
   },
-  "43": {
-    "targetScore": 89100,
+  "64": {
+    "targetScore": 94500,
     "clearRate": 0.05
   },
-  "44": {
-    "targetScore": 91500,
+  "65": {
+    "targetScore": 98800,
     "clearRate": 0.05
   },
-  "45": {
-    "targetScore": 93700,
+  "66": {
+    "targetScore": 100900,
     "clearRate": 0.05
   },
-  "46": {
-    "targetScore": 92000,
+  "67": {
+    "targetScore": 96700,
     "clearRate": 0.05
   },
-  "47": {
-    "targetScore": 94100,
+  "68": {
+    "targetScore": 99600,
     "clearRate": 0.05
   },
-  "48": {
+  "69": {
     "targetScore": 101900,
     "clearRate": 0.05
   },
-  "49": {
-    "targetScore": 99500,
+  "70": {
+    "targetScore": 101400,
     "clearRate": 0.05
   },
-  "50": {
-    "targetScore": 101600,
+  "71": {
+    "targetScore": 110300,
     "clearRate": 0.05
   },
-  "51": {
-    "targetScore": 105100,
+  "72": {
+    "targetScore": 106600,
     "clearRate": 0.05
   },
-  "52": {
-    "targetScore": 103000,
+  "73": {
+    "targetScore": 113100,
+    "clearRate": 0.05
+  },
+  "74": {
+    "targetScore": 111800,
+    "clearRate": 0.05
+  },
+  "75": {
+    "targetScore": 107500,
+    "clearRate": 0.05
+  },
+  "76": {
+    "targetScore": 113100,
+    "clearRate": 0.05
+  },
+  "77": {
+    "targetScore": 113300,
+    "clearRate": 0.05
+  },
+  "78": {
+    "targetScore": 109100,
+    "clearRate": 0.05
+  },
+  "79": {
+    "targetScore": 120100,
+    "clearRate": 0.05
+  },
+  "80": {
+    "targetScore": 117500,
+    "clearRate": 0.05
+  },
+  "81": {
+    "targetScore": 118200,
+    "clearRate": 0.05
+  },
+  "82": {
+    "targetScore": 123600,
+    "clearRate": 0.05
+  },
+  "83": {
+    "targetScore": 123400,
+    "clearRate": 0.05
+  },
+  "84": {
+    "targetScore": 120800,
+    "clearRate": 0.05
+  },
+  "85": {
+    "targetScore": 127400,
+    "clearRate": 0.05
+  },
+  "86": {
+    "targetScore": 124500,
+    "clearRate": 0.05
+  },
+  "87": {
+    "targetScore": 129200,
+    "clearRate": 0.05
+  },
+  "88": {
+    "targetScore": 131500,
     "clearRate": 0.04
   },
-  "53": {
-    "targetScore": 108100,
+  "89": {
+    "targetScore": 130500,
     "clearRate": 0.04
   },
-  "54": {
-    "targetScore": 111700,
+  "90": {
+    "targetScore": 129400,
+    "clearRate": 0.05
+  },
+  "91": {
+    "targetScore": 134000,
     "clearRate": 0.04
   },
-  "55": {
-    "targetScore": 108800,
+  "92": {
+    "targetScore": 130100,
     "clearRate": 0.04
   },
-  "56": {
-    "targetScore": 98500,
+  "93": {
+    "targetScore": 130400,
+    "clearRate": 0.05
+  },
+  "94": {
+    "targetScore": 131500,
     "clearRate": 0.03
   },
-  "57": {
-    "targetScore": 99900,
+  "95": {
+    "targetScore": 136900,
     "clearRate": 0.02
   },
-  "58": {
-    "targetScore": 97500,
+  "96": {
+    "targetScore": 139900,
+    "clearRate": 0.04
+  },
+  "97": {
+    "targetScore": 135200,
     "clearRate": 0.02
   },
-  "59": {
-    "targetScore": 91000,
+  "98": {
+    "targetScore": 133000,
     "clearRate": 0.01
   },
-  "60": {
-    "targetScore": 94800,
-    "clearRate": 0.01
+  "99": {
+    "targetScore": 140500,
+    "clearRate": 0.04
   }
 };

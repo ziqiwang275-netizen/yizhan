@@ -45,7 +45,7 @@ export class ReviveOverlay {
     return this.isOpen;
   }
 
-  open(timeLeftSec: number, score: number, targetScore: number, cb: ReviveCallbacks): void {
+  open(timeLeftSec: number, score: number, targetScore: number, cb: ReviveCallbacks, isDaily = false): void {
     this.root.destroyAllChildren();
     this.buttons = [];
     this.isOpen = true;
@@ -72,13 +72,18 @@ export class ReviveOverlay {
 
     makeLabel(this.root, '爆仓啦！紧急救场？', DESIGN_W / 2, 756, 58, PAL.danger, { lw: 10 });
 
-    const remain = Math.max(1, Math.ceil(timeLeftSec));
-    const bLine = Math.round(targetScore * 0.6);
-    const gap = Math.max(0, bLine - score);
-    const hookText =
-      gap === 0
-        ? `分数已达过关线！再坚持 ${remain} 秒就能通关！`
-        : `再撑 ${remain} 秒（还差 ${gap} 分过关），现在放弃太可惜！`;
+    let hookText: string;
+    if (isDaily) {
+      hookText = `当前已斩获 ${score} 分！复活清带继续冲今日爆单榜！`;
+    } else {
+      const remain = Math.max(1, Math.ceil(timeLeftSec));
+      const bLine = Math.round(targetScore * 0.6);
+      const gap = Math.max(0, bLine - score);
+      hookText =
+        gap === 0
+          ? `分数已达过关线！再坚持 ${remain} 秒就能通关！`
+          : `再撑 ${remain} 秒（还差 ${gap} 分过关），现在放弃太可惜！`;
+    }
     makeLabel(this.root, hookText, DESIGN_W / 2, 846, 30, INK);
 
     // 复活福利白卡

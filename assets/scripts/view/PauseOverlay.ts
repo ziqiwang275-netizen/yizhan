@@ -75,6 +75,9 @@ export class PauseOverlay {
     if (mode === 'relax') {
       defs.push({ label: `节奏：${relaxTierLabel}`, accent: true, action: cb.onSwitchRelaxTier });
       defs.push({ label: '结束整理', action: cb.onEndRelax });
+    } else if (mode === 'daily') {
+      defs.push({ label: '重开今日（同种子）', action: cb.onRestart });
+      defs.push({ label: '返回每日爆单榜', action: cb.onExit });
     } else {
       defs.push({ label: '重开本关', action: cb.onRestart });
       defs.push({ label: '返回关卡列表', action: cb.onExit });

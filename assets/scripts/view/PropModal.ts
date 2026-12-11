@@ -8,7 +8,7 @@
  */
 
 import { Node } from 'cc';
-import { BREATH_PRICE, PROP_AD_LIMIT } from '../core/levels';
+import { BREATH_PRICE, HELPER_COUNT, PROP_AD_LIMIT } from '../core/levels';
 import type { PropKind } from '../core/types';
 import { getAdBackend, type RunAdQuota } from '../platform/ad';
 import { canClaimFreeBreath, type SaveData } from '../platform/storage';
@@ -39,9 +39,9 @@ interface ModalButton {
 }
 
 const PROP_META: Record<PropKind, { icon: string; name: string; desc: string }> = {
-  breath: { icon: '⏸', name: '喘息', desc: '传送带暂停 10 秒，为你争取整理时间' },
-  clear: { icon: '🧹', name: '清仓打包', desc: '点击指定非空货架，立即打包发货（计分、计链、可解冻）' },
-  helper: { icon: '🤖', name: '帮手', desc: '接下来 3 件包裹自动正确上架（计分计连击）' },
+  breath: { icon: '⏳', name: '喘息救场', desc: '传送带暂停 10 秒 + 附赠 6 秒得分 ×2（顺手狂热）' },
+  clear: { icon: '🚀', name: '清仓打包', desc: '点击指定非空货架，立即打包发货（计分、计链、可解冻）' },
+  helper: { icon: '🛸', name: '帮手无人机', desc: `接下来 ${HELPER_COUNT} 件包裹自动正确上架（计分计连击）` },
 };
 
 export class PropModal {
@@ -74,31 +74,7 @@ export class PropModal {
     const gNode = makeNode('propModalBg', this.root);
     const g = addGraphics(gNode, DESIGN_W, DESIGN_H);
 
-    // 暗色遮罩 + 居中卡片
-    fillRect(g, 0, 0, DESIGN_W, DESIGN_H, '#2B1C12', 170);
-    const cardY = 580;
-    const cardH = kind === 'breath' ? 1020 : 790;
-    panel(g, 130, cardY, 820, cardH, {
-      fill: PAL.cream,
-      shade: '#EEDCC6',
-      r: 32,
-      lw: 7,
-      shadow: 12,
-    });
-
-    makeLabel(this.root, `${meta.icon}  ${meta.name}`, DESIGN_W / 2, cardY + 95, 64, PAL.primary, {
-      lw: 12,
-    });
-    makeLabel(this.root, meta.desc, DESIGN_W / 2, cardY + 175, 28, INK);
-    makeLabel(
-      this.root,
-      `本局剩余可用 ${remainingInRun} 次 · 当前好评 ${save.praise}`,
-      DESIGN_W / 2,
-      cardY + 230,
-      26,
-      PAL.inkSoft,
-    );
-
+    // 先构建按钮列表，再按实际按钮数量精确计算卡片高度，彻底消除底部多余空白
     const options: Array<{
       label: string;
       variant: 'primary' | 'accent' | 'secondary' | 'disabled';
@@ -149,7 +125,35 @@ export class PropModal {
       action: cb.onCancel,
     });
 
-    let by = cardY + 295;
+    // 暗色遮罩 + 自适应高度居中卡片（弱化底部色带避免截断感）
+    fillRect(g, 0, 0, DESIGN_W, DESIGN_H, '#12152E', 180);
+    const cardH = 310 + options.length * 148;
+    const cardY = Math.round((DESIGN_H - cardH) / 2);
+    panel(g, 130, cardY, 820, cardH, {
+      fill: PAL.cream,
+      shade: '#F2E7D8',
+      light: PAL.white,
+      r: 34,
+      lw: 7,
+      shadow: 14,
+      hi: 0.08,
+      lo: 0.06,
+    });
+
+    makeLabel(this.root, `${meta.icon}  ${meta.name}`, DESIGN_W / 2, cardY + 92, 62, PAL.primary, {
+      lw: 12,
+    });
+    makeLabel(this.root, meta.desc, DESIGN_W / 2, cardY + 172, 27, INK);
+    makeLabel(
+      this.root,
+      `本局剩余可用 ${remainingInRun} 次 · 当前好评 ${save.praise}`,
+      DESIGN_W / 2,
+      cardY + 226,
+      25,
+      PAL.inkSoft,
+    );
+
+    let by = cardY + 286;
     for (const opt of options) {
       const rect: Rect2D = { x: 210, y: by, w: 660, h: 118 };
       drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, opt.variant);

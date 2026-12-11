@@ -5,6 +5,7 @@
  * Cocos 侧启动时注入 `sys.localStorage`，单元测试注入内存实现。
  */
 
+import { CHAPTER_COUNT, chapterBossLevelId } from '../core/levels';
 import {
   CHECK_IN_REWARDS,
   CODEX_ENTRIES,
@@ -56,6 +57,26 @@ export interface CheckInState {
   lastDate: string;
 }
 
+export interface DailyEndlessToday {
+  date: string;
+  bestScore: number;
+  bestDuration: number;
+  bestCombo: number;
+  bestPacks: number;
+  attempts: number;
+}
+
+export interface DailyEndlessAllTime {
+  bestScore: number;
+  date: string;
+  duration: number;
+}
+
+export interface DailyEndlessState {
+  today: DailyEndlessToday;
+  allTime: DailyEndlessAllTime;
+}
+
 export interface SaveData {
   version: 1;
   /** 挑战模式的关卡成绩（解压模式不写入）。 */
@@ -87,6 +108,8 @@ export interface SaveData {
   checkIn: CheckInState;
   /** 已解锁的图鉴 ID 列表（共 30 项，每项 +20 好评）。 */
   codexUnlocked: string[];
+  /** 每日固定种子无尽爆单纪录（跨日刷新今日最佳，同时保留历史最高）。 */
+  dailyEndless: DailyEndlessState;
 }
 
 const KEY = 'yizhan-buhuang-save-v1';
@@ -96,6 +119,17 @@ function emptyDailyTasks(date = ''): DailyTaskState {
     date,
     progress: { runs3: 0, combo15: 0, zeroOverflow: 0 },
     claimed: [],
+  };
+}
+
+function emptyDailyEndlessToday(date = ''): DailyEndlessToday {
+  return {
+    date,
+    bestScore: 0,
+    bestDuration: 0,
+    bestCombo: 0,
+    bestPacks: 0,
+    attempts: 0,
   };
 }
 
@@ -114,6 +148,10 @@ function emptySave(): SaveData {
     dailyTasks: emptyDailyTasks(),
     checkIn: { totalDays: 0, lastDate: '' },
     codexUnlocked: [],
+    dailyEndless: {
+      today: emptyDailyEndlessToday(),
+      allTime: { bestScore: 0, date: '', duration: 0 },
+    },
   };
 }
 
@@ -146,6 +184,16 @@ export function loadSave(): SaveData {
       levelClears: { ...base.levelClears, ...(parsed.levelClears ?? {}) },
       praiseChapters: Array.isArray(parsed.praiseChapters) ? parsed.praiseChapters : [],
       codexUnlocked: Array.isArray(parsed.codexUnlocked) ? parsed.codexUnlocked : [],
+      dailyEndless: {
+        today: {
+          ...base.dailyEndless.today,
+          ...(parsed.dailyEndless?.today ?? {}),
+        },
+        allTime: {
+          ...base.dailyEndless.allTime,
+          ...(parsed.dailyEndless?.allTime ?? {}),
+        },
+      },
     };
   } catch {
     return emptySave();
@@ -190,8 +238,8 @@ export function totalStars(data: SaveData): number {
   return sum;
 }
 
-/** 章节解锁所需累计星章（策划案 4.10）。 */
-export const CHAPTER_STARS = [0, 12, 30, 55, 85, 120];
+/** 章节解锁所需累计星章（10 章共 99 关，满星 297；中后期按均星 ~1.9★ 递进确保可全通）。 */
+export const CHAPTER_STARS = [0, 12, 30, 50, 72, 95, 115, 135, 155, 175];
 
 export function isChapterUnlocked(data: SaveData, chapter: number): boolean {
   const need = CHAPTER_STARS[chapter - 1] ?? 0;
@@ -260,9 +308,9 @@ export function consumeBreath(data: SaveData): boolean {
 
 export function grantChapterPraise(data: SaveData, reward: number): number {
   let granted = 0;
-  for (const ch of [1, 2, 3, 4, 5, 6]) {
+  for (let ch = 1; ch <= CHAPTER_COUNT; ch++) {
     if (data.praiseChapters.includes(ch)) continue;
-    const boss = data.records[ch * 10];
+    const boss = data.records[chapterBossLevelId(ch)];
     if (boss && boss.stars >= 1) {
       data.praiseChapters.push(ch);
       data.praise += reward;
@@ -414,4 +462,93 @@ export function grantRunMetaRewards(
   const praiseFromCodex = unlockedCodex.reduce((sum, e) => sum + e.rewardPraise, 0);
   writeSave(data);
   return { cashEarned, unlockedCodex, praiseFromCodex };
+}
+
+// ---------- 每日固定种子无尽爆单榜存档 ----------
+
+/** 获取今日无尽爆单纪录（跨日自动清空今日数据，保留历史最高）。 */
+export function ensureDailyEndlessToday(data: SaveData, now = new Date()): DailyEndlessToday {
+  const today = todayKey(now);
+  if (data.dailyEndless.today.date !== today) {
+    data.dailyEndless.today = emptyDailyEndlessToday(today);
+    writeSave(data);
+  }
+  return data.dailyEndless.today;
+}
+
+/** 每日无尽爆单单局钞票产出（按得分分段，当日第 3 次起衰减 ×0.5 防刷，刷新今日纪录额外 +80）。 */
+export function calcDailyEndlessCash(
+  score: number,
+  priorAttemptsToday: number,
+  isNewDailyBest: boolean,
+): number {
+  const base = Math.min(420, 80 + Math.floor(Math.max(0, score) / 40));
+  const repeatMult = priorAttemptsToday >= 2 ? 0.5 : 1.0;
+  const recordBonus = isNewDailyBest && priorAttemptsToday > 0 ? 80 : 0;
+  return Math.round(base * repeatMult) + recordBonus;
+}
+
+export interface DailyEndlessSummary {
+  dateKey: string;
+  isNewDailyBest: boolean;
+  isNewAllTimeBest: boolean;
+  cashEarned: number;
+  todayBest: number;
+  allTimeBest: number;
+  attemptsToday: number;
+  unlockedCodex: CodexEntry[];
+  praiseFromCodex: number;
+}
+
+/** 记录一局每日无尽爆单成绩，同步更新今日最佳、历史最佳、每日任务与图鉴。 */
+export function recordDailyEndless(
+  data: SaveData,
+  settlement: Settlement,
+  encounteredKinds: Iterable<PackageKind>,
+  now = new Date(),
+): DailyEndlessSummary {
+  const today = ensureDailyEndlessToday(data, now);
+  const priorAttempts = today.attempts;
+  today.attempts += 1;
+
+  const isNewDailyBest = settlement.score > today.bestScore;
+  if (isNewDailyBest) {
+    today.bestScore = settlement.score;
+    today.bestDuration = settlement.duration;
+    today.bestCombo = settlement.maxCombo;
+    today.bestPacks = settlement.packs;
+  } else {
+    if (settlement.duration > today.bestDuration) today.bestDuration = settlement.duration;
+    if (settlement.maxCombo > today.bestCombo) today.bestCombo = settlement.maxCombo;
+    if (settlement.packs > today.bestPacks) today.bestPacks = settlement.packs;
+  }
+
+  const isNewAllTimeBest = settlement.score > data.dailyEndless.allTime.bestScore;
+  if (isNewAllTimeBest) {
+    data.dailyEndless.allTime = {
+      bestScore: settlement.score,
+      date: today.date,
+      duration: settlement.duration,
+    };
+  }
+
+  const cashEarned = calcDailyEndlessCash(settlement.score, priorAttempts, isNewDailyBest);
+  data.cash += cashEarned;
+
+  recordDailyTaskProgress(data, settlement, now);
+  const unlockedCodex = unlockCodexFromKinds(data, encounteredKinds, 2);
+  const praiseFromCodex = unlockedCodex.reduce((sum, e) => sum + e.rewardPraise, 0);
+  writeSave(data);
+
+  return {
+    dateKey: today.date,
+    isNewDailyBest,
+    isNewAllTimeBest,
+    cashEarned,
+    todayBest: today.bestScore,
+    allTimeBest: data.dailyEndless.allTime.bestScore,
+    attemptsToday: today.attempts,
+    unlockedCodex,
+    praiseFromCodex,
+  };
 }

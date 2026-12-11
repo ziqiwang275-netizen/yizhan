@@ -4,17 +4,21 @@
  */
 
 import { _decorator, Component, Node } from 'cc';
+import { getSortTheme, sortThemeForChapter } from '../core/categories';
+import { buildDailyLeaderboard, buildDailyLevel, dailyRankTier } from '../core/daily';
 import { Game } from '../core/game';
 import {
   CHAPTER_CLEAR_PRAISE,
   CHAPTER_COUNT,
+  MAX_STARS,
   RELAX_TIERS,
+  TOTAL_LEVELS,
   chapterLevels,
   getLevel,
   getRelaxTier,
   relaxLevel,
 } from '../core/levels';
-import { computeStationBuffs, type DailyTaskId, type FacilityId } from '../core/meta';
+import { NO_BUFFS, computeStationBuffs, type DailyTaskId, type FacilityId } from '../core/meta';
 import type { Mode, Settlement } from '../core/types';
 import { RunAdQuota } from '../platform/ad';
 import { sfx } from '../platform/sfx';
@@ -23,6 +27,7 @@ import {
   canCheckInToday,
   claimCheckIn,
   claimDailyTask,
+  ensureDailyEndlessToday,
   grantBonusCash,
   grantChapterPraise,
   grantRunMetaRewards,
@@ -30,10 +35,14 @@ import {
   isChapterUnlocked,
   isUnlocked,
   loadSave,
+  recordDailyEndless,
   recordRelax,
   recordResult,
+  todayKey,
   totalStars,
   upgradeFacility,
+  writeSave,
+  type DailyEndlessSummary,
   type RunMetaRewardSummary,
   type SaveData,
 } from '../platform/storage';
@@ -44,6 +53,7 @@ import { DESIGN_H, DESIGN_W } from './layout';
 import {
   buildCheckInScreen,
   buildCodexScreen,
+  buildDailyBoardScreen,
   buildTasksScreen,
   buildUpgradesScreen,
   drawResourceBar,
@@ -62,15 +72,34 @@ import {
   makeNode,
   panel,
   star,
-  strokeRect,
 } from './style';
 import { TapProxy } from './TapProxy';
 
 const { ccclass } = _decorator;
 
-const CHAPTER_NAMES = ['开业第一天', '小区熟了', '双十一', '年货节', '同城急送', '爆仓危机'];
+const CHAPTER_NAMES = [
+  '开业第一天',
+  '小区熟了',
+  '双十一',
+  '年货节',
+  '同城急送',
+  '爆仓危机',
+  '星夜大促',
+  '全城闪送',
+  '跨年狂潮',
+  '驿站之巅',
+];
 
-type Screen = 'home' | 'levels' | 'game' | 'settle' | 'upgrades' | 'tasks' | 'checkin' | 'codex';
+type Screen =
+  | 'home'
+  | 'levels'
+  | 'dailyBoard'
+  | 'game'
+  | 'settle'
+  | 'upgrades'
+  | 'tasks'
+  | 'checkin'
+  | 'codex';
 
 interface MenuButton {
   rect: Rect2D;
@@ -89,6 +118,8 @@ export class AppFlow extends Component {
   private lastLevelId = 1;
   private lastResult: Settlement | null = null;
   private lastMetaReward: RunMetaRewardSummary | null = null;
+  private lastDailySummary: DailyEndlessSummary | null = null;
+  private lastSettleMode: Mode = 'challenge';
   private lastAdQuota: RunAdQuota | null = null;
   private lastDoubleClaimed = false;
   private lastNewRecord = false;
@@ -152,61 +183,106 @@ export class AppFlow extends Component {
     // 顶部资源栏：钞票 / 好评 / 星章
     drawResourceBar(root, g, this.save, 28);
 
-    // 绘本风晴空糖果大招牌 + 闪光星芒 + 天蓝副标题丝带
-    panel(g, 134, 198, DESIGN_W - 268, 178, {
-      fill: PAL.white,
-      shade: '#E4F0FB',
-      light: PAL.white,
-      r: 36,
+    // 星夜急便屋霓虹灯笼大招牌 + 金框双星芒 + 暖金副标题丝带
+    panel(g, 126, 194, DESIGN_W - 252, 186, {
+      fill: PAL.primary,
+      shade: PAL.primaryDark,
+      light: '#FF98AD',
+      r: 38,
       lw: OUTLINE,
-      shadow: 10,
+      shadow: 12,
       gloss: true,
     });
-    panel(g, 152, 214, DESIGN_W - 304, 146, {
-      fill: '#FFF6E3',
-      shade: '#FCE5BA',
+    panel(g, 146, 212, DESIGN_W - 292, 150, {
+      fill: '#FFF7E6',
+      shade: '#FBE3BA',
       r: 26,
-      lw: 4,
+      lw: 4.5,
       shadow: 0,
     });
-    drawSparkle(g, 176, 238, 18, PAL.gold);
-    drawSparkle(g, DESIGN_W - 176, 244, 15, PAL.sky);
+    drawSparkle(g, 174, 236, 19, PAL.gold);
+    drawSparkle(g, DESIGN_W - 174, 242, 16, '#52E0FF');
     makeLabel(root, '驿站不慌', DESIGN_W / 2, 286, 122, PAL.primary, { lw: 18 });
 
-    panel(g, 250, 384, DESIGN_W - 500, 62, {
-      fill: PAL.sky,
-      shade: PAL.skyDark,
-      light: '#98DAFF',
+    panel(g, 224, 386, DESIGN_W - 448, 62, {
+      fill: PAL.gold,
+      shade: PAL.goldDark,
+      light: '#FFF0A8',
       r: 31,
       lw: 5,
       shadow: 5,
       gloss: true,
     });
-    makeLabel(root, '凑满整列 · 打包发货', DESIGN_W / 2, 415, 34, PAL.white, { lw: 7 });
+    makeLabel(root, '星夜急便屋 · 凑满整列打包发货', DESIGN_W / 2, 417, 30, INK);
 
-    // 吉祥物橘猫「旺财」
-    this.homeCat = createCatWidget(root, DESIGN_W / 2, 700, 0.96);
+    // 吉祥物店长「阿柴」
+    this.homeCat = createCatWidget(root, DESIGN_W / 2, 668, 0.88);
 
-    makeLabel(root, '选择模式', DESIGN_W / 2, 965, 36, PAL.white, { lw: 9 });
+    makeLabel(root, '选择模式', DESIGN_W / 2, 912, 34, PAL.white, { lw: 9 });
 
-    const modes: Array<{ m: Mode; icon: string; label: string; desc: string; y: number }> = [
-      { m: 'challenge', icon: '⏱', label: '挑战模式', desc: '60 关闯关 · 赚钞票升驿站 · 7 种装置', y: 1025 },
-      { m: 'relax', icon: '☕', label: '解压模式', desc: '无关卡 · 不计时 · 不会失败 · 3 档节奏', y: 1215 },
+    const todayStr = todayKey();
+    const dailyBundle = buildDailyLevel(todayStr);
+    const dailyRec = ensureDailyEndlessToday(this.save);
+    const dailyBoard = buildDailyLeaderboard(todayStr, dailyRec.bestScore, dailyRec.bestDuration, dailyRec.bestCombo);
+    const dailyBadge = dailyBoard.playerRank
+      ? `今日第 ${dailyBoard.playerRank} 名`
+      : `种子 ${dailyBundle.seedTag}`;
+
+    const modes: Array<{
+      m: Mode;
+      icon: string;
+      label: string;
+      desc: string;
+      y: number;
+      tag?: string;
+    }> = [
+      { m: 'challenge', icon: '⏱', label: '挑战模式', desc: `${CHAPTER_COUNT} 章 ${TOTAL_LEVELS} 关 · 片区+品类归类 · 7 大装置`, y: 954 },
+      {
+        m: 'daily',
+        icon: '🔥',
+        label: '每日无尽爆单',
+        desc: `今日「${dailyBundle.theme.title}」· 固定种子全服同台冲榜`,
+        y: 1134,
+        tag: dailyBadge,
+      },
+      { m: 'relax', icon: '☕', label: '解压模式', desc: '无关卡 · 不计时 · 不会失败 · 3 档节奏', y: 1314 },
     ];
     for (const item of modes) {
-      const rect: Rect2D = { x: 140, y: item.y, w: 800, h: 162 };
+      const rect: Rect2D = { x: 120, y: item.y, w: 840, h: 156 };
       const active = this.mode === item.m;
-      drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, active ? 'primary' : 'secondary');
-      makeLabel(root, item.icon, rect.x + 76, item.y + 81, 52, active ? PAL.white : INK);
-      makeLabel(root, item.label, DESIGN_W / 2 + 16, item.y + 56, 42, active ? PAL.white : INK, {
-        lw: active ? 7 : 0,
+      const variant = item.m === 'daily' && !active ? 'accent' : active ? 'primary' : 'secondary';
+      drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, variant);
+      const isFilled = variant !== 'secondary';
+      makeLabel(root, item.icon, rect.x + 74, item.y + 78, 50, isFilled ? PAL.white : INK);
+      makeLabel(root, item.label, DESIGN_W / 2 + 6, item.y + 54, 40, isFilled ? PAL.white : INK, {
+        lw: isFilled ? 7 : 0,
       });
-      makeLabel(root, item.desc, DESIGN_W / 2 + 16, item.y + 114, 24, active ? '#FFE9D6' : PAL.inkSoft);
+      makeLabel(
+        root,
+        item.desc,
+        DESIGN_W / 2 + 12,
+        item.y + 110,
+        23,
+        isFilled ? '#FFF3DE' : PAL.inkSoft,
+      );
+      if (item.tag) {
+        panel(g, rect.x + rect.w - 208, item.y + 18, 186, 40, {
+          fill: PAL.gold,
+          shade: PAL.goldDark,
+          r: 20,
+          lw: 3.5,
+          shadow: 3,
+        });
+        makeLabel(root, item.tag, rect.x + rect.w - 115, item.y + 38, 21, INK);
+      }
       buttons.push({
         rect,
         action: () => {
           if (item.m === 'relax') {
             this.startRelax();
+          } else if (item.m === 'daily') {
+            this.mode = 'daily';
+            this.showDailyBoard();
           } else {
             this.mode = 'challenge';
             this.showLevels();
@@ -215,13 +291,14 @@ export class AppFlow extends Component {
       });
     }
 
-    const startRect: Rect2D = { x: 240, y: 1435, w: 600, h: 128 };
+    const startRect: Rect2D = { x: 240, y: 1516, w: 600, h: 120 };
     drawButtonPanel(g, startRect.x, startRect.y, startRect.w, startRect.h, 'primary');
-    makeLabel(root, '开始分拣', DESIGN_W / 2, startRect.y + 64, 42, PAL.white, { lw: 9 });
+    makeLabel(root, '开始分拣', DESIGN_W / 2, startRect.y + 60, 42, PAL.white, { lw: 9 });
     buttons.push({
       rect: startRect,
       action: () => {
         if (this.mode === 'relax') this.startRelax();
+        else if (this.mode === 'daily') this.showDailyBoard();
         else this.showLevels();
       },
     });
@@ -253,7 +330,7 @@ export class AppFlow extends Component {
     const stars = totalStars(this.save);
     makeLabel(
       root,
-      `累计星章 ${stars}/180 · 图鉴 ${this.save.codexUnlocked.length}/30`,
+      `累计星章 ${stars}/${MAX_STARS} · 图鉴 ${this.save.codexUnlocked.length}/30`,
       DESIGN_W / 2,
       2130,
       28,
@@ -342,12 +419,25 @@ export class AppFlow extends Component {
       },
       (p) => {
         this.codexPage = p;
+        this.codexSelectedId = null;
         this.showCodex();
       },
       (id) => {
         this.codexSelectedId = id;
         this.showCodex();
       },
+      () => this.showHome(),
+    );
+    this.bindMenuTap(root, buttons);
+  }
+
+  private showDailyBoard(): void {
+    this.current = 'dailyBoard';
+    const root = this.newScreen('dailyBoard');
+    const buttons = buildDailyBoardScreen(
+      root,
+      this.save,
+      () => this.startDaily(),
       () => this.showHome(),
     );
     this.bindMenuTap(root, buttons);
@@ -372,14 +462,15 @@ export class AppFlow extends Component {
       lw: 12,
     });
 
-    panel(g, DESIGN_W / 2 - 150, 168, 300, 58, {
-      fill: PAL.primary,
-      shade: PAL.primaryDark,
+    const chTheme = getSortTheme(sortThemeForChapter(ch));
+    panel(g, DESIGN_W / 2 - 205, 168, 410, 58, {
+      fill: chTheme.subItemMode ? PAL.flow : chTheme.id === 'promo' ? PAL.secondaryDark : PAL.primary,
+      shade: chTheme.subItemMode ? PAL.flowDark : chTheme.id === 'promo' ? '#0B7A60' : PAL.primaryDark,
       r: 22,
       lw: 5,
       shadow: 5,
     });
-    makeLabel(root, `挑战模式 · 星章 ${stars}`, DESIGN_W / 2, 197, 26, PAL.white, { lw: 6 });
+    makeLabel(root, `${chTheme.badge} · 星章 ${stars}`, DESIGN_W / 2, 197, 25, PAL.white, { lw: 6 });
 
     const prevRect: Rect2D = { x: 40, y: 168, w: 140, h: 58 };
     const nextRect: Rect2D = { x: DESIGN_W - 180, y: 168, w: 140, h: 58 };
@@ -421,52 +512,66 @@ export class AppFlow extends Component {
     const startY = 266;
 
     levels.forEach((lv, i) => {
+      // 第 10 章共 9 关：最后 1 关（第 99 关终极总 Boss）横跨双列居中展示，突出终章仪式感
+      const isFinalWide = i === levels.length - 1 && levels.length % 2 === 1;
       const col2 = i % 2;
       const row = Math.floor(i / 2);
-      const x = startX + col2 * (cardW + gapX);
+      const x = isFinalWide ? startX : startX + col2 * (cardW + gapX);
       const y = startY + row * (cardH + gapY);
+      const w = isFinalWide ? 2 * cardW + gapX : cardW;
       const unlocked = chOpen && isUnlocked(this.save, lv.id);
       const rec = this.save.records[lv.id];
 
-      panel(g, x, y, cardW, cardH, {
-        fill: unlocked ? PAL.cardboard : '#D9CDBE',
-        shade: unlocked ? PAL.cardboardShade : '#C4B6A5',
-        light: unlocked ? PAL.cardboardLight : '#E6DCCD',
-        r: 24,
+      panel(g, x, y, w, cardH, {
+        fill: unlocked ? (isFinalWide ? PAL.gold : PAL.cardboard) : '#383E6B',
+        shade: unlocked ? (isFinalWide ? PAL.goldDark : PAL.cardboardShade) : '#272C52',
+        light: unlocked ? (isFinalWide ? '#FFF4B8' : PAL.cardboardLight) : '#4F578F',
+        r: 26,
         lw: OUTLINE,
         shadow: 9,
         hi: 0.22,
-        lo: 0.26,
+        lo: 0.14,
+        gloss: unlocked,
       });
-      fillRect(g, x + cardW / 2 - 24, y + 6, 48, cardH - 12, unlocked ? PAL.tape : '#EDE6DC');
-      strokeRect(g, x + cardW / 2 - 24, y + 6, 48, cardH - 12, INK, 4);
+      // 右侧评级柔和虚线分隔
+      for (let dy = y + 26; dy < y + cardH - 24; dy += 20) {
+        fillRect(g, x + w - 196, dy, 4, 10, unlocked ? PAL.white : '#6C73A8', 135);
+      }
 
-      makeLabel(root, `${lv.id}`, x + 56, y + 66, 72, unlocked ? PAL.white : '#B5A898', { lw: 12 });
+      makeLabel(root, `${lv.id}`, x + 56, y + 66, 72, unlocked ? PAL.white : '#8F96C4', { lw: 12 });
       const tag =
-        lv.type === 'tutorial' ? '教学' : lv.type === 'rush' ? '冲分' : lv.type === 'boss' ? 'Boss' : '普通';
-      makeLabel(root, `${tag} · ${lv.duration}s`, x + 36, y + 138, 23, unlocked ? INK : '#7D7164', {
+        isFinalWide
+          ? '👑 终极总 Boss'
+          : lv.type === 'tutorial'
+            ? '教学'
+            : lv.type === 'rush'
+              ? '冲分'
+              : lv.type === 'boss'
+                ? 'Boss'
+                : '普通';
+      makeLabel(root, `${tag} · ${lv.duration}s`, x + 36, y + 138, 23, unlocked ? INK : '#B6BDE6', {
         align: 'left',
       });
-      makeLabel(root, `目标 ${lv.targetScore}`, x + 36, y + 172, 23, unlocked ? INK : '#7D7164', {
+      makeLabel(root, `目标 ${lv.targetScore}`, x + 36, y + 172, 23, unlocked ? INK : '#B6BDE6', {
         align: 'left',
       });
 
       if (rec) {
         const gFill = rec.grade === 'S' ? PAL.gold : rec.grade === 'A' ? PAL.primary : PAL.secondary;
-        const gx = x + cardW - 96;
+        const gx = x + w - 96;
         const gy = y + 74;
         badge(g, gx, gy, 46, gFill, { lw: 5, shadow: 5, light: PAL.white });
         makeLabel(root, rec.grade, gx, gy + 2, 52, PAL.white, { lw: 9 });
         for (let k = 0; k < 3; k++) {
-          star(g, x + cardW - 140 + k * 40, y + 158, 17, k < rec.stars);
+          star(g, x + w - 140 + k * 40, y + 158, 17, k < rec.stars);
         }
       } else if (!unlocked) {
-        makeLabel(root, chOpen ? '未解锁' : '章节未解锁', x + cardW - 110, y + 78, 25, '#7D7164');
+        makeLabel(root, chOpen ? '未解锁' : '章节未解锁', x + w - 110, y + 78, 25, '#B6BDE6');
       }
 
       if (unlocked) {
         buttons.push({
-          rect: { x, y, w: cardW, h: cardH },
+          rect: { x, y, w, h: cardH },
           action: () => this.startLevel(lv.id),
         });
       }
@@ -510,6 +615,13 @@ export class AppFlow extends Component {
     this.beginGame(new Game(relaxLevel(this.relaxTier), Date.now() % 100000, 'relax'), 0);
   }
 
+  private startDaily(): void {
+    this.mode = 'daily';
+    const bundle = buildDailyLevel(todayKey());
+    // 每日无尽爆单榜采用公平竞技（NO_BUFFS + 当日固定种子）
+    this.beginGame(new Game(bundle.level, bundle.seed, 'daily', NO_BUFFS), bundle.level.id);
+  }
+
   private beginGame(game: Game, levelId: number): void {
     this.current = 'game';
     const root = this.newScreen('game');
@@ -521,25 +633,32 @@ export class AppFlow extends Component {
       onFinish: (adQuota) => this.finish(game, levelId, adQuota),
       onRestart: () => {
         if (game.mode === 'relax') this.startRelax();
+        else if (game.mode === 'daily') this.startDaily();
         else this.startLevel(levelId);
       },
-      onExitToLevels: () => this.showLevels(),
+      onExitToLevels: () => {
+        if (game.mode === 'daily') this.showDailyBoard();
+        else this.showLevels();
+      },
       onSwitchRelaxTier: () => {
         const idx = RELAX_TIERS.findIndex((t) => t.key === this.relaxTier);
         this.relaxTier = RELAX_TIERS[(idx + 1) % RELAX_TIERS.length].key;
         this.save.relax.lastTier = this.relaxTier;
+        writeSave(this.save);
         this.startRelax();
       },
     });
   }
 
-  // ---------- 4. 结算（发放钞票 / 图鉴好评 / 每日任务进度 / 章节首通好评） ----------
+  // ---------- 4. 结算（发放钞票 / 图鉴好评 / 每日任务进度 / 章节首通好评 / 每日无尽榜） ----------
 
   private finish(game: Game, levelId: number, adQuota: RunAdQuota): void {
     const s = game.settlement;
     if (!s) return;
     this.lastResult = s;
     this.lastMetaReward = null;
+    this.lastDailySummary = null;
+    this.lastSettleMode = game.mode;
     this.lastAdQuota = adQuota;
     this.lastDoubleClaimed = false;
     this.settleBanner = null;
@@ -547,6 +666,18 @@ export class AppFlow extends Component {
 
     if (game.mode === 'relax') {
       recordRelax(this.save, s.packs, s.placed, this.relaxTier);
+    } else if (game.mode === 'daily') {
+      const ds = recordDailyEndless(this.save, s, game.encounteredKinds);
+      this.lastDailySummary = ds;
+      this.lastNewRecord = ds.isNewDailyBest;
+      const banners: string[] = [];
+      if (ds.isNewAllTimeBest) banners.push('👑 刷新个人历史最高分！');
+      else if (ds.isNewDailyBest) banners.push('🏆 刷新今日无尽爆单最佳！');
+      if (ds.unlockedCodex.length > 0) {
+        const names = ds.unlockedCodex.map((e) => e.name).join('、');
+        banners.push(`新图鉴「${names}」好评 +${ds.praiseFromCodex}`);
+      }
+      if (banners.length > 0) this.settleBanner = banners.join(' · ');
     } else {
       if (s.cleared) {
         this.lastNewRecord = recordResult(this.save, levelId, s.grade, s.stars, s.score);
@@ -568,6 +699,10 @@ export class AppFlow extends Component {
   }
 
   private showSettle(relax: boolean): void {
+    if (this.lastSettleMode === 'daily') {
+      this.showDailySettle();
+      return;
+    }
     this.current = 'settle';
     const s = this.lastResult;
     if (!s) return;
@@ -654,7 +789,7 @@ export class AppFlow extends Component {
       ['打包次数', `${s.packs}`],
       ['最高打包链', `${s.maxChain}`],
       ['最高连击', `${s.maxCombo}`],
-      ['上架件数', `${s.placed}`],
+      ['上架 / VIP', `${s.placed} 件 · 👑 ${s.vipPlaced ?? 0}`],
       ['放错 / 弹回', `${s.wrong} / ${s.rejected}`],
       ['溢出次数', `${s.overflow}`],
       ['道具使用', `喘息 ${s.propsUsed.breath} · 清仓 ${s.propsUsed.clear} · 帮手 ${s.propsUsed.helper}`],
@@ -664,10 +799,11 @@ export class AppFlow extends Component {
     const rowH = 54;
     panel(g, 140, panelY, DESIGN_W - 280, rows.length * rowH + 56, {
       fill: PAL.paper,
-      shade: '#EADCC8',
+      shade: '#F0E8FA',
       r: 26,
       lw: OUTLINE,
       shadow: 10,
+      lo: 0.05,
     });
     let y = panelY + 52;
     for (const [k, v] of rows) {
@@ -677,12 +813,39 @@ export class AppFlow extends Component {
     }
 
     const nextId = this.lastLevelId + 1;
-    const canNext = !relax && s.cleared && !!getLevel(nextId);
+    const nextLevel = getLevel(nextId);
+    const canNext = !relax && s.cleared && !!nextLevel && isUnlocked(this.save, nextId);
+    const nextChapterLocked = !relax && s.cleared && !!nextLevel && !isUnlocked(this.save, nextId);
+    const finishedAllCampaign = !relax && s.cleared && !nextLevel;
     const canDouble =
       !relax &&
       Boolean(this.lastMetaReward && this.lastMetaReward.cashEarned > 0) &&
       !this.lastDoubleClaimed &&
       Boolean(this.lastAdQuota?.canUse('double'));
+
+    if (nextChapterLocked && nextLevel) {
+      const needStars = CHAPTER_STARS[nextLevel.chapter - 1] ?? 0;
+      const gapStars = Math.max(1, needStars - totalStars(this.save));
+      makeLabel(
+        root,
+        `⭐ 再攒 ${gapStars} 颗星章即可解锁第 ${nextLevel.chapter} 章！`,
+        DESIGN_W / 2,
+        1598,
+        25,
+        PAL.gold,
+        { lw: 7 },
+      );
+    } else if (finishedAllCampaign) {
+      makeLabel(
+        root,
+        '🎉 恭喜通关全部 99 关！去每日无尽爆单榜冲击巅峰吧！',
+        DESIGN_W / 2,
+        1598,
+        25,
+        PAL.gold,
+        { lw: 7 },
+      );
+    }
 
     const btnDefs: Array<{
       label: string;
@@ -696,7 +859,7 @@ export class AppFlow extends Component {
       btnDefs.push({ label: '再来一次', y: 1680, variant: 'primary', h: 116, act: () => this.startRelax() });
       btnDefs.push({ label: '返回主界面', y: 1830, variant: 'secondary', h: 104, act: () => this.showHome() });
     } else {
-      let btnY = 1622;
+      let btnY = 1624;
       if (canDouble && this.lastMetaReward) {
         const bonus = this.lastMetaReward.cashEarned;
         btnDefs.push({
@@ -726,11 +889,20 @@ export class AppFlow extends Component {
           act: () => this.startLevel(nextId),
         });
         btnY += 128;
+      } else if (finishedAllCampaign) {
+        btnDefs.push({
+          label: '🔥 前往每日无尽爆单榜',
+          y: btnY,
+          variant: 'primary',
+          h: 112,
+          act: () => this.showDailyBoard(),
+        });
+        btnY += 128;
       }
       btnDefs.push({
         label: '重玩本关',
         y: btnY,
-        variant: !canNext ? 'primary' : 'secondary',
+        variant: !canNext && !finishedAllCampaign ? 'primary' : 'secondary',
         h: 102,
         act: () => this.startLevel(this.lastLevelId),
       });
@@ -777,6 +949,168 @@ export class AppFlow extends Component {
           { lw: 8 },
         );
       }
+    }
+
+    this.bindMenuTap(root, buttons);
+  }
+
+  /** 每日固定种子无尽爆单专属结算页（段位徽章 + 今日实时排名 + 冲榜分差 + 看广告双倍钞票）。 */
+  private showDailySettle(): void {
+    this.current = 'settle';
+    const s = this.lastResult;
+    const ds = this.lastDailySummary;
+    if (!s || !ds) return;
+
+    const root = this.newScreen('dailySettle');
+    buildRoom(root, 'menu');
+    const gNode = makeNode('dailySettleUi', root);
+    const g = addGraphics(gNode, DESIGN_W, DESIGN_H);
+    const buttons: MenuButton[] = [];
+
+    const todayRec = ensureDailyEndlessToday(this.save);
+    const board = buildDailyLeaderboard(ds.dateKey, todayRec.bestScore, todayRec.bestDuration, todayRec.bestCombo);
+    const tier = dailyRankTier(s.score);
+
+    if (this.settleBanner) {
+      makeLabel(root, this.settleBanner, DESIGN_W / 2, 86, 28, PAL.gold, { lw: 8 });
+    }
+
+    makeLabel(root, '🔥 每日爆单结算', DESIGN_W / 2, 166, 66, PAL.gold, { lw: 14 });
+    makeLabel(
+      root,
+      `${ds.dateKey} · 种子 ${board.seedTag} · 存活 ${s.duration.toFixed(1)}s`,
+      DESIGN_W / 2,
+      236,
+      26,
+      PAL.white,
+      { lw: 7 },
+    );
+
+    // 居中段位与分数大勋章
+    badge(g, DESIGN_W / 2, 412, 134, PAL.primary, { lw: 10, shadow: 12, light: '#FF9AB0' });
+    badge(g, DESIGN_W / 2, 412, 114, '#232852', { lw: 4, shadow: 0 });
+    makeLabel(root, tier.icon, DESIGN_W / 2, 368, 72, PAL.gold);
+    makeLabel(root, `${s.score}`, DESIGN_W / 2, 446, 56, PAL.white, { lw: 10 });
+    makeLabel(root, tier.name, DESIGN_W / 2, 578, 38, tier.color, { lw: 9 });
+
+    // 今日实时排名与冲榜差值钩子
+    const rankLine = board.playerRank
+      ? `🏆 今日榜第 ${board.playerRank} 名 · 超越 ${board.beatPercent}% 店长`
+      : '继续加油，冲击今日前十！';
+    makeLabel(root, rankLine, DESIGN_W / 2, 642, 34, PAL.white, { lw: 8 });
+
+    const gapLine =
+      board.playerRank === 1
+        ? '👑 你已登顶今日星夜急便屋榜首！'
+        : board.nextRankName
+          ? `距离前一名「${board.nextRankName}」仅差 ${board.gapToNext} 分！`
+          : `今日最佳：${ds.todayBest} 分`;
+    makeLabel(root, gapLine, DESIGN_W / 2, 696, 28, PAL.gold, { lw: 7 });
+
+    makeLabel(
+      root,
+      `获得 💵 ${ds.cashEarned} 钞票（总计 ${this.save.cash}）`,
+      DESIGN_W / 2,
+      752,
+      30,
+      PAL.secondary,
+      { lw: 8 },
+    );
+
+    // 详细战绩面板
+    const rows: Array<[string, string]> = [
+      ['本局得分', `${s.score}`],
+      ['今日最佳', `${ds.todayBest}`],
+      ['个人历史最高', `${ds.allTimeBest}`],
+      ['打包次数 / 最高链', `${s.packs} 次 · ×${s.maxChain}`],
+      ['最高连击', `${s.maxCombo}`],
+      ['上架 / VIP 万能件', `${s.placed} 件 · 👑 ${s.vipPlaced ?? 0}`],
+      ['存活时长', `${s.duration.toFixed(1)}s`],
+      ['今日挑战次数', `第 ${ds.attemptsToday} 次`],
+    ];
+    const panelY = 804;
+    const rowH = 56;
+    panel(g, 120, panelY, DESIGN_W - 240, rows.length * rowH + 56, {
+      fill: PAL.paper,
+      shade: '#F0E8FA',
+      r: 26,
+      lw: OUTLINE,
+      shadow: 10,
+      lo: 0.05,
+    });
+    let y = panelY + 52;
+    for (const [k, v] of rows) {
+      makeLabel(root, k, 180, y, 30, PAL.inkSoft, { align: 'left' });
+      makeLabel(root, v, DESIGN_W - 180, y, 30, INK, { align: 'right' });
+      y += rowH;
+    }
+
+    const canDouble =
+      ds.cashEarned > 0 && !this.lastDoubleClaimed && Boolean(this.lastAdQuota?.canUse('double'));
+    const btnDefs: Array<{
+      label: string;
+      y: number;
+      variant: 'primary' | 'secondary' | 'accent';
+      h: number;
+      act: () => void;
+    }> = [];
+
+    let btnY = 1360;
+    if (canDouble) {
+      const bonus = ds.cashEarned;
+      btnDefs.push({
+        label: `📺 看广告钞票 ×2（再领 +${bonus} 💵）`,
+        y: btnY,
+        variant: 'accent',
+        h: 112,
+        act: () => {
+          const adRes = this.lastAdQuota?.consume('double');
+          if (adRes?.ok) {
+            grantBonusCash(this.save, bonus);
+            this.lastDoubleClaimed = true;
+            sfx.playProp();
+            this.settleBanner = `📺 双倍钞票已到账！额外获得 +${bonus} 钞票`;
+            this.showDailySettle();
+          }
+        },
+      });
+      btnY += 134;
+    }
+
+    btnDefs.push({
+      label: '🔥 再战今日（同种子冲榜）',
+      y: btnY,
+      variant: 'primary',
+      h: 120,
+      act: () => this.startDaily(),
+    });
+    btnY += 140;
+
+    btnDefs.push({
+      label: '🏆 查看今日完整爆单榜',
+      y: btnY,
+      variant: 'secondary',
+      h: 108,
+      act: () => this.showDailyBoard(),
+    });
+    btnY += 126;
+
+    btnDefs.push({
+      label: '返回主界面',
+      y: btnY,
+      variant: 'secondary',
+      h: 102,
+      act: () => this.showHome(),
+    });
+
+    for (const b of btnDefs) {
+      const rect: Rect2D = { x: 180, y: b.y, w: 720, h: b.h };
+      drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, b.variant);
+      const isFilled = b.variant !== 'secondary';
+      makeLabel(root, b.label, DESIGN_W / 2, rect.y + rect.h / 2, isFilled ? 36 : 34, isFilled ? PAL.white : INK, {
+        lw: isFilled ? 8 : 0,
+      });
+      buttons.push({ rect, action: b.act });
     }
 
     this.bindMenuTap(root, buttons);

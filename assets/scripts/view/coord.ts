@@ -70,3 +70,223 @@ export function uiLocationToDesign(
 export function inRect(p: Point2D, r: Rect2D): boolean {
   return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
 }
+
+export interface SquashSample {
+  sx: number;
+  sy: number;
+  done: boolean;
+}
+
+/**
+ * 包裹落位 Q 弹压扁回弹曲线（纯数学，零引擎依赖）：
+ * - 0..24%：瞬间压扁（sx→1+0.28×amp, sy→1-0.28×amp）
+ * - 24..60%：弹性过冲拉长（sx→1-0.11×amp, sy→1+0.15×amp）
+ * - 60..100%：阻尼回正到 (1, 1)
+ */
+export function squashStretchScale(age: number, duration = 0.28, amp = 1): SquashSample {
+  if (age < 0 || age >= duration || duration <= 0) {
+    return { sx: 1, sy: 1, done: true };
+  }
+  const t = age / duration;
+  const a = Math.max(0, amp);
+  let dx = 0;
+  let dy = 0;
+  if (t < 0.24) {
+    // 快速压扁（easeOutQuad）
+    const u = t / 0.24;
+    const ease = 1 - (1 - u) * (1 - u);
+    dx = 0.28 * a * ease;
+    dy = -0.28 * a * ease;
+  } else if (t < 0.6) {
+    // 过冲回弹拉长（easeInOutSine）
+    const u = (t - 0.24) / 0.36;
+    const ease = 0.5 - 0.5 * Math.cos(Math.PI * u);
+    dx = (0.28 - 0.39 * ease) * a;
+    dy = (-0.28 + 0.43 * ease) * a;
+  } else {
+    // 阻尼微震归位
+    const u = (t - 0.6) / 0.4;
+    const damp = (1 - u) * Math.cos(u * Math.PI * 1.5);
+    dx = -0.11 * a * damp;
+    dy = 0.15 * a * damp;
+  }
+  return { sx: 1 + dx, sy: 1 + dy, done: false };
+}
+
+/** 抓起包裹时的果冻弹出缩放（从 1.0 弹至 1.14 后稳定在 1.07）。 */
+export function grabPopScale(age: number, duration = 0.16): { sx: number; sy: number } {
+  if (age <= 0 || duration <= 0) return { sx: 1.07, sy: 1.07 };
+  if (age >= duration) return { sx: 1.07, sy: 1.07 };
+  const t = age / duration;
+  const pop = Math.sin(t * Math.PI) * 0.09;
+  return { sx: 1.07 - pop * 0.45, sy: 1.07 + pop };
+}
+
+export interface ArcadeCallout {
+  headline: string;
+  sub: string;
+  color: string;
+  accent: string;
+  band: string;
+  tier: number;
+}
+
+/**
+ * 连续打包街机大字呼号（DOUBLE! / TRIPLE! / QUADRA! / UNSTOPPABLE! + VIP 黄金爆单）。
+ */
+export function chainCalloutFor(chain: number, hasVip = false): ArcadeCallout | null {
+  if (chain >= 5) {
+    return {
+      headline: 'UNSTOPPABLE!',
+      sub: hasVip ? '👑 黄金无敌爆单！火力全开' : '👑 驿站战神 · 火力全开！',
+      color: '#FFE875',
+      accent: '#FF3E5E',
+      band: '#D91E48',
+      tier: 4,
+    };
+  }
+  if (chain === 4) {
+    return {
+      headline: 'QUADRA!',
+      sub: hasVip ? '👑 四连黄金神手！' : '💥 四连神手 · 势不可挡',
+      color: '#FFB8FF',
+      accent: '#A46BFF',
+      band: '#6C32D6',
+      tier: 3,
+    };
+  }
+  if (chain === 3) {
+    return {
+      headline: 'TRIPLE!',
+      sub: hasVip ? '👑 三连黄金狂飙！' : '⚡ 三连狂飙 · 全场沸腾',
+      color: '#6BFFEA',
+      accent: '#18C9D4',
+      band: '#0A8B99',
+      tier: 2,
+    };
+  }
+  if (chain === 2) {
+    return {
+      headline: 'DOUBLE!',
+      sub: hasVip ? '👑 双连黄金爆单！' : '🔥 双连爆单 · 节奏起飞',
+      color: '#FFD84A',
+      accent: '#FF5C77',
+      band: '#D63858',
+      tier: 1,
+    };
+  }
+  if (hasVip) {
+    return {
+      headline: 'VIP JACKPOT!',
+      sub: '👑 黄金爆单 · 额外 +50% 赏金',
+      color: '#FFE875',
+      accent: '#E0286B',
+      band: '#B86E00',
+      tier: 2,
+    };
+  }
+  return null;
+}
+
+/**
+ * 连击里程碑全屏斩击播报（10 / 20 / 30 / 50 / 75 / 100+）。
+ */
+export function comboMilestoneFor(combo: number): ArcadeCallout | null {
+  if (combo === 10) {
+    return {
+      headline: '10 COMBO!',
+      sub: '⚡ 手感起飞 · 得分倍率 ×2.0',
+      color: '#6BFFEA',
+      accent: '#36C2FF',
+      band: '#0E7EC4',
+      tier: 1,
+    };
+  }
+  if (combo === 20) {
+    return {
+      headline: '20 ON FIRE!',
+      sub: '🔥 火力全开 · 得分倍率 ×3.0',
+      color: '#FFD84A',
+      accent: '#FF5C77',
+      band: '#D93252',
+      tier: 2,
+    };
+  }
+  if (combo === 30) {
+    return {
+      headline: '30 LEGENDARY!',
+      sub: '🌟 传说手速 · 星夜急便王',
+      color: '#FFB8FF',
+      accent: '#A46BFF',
+      band: '#6C32D6',
+      tier: 3,
+    };
+  }
+  if (combo === 50 || combo === 75 || (combo >= 100 && combo % 50 === 0)) {
+    return {
+      headline: `${combo} GODLIKE!`,
+      sub: '👑 封神连击 · 无人能挡！',
+      color: '#FFE875',
+      accent: '#FF3E5E',
+      band: '#C9183E',
+      tier: 4,
+    };
+  }
+  return null;
+}
+
+export interface SlamBannerSample {
+  scale: number;
+  alpha: number;
+  /** 横向高光扫光进度 0..1。 */
+  sweep: number;
+  /** 离场轻微上浮偏移（像素，正值向上）。 */
+  liftY: number;
+  done: boolean;
+}
+
+/**
+ * 街机大字砸屏冲击曲线（纯数学，零引擎依赖）：
+ * - 0..14%：从 1.92× 极速砸落至 0.92×，瞬间满透
+ * - 14..28%：弹性回弹 0.92× → 1.07× → 1.0×
+ * - 28..74%：稳停展示并伴随横向扫光 sweep 0→1
+ * - 74..100%：上浮放大并疾速淡出
+ */
+export function slamBannerCurve(age: number, duration = 1.05): SlamBannerSample {
+  if (age < 0 || age >= duration || duration <= 0) {
+    return { scale: 1, alpha: 0, sweep: 1, liftY: 0, done: true };
+  }
+  const t = age / duration;
+  let scale = 1;
+  let alpha = 1;
+  let liftY = 0;
+
+  if (t < 0.14) {
+    const u = t / 0.14;
+    const ease = u * u;
+    scale = 1.92 - 1.0 * ease;
+    alpha = Math.min(1, u * 1.8);
+  } else if (t < 0.28) {
+    const u = (t - 0.14) / 0.14;
+    scale = 0.92 + Math.sin(u * Math.PI) * 0.15 + u * 0.08;
+    alpha = 1;
+  } else if (t < 0.74) {
+    scale = 1.0;
+    alpha = 1;
+  } else {
+    const u = (t - 0.74) / 0.26;
+    scale = 1.0 + u * 0.12;
+    alpha = Math.max(0, 1 - u * u);
+    liftY = u * 36;
+  }
+
+  const sweep = t < 0.18 ? 0 : Math.min(1, (t - 0.18) / 0.42);
+  return { scale, alpha, sweep, liftY, done: false };
+}
+
+/** HUD 连击徽章脉冲缩放曲线（爆发瞬间弹大至 1.36× 后快速回落至 1.0×）。 */
+export function comboPulseScale(age: number, duration = 0.28): number {
+  if (age < 0 || age >= duration || duration <= 0) return 1;
+  const t = age / duration;
+  return 1 + Math.sin(t * Math.PI) * (1 - t * 0.35) * 0.42;
+}

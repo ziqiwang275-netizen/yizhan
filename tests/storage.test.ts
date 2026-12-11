@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import {
+  CHAPTER_STARS,
   buyBreath,
   canClaimFreeBreath,
   claimFreeBreath,
@@ -147,4 +148,16 @@ test('星章为累计值，不因解锁扣除', () => {
   assert.equal(before, 15);
   assert.equal(isChapterUnlocked(d, 2), true);
   assert.equal(totalStars(d), before, '解锁章节不应扣除星章');
+});
+
+test('10 章 99 关扩展：10 章星章门槛严格递增，且第 10 章 Boss（L99）通关正常发放首通好评', () => {
+  assert.equal(CHAPTER_STARS.length, 10);
+  for (let i = 1; i < CHAPTER_STARS.length; i++) {
+    assert.ok(CHAPTER_STARS[i] > CHAPTER_STARS[i - 1], `第 ${i + 1} 章星章门槛应高于上一章`);
+  }
+  const d = fresh();
+  recordResult(d, 99, 'B', 1, 8000);
+  assert.equal(grantChapterPraise(d, 100), 1, '通关第 99 关应发放第 10 章首通好评');
+  assert.deepEqual(d.praiseChapters, [10]);
+  assert.equal(d.praise, 100);
 });

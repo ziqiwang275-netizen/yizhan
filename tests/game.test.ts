@@ -5,6 +5,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
+import {
+  SORT_THEMES,
+  getSortTheme,
+  sortThemeForChapter,
+  zoneDisplayName,
+  zoneSignLabel,
+} from '../assets/scripts/core/categories';
+import {
+  buildDailyLevel,
+  dailySeedFromDateKey,
+  dailyWaveRateAt,
+} from '../assets/scripts/core/daily';
 import { Game } from '../assets/scripts/core/game';
 import {
   BELT_TOP,
@@ -18,22 +30,31 @@ import {
   BELT_TIME_MIN,
   BREATH_DURATION,
   CHAPTER_1,
+  CHAPTER_COUNT,
+  FAST_PLACE_MULT,
   FLOW_COMBO_STEP,
   FLOW_DURATION,
   HELPER_COUNT,
   LEVELS,
+  MAX_STARS,
   PACK_BASE,
   PROP_LIMIT,
   RELAX_TIERS,
   REVIVE_BREATH_DURATION,
   SCAN_DURATION,
   SCALE_DURATION,
+  TOTAL_LEVELS,
   URGENT_PLACE_MULT,
   URGENT_RATIO,
   URGENT_TIMEOUT_PENALTY,
+  VIP_COMBO_STEP,
+  VIP_PACK_BONUS_RATE,
+  VIP_PLACE_MULT,
   WRAP_DURATION,
   beltTime,
   chainMultiplier,
+  chapterBossLevelId,
+  chapterLevels,
   comboMultiplier,
   getLevel,
   packFrequency,
@@ -332,20 +353,34 @@ test('方案 C：主动点击货架缠泡泡纸 0.4s 解锁（未满列恢复可
   assert.equal(g2.packEvents.length, 1);
 });
 
-test('第 4 关易碎件教学：标记 tutorial=fragile 且第 2 个包裹固定刷新易碎件', () => {
-  const lv4 = getLevel(4)!;
-  assert.equal(lv4.tutorial, 'fragile');
-  // 用多个不同随机种子验证第 2 个生成的包裹一定是易碎件
-  for (const seed of [1, 7, 42, 999]) {
-    const g = new Game(lv4, seed);
-    let secondKind: PackageKind | null = null;
-    for (let i = 0; i < 600 && secondKind === null; i++) {
-      g.update(0.05);
-      if (g.belt.length >= 2) {
-        secondKind = g.belt[1].kind;
+test('全装置首秀关时停教学：L3/L4/L14/L24/L33/L42/L51 均有正确标记且第 2 件必刷对应新装置', () => {
+  const cases: Array<{ id: number; tut: string; kind: PackageKind; belt?: number }> = [
+    { id: 3, tut: 'large', kind: 'large' },
+    { id: 4, tut: 'fragile', kind: 'fragile' },
+    { id: 14, tut: 'obscured', kind: 'obscured' },
+    { id: 24, tut: 'overweight', kind: 'overweight' },
+    { id: 33, tut: 'urgent', kind: 'urgent' },
+    { id: 42, tut: 'return', kind: 'return' },
+    { id: 51, tut: 'dual_belt', kind: 'normal', belt: 1 },
+  ];
+  for (const c of cases) {
+    const lv = getLevel(c.id)!;
+    assert.equal(lv.tutorial, c.tut, `L${c.id} 应配置 tutorial=${c.tut}`);
+    for (const seed of [1, 7, 42]) {
+      const g = new Game(lv, seed);
+      let second: { kind: PackageKind; belt: number } | null = null;
+      for (let i = 0; i < 600 && second === null; i++) {
+        g.update(0.05);
+        if (g.belt.length >= 2) {
+          second = { kind: g.belt[1].kind, belt: g.belt[1].belt };
+        }
+      }
+      assert.ok(second, `L${c.id} seed=${seed} 未能刷出第 2 件`);
+      assert.equal(second!.kind, c.kind, `L${c.id} seed=${seed} 第 2 件应为 ${c.kind}`);
+      if (c.belt !== undefined) {
+        assert.equal(second!.belt, c.belt, `L${c.id} seed=${seed} 第 2 件应落在下带 belt=${c.belt}`);
       }
     }
-    assert.equal(secondKind, 'fragile', `seed=${seed} 时第 4 关第 2 个包裹应为易碎件`);
   }
 });
 
@@ -879,7 +914,7 @@ test('装置 6（L42+ 退货件 + 异常箱）：放货架算错，投异常箱�
   assert.equal(g.returnsHandled, 1);
 });
 
-test('装置 7（L51+ 双传送带）：双带交替出件、总到达率不变且全 60 关满足 beltTime ≥ 2.0s', () => {
+test('装置 7（L51+ 双传送带）：双带交替出件、总到达率不变且全 99 关满足 beltTime ≥ 2.0s', () => {
   const l51 = getLevel(51)!;
   assert.equal(l51.belts, 2);
   const g = new Game(l51, 7);
@@ -888,13 +923,178 @@ test('装置 7（L51+ 双传送带）：双带交替出件、总到达率不变�
   assert.ok(g.belt.some((p) => p.belt === 0), '应有上带包裹');
   assert.ok(g.belt.some((p) => p.belt === 1), '应有下带包裹');
 
+  assert.equal(CHAPTER_COUNT, 10);
+  assert.equal(TOTAL_LEVELS, 99);
+  assert.equal(LEVELS.length, 99);
+  assert.equal(MAX_STARS, 297);
+  for (let ch = 1; ch <= 9; ch++) {
+    assert.equal(chapterLevels(ch).length, 10, `第 ${ch} 章应为 10 关`);
+    assert.equal(chapterBossLevelId(ch), ch * 10);
+  }
+  assert.equal(chapterLevels(10).length, 9, '第 10 章应为 9 关（L91–L99）');
+  assert.equal(chapterBossLevelId(10), 99);
+  assert.equal(getLevel(99)?.type, 'boss', '第 99 关应为终极总 Boss');
+
   for (const lv of LEVELS) {
     const peak = lv.waves.length ? Math.max(...lv.waves.map((w) => w.rate)) : 1;
-    assert.ok(beltTime(lv.spawnInterval, peak) >= BELT_TIME_MIN, `L${lv.id} beltTime 过短`);
+    const bt = beltTime(lv.spawnInterval, peak);
+    assert.ok(bt >= BELT_TIME_MIN, `L${lv.id} beltTime 过短`);
+    assert.ok(lv.rescueInterval < bt, `L${lv.id} 冻结时长不得 ≥ beltTime`);
+    assert.ok(lv.targetScore > 0, `L${lv.id} 应有已校准的目标分`);
     if (lv.id >= 14) assert.ok((lv.packageMix.obscured ?? 0) > 0, `L${lv.id} 应含遮挡件`);
     if (lv.id >= 24) assert.ok((lv.packageMix.overweight ?? 0) > 0, `L${lv.id} 应含超重件`);
     if (lv.id >= 33) assert.ok((lv.packageMix.urgent ?? 0) > 0, `L${lv.id} 应含急件`);
     if (lv.id >= 42) assert.ok((lv.packageMix.return ?? 0) > 0, `L${lv.id} 应含退货件`);
     if (lv.id >= 51) assert.equal(lv.belts, 2, `L${lv.id} 应启用双传送带`);
   }
+});
+
+test('金色 VIP 万能包裹：高连击自动预约生成、任意未锁定列可放、放置 ×2 与打包 +50% 黄金赏金', () => {
+  const g = new Game(simpleLevel({ zones: 3, slotsPerZone: 3, spawnInterval: 0.5, duration: 100 }), 11);
+  // 连续上架 10 件普通件触发 VIP 预约
+  for (let i = 0; i < VIP_COMBO_STEP; i++) {
+    const z = i % 3;
+    const r = g.place(inject(g, 'normal', z, 0.5).id, z);
+    assert.equal(r.accepted, true);
+  }
+  assert.equal(g.combo, VIP_COMBO_STEP);
+
+  // 推进 0.55s 刷出下一件，必为金色 VIP 万能包裹
+  g.update(0.55);
+  const vip = g.belt.find((p) => p.kind === 'vip');
+  assert.ok(vip, '达到 10 连击后下一件应生成金色 VIP 万能包裹');
+  assert.equal(vip!.zone, -1, 'VIP 初始目标分区为 -1（万能任意列）');
+  assert.equal(g.vipSpawned, 1);
+
+  // 清空 2 号列并垫 2 件普通件，验证 VIP 放入任意非锁定列（2 号列）且直接触发黄金打包
+  g.zones[2].items = [];
+  g.place(inject(g, 'normal', 2, 0.5).id, 2);
+  g.place(inject(g, 'normal', 2, 0.5).id, 2);
+  const packBefore = g.packEvents.length;
+
+  const res = g.place(vip!.id, 2);
+  assert.equal(res.accepted, true);
+  assert.equal(res.vip, true);
+  assert.equal(res.packed, true);
+  assert.equal(g.vipPlaced, 1);
+
+  // 验证放置分包含 VIP ×2.0 + 极速手速 ×1.25（刚刷出 progress < 38%）+ 连击 13 (×2.0) + 顺手狂热 (×2)
+  assert.equal(res.fast, true);
+  assert.equal(
+    res.gain,
+    Math.round(BASE_SCORE * VIP_PLACE_MULT * FAST_PLACE_MULT * comboMultiplier(g.combo) * 2),
+  );
+
+  // 验证黄金打包赏金（+50%）
+  const ev = g.packEvents[packBefore];
+  assert.ok(ev && (ev.vipBonus ?? 0) > 0, '含 VIP 的列打包应发放额外黄金赏金');
+  const basePack = ev.gain - (ev.vipBonus ?? 0);
+  assert.equal(ev.vipBonus, Math.round(basePack * VIP_PACK_BONUS_RATE));
+});
+
+test('帮手自动处理 VIP 万能包裹：优先投入差 1 件即可打包的列', () => {
+  const g = new Game(simpleLevel({ zones: 3, slotsPerZone: 3, spawnInterval: 99 }), 7);
+  // 0 号列空，1 号列已有 2 件（差 1 件满），2 号列已有 1 件
+  g.place(inject(g, 'normal', 1, 0.5).id, 1);
+  g.place(inject(g, 'normal', 1, 0.5).id, 1);
+  g.place(inject(g, 'normal', 2, 0.5).id, 2);
+
+  inject(g, 'vip', -1, 0.3);
+  g.useProp('helper');
+  g.update(1 / 60);
+
+  assert.equal(g.packs, 1, '帮手应把 VIP 投入差 1 件满的 1 号列直接触发打包');
+  assert.equal(g.zones[1].items.length, 0);
+  assert.equal(g.vipPlaced, 1);
+});
+
+test('每日固定种子无尽爆单：同日期序列完全复现、波次阶梯加速且严格满足 beltTime ≥ 2.0s', () => {
+  const d1 = buildDailyLevel('2026-12-10');
+  const d2 = buildDailyLevel('2026-12-10');
+  const dOther = buildDailyLevel('2026-12-11');
+  assert.equal(d1.seed, d2.seed);
+  assert.notEqual(d1.seed, dOther.seed);
+  assert.equal(dailySeedFromDateKey('2026-12-10'), d1.seed);
+
+  // 同日期两局推进相同时间，刷出的包裹类型与目标分区完全一致
+  const g1 = new Game(d1.level, d1.seed, 'daily');
+  const g2 = new Game(d2.level, d2.seed, 'daily');
+  for (let i = 0; i < 120; i++) {
+    g1.update(0.05);
+    g2.update(0.05);
+  }
+  assert.deepEqual(
+    g1.belt.map((p) => [p.kind, p.zone, p.belt]),
+    g2.belt.map((p) => [p.kind, p.zone, p.belt]),
+  );
+
+  // 动态波次加速与 beltTime 硬约束校验
+  for (const t of [0, 25, 35, 55, 95, 240, 600]) {
+    const rate = dailyWaveRateAt(t, d1.level.spawnInterval);
+    assert.ok(beltTime(d1.level.spawnInterval, rate) >= BELT_TIME_MIN, `t=${t}s 时 beltTime 不得低于 2.0s`);
+  }
+  assert.ok(dailyWaveRateAt(95, d1.level.spawnInterval) > dailyWaveRateAt(5, d1.level.spawnInterval));
+
+  // 每日无尽不因时间结束，但溢出满格触发失败且支持 1 次复活
+  const gEnd = new Game(d1.level, d1.seed, 'daily');
+  assert.equal(gEnd.timeLeft, Infinity);
+  for (let i = 0; i < 6000 && gEnd.phase === 'playing'; i++) gEnd.update(0.05);
+  assert.equal(gEnd.phase, 'settled');
+  assert.equal(gEnd.settlement?.failed, true);
+  assert.equal(gEnd.canRevive, true);
+  assert.equal(gEnd.revive(), true);
+  assert.equal(gEnd.phase, 'playing');
+});
+
+test('分章主题品类化（Ch3+ 品类分拣、Ch5+ 单品归类）与每日无尽品类确定性复现', () => {
+  // 1. 校验 10 个章节的分类主题分配
+  assert.equal(getLevel(1)?.sortTheme, 'region');
+  assert.equal(getLevel(20)?.sortTheme, 'region');
+  assert.equal(getLevel(21)?.sortTheme, 'promo');
+  assert.equal(getLevel(40)?.sortTheme, 'promo');
+  assert.equal(getLevel(41)?.sortTheme, 'fresh');
+  assert.equal(getLevel(60)?.sortTheme, 'fresh');
+  assert.equal(getLevel(61)?.sortTheme, 'night');
+  assert.equal(getLevel(80)?.sortTheme, 'night');
+  assert.equal(getLevel(81)?.sortTheme, 'mega');
+  assert.equal(getLevel(99)?.sortTheme, 'mega');
+
+  // 2. 校验全部 5 套主题均有完整的 6 分区定义，且单品归类主题每区至少 4 种单品
+  for (const theme of Object.values(SORT_THEMES)) {
+    assert.equal(theme.zones.length, 6, `${theme.id} 应定义全部 6 个分区`);
+    if (theme.subItemMode) {
+      for (const z of theme.zones) {
+        assert.ok(z.items.length >= 4, `${theme.id}/${z.name} 至少需 4 种具体单品`);
+      }
+    }
+  }
+  assert.equal(zoneSignLabel('region', 0), '东 区');
+  assert.equal(zoneSignLabel('promo', 0), '💄 美妆');
+  assert.equal(zoneDisplayName('mega', 2), '📱数码');
+  assert.equal(getSortTheme(sortThemeForChapter(5)).subItemMode, true);
+
+  // 3. Ch5（L41）单品归类刷件：包裹携带对应大类的具体单品图标与名称，且同种子完全复现
+  const lv41 = getLevel(41)!;
+  const gA = new Game(lv41, 1234, 'challenge');
+  const gB = new Game(lv41, 1234, 'challenge');
+  for (let i = 0; i < 180; i++) {
+    gA.update(0.05);
+    gB.update(0.05);
+  }
+  const normalA = gA.belt.filter((p) => p.zone >= 0);
+  assert.ok(normalA.length >= 3, 'L41 应刷出足够包裹');
+  for (const p of normalA) {
+    assert.ok(p.itemIcon && p.itemName, '品类关卡包裹应携带 itemIcon 与 itemName');
+    const allowed = SORT_THEMES.fresh.zones[p.zone].items.map((it) => it.icon);
+    assert.ok(allowed.includes(p.itemIcon!), `单品 ${p.itemIcon} 必须属于目标分区大类`);
+  }
+  assert.deepEqual(
+    gA.belt.map((p) => [p.kind, p.zone, p.itemIcon, p.itemName]),
+    gB.belt.map((p) => [p.kind, p.zone, p.itemIcon, p.itemName]),
+    '同种子下品类单品抽取必须 100% 确定复现',
+  );
+
+  // 4. 每日无尽全部主题均为非片区品类主题，玩家首日即可玩到品类/单品归类
+  const bundle = buildDailyLevel('2026-12-11');
+  assert.notEqual(bundle.level.sortTheme, 'region');
 });

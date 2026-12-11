@@ -1,5 +1,5 @@
 /**
- * 关卡校准脚本：对全部 60 关跑 4 档 bot，计算目标分与通关率，写入 src/core/tuning.ts。
+ * 关卡校准脚本：对全部 99 关跑 4 档 bot，计算目标分与通关率，写入 assets/scripts/core/tuning.ts。
  *
  * 用法：npm run build && node tools/calibrate.mjs
  *

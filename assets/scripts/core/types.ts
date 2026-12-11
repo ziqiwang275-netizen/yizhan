@@ -22,7 +22,8 @@ export type PackageKind =
   | 'obscured'
   | 'overweight'
   | 'urgent'
-  | 'return';
+  | 'return'
+  | 'vip';
 
 /** 包裹占格数：大件 2 格，其余可上架件均为 1 格。 */
 export const PACKAGE_SIZE: Record<PackageKind, number> = {
@@ -33,10 +34,14 @@ export const PACKAGE_SIZE: Record<PackageKind, number> = {
   overweight: 1,
   urgent: 1,
   return: 1,
+  vip: 1,
 };
 
-/** 游戏模式。 */
-export type Mode = 'challenge' | 'relax';
+/** 分拣主题（社区片区 / 电商大促品类 / 同城鲜活归类 / 夜市潮玩归类 / 超级云仓归类）。 */
+export type SortThemeId = 'region' | 'promo' | 'fresh' | 'night' | 'mega';
+
+/** 游戏模式：挑战闯关 / 解压自由 / 每日固定种子无尽爆单。 */
+export type Mode = 'challenge' | 'relax' | 'daily';
 
 /** 包裹。 */
 export interface Package {
@@ -65,6 +70,10 @@ export interface Package {
   wrapped?: boolean;
   /** 缠泡泡纸剩余耗时（秒，0 表示未在缠绕）。 */
   wrappingLeft?: number;
+  /** 品类/单品归类主题下包裹面单展示的物品图标（如 💄 / 🎧 / 🍣）。 */
+  itemIcon?: string;
+  /** 品类/单品归类主题下包裹面单展示的物品简称（如 口红 / 耳机 / 寿司）。 */
+  itemName?: string;
 }
 
 /** 磅秤槽位（超重件称重中）。 */
@@ -115,6 +124,8 @@ export interface PlaceResult {
   auto: boolean;
   /** 是否触发「极速手速」精准上架加分（包裹进带前 38% 迅速上架）。 */
   fast?: boolean;
+  /** 是否为金色 VIP 万能包裹上架。 */
+  vip?: boolean;
 }
 
 /** 缠泡泡纸操作结果。 */
@@ -162,6 +173,8 @@ export interface PackEvent {
   chain: number;
   count: number;
   multipliers: { chain: number; combo: number; flow: number; alert: number };
+  /** 若本列包含金色 VIP 万能包裹，记录额外黄金打包加成。 */
+  vipBonus?: number;
 }
 
 /** 结算数据。 */
@@ -191,6 +204,8 @@ export interface Settlement {
   shortfall: number;
   /** 还需要打包多少次才能达到 B 线（已达标为 0）。 */
   packsNeeded: number;
+  /** 本局成功上架的金色 VIP 万能包裹数量。 */
+  vipPlaced?: number;
 }
 
 /** 波次：到达率倍率。 */
@@ -207,6 +222,20 @@ export interface LevelEvent {
   kind: EventKind;
   zone?: number;
 }
+
+/** 时停亮光圈教学类型（覆盖全部新手引导与 7 种装置首秀）。 */
+export type TutorialKind =
+  | 'drag'
+  | 'combo'
+  | 'overflow'
+  | 'pack'
+  | 'large'
+  | 'fragile'
+  | 'obscured'
+  | 'overweight'
+  | 'urgent'
+  | 'return'
+  | 'dual_belt';
 
 /** 关卡配置。 */
 export interface LevelConfig {
@@ -229,11 +258,13 @@ export interface LevelConfig {
   packageMix: Partial<Record<PackageKind, number>>;
   waves: Wave[];
   events: LevelEvent[];
-  tutorial?: 'drag' | 'combo' | 'overflow' | 'pack' | 'fragile';
+  tutorial?: TutorialKind;
   /** 解压模式的节奏档位名称（仅解压模式使用）。 */
   label?: string;
   /** 开局预置的货架内容（把首次打包压到开局 2–3 秒内）。 */
   prefill?: Array<{ zone: number; kinds: PackageKind[] }>;
   /** 预期通关率（0–1），由校准脚本按混合人群模拟回填。 */
   clearRate?: number;
+  /** 本关的分拣分类主题（默认 'region' 社区片区；Ch3+ 切换商品品类与单品归类）。 */
+  sortTheme?: SortThemeId;
 }

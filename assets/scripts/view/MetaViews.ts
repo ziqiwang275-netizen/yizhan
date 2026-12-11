@@ -6,6 +6,12 @@
  */
 
 import { Graphics, Node } from 'cc';
+import { MAX_STARS } from '../core/levels';
+import {
+  buildDailyLeaderboard,
+  buildDailyLevel,
+  dailyRankTier,
+} from '../core/daily';
 import {
   CHECK_IN_REWARDS,
   CODEX_ENTRIES,
@@ -21,8 +27,10 @@ import {
 import {
   canCheckInToday,
   checkInCycleDay,
+  ensureDailyEndlessToday,
   ensureDailyTasks,
   isDailyTaskClaimable,
+  todayKey,
   totalStars,
   type SaveData,
 } from '../platform/storage';
@@ -56,7 +64,7 @@ export function drawResourceBar(root: Node, g: Graphics, save: SaveData, y = 28)
   const pills: Array<{ icon: string; text: string; x: number; w: number; fill: string }> = [
     { icon: '💵', text: `${save.cash}`, x: 40, w: 320, fill: PAL.paper },
     { icon: '👍', text: `${save.praise}`, x: 380, w: 320, fill: PAL.paper },
-    { icon: '⭐', text: `${totalStars(save)}/180`, x: 720, w: 320, fill: PAL.paper },
+    { icon: '⭐', text: `${totalStars(save)}/${MAX_STARS}`, x: 720, w: 320, fill: PAL.paper },
   ];
   for (const p of pills) {
     panel(g, p.x, y, p.w, 68, { fill: p.fill, shade: '#EADCC8', r: 22, lw: 5, shadow: 5 });
@@ -546,6 +554,164 @@ export function buildCodexScreen(
   }
 
   const backRect: Rect2D = { x: 320, y: DESIGN_H - 136, w: 440, h: 102 };
+  drawButtonPanel(g, backRect.x, backRect.y, backRect.w, backRect.h, 'secondary');
+  makeLabel(root, '返回主界面', DESIGN_W / 2, backRect.y + 51, 36, INK);
+  buttons.push({ rect: backRect, action: onBack });
+
+  return buttons;
+}
+
+// ---------- 5. 每日固定种子无尽爆单榜页面 ----------
+
+export function buildDailyBoardScreen(
+  root: Node,
+  save: SaveData,
+  onStartDaily: () => void,
+  onBack: () => void,
+): MetaButton[] {
+  buildRoom(root, 'menu');
+  const gNode = makeNode('dailyBoardUi', root);
+  const g = addGraphics(gNode, DESIGN_W, DESIGN_H);
+  const buttons: MetaButton[] = [];
+
+  const dateKey = todayKey();
+  const bundle = buildDailyLevel(dateKey);
+  const today = ensureDailyEndlessToday(save);
+  const board = buildDailyLeaderboard(dateKey, today.bestScore, today.bestDuration, today.bestCombo);
+  const tier = dailyRankTier(today.bestScore);
+
+  drawResourceBar(root, g, save, 28);
+  makeLabel(root, '🔥 每日无尽爆单榜', DESIGN_W / 2, 148, 54, PAL.gold, { lw: 13 });
+  makeLabel(
+    root,
+    `${dateKey} · 固定种子 ${bundle.seedTag} · 公平竞技（无设施加成）`,
+    DESIGN_W / 2,
+    206,
+    24,
+    PAL.white,
+    { lw: 7 },
+  );
+
+  // 今日主题与我的战绩卡
+  panel(g, 48, 240, DESIGN_W - 96, 224, {
+    fill: PAL.paper,
+    shade: '#EAE0F5',
+    light: PAL.white,
+    r: 28,
+    lw: OUTLINE,
+    shadow: 9,
+    gloss: true,
+  });
+  makeLabel(root, `🎯 今日主题：${bundle.theme.title}`, 84, 286, 34, PAL.primaryDark, { align: 'left' });
+  makeLabel(root, bundle.theme.desc, 84, 332, 23, PAL.inkSoft, { align: 'left' });
+
+  // 三枚迷你战绩胶囊
+  const statY = 368;
+  const statW = 294;
+  const statGap = 18;
+  const statStartX = 80;
+  const rankText = board.playerRank ? `第 ${board.playerRank} 名 · ${tier.icon}${tier.name}` : '未上榜 · 待挑战';
+  const statItems: Array<{ label: string; value: string; accent: string }> = [
+    { label: '今日最佳', value: today.bestScore > 0 ? `${today.bestScore} 分` : '暂未出战', accent: PAL.primary },
+    { label: '今日排名', value: rankText, accent: PAL.secondaryDark },
+    {
+      label: '历史最高',
+      value: save.dailyEndless.allTime.bestScore > 0 ? `${save.dailyEndless.allTime.bestScore} 分` : '--',
+      accent: PAL.flowDark,
+    },
+  ];
+  statItems.forEach((st, idx) => {
+    const sx = statStartX + idx * (statW + statGap);
+    panel(g, sx, statY, statW, 76, {
+      fill: '#FFF7EA',
+      shade: '#F0DEC2',
+      r: 16,
+      lw: 3.5,
+      shadow: 3,
+    });
+    makeLabel(root, st.label, sx + statW / 2, statY + 23, 20, PAL.inkSoft);
+    makeLabel(root, st.value, sx + statW / 2, statY + 53, 22, st.accent);
+  });
+
+  // Top 10 排行榜面板
+  const listX = 48;
+  const listY = 488;
+  const listW = DESIGN_W - 96;
+  const listH = 1368;
+  panel(g, listX, listY, listW, listH, {
+    fill: '#232852',
+    shade: '#181C3E',
+    light: '#38407A',
+    r: 28,
+    lw: OUTLINE,
+    shadow: 10,
+    hi: 0.05,
+    lo: 0.08,
+  });
+
+  // 表头
+  const headerY = listY + 38;
+  makeLabel(root, '名次', listX + 76, headerY, 24, '#C8D0F5');
+  makeLabel(root, '驿站店长', listX + 200, headerY, 24, '#C8D0F5', { align: 'left' });
+  makeLabel(root, '存活', listX + 610, headerY, 24, '#C8D0F5');
+  makeLabel(root, '连击', listX + 735, headerY, 24, '#C8D0F5');
+  makeLabel(root, '得分', listX + listW - 56, headerY, 24, PAL.gold, { align: 'right' });
+
+  const rowStartY = listY + 72;
+  const rowH = 114;
+  const rowGap = 12;
+  for (let i = 0; i < board.rows.length; i++) {
+    const row = board.rows[i];
+    const ry = rowStartY + i * (rowH + rowGap);
+    const isTop3 = row.rank <= 3;
+    const fill = row.isPlayer ? '#FFF3C4' : isTop3 ? '#343C75' : '#2A3163';
+    const shade = row.isPlayer ? '#F5D67B' : isTop3 ? '#272D5C' : '#202650';
+    panel(g, listX + 22, ry, listW - 44, rowH, {
+      fill,
+      shade,
+      stroke: row.isPlayer ? PAL.primary : isTop3 ? PAL.gold : '#454F8C',
+      r: 20,
+      lw: row.isPlayer ? 6 : 3.5,
+      shadow: 4,
+    });
+
+    const badgeFill =
+      row.rank === 1 ? PAL.gold : row.rank === 2 ? '#CBD6EB' : row.rank === 3 ? '#E59A64' : '#454F8C';
+    badge(g, listX + 76, ry + rowH / 2, 30, badgeFill, { lw: 3.5, shadow: 3 });
+    makeLabel(
+      root,
+      row.rank === 1 ? '👑' : `${row.rank}`,
+      listX + 76,
+      ry + rowH / 2 + 1,
+      row.rank === 1 ? 32 : 28,
+      row.rank <= 3 ? INK : PAL.white,
+      { lw: row.rank <= 3 ? 0 : 4 },
+    );
+
+    const textCol = row.isPlayer ? INK : PAL.white;
+    const subCol = row.isPlayer ? PAL.primaryDark : '#C8D0F5';
+    makeLabel(root, row.name, listX + 136, ry + rowH / 2, 30, textCol, { align: 'left' });
+    makeLabel(root, `${row.duration}s`, listX + 610, ry + rowH / 2, 26, subCol);
+    makeLabel(root, `${row.maxCombo}`, listX + 735, ry + rowH / 2, 26, subCol);
+    makeLabel(
+      root,
+      `${row.score}`,
+      listX + listW - 56,
+      ry + rowH / 2,
+      34,
+      row.isPlayer ? PAL.primaryDark : PAL.gold,
+      { align: 'right', lw: row.isPlayer ? 0 : 5 },
+    );
+  }
+
+  // 底部行动按钮：立即冲榜 + 返回主界面
+  const playRect: Rect2D = { x: 180, y: 1894, w: 720, h: 132 };
+  drawButtonPanel(g, playRect.x, playRect.y, playRect.w, playRect.h, 'primary');
+  const playLabel = today.attempts > 0 ? '🔥 再战今日爆单（同种子冲榜）' : '🔥 立即开始今日无尽爆单';
+  makeLabel(root, playLabel, DESIGN_W / 2, playRect.y + 66, 38, PAL.white, { lw: 9 });
+  buttons.push({ rect: playRect, action: onStartDaily });
+
+  const backRect: Rect2D = { x: 320, y: 2060, w: 440, h: 102 };
   drawButtonPanel(g, backRect.x, backRect.y, backRect.w, backRect.h, 'secondary');
   makeLabel(root, '返回主界面', DESIGN_W / 2, backRect.y + 51, 36, INK);
   buttons.push({ rect: backRect, action: onBack });
