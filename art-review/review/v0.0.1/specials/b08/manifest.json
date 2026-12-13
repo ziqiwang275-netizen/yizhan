@@ -1,0 +1,1394 @@
+{
+  "version": "v0.0.1",
+  "status": "B08 独立分层候选，待美术评审",
+  "pad": 2,
+  "units": "仓库相对路径，左上原点，src 纹理像素，dst 手机逻辑像素。均为 x、y、宽、高。window 按主题二选一，最后绘制 light。",
+  "daily": "mega",
+  "textures": {
+    "art-review/review/v0.0.1/specials/b08/textures/360x640/timberTop.webp": {
+      "width": 454,
+      "height": 112,
+      "bytes": 5556,
+      "rgba8": 203392,
+      "sha256": "dc60fd93f8c61bff6a9e0075fa5a5f1870f86b5da5a96d687c3790a657272d22",
+      "quality": 90,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x640/timberFoot.webp": {
+      "width": 454,
+      "height": 118,
+      "bytes": 5954,
+      "rgba8": 214288,
+      "sha256": "558554e320a05d099f45cbca3840d34273c9800adc2525f083d0b25bdf2d9016",
+      "quality": 90,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x640/rimTop.webp": {
+      "width": 634,
+      "height": 50,
+      "bytes": 2576,
+      "rgba8": 126800,
+      "sha256": "d6d5173cbf70da5dc7c442db92e6e9ec39fa917cc6de2101c08009dd42126a6a",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x640/rimLeft.webp": {
+      "width": 32,
+      "height": 713,
+      "bytes": 1174,
+      "rgba8": 91264,
+      "sha256": "b2ab9a79cc22857e824cd6c8bf9496b9ab7caa1c270e7479de663db475b4fbd0",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x640/rimRight.webp": {
+      "width": 32,
+      "height": 713,
+      "bytes": 1222,
+      "rgba8": 91264,
+      "sha256": "0add9699fe4d9193a3f1c559d619cb147f26f63afa328481341cf5b1d68d6b7f",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x640/rimFoot.webp": {
+      "width": 634,
+      "height": 57,
+      "bytes": 2978,
+      "rgba8": 144552,
+      "sha256": "2a02cdf8657b8a013202d95c04025626e77a4c2c5de92e0cf423080de9bebd39",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x640/felt.webp": {
+      "width": 439,
+      "height": 542,
+      "bytes": 9290,
+      "rgba8": 951752,
+      "sha256": "f7bc30da772bcf56018085000727a16eddf76fa72248113537865d2e72c29957",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/360x640/window_levels_region.webp": {
+      "width": 634,
+      "height": 113,
+      "bytes": 23058,
+      "rgba8": 286568,
+      "sha256": "3fbfc4ef2a739310802661a0931c58807662771fc50e5bf21b9b221b5d08e1f9",
+      "quality": 93,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/360x640/transom_levels_region.webp": {
+      "width": 544,
+      "height": 121,
+      "bytes": 7782,
+      "rgba8": 263296,
+      "sha256": "ebe65c238e4338566892d098943171503bbf812207b6b92ea9edda85065a98e0",
+      "quality": 92,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/360x640/helper_levels_region.webp": {
+      "width": 134,
+      "height": 112,
+      "bytes": 9438,
+      "rgba8": 60032,
+      "sha256": "3173d9c1c95214d976a99c7f69b0c59dca7c36e25f6e7e67aa9573bab9f0a970",
+      "quality": 95,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/360x640/window_levels_mega.webp": {
+      "width": 634,
+      "height": 113,
+      "bytes": 12804,
+      "rgba8": 286568,
+      "sha256": "6a6277c09b681de9e47a91c4907e1790992a997be074d2f4d2c2f9dcbcf09d15",
+      "quality": 93,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/390x845/timberTop.webp": {
+      "width": 492,
+      "height": 115,
+      "bytes": 6624,
+      "rgba8": 226320,
+      "sha256": "8c6e8fab301bb0c776aa96c88afd6b07eb6a99d0bfa78c33bdbb6690e2690724",
+      "quality": 90,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/390x845/timberFoot.webp": {
+      "width": 492,
+      "height": 143,
+      "bytes": 7598,
+      "rgba8": 281424,
+      "sha256": "1daaf52771220cfdeea1393d837fca24c87fe2711eda1fa392999583de5ee3c9",
+      "quality": 90,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/390x845/rimTop.webp": {
+      "width": 687,
+      "height": 55,
+      "bytes": 2884,
+      "rgba8": 151140,
+      "sha256": "1d94147a999382dd441cf962f62cd0279effe7509d30a6720259634cc6cf2a3e",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/390x845/rimLeft.webp": {
+      "width": 36,
+      "height": 1000,
+      "bytes": 1548,
+      "rgba8": 144000,
+      "sha256": "f5b732bbcdabe2efaac46fa408d9aad55a6ffb085c47b767060bb147674565b7",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/390x845/rimRight.webp": {
+      "width": 36,
+      "height": 1000,
+      "bytes": 1714,
+      "rgba8": 144000,
+      "sha256": "03f5d12630acb33d94e6da9a7c234663aea31f598a47e83fe9dbb21c96d1cfec",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/390x845/rimFoot.webp": {
+      "width": 687,
+      "height": 64,
+      "bytes": 3362,
+      "rgba8": 175872,
+      "sha256": "af1f017592ba5bb484833e74099c3d55208266bdbcc1ea831ae298f70b547d5e",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/390x845/felt.webp": {
+      "width": 477,
+      "height": 752,
+      "bytes": 11526,
+      "rgba8": 1434816,
+      "sha256": "3545326f9d5cc7c26bc1493536adcdf6e724221305fdf4b8a30007071a1ca86a",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/390x845/window_levels_region.webp": {
+      "width": 687,
+      "height": 148,
+      "bytes": 29874,
+      "rgba8": 406704,
+      "sha256": "83a7be14f0e76e08172fb2a5e5e15232e3672025fca6274f743dd320c6f56043",
+      "quality": 93,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/390x845/transom_levels_region.webp": {
+      "width": 589,
+      "height": 153,
+      "bytes": 8756,
+      "rgba8": 360468,
+      "sha256": "ae6225b5ad26001ab45379caf198864fb736ddef435041688d31d853daa9b5e0",
+      "quality": 92,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/390x845/helper_levels_region.webp": {
+      "width": 148,
+      "height": 122,
+      "bytes": 10320,
+      "rgba8": 72224,
+      "sha256": "323d21c2970c74a3731b0b395fd46a40a7b256f70e5770b6b500aed24ad26748",
+      "quality": 95,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/390x845/window_levels_mega.webp": {
+      "width": 687,
+      "height": 148,
+      "bytes": 15944,
+      "rgba8": 406704,
+      "sha256": "ac601ead12cec5336c8efbbed5b8c3e6a5fecbba633980b107e9de574d87a955",
+      "quality": 93,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/430x932/timberTop.webp": {
+      "width": 542,
+      "height": 118,
+      "bytes": 7068,
+      "rgba8": 255824,
+      "sha256": "6d1dd0d9334713f73aea410e336cdfa3dc8097061a896e09f0f9959c9438bb77",
+      "quality": 90,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/430x932/timberFoot.webp": {
+      "width": 542,
+      "height": 153,
+      "bytes": 8896,
+      "rgba8": 331704,
+      "sha256": "c1331ab305b3a1caa558996c164a2bc154648713fe665abbe326c5e2012e3709",
+      "quality": 90,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/430x932/rimTop.webp": {
+      "width": 757,
+      "height": 60,
+      "bytes": 3182,
+      "rgba8": 181680,
+      "sha256": "f9a41163f69c2e8a5289db52a4a8def00bd3451ddf31484f9c4d5030d61e683e",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/430x932/rimLeft.webp": {
+      "width": 39,
+      "height": 1126,
+      "bytes": 1798,
+      "rgba8": 175656,
+      "sha256": "f4c3b4c4c89a6c9715b8be877164465229e7133fe72f93503e345fcec5d9bad7",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/430x932/rimRight.webp": {
+      "width": 39,
+      "height": 1126,
+      "bytes": 1936,
+      "rgba8": 175656,
+      "sha256": "2d9581cb3674d3fa757f6e6b613244f5836f97d32a876732bb5a3fbadc508fe1",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/430x932/rimFoot.webp": {
+      "width": 757,
+      "height": 69,
+      "bytes": 3914,
+      "rgba8": 208932,
+      "sha256": "a8ced5a9848af972797ba03c91a87723f50808ed6f2d9dd4209c4ee3fd6426ac",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/430x932/felt.webp": {
+      "width": 524,
+      "height": 845,
+      "bytes": 13652,
+      "rgba8": 1771120,
+      "sha256": "a3c81bbb6024db2046ae328f2d0088432f9d272c147d9d4ce20159df10aad97d",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/430x932/window_levels_region.webp": {
+      "width": 757,
+      "height": 156,
+      "bytes": 32894,
+      "rgba8": 472368,
+      "sha256": "2b67ec4afabecc5f1c73bc096c9d7ad968e7a26adbdc39d26c66095346bc1771",
+      "quality": 93,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/430x932/transom_levels_region.webp": {
+      "width": 649,
+      "height": 165,
+      "bytes": 9920,
+      "rgba8": 428340,
+      "sha256": "34ab3e0f6a29c311a48f58a82e09d421b4cd6920c2b20caeb4154a42db534baf",
+      "quality": 92,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/430x932/helper_levels_region.webp": {
+      "width": 160,
+      "height": 134,
+      "bytes": 11644,
+      "rgba8": 85760,
+      "sha256": "f780445e32556537cbf8045b327ffdaae0d435630d4b3e2b03723fdac59686c4",
+      "quality": 95,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/430x932/window_levels_mega.webp": {
+      "width": 757,
+      "height": 156,
+      "bytes": 16520,
+      "rgba8": 472368,
+      "sha256": "2f3e32bd4d9d7dd9ffad2d8b9982723c28858a0ec10cf0dfc6383b5dc8c470e2",
+      "quality": 93,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x840/timberTop.webp": {
+      "width": 454,
+      "height": 112,
+      "bytes": 5658,
+      "rgba8": 203392,
+      "sha256": "5e6e86ab96db599115ad90023221314e406615d0e05a8ac84f64bd3b8205c486",
+      "quality": 90,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x840/timberFoot.webp": {
+      "width": 454,
+      "height": 128,
+      "bytes": 6346,
+      "rgba8": 232448,
+      "sha256": "5e47940865f348deae2091c485fdd9393ed1478218b964591ffb10933407d4be",
+      "quality": 90,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x840/rimTop.webp": {
+      "width": 634,
+      "height": 50,
+      "bytes": 2604,
+      "rgba8": 126800,
+      "sha256": "e7b1a51db972afc445fcd60e3f7a3f46f1ec615cd531fc950bea85e2a919f32b",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x840/rimLeft.webp": {
+      "width": 32,
+      "height": 1033,
+      "bytes": 1450,
+      "rgba8": 132224,
+      "sha256": "b303a75cf21f847effebe5fd52f78cf0b6f1270f70dfdad947ba31909016b6ab",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x840/rimRight.webp": {
+      "width": 32,
+      "height": 1033,
+      "bytes": 1484,
+      "rgba8": 132224,
+      "sha256": "0d4e590b2af9daf24d4ef077140865ac1b9e6b19f2bb893886b1bfe10388ba0a",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x840/rimFoot.webp": {
+      "width": 634,
+      "height": 57,
+      "bytes": 3046,
+      "rgba8": 144552,
+      "sha256": "70cad74af586b1e21e3853d8fe152acdd907a37e58e5776f0f88b3b2875bf0ec",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b08/textures/360x840/felt.webp": {
+      "width": 439,
+      "height": 770,
+      "bytes": 11216,
+      "rgba8": 1352120,
+      "sha256": "a453f4aebe4b007d282408709e2f019d7e3b4c83a63d5c7a454ff29269061bb7",
+      "quality": 93,
+      "origin": "B08"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/360x840/window_levels_region.webp": {
+      "width": 634,
+      "height": 128,
+      "bytes": 26706,
+      "rgba8": 324608,
+      "sha256": "00e3333525fb656fb1bca90968ed63171f251f6937bf2e636daf0916c1860a48",
+      "quality": 93,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/360x840/transom_levels_region.webp": {
+      "width": 544,
+      "height": 135,
+      "bytes": 7858,
+      "rgba8": 293760,
+      "sha256": "3641d52cecce86cd9578c899b3236054b9611607fbe62994785bfc4d2f34d26b",
+      "quality": 92,
+      "origin": "B07"
+    },
+    "art-review/review/v0.0.1/specials/b07/textures/360x840/window_levels_mega.webp": {
+      "width": 634,
+      "height": 128,
+      "bytes": 13688,
+      "rgba8": 324608,
+      "sha256": "57dc7b96a643671646bd19d3e8be07da1b24fa72ae1c6da57cfd8615b044135e",
+      "quality": 93,
+      "origin": "B07"
+    }
+  },
+  "entries": [
+    {
+      "window": "360x640",
+      "source": "art-review/B08/v0.0.1/station/plates/360x640.webp",
+      "sha256": "87c6e1f50ee3b855e4ed3837636bcdd3fcbd57ffc4e461b445276ca1052e26bf",
+      "beforeBytes": 79256,
+      "beforeRGBA8": 3686400,
+      "W": 360,
+      "H": 640,
+      "safe": {
+        "inset": 28,
+        "bottom": 20,
+        "wx": [
+          261,
+          34,
+          90,
+          32
+        ],
+        "dy": [
+          248,
+          33,
+          102,
+          34
+        ]
+      },
+      "fill": "#d59663",
+      "parts": [
+        {
+          "role": "timberTop",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x640/timberTop.webp",
+          "src": [
+            2,
+            2,
+            450,
+            108
+          ],
+          "dst": [
+            0,
+            58,
+            360,
+            86
+          ]
+        },
+        {
+          "role": "timberFoot",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x640/timberFoot.webp",
+          "src": [
+            2,
+            2,
+            450,
+            114
+          ],
+          "dst": [
+            0,
+            549,
+            360,
+            91
+          ]
+        },
+        {
+          "role": "window"
+        },
+        {
+          "role": "transom",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/360x640/transom_levels_region.webp",
+          "src": [
+            2,
+            2,
+            540,
+            117
+          ],
+          "dst": [
+            0,
+            0,
+            360,
+            78
+          ]
+        },
+        {
+          "role": "helper",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/360x640/helper_levels_region.webp",
+          "src": [
+            2,
+            2,
+            130,
+            108
+          ],
+          "dst": [
+            21,
+            15,
+            65,
+            54
+          ]
+        },
+        {
+          "role": "rimTop",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x640/rimTop.webp",
+          "src": [
+            2,
+            2,
+            630,
+            46
+          ],
+          "dst": [
+            0,
+            118,
+            360,
+            26
+          ]
+        },
+        {
+          "role": "rimLeft",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x640/rimLeft.webp",
+          "src": [
+            2,
+            2,
+            28,
+            709
+          ],
+          "dst": [
+            0,
+            144,
+            16,
+            405
+          ]
+        },
+        {
+          "role": "rimRight",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x640/rimRight.webp",
+          "src": [
+            2,
+            2,
+            28,
+            709
+          ],
+          "dst": [
+            344,
+            144,
+            16,
+            405
+          ]
+        },
+        {
+          "role": "rimFoot",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x640/rimFoot.webp",
+          "src": [
+            2,
+            2,
+            630,
+            53
+          ],
+          "dst": [
+            0,
+            549,
+            360,
+            30
+          ]
+        },
+        {
+          "role": "felt",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x640/felt.webp",
+          "src": [
+            2,
+            2,
+            435,
+            538
+          ],
+          "dst": [
+            6,
+            131,
+            348,
+            430
+          ]
+        }
+      ],
+      "windows": {
+        "region": {
+          "role": "window",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/360x640/window_levels_region.webp",
+          "src": [
+            2,
+            2,
+            630,
+            109
+          ],
+          "dst": [
+            0,
+            0,
+            360,
+            62
+          ]
+        },
+        "mega": {
+          "role": "window",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/360x640/window_levels_mega.webp",
+          "src": [
+            2,
+            2,
+            630,
+            109
+          ],
+          "dst": [
+            0,
+            0,
+            360,
+            62
+          ]
+        }
+      },
+      "light": [
+        12,
+        135,
+        336,
+        423
+      ],
+      "sets": {
+        "region": {
+          "files": [
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/timberTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/timberFoot.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x640/window_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x640/transom_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x640/helper_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/rimTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/rimLeft.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/rimRight.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/rimFoot.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/felt.webp"
+          ],
+          "bytes": 69028,
+          "rgba8": 2433208
+        },
+        "mega": {
+          "files": [
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/timberTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/timberFoot.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x640/window_levels_mega.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x640/transom_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x640/helper_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/rimTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/rimLeft.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/rimRight.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/rimFoot.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x640/felt.webp"
+          ],
+          "bytes": 58774,
+          "rgba8": 2433208
+        }
+      }
+    },
+    {
+      "window": "390x845",
+      "source": "art-review/B08/v0.0.1/station/plates/390x845.webp",
+      "sha256": "f879b11bc71dd3a0f8f9e29485ac5f9d3eb10bc5c5fca586bd72355485c1dabd",
+      "beforeBytes": 99962,
+      "beforeRGBA8": 5272800,
+      "W": 390,
+      "H": 845,
+      "safe": {
+        "inset": 48,
+        "bottom": 34,
+        "wx": [
+          291,
+          54,
+          90,
+          32
+        ],
+        "dy": [
+          278,
+          53,
+          102,
+          34
+        ]
+      },
+      "fill": "#d59663",
+      "parts": [
+        {
+          "role": "timberTop",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/390x845/timberTop.webp",
+          "src": [
+            2,
+            2,
+            488,
+            111
+          ],
+          "dst": [
+            0,
+            76,
+            390,
+            89
+          ]
+        },
+        {
+          "role": "timberFoot",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/390x845/timberFoot.webp",
+          "src": [
+            2,
+            2,
+            488,
+            139
+          ],
+          "dst": [
+            0,
+            734,
+            390,
+            111
+          ]
+        },
+        {
+          "role": "window"
+        },
+        {
+          "role": "transom",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/390x845/transom_levels_region.webp",
+          "src": [
+            2,
+            2,
+            585,
+            149
+          ],
+          "dst": [
+            0,
+            0,
+            390,
+            99
+          ]
+        },
+        {
+          "role": "helper",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/390x845/helper_levels_region.webp",
+          "src": [
+            2,
+            2,
+            144,
+            118
+          ],
+          "dst": [
+            22,
+            30,
+            72,
+            59
+          ]
+        },
+        {
+          "role": "rimTop",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/390x845/rimTop.webp",
+          "src": [
+            2,
+            2,
+            683,
+            51
+          ],
+          "dst": [
+            0,
+            136,
+            390,
+            29
+          ]
+        },
+        {
+          "role": "rimLeft",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/390x845/rimLeft.webp",
+          "src": [
+            2,
+            2,
+            32,
+            996
+          ],
+          "dst": [
+            0,
+            165,
+            18,
+            569
+          ]
+        },
+        {
+          "role": "rimRight",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/390x845/rimRight.webp",
+          "src": [
+            2,
+            2,
+            32,
+            996
+          ],
+          "dst": [
+            372,
+            165,
+            18,
+            569
+          ]
+        },
+        {
+          "role": "rimFoot",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/390x845/rimFoot.webp",
+          "src": [
+            2,
+            2,
+            683,
+            60
+          ],
+          "dst": [
+            0,
+            734,
+            390,
+            34
+          ]
+        },
+        {
+          "role": "felt",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/390x845/felt.webp",
+          "src": [
+            2,
+            2,
+            473,
+            748
+          ],
+          "dst": [
+            6,
+            150,
+            378,
+            598
+          ]
+        }
+      ],
+      "windows": {
+        "region": {
+          "role": "window",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/390x845/window_levels_region.webp",
+          "src": [
+            2,
+            2,
+            683,
+            144
+          ],
+          "dst": [
+            0,
+            0,
+            390,
+            82
+          ]
+        },
+        "mega": {
+          "role": "window",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/390x845/window_levels_mega.webp",
+          "src": [
+            2,
+            2,
+            683,
+            144
+          ],
+          "dst": [
+            0,
+            0,
+            390,
+            82
+          ]
+        }
+      },
+      "light": [
+        13,
+        155,
+        364,
+        588.8333333333334
+      ],
+      "sets": {
+        "region": {
+          "files": [
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/timberTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/timberFoot.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/390x845/window_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/390x845/transom_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/390x845/helper_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/rimTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/rimLeft.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/rimRight.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/rimFoot.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/felt.webp"
+          ],
+          "bytes": 84206,
+          "rgba8": 3396968
+        },
+        "mega": {
+          "files": [
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/timberTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/timberFoot.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/390x845/window_levels_mega.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/390x845/transom_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/390x845/helper_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/rimTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/rimLeft.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/rimRight.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/rimFoot.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/390x845/felt.webp"
+          ],
+          "bytes": 70276,
+          "rgba8": 3396968
+        }
+      }
+    },
+    {
+      "window": "430x932",
+      "source": "art-review/B08/v0.0.1/station/plates/430x932.webp",
+      "sha256": "abf3b66b12269d48406851083e9fa5e00a4f9bd9318adae6b36df2fd3bb02841",
+      "beforeBytes": 110594,
+      "beforeRGBA8": 6412160,
+      "W": 430,
+      "H": 932,
+      "safe": {
+        "inset": 54,
+        "bottom": 34,
+        "wx": [
+          331,
+          60,
+          90,
+          32
+        ],
+        "dy": [
+          318,
+          59,
+          102,
+          34
+        ]
+      },
+      "fill": "#d59663",
+      "parts": [
+        {
+          "role": "timberTop",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/430x932/timberTop.webp",
+          "src": [
+            2,
+            2,
+            538,
+            114
+          ],
+          "dst": [
+            0,
+            81,
+            430,
+            91
+          ]
+        },
+        {
+          "role": "timberFoot",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/430x932/timberFoot.webp",
+          "src": [
+            2,
+            2,
+            538,
+            149
+          ],
+          "dst": [
+            0,
+            813,
+            430,
+            119
+          ]
+        },
+        {
+          "role": "window"
+        },
+        {
+          "role": "transom",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/430x932/transom_levels_region.webp",
+          "src": [
+            2,
+            2,
+            645,
+            161
+          ],
+          "dst": [
+            0,
+            0,
+            430,
+            107
+          ]
+        },
+        {
+          "role": "helper",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/430x932/helper_levels_region.webp",
+          "src": [
+            2,
+            2,
+            156,
+            130
+          ],
+          "dst": [
+            25,
+            30,
+            78,
+            65
+          ]
+        },
+        {
+          "role": "rimTop",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/430x932/rimTop.webp",
+          "src": [
+            2,
+            2,
+            753,
+            56
+          ],
+          "dst": [
+            0,
+            140,
+            430,
+            32
+          ]
+        },
+        {
+          "role": "rimLeft",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/430x932/rimLeft.webp",
+          "src": [
+            2,
+            2,
+            35,
+            1122
+          ],
+          "dst": [
+            0,
+            172,
+            20,
+            641
+          ]
+        },
+        {
+          "role": "rimRight",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/430x932/rimRight.webp",
+          "src": [
+            2,
+            2,
+            35,
+            1122
+          ],
+          "dst": [
+            410,
+            172,
+            20,
+            641
+          ]
+        },
+        {
+          "role": "rimFoot",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/430x932/rimFoot.webp",
+          "src": [
+            2,
+            2,
+            753,
+            65
+          ],
+          "dst": [
+            0,
+            813,
+            430,
+            37
+          ]
+        },
+        {
+          "role": "felt",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/430x932/felt.webp",
+          "src": [
+            2,
+            2,
+            520,
+            841
+          ],
+          "dst": [
+            7,
+            155,
+            416,
+            673
+          ]
+        }
+      ],
+      "windows": {
+        "region": {
+          "role": "window",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/430x932/window_levels_region.webp",
+          "src": [
+            2,
+            2,
+            753,
+            152
+          ],
+          "dst": [
+            0,
+            0,
+            430,
+            87
+          ]
+        },
+        "mega": {
+          "role": "window",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/430x932/window_levels_mega.webp",
+          "src": [
+            2,
+            2,
+            753,
+            152
+          ],
+          "dst": [
+            0,
+            0,
+            430,
+            87
+          ]
+        }
+      },
+      "light": [
+        14.333333333333332,
+        161,
+        401.3333333333333,
+        662.9444444444445
+      ],
+      "sets": {
+        "region": {
+          "files": [
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/timberTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/timberFoot.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/430x932/window_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/430x932/transom_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/430x932/helper_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/rimTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/rimLeft.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/rimRight.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/rimFoot.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/felt.webp"
+          ],
+          "bytes": 94904,
+          "rgba8": 4087040
+        },
+        "mega": {
+          "files": [
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/timberTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/timberFoot.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/430x932/window_levels_mega.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/430x932/transom_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/430x932/helper_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/rimTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/rimLeft.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/rimRight.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/rimFoot.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/430x932/felt.webp"
+          ],
+          "bytes": 78530,
+          "rgba8": 4087040
+        }
+      }
+    },
+    {
+      "window": "360x840",
+      "source": "art-review/B08/v0.0.1/station/plates/360x840.webp",
+      "sha256": "7cf10b263e1dd2e99cfe0bfd517a4c2e62dba1174b2591dba37b14abf09cb4fe",
+      "beforeBytes": 88534,
+      "beforeRGBA8": 4838400,
+      "W": 360,
+      "H": 840,
+      "safe": {
+        "inset": 37,
+        "bottom": 28,
+        "wx": [
+          261,
+          43,
+          90,
+          32
+        ],
+        "dy": [
+          248,
+          42,
+          102,
+          34
+        ]
+      },
+      "fill": "#d59663",
+      "parts": [
+        {
+          "role": "timberTop",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x840/timberTop.webp",
+          "src": [
+            2,
+            2,
+            450,
+            108
+          ],
+          "dst": [
+            0,
+            67,
+            360,
+            86
+          ]
+        },
+        {
+          "role": "timberFoot",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x840/timberFoot.webp",
+          "src": [
+            2,
+            2,
+            450,
+            124
+          ],
+          "dst": [
+            0,
+            741,
+            360,
+            99
+          ]
+        },
+        {
+          "role": "window"
+        },
+        {
+          "role": "transom",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/360x840/transom_levels_region.webp",
+          "src": [
+            2,
+            2,
+            540,
+            131
+          ],
+          "dst": [
+            0,
+            0,
+            360,
+            87
+          ]
+        },
+        {
+          "role": "helper",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/360x640/helper_levels_region.webp",
+          "src": [
+            2,
+            2,
+            130,
+            108
+          ],
+          "dst": [
+            21,
+            24,
+            65,
+            54
+          ]
+        },
+        {
+          "role": "rimTop",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x840/rimTop.webp",
+          "src": [
+            2,
+            2,
+            630,
+            46
+          ],
+          "dst": [
+            0,
+            127,
+            360,
+            26
+          ]
+        },
+        {
+          "role": "rimLeft",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x840/rimLeft.webp",
+          "src": [
+            2,
+            2,
+            28,
+            1029
+          ],
+          "dst": [
+            0,
+            153,
+            16,
+            588
+          ]
+        },
+        {
+          "role": "rimRight",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x840/rimRight.webp",
+          "src": [
+            2,
+            2,
+            28,
+            1029
+          ],
+          "dst": [
+            344,
+            153,
+            16,
+            588
+          ]
+        },
+        {
+          "role": "rimFoot",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x840/rimFoot.webp",
+          "src": [
+            2,
+            2,
+            630,
+            53
+          ],
+          "dst": [
+            0,
+            741,
+            360,
+            30
+          ]
+        },
+        {
+          "role": "felt",
+          "file": "art-review/review/v0.0.1/specials/b08/textures/360x840/felt.webp",
+          "src": [
+            2,
+            2,
+            435,
+            766
+          ],
+          "dst": [
+            6,
+            140,
+            348,
+            613
+          ]
+        }
+      ],
+      "windows": {
+        "region": {
+          "role": "window",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/360x840/window_levels_region.webp",
+          "src": [
+            2,
+            2,
+            630,
+            124
+          ],
+          "dst": [
+            0,
+            0,
+            360,
+            71
+          ]
+        },
+        "mega": {
+          "role": "window",
+          "file": "art-review/review/v0.0.1/specials/b07/textures/360x840/window_levels_mega.webp",
+          "src": [
+            2,
+            2,
+            630,
+            124
+          ],
+          "dst": [
+            0,
+            0,
+            360,
+            71
+          ]
+        }
+      },
+      "light": [
+        12,
+        144,
+        336,
+        606
+      ],
+      "sets": {
+        "region": {
+          "files": [
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/timberTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/timberFoot.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x840/window_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x840/transom_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x640/helper_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/rimTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/rimLeft.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/rimRight.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/rimFoot.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/felt.webp"
+          ],
+          "bytes": 75806,
+          "rgba8": 3002160
+        },
+        "mega": {
+          "files": [
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/timberTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/timberFoot.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x840/window_levels_mega.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x840/transom_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b07/textures/360x640/helper_levels_region.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/rimTop.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/rimLeft.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/rimRight.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/rimFoot.webp",
+            "art-review/review/v0.0.1/specials/b08/textures/360x840/felt.webp"
+          ],
+          "bytes": 62788,
+          "rgba8": 3002160
+        }
+      }
+    }
+  ]
+}

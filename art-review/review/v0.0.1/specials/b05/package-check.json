@@ -1,0 +1,22 @@
+{
+  "name": "B05-v0.0.1.zip",
+  "bytes": 123408666,
+  "sha256": "82ba0ea80c1098c8fd022846b6e3a580644a551fce98077cdbeef1a35af2aa32",
+  "textures": 409,
+  "crc": true,
+  "run": {
+    "windows": [
+      "360x640",
+      "390x845",
+      "430x932",
+      "360x840"
+    ],
+    "tracks": 38,
+    "views": 152,
+    "toggles": 0,
+    "steps": 0,
+    "errors": [],
+    "fitChecks": 4,
+    "served": 414
+  }
+}

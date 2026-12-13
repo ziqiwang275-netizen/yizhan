@@ -1,0 +1,79 @@
+{
+  "offline": true,
+  "groups": 8,
+  "errors": [],
+  "rows": [
+    {
+      "win": "360x640",
+      "reduced": false,
+      "drags": 5,
+      "interruptions": 3,
+      "pressureProbe": 1,
+      "steps": 10,
+      "buttons": 2
+    },
+    {
+      "win": "360x640",
+      "reduced": true,
+      "drags": 5,
+      "interruptions": 3,
+      "pressureProbe": 1,
+      "steps": 10,
+      "buttons": 2
+    },
+    {
+      "win": "390x845",
+      "reduced": false,
+      "drags": 5,
+      "interruptions": 3,
+      "pressureProbe": 1,
+      "steps": 10,
+      "buttons": 2
+    },
+    {
+      "win": "390x845",
+      "reduced": true,
+      "drags": 5,
+      "interruptions": 3,
+      "pressureProbe": 1,
+      "steps": 10,
+      "buttons": 2
+    },
+    {
+      "win": "430x932",
+      "reduced": false,
+      "drags": 5,
+      "interruptions": 3,
+      "pressureProbe": 1,
+      "steps": 10,
+      "buttons": 2
+    },
+    {
+      "win": "430x932",
+      "reduced": true,
+      "drags": 5,
+      "interruptions": 3,
+      "pressureProbe": 1,
+      "steps": 10,
+      "buttons": 2
+    },
+    {
+      "win": "360x840",
+      "reduced": false,
+      "drags": 5,
+      "interruptions": 3,
+      "pressureProbe": 1,
+      "steps": 10,
+      "buttons": 2
+    },
+    {
+      "win": "360x840",
+      "reduced": true,
+      "drags": 5,
+      "interruptions": 3,
+      "pressureProbe": 1,
+      "steps": 10,
+      "buttons": 2
+    }
+  ]
+}

@@ -1,0 +1,4106 @@
+{
+  "scenes": [
+    {
+      "id": "daily",
+      "key": "heavy_express",
+      "window": "360x640",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "mega",
+      "plateBytes": 161008,
+      "plateRGBA8": 3686400,
+      "originalCoreBytes": 3570760,
+      "originalCoreRGBA8": 19810244,
+      "originalCache": 232320,
+      "core": [
+        "badge_mega",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/173/372/124",
+        "dayProps/4/173/180/161",
+        "dayView/4/296/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "megaParcel0",
+        "megaParcel1",
+        "megaParcel10",
+        "megaParcel11",
+        "megaParcel13",
+        "megaParcel14",
+        "megaParcel15",
+        "megaParcel2",
+        "megaParcel4",
+        "megaParcel5",
+        "megaParcel6",
+        "megaParcel7",
+        "megaPlaque0",
+        "megaPlaque1",
+        "megaPlaque2",
+        "megaPlaque3",
+        "megaSymbol0",
+        "megaSymbol1",
+        "megaSymbol2",
+        "megaSymbol3",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "rushBolt",
+        "rushLeft",
+        "rushRight",
+        "weighDeck",
+        "weighDial",
+        "weighHand",
+        "weighHeavy",
+        "weighPan"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_mega",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/173/372/124",
+        "dayProps/4/173/180/161",
+        "dayView/4/296/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "megaParcel0",
+        "megaParcel1",
+        "megaParcel10",
+        "megaParcel11",
+        "megaParcel13",
+        "megaParcel14",
+        "megaParcel15",
+        "megaParcel2",
+        "megaParcel4",
+        "megaParcel5",
+        "megaParcel6",
+        "megaParcel7",
+        "megaPlaque0",
+        "megaPlaque1",
+        "megaPlaque2",
+        "megaPlaque3",
+        "megaSymbol0",
+        "megaSymbol1",
+        "megaSymbol2",
+        "megaSymbol3",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "rushBolt",
+        "rushLeft",
+        "rushRight",
+        "weighDeck",
+        "weighDial",
+        "weighHand",
+        "weighHeavy",
+        "weighPan"
+      ]
+    },
+    {
+      "id": "daily",
+      "key": "heavy_express",
+      "window": "390x845",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "mega",
+      "plateBytes": 209250,
+      "plateRGBA8": 5272800,
+      "originalCoreBytes": 3570760,
+      "originalCoreRGBA8": 19810244,
+      "originalCache": 232320,
+      "core": [
+        "badge_mega",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/173/372/124",
+        "dayProps/4/173/180/161",
+        "dayView/4/296/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "megaParcel0",
+        "megaParcel1",
+        "megaParcel10",
+        "megaParcel11",
+        "megaParcel13",
+        "megaParcel14",
+        "megaParcel15",
+        "megaParcel2",
+        "megaParcel4",
+        "megaParcel5",
+        "megaParcel6",
+        "megaParcel7",
+        "megaPlaque0",
+        "megaPlaque1",
+        "megaPlaque2",
+        "megaPlaque3",
+        "megaSymbol0",
+        "megaSymbol1",
+        "megaSymbol2",
+        "megaSymbol3",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "rushBolt",
+        "rushLeft",
+        "rushRight",
+        "weighDeck",
+        "weighDial",
+        "weighHand",
+        "weighHeavy",
+        "weighPan"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_mega",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/173/372/124",
+        "dayProps/4/173/180/161",
+        "dayView/4/296/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "megaParcel0",
+        "megaParcel1",
+        "megaParcel10",
+        "megaParcel11",
+        "megaParcel13",
+        "megaParcel14",
+        "megaParcel15",
+        "megaParcel2",
+        "megaParcel4",
+        "megaParcel5",
+        "megaParcel6",
+        "megaParcel7",
+        "megaPlaque0",
+        "megaPlaque1",
+        "megaPlaque2",
+        "megaPlaque3",
+        "megaSymbol0",
+        "megaSymbol1",
+        "megaSymbol2",
+        "megaSymbol3",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "rushBolt",
+        "rushLeft",
+        "rushRight",
+        "weighDeck",
+        "weighDial",
+        "weighHand",
+        "weighHeavy",
+        "weighPan"
+      ]
+    },
+    {
+      "id": "daily",
+      "key": "heavy_express",
+      "window": "430x932",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "mega",
+      "plateBytes": 244346,
+      "plateRGBA8": 6412160,
+      "originalCoreBytes": 3570760,
+      "originalCoreRGBA8": 19810244,
+      "originalCache": 232320,
+      "core": [
+        "badge_mega",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/173/372/124",
+        "dayProps/4/173/180/161",
+        "dayView/4/296/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "megaParcel0",
+        "megaParcel1",
+        "megaParcel10",
+        "megaParcel11",
+        "megaParcel13",
+        "megaParcel14",
+        "megaParcel15",
+        "megaParcel2",
+        "megaParcel4",
+        "megaParcel5",
+        "megaParcel6",
+        "megaParcel7",
+        "megaPlaque0",
+        "megaPlaque1",
+        "megaPlaque2",
+        "megaPlaque3",
+        "megaSymbol0",
+        "megaSymbol1",
+        "megaSymbol2",
+        "megaSymbol3",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "rushBolt",
+        "rushLeft",
+        "rushRight",
+        "weighDeck",
+        "weighDial",
+        "weighHand",
+        "weighHeavy",
+        "weighPan"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_mega",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/173/372/124",
+        "dayProps/4/173/180/161",
+        "dayView/4/296/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "megaParcel0",
+        "megaParcel1",
+        "megaParcel10",
+        "megaParcel11",
+        "megaParcel13",
+        "megaParcel14",
+        "megaParcel15",
+        "megaParcel2",
+        "megaParcel4",
+        "megaParcel5",
+        "megaParcel6",
+        "megaParcel7",
+        "megaPlaque0",
+        "megaPlaque1",
+        "megaPlaque2",
+        "megaPlaque3",
+        "megaSymbol0",
+        "megaSymbol1",
+        "megaSymbol2",
+        "megaSymbol3",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "rushBolt",
+        "rushLeft",
+        "rushRight",
+        "weighDeck",
+        "weighDial",
+        "weighHand",
+        "weighHeavy",
+        "weighPan"
+      ]
+    },
+    {
+      "id": "daily",
+      "key": "heavy_express",
+      "window": "360x840",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "mega",
+      "plateBytes": 187048,
+      "plateRGBA8": 4838400,
+      "originalCoreBytes": 3570760,
+      "originalCoreRGBA8": 19810244,
+      "originalCache": 232320,
+      "core": [
+        "badge_mega",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/173/372/124",
+        "dayProps/4/173/180/161",
+        "dayView/4/296/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "megaParcel0",
+        "megaParcel1",
+        "megaParcel10",
+        "megaParcel11",
+        "megaParcel13",
+        "megaParcel14",
+        "megaParcel15",
+        "megaParcel2",
+        "megaParcel4",
+        "megaParcel5",
+        "megaParcel6",
+        "megaParcel7",
+        "megaPlaque0",
+        "megaPlaque1",
+        "megaPlaque2",
+        "megaPlaque3",
+        "megaSymbol0",
+        "megaSymbol1",
+        "megaSymbol2",
+        "megaSymbol3",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "rushBolt",
+        "rushLeft",
+        "rushRight",
+        "weighDeck",
+        "weighDial",
+        "weighHand",
+        "weighHeavy",
+        "weighPan"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_mega",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/173/372/124",
+        "dayProps/4/173/180/161",
+        "dayView/4/296/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "megaParcel0",
+        "megaParcel1",
+        "megaParcel10",
+        "megaParcel11",
+        "megaParcel13",
+        "megaParcel14",
+        "megaParcel15",
+        "megaParcel2",
+        "megaParcel4",
+        "megaParcel5",
+        "megaParcel6",
+        "megaParcel7",
+        "megaPlaque0",
+        "megaPlaque1",
+        "megaPlaque2",
+        "megaPlaque3",
+        "megaSymbol0",
+        "megaSymbol1",
+        "megaSymbol2",
+        "megaSymbol3",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "rushBolt",
+        "rushLeft",
+        "rushRight",
+        "weighDeck",
+        "weighDial",
+        "weighHand",
+        "weighHeavy",
+        "weighPan"
+      ]
+    },
+    {
+      "id": "daily_night_rush",
+      "key": "night_rush",
+      "window": "360x640",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "promo",
+      "plateBytes": 164738,
+      "plateRGBA8": 3686400,
+      "originalCoreBytes": 2640654,
+      "originalCoreRGBA8": 16095916,
+      "originalCache": 232320,
+      "core": [
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check_cream",
+        "contact",
+        "dayPaper",
+        "dayProps/192/4/180/161",
+        "dayProps/4/4/180/161",
+        "dayView/4/4/556/138",
+        "dayWood",
+        "fragBubble",
+        "fragCup",
+        "fragGuard",
+        "fragSleeve",
+        "hover",
+        "lock",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "rushBolt",
+        "rushLeft",
+        "rushRight"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check_cream",
+        "contact",
+        "dayPaper",
+        "dayProps/192/4/180/161",
+        "dayProps/4/4/180/161",
+        "dayView/4/4/556/138",
+        "dayWood",
+        "downButton",
+        "fragBubble",
+        "fragCup",
+        "fragGuard",
+        "fragSleeve",
+        "hover",
+        "lock",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "retry",
+        "rushBolt",
+        "rushLeft",
+        "rushRight"
+      ]
+    },
+    {
+      "id": "daily_night_rush",
+      "key": "night_rush",
+      "window": "390x845",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "promo",
+      "plateBytes": 219826,
+      "plateRGBA8": 5272800,
+      "originalCoreBytes": 2640654,
+      "originalCoreRGBA8": 16095916,
+      "originalCache": 232320,
+      "core": [
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check_cream",
+        "contact",
+        "dayPaper",
+        "dayProps/192/4/180/161",
+        "dayProps/4/4/180/161",
+        "dayView/4/4/556/138",
+        "dayWood",
+        "fragBubble",
+        "fragCup",
+        "fragGuard",
+        "fragSleeve",
+        "hover",
+        "lock",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "rushBolt",
+        "rushLeft",
+        "rushRight"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check_cream",
+        "contact",
+        "dayPaper",
+        "dayProps/192/4/180/161",
+        "dayProps/4/4/180/161",
+        "dayView/4/4/556/138",
+        "dayWood",
+        "downButton",
+        "fragBubble",
+        "fragCup",
+        "fragGuard",
+        "fragSleeve",
+        "hover",
+        "lock",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "retry",
+        "rushBolt",
+        "rushLeft",
+        "rushRight"
+      ]
+    },
+    {
+      "id": "daily_night_rush",
+      "key": "night_rush",
+      "window": "430x932",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "promo",
+      "plateBytes": 268454,
+      "plateRGBA8": 6412160,
+      "originalCoreBytes": 2640654,
+      "originalCoreRGBA8": 16095916,
+      "originalCache": 232320,
+      "core": [
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check_cream",
+        "contact",
+        "dayPaper",
+        "dayProps/192/4/180/161",
+        "dayProps/4/4/180/161",
+        "dayView/4/4/556/138",
+        "dayWood",
+        "fragBubble",
+        "fragCup",
+        "fragGuard",
+        "fragSleeve",
+        "hover",
+        "lock",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "rushBolt",
+        "rushLeft",
+        "rushRight"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check_cream",
+        "contact",
+        "dayPaper",
+        "dayProps/192/4/180/161",
+        "dayProps/4/4/180/161",
+        "dayView/4/4/556/138",
+        "dayWood",
+        "downButton",
+        "fragBubble",
+        "fragCup",
+        "fragGuard",
+        "fragSleeve",
+        "hover",
+        "lock",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "retry",
+        "rushBolt",
+        "rushLeft",
+        "rushRight"
+      ]
+    },
+    {
+      "id": "daily_night_rush",
+      "key": "night_rush",
+      "window": "360x840",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "promo",
+      "plateBytes": 204466,
+      "plateRGBA8": 4838400,
+      "originalCoreBytes": 2640654,
+      "originalCoreRGBA8": 16095916,
+      "originalCache": 232320,
+      "core": [
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check_cream",
+        "contact",
+        "dayPaper",
+        "dayProps/192/4/180/161",
+        "dayProps/4/4/180/161",
+        "dayView/4/4/556/138",
+        "dayWood",
+        "fragBubble",
+        "fragCup",
+        "fragGuard",
+        "fragSleeve",
+        "hover",
+        "lock",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "rushBolt",
+        "rushLeft",
+        "rushRight"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check_cream",
+        "contact",
+        "dayPaper",
+        "dayProps/192/4/180/161",
+        "dayProps/4/4/180/161",
+        "dayView/4/4/556/138",
+        "dayWood",
+        "downButton",
+        "fragBubble",
+        "fragCup",
+        "fragGuard",
+        "fragSleeve",
+        "hover",
+        "lock",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "retry",
+        "rushBolt",
+        "rushLeft",
+        "rushRight"
+      ]
+    },
+    {
+      "id": "daily_scan_mystery",
+      "key": "scan_mystery",
+      "window": "360x640",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "night",
+      "plateBytes": 157932,
+      "plateRGBA8": 3686400,
+      "originalCoreBytes": 3359738,
+      "originalCoreRGBA8": 19965856,
+      "originalCache": 232320,
+      "core": [
+        "badge_night",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/4/180/161",
+        "dayProps/568/4/180/161",
+        "dayView/4/150/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "nightParcel0",
+        "nightParcel1",
+        "nightParcel10",
+        "nightParcel11",
+        "nightParcel13",
+        "nightParcel14",
+        "nightParcel2",
+        "nightParcel3",
+        "nightParcel4",
+        "nightParcel5",
+        "nightParcel6",
+        "nightPlaque0",
+        "nightPlaque1",
+        "nightPlaque2",
+        "nightPlaque3",
+        "nightSymbol0",
+        "nightSymbol1",
+        "nightSymbol2",
+        "nightSymbol3",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "scanBase",
+        "scanBeam",
+        "scanCover",
+        "scanFinder",
+        "scanMark",
+        "scanRoll"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_night",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/4/180/161",
+        "dayProps/568/4/180/161",
+        "dayView/4/150/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "nightParcel0",
+        "nightParcel1",
+        "nightParcel10",
+        "nightParcel11",
+        "nightParcel13",
+        "nightParcel14",
+        "nightParcel2",
+        "nightParcel3",
+        "nightParcel4",
+        "nightParcel5",
+        "nightParcel6",
+        "nightPlaque0",
+        "nightPlaque1",
+        "nightPlaque2",
+        "nightPlaque3",
+        "nightSymbol0",
+        "nightSymbol1",
+        "nightSymbol2",
+        "nightSymbol3",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "scanBase",
+        "scanBeam",
+        "scanCover",
+        "scanFinder",
+        "scanMark",
+        "scanRoll"
+      ]
+    },
+    {
+      "id": "daily_scan_mystery",
+      "key": "scan_mystery",
+      "window": "390x845",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "night",
+      "plateBytes": 208866,
+      "plateRGBA8": 5272800,
+      "originalCoreBytes": 3359738,
+      "originalCoreRGBA8": 19965856,
+      "originalCache": 232320,
+      "core": [
+        "badge_night",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/4/180/161",
+        "dayProps/568/4/180/161",
+        "dayView/4/150/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "nightParcel0",
+        "nightParcel1",
+        "nightParcel10",
+        "nightParcel11",
+        "nightParcel13",
+        "nightParcel14",
+        "nightParcel2",
+        "nightParcel3",
+        "nightParcel4",
+        "nightParcel5",
+        "nightParcel6",
+        "nightPlaque0",
+        "nightPlaque1",
+        "nightPlaque2",
+        "nightPlaque3",
+        "nightSymbol0",
+        "nightSymbol1",
+        "nightSymbol2",
+        "nightSymbol3",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "scanBase",
+        "scanBeam",
+        "scanCover",
+        "scanFinder",
+        "scanMark",
+        "scanRoll"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_night",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/4/180/161",
+        "dayProps/568/4/180/161",
+        "dayView/4/150/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "nightParcel0",
+        "nightParcel1",
+        "nightParcel10",
+        "nightParcel11",
+        "nightParcel13",
+        "nightParcel14",
+        "nightParcel2",
+        "nightParcel3",
+        "nightParcel4",
+        "nightParcel5",
+        "nightParcel6",
+        "nightPlaque0",
+        "nightPlaque1",
+        "nightPlaque2",
+        "nightPlaque3",
+        "nightSymbol0",
+        "nightSymbol1",
+        "nightSymbol2",
+        "nightSymbol3",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "scanBase",
+        "scanBeam",
+        "scanCover",
+        "scanFinder",
+        "scanMark",
+        "scanRoll"
+      ]
+    },
+    {
+      "id": "daily_scan_mystery",
+      "key": "scan_mystery",
+      "window": "430x932",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "night",
+      "plateBytes": 249898,
+      "plateRGBA8": 6412160,
+      "originalCoreBytes": 3359738,
+      "originalCoreRGBA8": 19965856,
+      "originalCache": 232320,
+      "core": [
+        "badge_night",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/4/180/161",
+        "dayProps/568/4/180/161",
+        "dayView/4/150/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "nightParcel0",
+        "nightParcel1",
+        "nightParcel10",
+        "nightParcel11",
+        "nightParcel13",
+        "nightParcel14",
+        "nightParcel2",
+        "nightParcel3",
+        "nightParcel4",
+        "nightParcel5",
+        "nightParcel6",
+        "nightPlaque0",
+        "nightPlaque1",
+        "nightPlaque2",
+        "nightPlaque3",
+        "nightSymbol0",
+        "nightSymbol1",
+        "nightSymbol2",
+        "nightSymbol3",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "scanBase",
+        "scanBeam",
+        "scanCover",
+        "scanFinder",
+        "scanMark",
+        "scanRoll"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_night",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/4/180/161",
+        "dayProps/568/4/180/161",
+        "dayView/4/150/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "nightParcel0",
+        "nightParcel1",
+        "nightParcel10",
+        "nightParcel11",
+        "nightParcel13",
+        "nightParcel14",
+        "nightParcel2",
+        "nightParcel3",
+        "nightParcel4",
+        "nightParcel5",
+        "nightParcel6",
+        "nightPlaque0",
+        "nightPlaque1",
+        "nightPlaque2",
+        "nightPlaque3",
+        "nightSymbol0",
+        "nightSymbol1",
+        "nightSymbol2",
+        "nightSymbol3",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "scanBase",
+        "scanBeam",
+        "scanCover",
+        "scanFinder",
+        "scanMark",
+        "scanRoll"
+      ]
+    },
+    {
+      "id": "daily_scan_mystery",
+      "key": "scan_mystery",
+      "window": "360x840",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "night",
+      "plateBytes": 192472,
+      "plateRGBA8": 4838400,
+      "originalCoreBytes": 3359738,
+      "originalCoreRGBA8": 19965856,
+      "originalCache": 232320,
+      "core": [
+        "badge_night",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/4/180/161",
+        "dayProps/568/4/180/161",
+        "dayView/4/150/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "nightParcel0",
+        "nightParcel1",
+        "nightParcel10",
+        "nightParcel11",
+        "nightParcel13",
+        "nightParcel14",
+        "nightParcel2",
+        "nightParcel3",
+        "nightParcel4",
+        "nightParcel5",
+        "nightParcel6",
+        "nightPlaque0",
+        "nightPlaque1",
+        "nightPlaque2",
+        "nightPlaque3",
+        "nightSymbol0",
+        "nightSymbol1",
+        "nightSymbol2",
+        "nightSymbol3",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "scanBase",
+        "scanBeam",
+        "scanCover",
+        "scanFinder",
+        "scanMark",
+        "scanRoll"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_night",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "check",
+        "contact",
+        "dayPaper",
+        "dayProps/380/4/180/161",
+        "dayProps/568/4/180/161",
+        "dayView/4/150/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "nightParcel0",
+        "nightParcel1",
+        "nightParcel10",
+        "nightParcel11",
+        "nightParcel13",
+        "nightParcel14",
+        "nightParcel2",
+        "nightParcel3",
+        "nightParcel4",
+        "nightParcel5",
+        "nightParcel6",
+        "nightPlaque0",
+        "nightPlaque1",
+        "nightPlaque2",
+        "nightPlaque3",
+        "nightSymbol0",
+        "nightSymbol1",
+        "nightSymbol2",
+        "nightSymbol3",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "scanBase",
+        "scanBeam",
+        "scanCover",
+        "scanFinder",
+        "scanMark",
+        "scanRoll"
+      ]
+    },
+    {
+      "id": "daily_return_storm",
+      "key": "return_storm",
+      "window": "360x640",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "promo",
+      "plateBytes": 166166,
+      "plateRGBA8": 3686400,
+      "originalCoreBytes": 2723790,
+      "originalCoreRGBA8": 16261184,
+      "originalCache": 232320,
+      "core": [
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "contact",
+        "dayPaper",
+        "dayProps/192/173/180/161",
+        "dayProps/4/342/372/124",
+        "dayView/4/442/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "rtnArrow",
+        "rtnBed",
+        "rtnCheck",
+        "rtnFace",
+        "rtnLid",
+        "rtnMail"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "contact",
+        "dayPaper",
+        "dayProps/192/173/180/161",
+        "dayProps/4/342/372/124",
+        "dayView/4/442/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "retry",
+        "rtnArrow",
+        "rtnBed",
+        "rtnCheck",
+        "rtnFace",
+        "rtnLid",
+        "rtnMail"
+      ]
+    },
+    {
+      "id": "daily_return_storm",
+      "key": "return_storm",
+      "window": "390x845",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "promo",
+      "plateBytes": 225222,
+      "plateRGBA8": 5272800,
+      "originalCoreBytes": 2723790,
+      "originalCoreRGBA8": 16261184,
+      "originalCache": 232320,
+      "core": [
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "contact",
+        "dayPaper",
+        "dayProps/192/173/180/161",
+        "dayProps/4/342/372/124",
+        "dayView/4/442/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "rtnArrow",
+        "rtnBed",
+        "rtnCheck",
+        "rtnFace",
+        "rtnLid",
+        "rtnMail"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "contact",
+        "dayPaper",
+        "dayProps/192/173/180/161",
+        "dayProps/4/342/372/124",
+        "dayView/4/442/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "retry",
+        "rtnArrow",
+        "rtnBed",
+        "rtnCheck",
+        "rtnFace",
+        "rtnLid",
+        "rtnMail"
+      ]
+    },
+    {
+      "id": "daily_return_storm",
+      "key": "return_storm",
+      "window": "430x932",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "promo",
+      "plateBytes": 266606,
+      "plateRGBA8": 6412160,
+      "originalCoreBytes": 2723790,
+      "originalCoreRGBA8": 16261184,
+      "originalCache": 232320,
+      "core": [
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "contact",
+        "dayPaper",
+        "dayProps/192/173/180/161",
+        "dayProps/4/342/372/124",
+        "dayView/4/442/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "rtnArrow",
+        "rtnBed",
+        "rtnCheck",
+        "rtnFace",
+        "rtnLid",
+        "rtnMail"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "contact",
+        "dayPaper",
+        "dayProps/192/173/180/161",
+        "dayProps/4/342/372/124",
+        "dayView/4/442/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "retry",
+        "rtnArrow",
+        "rtnBed",
+        "rtnCheck",
+        "rtnFace",
+        "rtnLid",
+        "rtnMail"
+      ]
+    },
+    {
+      "id": "daily_return_storm",
+      "key": "return_storm",
+      "window": "360x840",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "promo",
+      "plateBytes": 208714,
+      "plateRGBA8": 4838400,
+      "originalCoreBytes": 2723790,
+      "originalCoreRGBA8": 16261184,
+      "originalCache": 232320,
+      "core": [
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "contact",
+        "dayPaper",
+        "dayProps/192/173/180/161",
+        "dayProps/4/342/372/124",
+        "dayView/4/442/556/138",
+        "dayWood",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "rtnArrow",
+        "rtnBed",
+        "rtnCheck",
+        "rtnFace",
+        "rtnLid",
+        "rtnMail"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_promo",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "contact",
+        "dayPaper",
+        "dayProps/192/173/180/161",
+        "dayProps/4/342/372/124",
+        "dayView/4/442/556/138",
+        "dayWood",
+        "downButton",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "promoParcel0",
+        "promoParcel1",
+        "promoParcel2",
+        "promoParcel3",
+        "promoPlaque0",
+        "promoPlaque1",
+        "promoPlaque2",
+        "promoPlaque3",
+        "promoSymbol0",
+        "promoSymbol1",
+        "promoSymbol2",
+        "promoSymbol3",
+        "retry",
+        "rtnArrow",
+        "rtnBed",
+        "rtnCheck",
+        "rtnFace",
+        "rtnLid",
+        "rtnMail"
+      ]
+    },
+    {
+      "id": "daily_dual_turbo",
+      "key": "dual_turbo",
+      "window": "360x640",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "fresh",
+      "plateBytes": 164620,
+      "plateRGBA8": 3686400,
+      "originalCoreBytes": 3733408,
+      "originalCoreRGBA8": 20953336,
+      "originalCache": 232320,
+      "core": [
+        "badge_fresh",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "contact",
+        "dayPaper",
+        "dayProps/384/342/360/61",
+        "dayProps/384/411/90/80",
+        "dayProps/482/411/90/80",
+        "dayProps/580/411/90/80",
+        "dayProps/678/411/90/80",
+        "dayView/4/588/556/138",
+        "dayWood",
+        "freshParcel0",
+        "freshParcel1",
+        "freshParcel10",
+        "freshParcel11",
+        "freshParcel12",
+        "freshParcel13",
+        "freshParcel14",
+        "freshParcel15",
+        "freshParcel2",
+        "freshParcel3",
+        "freshParcel4",
+        "freshParcel6",
+        "freshParcel8",
+        "freshParcel9",
+        "freshPlaque0",
+        "freshPlaque1",
+        "freshPlaque2",
+        "freshPlaque3",
+        "freshSymbol0",
+        "freshSymbol1",
+        "freshSymbol2",
+        "freshSymbol3",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "seal_block",
+        "seal_body",
+        "seal_flap",
+        "seal_handle",
+        "seal_ink",
+        "seal_label",
+        "seal_ledge",
+        "seal_shadow",
+        "seal_tape"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_fresh",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "contact",
+        "dayPaper",
+        "dayProps/384/342/360/61",
+        "dayProps/384/411/90/80",
+        "dayProps/482/411/90/80",
+        "dayProps/580/411/90/80",
+        "dayProps/678/411/90/80",
+        "dayView/4/588/556/138",
+        "dayWood",
+        "downButton",
+        "freshParcel0",
+        "freshParcel1",
+        "freshParcel10",
+        "freshParcel11",
+        "freshParcel12",
+        "freshParcel13",
+        "freshParcel14",
+        "freshParcel15",
+        "freshParcel2",
+        "freshParcel3",
+        "freshParcel4",
+        "freshParcel6",
+        "freshParcel8",
+        "freshParcel9",
+        "freshPlaque0",
+        "freshPlaque1",
+        "freshPlaque2",
+        "freshPlaque3",
+        "freshSymbol0",
+        "freshSymbol1",
+        "freshSymbol2",
+        "freshSymbol3",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "seal_block",
+        "seal_body",
+        "seal_flap",
+        "seal_handle",
+        "seal_ink",
+        "seal_label",
+        "seal_ledge",
+        "seal_shadow",
+        "seal_tape"
+      ]
+    },
+    {
+      "id": "daily_dual_turbo",
+      "key": "dual_turbo",
+      "window": "390x845",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "fresh",
+      "plateBytes": 213230,
+      "plateRGBA8": 5272800,
+      "originalCoreBytes": 3733408,
+      "originalCoreRGBA8": 20953336,
+      "originalCache": 232320,
+      "core": [
+        "badge_fresh",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "contact",
+        "dayPaper",
+        "dayProps/384/342/360/61",
+        "dayProps/384/411/90/80",
+        "dayProps/482/411/90/80",
+        "dayProps/580/411/90/80",
+        "dayProps/678/411/90/80",
+        "dayView/4/588/556/138",
+        "dayWood",
+        "freshParcel0",
+        "freshParcel1",
+        "freshParcel10",
+        "freshParcel11",
+        "freshParcel12",
+        "freshParcel13",
+        "freshParcel14",
+        "freshParcel15",
+        "freshParcel2",
+        "freshParcel3",
+        "freshParcel4",
+        "freshParcel6",
+        "freshParcel8",
+        "freshParcel9",
+        "freshPlaque0",
+        "freshPlaque1",
+        "freshPlaque2",
+        "freshPlaque3",
+        "freshSymbol0",
+        "freshSymbol1",
+        "freshSymbol2",
+        "freshSymbol3",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "seal_block",
+        "seal_body",
+        "seal_flap",
+        "seal_handle",
+        "seal_ink",
+        "seal_label",
+        "seal_ledge",
+        "seal_shadow",
+        "seal_tape"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_fresh",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "contact",
+        "dayPaper",
+        "dayProps/384/342/360/61",
+        "dayProps/384/411/90/80",
+        "dayProps/482/411/90/80",
+        "dayProps/580/411/90/80",
+        "dayProps/678/411/90/80",
+        "dayView/4/588/556/138",
+        "dayWood",
+        "downButton",
+        "freshParcel0",
+        "freshParcel1",
+        "freshParcel10",
+        "freshParcel11",
+        "freshParcel12",
+        "freshParcel13",
+        "freshParcel14",
+        "freshParcel15",
+        "freshParcel2",
+        "freshParcel3",
+        "freshParcel4",
+        "freshParcel6",
+        "freshParcel8",
+        "freshParcel9",
+        "freshPlaque0",
+        "freshPlaque1",
+        "freshPlaque2",
+        "freshPlaque3",
+        "freshSymbol0",
+        "freshSymbol1",
+        "freshSymbol2",
+        "freshSymbol3",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "seal_block",
+        "seal_body",
+        "seal_flap",
+        "seal_handle",
+        "seal_ink",
+        "seal_label",
+        "seal_ledge",
+        "seal_shadow",
+        "seal_tape"
+      ]
+    },
+    {
+      "id": "daily_dual_turbo",
+      "key": "dual_turbo",
+      "window": "430x932",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "fresh",
+      "plateBytes": 257182,
+      "plateRGBA8": 6412160,
+      "originalCoreBytes": 3733408,
+      "originalCoreRGBA8": 20953336,
+      "originalCache": 232320,
+      "core": [
+        "badge_fresh",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "contact",
+        "dayPaper",
+        "dayProps/384/342/360/61",
+        "dayProps/384/411/90/80",
+        "dayProps/482/411/90/80",
+        "dayProps/580/411/90/80",
+        "dayProps/678/411/90/80",
+        "dayView/4/588/556/138",
+        "dayWood",
+        "freshParcel0",
+        "freshParcel1",
+        "freshParcel10",
+        "freshParcel11",
+        "freshParcel12",
+        "freshParcel13",
+        "freshParcel14",
+        "freshParcel15",
+        "freshParcel2",
+        "freshParcel3",
+        "freshParcel4",
+        "freshParcel6",
+        "freshParcel8",
+        "freshParcel9",
+        "freshPlaque0",
+        "freshPlaque1",
+        "freshPlaque2",
+        "freshPlaque3",
+        "freshSymbol0",
+        "freshSymbol1",
+        "freshSymbol2",
+        "freshSymbol3",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "seal_block",
+        "seal_body",
+        "seal_flap",
+        "seal_handle",
+        "seal_ink",
+        "seal_label",
+        "seal_ledge",
+        "seal_shadow",
+        "seal_tape"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_fresh",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "contact",
+        "dayPaper",
+        "dayProps/384/342/360/61",
+        "dayProps/384/411/90/80",
+        "dayProps/482/411/90/80",
+        "dayProps/580/411/90/80",
+        "dayProps/678/411/90/80",
+        "dayView/4/588/556/138",
+        "dayWood",
+        "downButton",
+        "freshParcel0",
+        "freshParcel1",
+        "freshParcel10",
+        "freshParcel11",
+        "freshParcel12",
+        "freshParcel13",
+        "freshParcel14",
+        "freshParcel15",
+        "freshParcel2",
+        "freshParcel3",
+        "freshParcel4",
+        "freshParcel6",
+        "freshParcel8",
+        "freshParcel9",
+        "freshPlaque0",
+        "freshPlaque1",
+        "freshPlaque2",
+        "freshPlaque3",
+        "freshSymbol0",
+        "freshSymbol1",
+        "freshSymbol2",
+        "freshSymbol3",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "seal_block",
+        "seal_body",
+        "seal_flap",
+        "seal_handle",
+        "seal_ink",
+        "seal_label",
+        "seal_ledge",
+        "seal_shadow",
+        "seal_tape"
+      ]
+    },
+    {
+      "id": "daily_dual_turbo",
+      "key": "dual_turbo",
+      "window": "360x840",
+      "frames": 208,
+      "coreFrames": 140,
+      "theme": "fresh",
+      "plateBytes": 204236,
+      "plateRGBA8": 4838400,
+      "originalCoreBytes": 3733408,
+      "originalCoreRGBA8": 20953336,
+      "originalCache": 232320,
+      "core": [
+        "badge_fresh",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "contact",
+        "dayPaper",
+        "dayProps/384/342/360/61",
+        "dayProps/384/411/90/80",
+        "dayProps/482/411/90/80",
+        "dayProps/580/411/90/80",
+        "dayProps/678/411/90/80",
+        "dayView/4/588/556/138",
+        "dayWood",
+        "freshParcel0",
+        "freshParcel1",
+        "freshParcel10",
+        "freshParcel11",
+        "freshParcel12",
+        "freshParcel13",
+        "freshParcel14",
+        "freshParcel15",
+        "freshParcel2",
+        "freshParcel3",
+        "freshParcel4",
+        "freshParcel6",
+        "freshParcel8",
+        "freshParcel9",
+        "freshPlaque0",
+        "freshPlaque1",
+        "freshPlaque2",
+        "freshPlaque3",
+        "freshSymbol0",
+        "freshSymbol1",
+        "freshSymbol2",
+        "freshSymbol3",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "seal_block",
+        "seal_body",
+        "seal_flap",
+        "seal_handle",
+        "seal_ink",
+        "seal_label",
+        "seal_ledge",
+        "seal_shadow",
+        "seal_tape"
+      ],
+      "all": [
+        "altButton",
+        "back",
+        "badge_fresh",
+        "beltTread",
+        "beltWheel",
+        "board_frame",
+        "board_rivet",
+        "board_scrim",
+        "board_toast",
+        "contact",
+        "dayPaper",
+        "dayProps/384/342/360/61",
+        "dayProps/384/411/90/80",
+        "dayProps/482/411/90/80",
+        "dayProps/580/411/90/80",
+        "dayProps/678/411/90/80",
+        "dayView/4/588/556/138",
+        "dayWood",
+        "downButton",
+        "freshParcel0",
+        "freshParcel1",
+        "freshParcel10",
+        "freshParcel11",
+        "freshParcel12",
+        "freshParcel13",
+        "freshParcel14",
+        "freshParcel15",
+        "freshParcel2",
+        "freshParcel3",
+        "freshParcel4",
+        "freshParcel6",
+        "freshParcel8",
+        "freshParcel9",
+        "freshPlaque0",
+        "freshPlaque1",
+        "freshPlaque2",
+        "freshPlaque3",
+        "freshSymbol0",
+        "freshSymbol1",
+        "freshSymbol2",
+        "freshSymbol3",
+        "hover",
+        "mainButton",
+        "meterFlame",
+        "meterPause",
+        "meterPauseCream",
+        "meterRivet",
+        "pace_paper",
+        "pace_wood",
+        "play",
+        "retry",
+        "seal_block",
+        "seal_body",
+        "seal_flap",
+        "seal_handle",
+        "seal_ink",
+        "seal_label",
+        "seal_ledge",
+        "seal_shadow",
+        "seal_tape"
+      ]
+    }
+  ],
+  "demands": {
+    "meterFlame": {
+      "key": "meterFlame",
+      "source": [
+        286,
+        318
+      ],
+      "view": [
+        29,
+        32
+      ]
+    },
+    "meterPause": {
+      "key": "meterPause",
+      "source": [
+        192,
+        192
+      ],
+      "view": [
+        26,
+        26
+      ]
+    },
+    "meterPauseCream": {
+      "key": "meterPauseCream",
+      "source": [
+        192,
+        192
+      ],
+      "view": [
+        23,
+        23
+      ]
+    },
+    "meterRivet": {
+      "key": "meterRivet",
+      "source": [
+        84,
+        84
+      ],
+      "view": [
+        7,
+        7
+      ]
+    },
+    "badge_mega": {
+      "key": "badge_mega",
+      "source": [
+        144,
+        144
+      ],
+      "view": [
+        59,
+        59
+      ]
+    },
+    "beltTread": {
+      "key": "beltTread",
+      "source": [
+        204,
+        92
+      ],
+      "view": [
+        29,
+        21
+      ],
+      "partial": true
+    },
+    "beltWheel": {
+      "key": "beltWheel",
+      "source": [
+        271,
+        280
+      ],
+      "view": [
+        36,
+        37
+      ]
+    },
+    "weighDeck": {
+      "key": "weighDeck",
+      "source": [
+        540,
+        180
+      ],
+      "view": [
+        180,
+        63
+      ]
+    },
+    "weighPan": {
+      "key": "weighPan",
+      "source": [
+        371,
+        119
+      ],
+      "view": [
+        64,
+        22
+      ]
+    },
+    "weighDial": {
+      "key": "weighDial",
+      "source": [
+        200,
+        200
+      ],
+      "view": [
+        42,
+        42
+      ]
+    },
+    "weighHand": {
+      "key": "weighHand",
+      "source": [
+        44,
+        103
+      ],
+      "view": [
+        10,
+        22
+      ]
+    },
+    "megaPlaque0": {
+      "key": "megaPlaque0",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        86,
+        39
+      ]
+    },
+    "megaSymbol0": {
+      "key": "megaSymbol0",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        29,
+        29
+      ]
+    },
+    "contact": {
+      "key": "contact",
+      "source": [
+        512,
+        96
+      ],
+      "view": [
+        79,
+        10
+      ]
+    },
+    "megaParcel1": {
+      "key": "megaParcel1",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaParcel2": {
+      "key": "megaParcel2",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaPlaque1": {
+      "key": "megaPlaque1",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        98,
+        39
+      ]
+    },
+    "megaSymbol1": {
+      "key": "megaSymbol1",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        31,
+        31
+      ]
+    },
+    "megaParcel4": {
+      "key": "megaParcel4",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaParcel5": {
+      "key": "megaParcel5",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaPlaque2": {
+      "key": "megaPlaque2",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        98,
+        39
+      ]
+    },
+    "megaSymbol2": {
+      "key": "megaSymbol2",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        31,
+        31
+      ]
+    },
+    "megaParcel10": {
+      "key": "megaParcel10",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaPlaque3": {
+      "key": "megaPlaque3",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        86,
+        39
+      ]
+    },
+    "megaSymbol3": {
+      "key": "megaSymbol3",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        29,
+        29
+      ]
+    },
+    "megaParcel13": {
+      "key": "megaParcel13",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaParcel14": {
+      "key": "megaParcel14",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaParcel15": {
+      "key": "megaParcel15",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaParcel6": {
+      "key": "megaParcel6",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "rushLeft": {
+      "key": "rushLeft",
+      "source": [
+        120,
+        80
+      ],
+      "view": [
+        19,
+        13
+      ]
+    },
+    "rushRight": {
+      "key": "rushRight",
+      "source": [
+        120,
+        80
+      ],
+      "view": [
+        19,
+        13
+      ]
+    },
+    "rushBolt": {
+      "key": "rushBolt",
+      "source": [
+        98,
+        88
+      ],
+      "view": [
+        16,
+        14
+      ]
+    },
+    "weighHeavy": {
+      "key": "weighHeavy",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        59,
+        53
+      ]
+    },
+    "board_scrim": {
+      "key": "board_scrim",
+      "source": [
+        24,
+        24
+      ],
+      "view": [
+        430,
+        932
+      ]
+    },
+    "board_frame": {
+      "key": "board_frame",
+      "source": [
+        540,
+        374
+      ],
+      "view": [
+        324,
+        475
+      ],
+      "partial": true
+    },
+    "pace_paper": {
+      "key": "pace_paper",
+      "source": [
+        540,
+        390
+      ],
+      "view": [
+        324,
+        472
+      ],
+      "partial": true
+    },
+    "dayWood": {
+      "key": "dayWood",
+      "source": [
+        540,
+        133
+      ],
+      "view": [
+        326,
+        170
+      ],
+      "partial": true
+    },
+    "dayPaper": {
+      "key": "dayPaper",
+      "source": [
+        540,
+        390
+      ],
+      "view": [
+        322,
+        158
+      ],
+      "partial": true
+    },
+    "dayView/4/296/556/138": {
+      "key": "dayView",
+      "source": [
+        564,
+        730
+      ],
+      "view": [
+        333,
+        83
+      ],
+      "crop": [
+        4,
+        296,
+        556,
+        138
+      ]
+    },
+    "dayProps/4/173/180/161": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        72,
+        65
+      ],
+      "crop": [
+        4,
+        173,
+        180,
+        161
+      ]
+    },
+    "dayProps/380/173/372/124": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        180,
+        60
+      ],
+      "crop": [
+        380,
+        173,
+        372,
+        124
+      ]
+    },
+    "pace_wood": {
+      "key": "pace_wood",
+      "source": [
+        540,
+        133
+      ],
+      "view": [
+        225,
+        55
+      ]
+    },
+    "board_rivet": {
+      "key": "board_rivet",
+      "source": [
+        84,
+        84
+      ],
+      "view": [
+        14,
+        14
+      ]
+    },
+    "mainButton": {
+      "key": "mainButton",
+      "source": [
+        540,
+        180
+      ],
+      "view": [
+        315,
+        97
+      ]
+    },
+    "play": {
+      "key": "play",
+      "source": [
+        248,
+        248
+      ],
+      "view": [
+        30,
+        30
+      ]
+    },
+    "megaParcel0": {
+      "key": "megaParcel0",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "hover": {
+      "key": "hover",
+      "source": [
+        512,
+        128
+      ],
+      "view": [
+        89,
+        17
+      ]
+    },
+    "megaParcel11": {
+      "key": "megaParcel11",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "megaParcel7": {
+      "key": "megaParcel7",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        58,
+        52
+      ]
+    },
+    "check": {
+      "key": "check",
+      "source": [
+        192,
+        192
+      ],
+      "view": [
+        23,
+        23
+      ]
+    },
+    "altButton": {
+      "key": "altButton",
+      "source": [
+        540,
+        162
+      ],
+      "view": [
+        282,
+        60
+      ]
+    },
+    "retry": {
+      "key": "retry",
+      "source": [
+        192,
+        192
+      ],
+      "view": [
+        39,
+        39
+      ]
+    },
+    "board_toast": {
+      "key": "board_toast",
+      "source": [
+        540,
+        134
+      ],
+      "view": [
+        225,
+        58
+      ]
+    },
+    "back": {
+      "key": "back",
+      "source": [
+        192,
+        192
+      ],
+      "view": [
+        27,
+        27
+      ]
+    },
+    "downButton": {
+      "key": "downButton",
+      "source": [
+        540,
+        162
+      ],
+      "view": [
+        277,
+        58
+      ]
+    },
+    "badge_promo": {
+      "key": "badge_promo",
+      "source": [
+        144,
+        144
+      ],
+      "view": [
+        59,
+        59
+      ]
+    },
+    "promoPlaque0": {
+      "key": "promoPlaque0",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        86,
+        39
+      ]
+    },
+    "promoSymbol0": {
+      "key": "promoSymbol0",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        29,
+        29
+      ]
+    },
+    "promoParcel0": {
+      "key": "promoParcel0",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        71,
+        63
+      ]
+    },
+    "promoPlaque1": {
+      "key": "promoPlaque1",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        98,
+        39
+      ]
+    },
+    "promoSymbol1": {
+      "key": "promoSymbol1",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        31,
+        31
+      ]
+    },
+    "promoParcel1": {
+      "key": "promoParcel1",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "promoPlaque2": {
+      "key": "promoPlaque2",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        98,
+        39
+      ]
+    },
+    "promoSymbol2": {
+      "key": "promoSymbol2",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        31,
+        31
+      ]
+    },
+    "promoParcel2": {
+      "key": "promoParcel2",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "promoPlaque3": {
+      "key": "promoPlaque3",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        86,
+        39
+      ]
+    },
+    "promoSymbol3": {
+      "key": "promoSymbol3",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        29,
+        29
+      ]
+    },
+    "promoParcel3": {
+      "key": "promoParcel3",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "fragGuard": {
+      "key": "fragGuard",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        71,
+        63
+      ]
+    },
+    "fragCup": {
+      "key": "fragCup",
+      "source": [
+        119,
+        109
+      ],
+      "view": [
+        24,
+        22
+      ]
+    },
+    "dayView/4/4/556/138": {
+      "key": "dayView",
+      "source": [
+        564,
+        730
+      ],
+      "view": [
+        333,
+        83
+      ],
+      "crop": [
+        4,
+        4,
+        556,
+        138
+      ]
+    },
+    "dayProps/4/4/180/161": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        77,
+        69
+      ],
+      "crop": [
+        4,
+        4,
+        180,
+        161
+      ]
+    },
+    "dayProps/192/4/180/161": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        75,
+        67
+      ],
+      "crop": [
+        192,
+        4,
+        180,
+        161
+      ]
+    },
+    "lock": {
+      "key": "lock",
+      "source": [
+        192,
+        192
+      ],
+      "view": [
+        22,
+        22
+      ]
+    },
+    "fragSleeve": {
+      "key": "fragSleeve",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "fragBubble": {
+      "key": "fragBubble",
+      "source": [
+        128,
+        128
+      ],
+      "view": [
+        11,
+        11
+      ]
+    },
+    "check_cream": {
+      "key": "check_cream",
+      "source": [
+        192,
+        192
+      ],
+      "view": [
+        22,
+        22
+      ]
+    },
+    "badge_night": {
+      "key": "badge_night",
+      "source": [
+        144,
+        144
+      ],
+      "view": [
+        59,
+        59
+      ]
+    },
+    "nightPlaque0": {
+      "key": "nightPlaque0",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        86,
+        39
+      ]
+    },
+    "nightSymbol0": {
+      "key": "nightSymbol0",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        29,
+        29
+      ]
+    },
+    "nightParcel1": {
+      "key": "nightParcel1",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "nightParcel2": {
+      "key": "nightParcel2",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "nightParcel3": {
+      "key": "nightParcel3",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "nightPlaque1": {
+      "key": "nightPlaque1",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        98,
+        39
+      ]
+    },
+    "nightSymbol1": {
+      "key": "nightSymbol1",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        31,
+        31
+      ]
+    },
+    "nightParcel4": {
+      "key": "nightParcel4",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "nightParcel5": {
+      "key": "nightParcel5",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "nightPlaque2": {
+      "key": "nightPlaque2",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        98,
+        39
+      ]
+    },
+    "nightSymbol2": {
+      "key": "nightSymbol2",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        31,
+        31
+      ]
+    },
+    "nightParcel10": {
+      "key": "nightParcel10",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        71,
+        63
+      ]
+    },
+    "nightPlaque3": {
+      "key": "nightPlaque3",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        86,
+        39
+      ]
+    },
+    "nightSymbol3": {
+      "key": "nightSymbol3",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        29,
+        29
+      ]
+    },
+    "nightParcel13": {
+      "key": "nightParcel13",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "nightParcel14": {
+      "key": "nightParcel14",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        68,
+        61
+      ]
+    },
+    "nightParcel6": {
+      "key": "nightParcel6",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "scanBase": {
+      "key": "scanBase",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "scanCover": {
+      "key": "scanCover",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "scanFinder": {
+      "key": "scanFinder",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "scanMark": {
+      "key": "scanMark",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "dayView/4/150/556/138": {
+      "key": "dayView",
+      "source": [
+        564,
+        730
+      ],
+      "view": [
+        333,
+        83
+      ],
+      "crop": [
+        4,
+        150,
+        556,
+        138
+      ]
+    },
+    "dayProps/380/4/180/161": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        75,
+        67
+      ],
+      "crop": [
+        380,
+        4,
+        180,
+        161
+      ]
+    },
+    "dayProps/568/4/180/161": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        75,
+        67
+      ],
+      "crop": [
+        568,
+        4,
+        180,
+        161
+      ]
+    },
+    "scanBeam": {
+      "key": "scanBeam",
+      "source": [
+        236,
+        48
+      ],
+      "view": [
+        37,
+        8
+      ]
+    },
+    "nightParcel0": {
+      "key": "nightParcel0",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "scanRoll": {
+      "key": "scanRoll",
+      "source": [
+        254,
+        40
+      ],
+      "view": [
+        44,
+        7
+      ]
+    },
+    "nightParcel11": {
+      "key": "nightParcel11",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        50
+      ]
+    },
+    "rtnBed": {
+      "key": "rtnBed",
+      "source": [
+        540,
+        180
+      ],
+      "view": [
+        180,
+        63
+      ]
+    },
+    "rtnLid": {
+      "key": "rtnLid",
+      "source": [
+        540,
+        62
+      ],
+      "view": [
+        163,
+        16
+      ]
+    },
+    "rtnArrow": {
+      "key": "rtnArrow",
+      "source": [
+        192,
+        120
+      ],
+      "view": [
+        25,
+        15
+      ]
+    },
+    "rtnFace": {
+      "key": "rtnFace",
+      "source": [
+        540,
+        180
+      ],
+      "view": [
+        180,
+        63
+      ]
+    },
+    "rtnMail": {
+      "key": "rtnMail",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        59,
+        53
+      ]
+    },
+    "dayView/4/442/556/138": {
+      "key": "dayView",
+      "source": [
+        564,
+        730
+      ],
+      "view": [
+        333,
+        83
+      ],
+      "crop": [
+        4,
+        442,
+        556,
+        138
+      ]
+    },
+    "dayProps/192/173/180/161": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        72,
+        65
+      ],
+      "crop": [
+        192,
+        173,
+        180,
+        161
+      ]
+    },
+    "dayProps/4/342/372/124": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        180,
+        60
+      ],
+      "crop": [
+        4,
+        342,
+        372,
+        124
+      ]
+    },
+    "rtnCheck": {
+      "key": "rtnCheck",
+      "source": [
+        192,
+        192
+      ],
+      "view": [
+        24,
+        25
+      ]
+    },
+    "badge_fresh": {
+      "key": "badge_fresh",
+      "source": [
+        144,
+        144
+      ],
+      "view": [
+        59,
+        59
+      ]
+    },
+    "freshPlaque0": {
+      "key": "freshPlaque0",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        86,
+        39
+      ]
+    },
+    "freshSymbol0": {
+      "key": "freshSymbol0",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        29,
+        29
+      ]
+    },
+    "freshParcel1": {
+      "key": "freshParcel1",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        55,
+        49
+      ]
+    },
+    "freshParcel2": {
+      "key": "freshParcel2",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        55,
+        49
+      ]
+    },
+    "freshPlaque1": {
+      "key": "freshPlaque1",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        98,
+        39
+      ]
+    },
+    "freshSymbol1": {
+      "key": "freshSymbol1",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        31,
+        31
+      ]
+    },
+    "freshParcel4": {
+      "key": "freshParcel4",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        55,
+        49
+      ]
+    },
+    "freshPlaque2": {
+      "key": "freshPlaque2",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        98,
+        39
+      ]
+    },
+    "freshSymbol2": {
+      "key": "freshSymbol2",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        31,
+        31
+      ]
+    },
+    "freshParcel10": {
+      "key": "freshParcel10",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        55,
+        49
+      ]
+    },
+    "freshParcel11": {
+      "key": "freshParcel11",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        55,
+        49
+      ]
+    },
+    "freshParcel8": {
+      "key": "freshParcel8",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        55,
+        49
+      ]
+    },
+    "freshPlaque3": {
+      "key": "freshPlaque3",
+      "source": [
+        432,
+        180
+      ],
+      "view": [
+        86,
+        39
+      ]
+    },
+    "freshSymbol3": {
+      "key": "freshSymbol3",
+      "source": [
+        512,
+        512
+      ],
+      "view": [
+        29,
+        29
+      ]
+    },
+    "freshParcel13": {
+      "key": "freshParcel13",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        49
+      ]
+    },
+    "freshParcel14": {
+      "key": "freshParcel14",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        49
+      ]
+    },
+    "freshParcel15": {
+      "key": "freshParcel15",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        56,
+        49
+      ]
+    },
+    "freshParcel12": {
+      "key": "freshParcel12",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        59,
+        49
+      ]
+    },
+    "freshParcel6": {
+      "key": "freshParcel6",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        48,
+        43
+      ]
+    },
+    "freshParcel9": {
+      "key": "freshParcel9",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        48,
+        43
+      ]
+    },
+    "freshParcel3": {
+      "key": "freshParcel3",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        48,
+        43
+      ]
+    },
+    "dayView/4/588/556/138": {
+      "key": "dayView",
+      "source": [
+        564,
+        730
+      ],
+      "view": [
+        333,
+        83
+      ],
+      "crop": [
+        4,
+        588,
+        556,
+        138
+      ]
+    },
+    "dayProps/384/342/360/61": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        144,
+        25
+      ],
+      "crop": [
+        384,
+        342,
+        360,
+        61
+      ]
+    },
+    "dayProps/384/411/90/80": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        35,
+        31
+      ],
+      "crop": [
+        384,
+        411,
+        90,
+        80
+      ]
+    },
+    "dayProps/482/411/90/80": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        35,
+        31
+      ],
+      "crop": [
+        482,
+        411,
+        90,
+        80
+      ]
+    },
+    "dayProps/580/411/90/80": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        35,
+        31
+      ],
+      "crop": [
+        580,
+        411,
+        90,
+        80
+      ]
+    },
+    "dayProps/678/411/90/80": {
+      "key": "dayProps",
+      "source": [
+        772,
+        496
+      ],
+      "view": [
+        35,
+        31
+      ],
+      "crop": [
+        678,
+        411,
+        90,
+        80
+      ]
+    },
+    "freshParcel0": {
+      "key": "freshParcel0",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        48,
+        43
+      ]
+    },
+    "seal_shadow": {
+      "key": "seal_shadow",
+      "source": [
+        384,
+        72
+      ],
+      "view": [
+        66,
+        8
+      ]
+    },
+    "seal_ledge": {
+      "key": "seal_ledge",
+      "source": [
+        352,
+        91
+      ],
+      "view": [
+        86,
+        19
+      ]
+    },
+    "seal_body": {
+      "key": "seal_body",
+      "source": [
+        360,
+        321
+      ],
+      "view": [
+        62,
+        54
+      ]
+    },
+    "seal_flap": {
+      "key": "seal_flap",
+      "source": [
+        166,
+        59
+      ],
+      "view": [
+        29,
+        10
+      ]
+    },
+    "seal_label": {
+      "key": "seal_label",
+      "source": [
+        234,
+        181
+      ],
+      "view": [
+        41,
+        31
+      ]
+    },
+    "seal_tape": {
+      "key": "seal_tape",
+      "source": [
+        91,
+        110
+      ],
+      "view": [
+        16,
+        19
+      ]
+    },
+    "seal_block": {
+      "key": "seal_block",
+      "source": [
+        294,
+        212
+      ],
+      "view": [
+        36,
+        25
+      ]
+    },
+    "seal_handle": {
+      "key": "seal_handle",
+      "source": [
+        184,
+        234
+      ],
+      "view": [
+        22,
+        27
+      ]
+    },
+    "seal_ink": {
+      "key": "seal_ink",
+      "source": [
+        300,
+        260
+      ],
+      "view": [
+        30,
+        25
+      ]
+    }
+  }
+}

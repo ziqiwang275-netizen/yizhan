@@ -1,0 +1,708 @@
+{
+  "files": 28,
+  "bytes": 1994832,
+  "rgba8": 19064980,
+  "original": {
+    "files": 28,
+    "bytes": 7883545,
+    "rgba8": 25597876
+  },
+  "diffs": [
+    {
+      "id": "360x640",
+      "rgbRMSE": 1.554
+    },
+    {
+      "id": "390x845",
+      "rgbRMSE": 1.519
+    },
+    {
+      "id": "430x932",
+      "rgbRMSE": 1.55
+    },
+    {
+      "id": "360x840",
+      "rgbRMSE": 1.479
+    }
+  ],
+  "notes": "B02 only. No B01, UI, atlas padding, package overhead, preview files or runtime costs. Logical size is a layout constraint. Actor values refer to the whole character.",
+  "assets": [
+    {
+      "src": "mobile/scene/canopy.webp",
+      "from": "scene/canopy.png",
+      "width": 1243,
+      "height": 202,
+      "bytes": 107436,
+      "rgba8": 1004344,
+      "alphaMarginLTRB": [
+        4,
+        2,
+        3,
+        2
+      ],
+      "layout": "width",
+      "logicalPx": [
+        340.2,
+        406.35
+      ],
+      "options": {
+        "quality": 92,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/scene/leaves.webp",
+      "from": "scene/leaves.png",
+      "width": 416,
+      "height": 378,
+      "bytes": 68036,
+      "rgba8": 628992,
+      "alphaMarginLTRB": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "layout": "width",
+      "logicalPx": [
+        112,
+        133.78
+      ],
+      "options": {
+        "quality": 92,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/scene/sign.webp",
+      "from": "scene/sign.png",
+      "width": 1000,
+      "height": 284,
+      "bytes": 132266,
+      "rgba8": 1136000,
+      "alphaMarginLTRB": [
+        3,
+        4,
+        4,
+        2
+      ],
+      "layout": "width",
+      "logicalPx": [
+        239.4,
+        316.91
+      ],
+      "options": {
+        "quality": 96,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/scene/stockroom.webp",
+      "from": "scene/stockroom.png",
+      "width": 980,
+      "height": 632,
+      "bytes": 170228,
+      "rgba8": 2477440,
+      "alphaMarginLTRB": [
+        2,
+        2,
+        3,
+        2
+      ],
+      "layout": "width",
+      "logicalPx": [
+        268.92,
+        321.21
+      ],
+      "options": {
+        "quality": 92,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/scene/street.webp",
+      "from": "scene/street.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 285414,
+      "rgba8": 6290064,
+      "alphaMarginLTRB": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layout": "width",
+      "logicalPx": [
+        360,
+        526.53
+      ],
+      "options": "WebP 96 as exported"
+    },
+    {
+      "src": "mobile/scene/van_far.webp",
+      "from": "scene/van_far.png",
+      "width": 192,
+      "height": 174,
+      "bytes": 13966,
+      "rgba8": 133632,
+      "alphaMarginLTRB": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "layout": "square fit box",
+      "logicalPx": [
+        60,
+        81.22
+      ],
+      "options": {
+        "quality": 92,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/scene/vine.webp",
+      "from": "scene/vine.png",
+      "width": 252,
+      "height": 336,
+      "bytes": 28622,
+      "rgba8": 338688,
+      "alphaMarginLTRB": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "width",
+      "logicalPx": [
+        67,
+        80.03
+      ],
+      "options": {
+        "quality": 92,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/book.webp",
+      "from": "tokens/png/book.png",
+      "width": 264,
+      "height": 186,
+      "bytes": 21534,
+      "rgba8": 196416,
+      "alphaMarginLTRB": [
+        6,
+        5,
+        5,
+        5
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        42.9,
+        62.82
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/calendar.webp",
+      "from": "tokens/png/calendar.png",
+      "width": 240,
+      "height": 238,
+      "bytes": 23774,
+      "rgba8": 228480,
+      "alphaMarginLTRB": [
+        4,
+        5,
+        5,
+        5
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        42.9,
+        62.82
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/cash.webp",
+      "from": "tokens/png/cash.png",
+      "width": 112,
+      "height": 101,
+      "bytes": 6254,
+      "rgba8": 45248,
+      "alphaMarginLTRB": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        27,
+        34.7
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/clock.webp",
+      "from": "tokens/png/clock.png",
+      "width": 206,
+      "height": 240,
+      "bytes": 21290,
+      "rgba8": 197760,
+      "alphaMarginLTRB": [
+        4,
+        5,
+        4,
+        4
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        47.36,
+        65.39
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/cup.webp",
+      "from": "tokens/png/cup.png",
+      "width": 221,
+      "height": 240,
+      "bytes": 23226,
+      "rgba8": 212160,
+      "alphaMarginLTRB": [
+        6,
+        5,
+        4,
+        5
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        47.36,
+        65.39
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/flame.webp",
+      "from": "tokens/png/flame.png",
+      "width": 216,
+      "height": 240,
+      "bytes": 22256,
+      "rgba8": 207360,
+      "alphaMarginLTRB": [
+        5,
+        6,
+        4,
+        4
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        47.36,
+        65.39
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/flowers.webp",
+      "from": "tokens/png/flowers.png",
+      "width": 208,
+      "height": 240,
+      "bytes": 24258,
+      "rgba8": 199680,
+      "alphaMarginLTRB": [
+        4,
+        4,
+        4,
+        5
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        60,
+        71.67
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/heart.webp",
+      "from": "tokens/png/heart.png",
+      "width": 112,
+      "height": 96,
+      "bytes": 4934,
+      "rgba8": 43008,
+      "alphaMarginLTRB": [
+        3,
+        3,
+        2,
+        2
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        27,
+        34.7
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/star.webp",
+      "from": "tokens/png/star.png",
+      "width": 112,
+      "height": 108,
+      "bytes": 6168,
+      "rgba8": 48384,
+      "alphaMarginLTRB": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        27,
+        34.7
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/tape.webp",
+      "from": "tokens/png/tape.png",
+      "width": 240,
+      "height": 198,
+      "bytes": 20616,
+      "rgba8": 190080,
+      "alphaMarginLTRB": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        60,
+        71.67
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/task.webp",
+      "from": "tokens/png/task.png",
+      "width": 218,
+      "height": 240,
+      "bytes": 20580,
+      "rgba8": 209280,
+      "alphaMarginLTRB": [
+        5,
+        4,
+        5,
+        5
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        42.9,
+        62.82
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/tokens/upgrade.webp",
+      "from": "tokens/png/upgrade.png",
+      "width": 240,
+      "height": 222,
+      "bytes": 24128,
+      "rgba8": 213120,
+      "alphaMarginLTRB": [
+        5,
+        5,
+        5,
+        4
+      ],
+      "layout": "icon fit box, short and wide",
+      "logicalPx": [
+        42.9,
+        62.82
+      ],
+      "options": {
+        "quality": 95,
+        "alphaQuality": 100,
+        "smartSubsample": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/torso.webp",
+      "from": "actor/parts/torso.png",
+      "width": 689,
+      "height": 390,
+      "bytes": 209262,
+      "rgba8": 1074840,
+      "alphaMarginLTRB": [
+        1,
+        12,
+        42,
+        16
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/ear.webp",
+      "from": "actor/parts/ear.png",
+      "width": 235,
+      "height": 285,
+      "bytes": 48416,
+      "rgba8": 267900,
+      "alphaMarginLTRB": [
+        18,
+        12,
+        7,
+        6
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/head.webp",
+      "from": "actor/parts/head.png",
+      "width": 699,
+      "height": 629,
+      "bytes": 391416,
+      "rgba8": 1758684,
+      "alphaMarginLTRB": [
+        4,
+        28,
+        5,
+        8
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/eye_l.webp",
+      "from": "actor/parts/eye_l.png",
+      "width": 98,
+      "height": 90,
+      "bytes": 5912,
+      "rgba8": 35280,
+      "alphaMarginLTRB": [
+        14,
+        9,
+        14,
+        9
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/eye_r.webp",
+      "from": "actor/parts/eye_r.png",
+      "width": 98,
+      "height": 90,
+      "bytes": 5288,
+      "rgba8": 35280,
+      "alphaMarginLTRB": [
+        16,
+        12,
+        16,
+        12
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/parcel.webp",
+      "from": "actor/parts/parcel.png",
+      "width": 610,
+      "height": 610,
+      "bytes": 229824,
+      "rgba8": 1488400,
+      "alphaMarginLTRB": [
+        34,
+        64,
+        36,
+        65
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/shadow.webp",
+      "from": "actor/parts/shadow.png",
+      "width": 518,
+      "height": 55,
+      "bytes": 4234,
+      "rgba8": 113960,
+      "alphaMarginLTRB": [
+        14,
+        2,
+        14,
+        2
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/paw_l.webp",
+      "from": "actor/parts/paw_l.png",
+      "width": 156,
+      "height": 243,
+      "bytes": 40180,
+      "rgba8": 151632,
+      "alphaMarginLTRB": [
+        7,
+        0,
+        0,
+        5
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    },
+    {
+      "src": "mobile/actor/paw_r.webp",
+      "from": "actor/parts/paw_r.png",
+      "width": 149,
+      "height": 233,
+      "bytes": 35314,
+      "rgba8": 138868,
+      "alphaMarginLTRB": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "layout": "actor/idle.js",
+      "logicalPx": [
+        180.28,
+        300.26
+      ],
+      "options": {
+        "lossless": true,
+        "effort": 5
+      }
+    }
+  ]
+}

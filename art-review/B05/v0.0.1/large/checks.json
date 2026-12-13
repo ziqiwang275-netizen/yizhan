@@ -1,0 +1,157 @@
+{
+  "zones": [
+    0,
+    1,
+    2
+  ],
+  "widths": [
+    35.67,
+    39,
+    43,
+    51,
+    73,
+    41.760000000000005,
+    46.15594397540452,
+    45.24,
+    58.55498185569654,
+    49.88,
+    65.89500737855316,
+    59.529936349969766
+  ],
+  "ratios": [
+    0.891,
+    0.97,
+    1.1,
+    1.25,
+    1.46,
+    1.67,
+    1.84,
+    1.9,
+    2.02
+  ],
+  "angles": [
+    -0.06981317,
+    0,
+    0.06981317
+  ],
+  "poses": 2052,
+  "exports": [
+    {
+      "file": "parts/shell.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 220678,
+      "runtime": true
+    },
+    {
+      "file": "parts/clasp.png",
+      "w": 292,
+      "h": 96,
+      "bytes": 30584,
+      "runtime": true
+    },
+    {
+      "file": "parts/face_0.png",
+      "w": 246,
+      "h": 201,
+      "bytes": 46201,
+      "runtime": true
+    },
+    {
+      "file": "parts/face_1.png",
+      "w": 246,
+      "h": 201,
+      "bytes": 41412,
+      "runtime": true
+    },
+    {
+      "file": "parts/face_2.png",
+      "w": 246,
+      "h": 201,
+      "bytes": 44733,
+      "runtime": true
+    },
+    {
+      "file": "parts/corners.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 80702,
+      "runtime": false
+    },
+    {
+      "file": "parts/straps.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 67841,
+      "runtime": false
+    },
+    {
+      "file": "png/single_0.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 187994,
+      "runtime": false
+    },
+    {
+      "file": "png/double_0.png",
+      "w": 360,
+      "h": 684,
+      "bytes": 386376,
+      "runtime": false
+    },
+    {
+      "file": "png/shrunk_0.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 179951,
+      "runtime": false
+    },
+    {
+      "file": "png/single_1.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 183153,
+      "runtime": false
+    },
+    {
+      "file": "png/double_1.png",
+      "w": 360,
+      "h": 684,
+      "bytes": 381696,
+      "runtime": false
+    },
+    {
+      "file": "png/shrunk_1.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 175062,
+      "runtime": false
+    },
+    {
+      "file": "png/single_2.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 186669,
+      "runtime": false
+    },
+    {
+      "file": "png/double_2.png",
+      "w": 360,
+      "h": 684,
+      "bytes": 385070,
+      "runtime": false
+    },
+    {
+      "file": "png/shrunk_2.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 178588,
+      "runtime": false
+    }
+  ],
+  "runtimeBytes": 383608,
+  "rgba8": 1167720,
+  "minimumGlyphPixels": 92,
+  "minimumGrayMark": 84,
+  "minimumBandContrast": 3.56
+}

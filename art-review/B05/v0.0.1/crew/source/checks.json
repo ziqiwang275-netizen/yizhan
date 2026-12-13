@@ -1,0 +1,378 @@
+{
+  "spec": "v0.0.1",
+  "ids": [
+    "SPEC-17",
+    "SPEC-18"
+  ],
+  "unit": "logical px, local samples",
+  "files": [
+    {
+      "file": "parts/hull.png",
+      "px": [
+        464,
+        248
+      ],
+      "transparentLTRB": [
+        11,
+        5,
+        11,
+        1
+      ],
+      "bytes": 140112
+    },
+    {
+      "file": "mobile/hull.png",
+      "px": [
+        232,
+        124
+      ],
+      "transparentLTRB": [
+        5,
+        3,
+        5,
+        1
+      ],
+      "bytes": 37743
+    },
+    {
+      "file": "parts/right.png",
+      "px": [
+        180,
+        160
+      ],
+      "transparentLTRB": [
+        71,
+        3,
+        2,
+        9
+      ],
+      "bytes": 19975
+    },
+    {
+      "file": "mobile/right.png",
+      "px": [
+        90,
+        80
+      ],
+      "transparentLTRB": [
+        36,
+        1,
+        1,
+        5
+      ],
+      "bytes": 5611
+    },
+    {
+      "file": "parts/left.png",
+      "px": [
+        180,
+        160
+      ],
+      "transparentLTRB": [
+        2,
+        3,
+        71,
+        9
+      ],
+      "bytes": 20034
+    },
+    {
+      "file": "mobile/left.png",
+      "px": [
+        90,
+        80
+      ],
+      "transparentLTRB": [
+        1,
+        1,
+        36,
+        5
+      ],
+      "bytes": 5697
+    },
+    {
+      "file": "parts/rim.png",
+      "px": [
+        256,
+        120
+      ],
+      "transparentLTRB": [
+        4,
+        7,
+        4,
+        6
+      ],
+      "bytes": 42513
+    },
+    {
+      "file": "mobile/rim.png",
+      "px": [
+        128,
+        60
+      ],
+      "transparentLTRB": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "bytes": 11196
+    },
+    {
+      "file": "parts/blade.png",
+      "px": [
+        244,
+        88
+      ],
+      "transparentLTRB": [
+        3,
+        9,
+        3,
+        9
+      ],
+      "bytes": 23794
+    },
+    {
+      "file": "mobile/blade.png",
+      "px": [
+        122,
+        44
+      ],
+      "transparentLTRB": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "bytes": 6508
+    },
+    {
+      "file": "parts/pin.png",
+      "px": [
+        72,
+        56
+      ],
+      "transparentLTRB": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "bytes": 5972
+    },
+    {
+      "file": "mobile/pin.png",
+      "px": [
+        36,
+        28
+      ],
+      "transparentLTRB": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "bytes": 1772
+    },
+    {
+      "file": "parts/apron.png",
+      "px": [
+        384,
+        384
+      ],
+      "transparentLTRB": [
+        6,
+        5,
+        6,
+        11
+      ],
+      "bytes": 181231
+    },
+    {
+      "file": "mobile/apron.png",
+      "px": [
+        192,
+        192
+      ],
+      "transparentLTRB": [
+        3,
+        3,
+        3,
+        5
+      ],
+      "bytes": 47762
+    },
+    {
+      "file": "parts/pass.png",
+      "px": [
+        284,
+        196
+      ],
+      "transparentLTRB": [
+        3,
+        4,
+        3,
+        4
+      ],
+      "bytes": 74125
+    },
+    {
+      "file": "mobile/pass.png",
+      "px": [
+        142,
+        98
+      ],
+      "transparentLTRB": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "bytes": 20094
+    },
+    {
+      "file": "png/idle.png",
+      "px": [
+        600,
+        408
+      ],
+      "transparentLTRB": [
+        4,
+        12,
+        4,
+        20
+      ],
+      "bytes": 218369
+    },
+    {
+      "file": "png/hold.png",
+      "px": [
+        600,
+        408
+      ],
+      "transparentLTRB": [
+        4,
+        12,
+        4,
+        13
+      ],
+      "bytes": 216045
+    },
+    {
+      "file": "png/tag.png",
+      "px": [
+        384,
+        384
+      ],
+      "transparentLTRB": [
+        6,
+        5,
+        6,
+        11
+      ],
+      "bytes": 193092
+    }
+  ],
+  "assembly": [
+    {
+      "id": "drone",
+      "layers": 6,
+      "identical": true
+    },
+    {
+      "id": "tag",
+      "layers": 2,
+      "identical": true
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "360 × 640",
+      "drone": 58,
+      "tag": 42,
+      "box": 41.76,
+      "gripSamples": 11,
+      "dpr": 2,
+      "bottomPx": 22.5,
+      "minLabelGapPx": 4.08,
+      "capsAndSockets": true,
+      "stillAt260": true,
+      "reducedStatic": true
+    },
+    {
+      "name": "390 × 845",
+      "drone": 62.833333333333336,
+      "tag": 45.5,
+      "box": 45.24,
+      "gripSamples": 11,
+      "dpr": 2,
+      "bottomPx": 24.5,
+      "minLabelGapPx": 4.3,
+      "capsAndSockets": true,
+      "stillAt260": true,
+      "reducedStatic": true
+    },
+    {
+      "name": "430 × 932",
+      "drone": 68,
+      "tag": 50.166666666666664,
+      "box": 49.879999999999995,
+      "gripSamples": 11,
+      "dpr": 2,
+      "bottomPx": 26.5,
+      "minLabelGapPx": 4.83,
+      "capsAndSockets": true,
+      "stillAt260": true,
+      "reducedStatic": true
+    },
+    {
+      "name": "360 × 840",
+      "drone": 58,
+      "tag": 42,
+      "box": 41.76,
+      "gripSamples": 11,
+      "dpr": 2,
+      "bottomPx": 22.5,
+      "minLabelGapPx": 4.08,
+      "capsAndSockets": true,
+      "stillAt260": true,
+      "reducedStatic": true
+    },
+    {
+      "name": "下限",
+      "drone": 51,
+      "tag": 34,
+      "box": 41.76,
+      "gripSamples": 11,
+      "dpr": 2,
+      "bottomPx": 20,
+      "minLabelGapPx": 4.27,
+      "capsAndSockets": true,
+      "stillAt260": true,
+      "reducedStatic": true
+    },
+    {
+      "name": "上限",
+      "drone": 70,
+      "tag": 54,
+      "box": 49.88,
+      "gripSamples": 11,
+      "dpr": 2,
+      "bottomPx": 27,
+      "minLabelGapPx": 4.99,
+      "capsAndSockets": true,
+      "stillAt260": true,
+      "reducedStatic": true
+    }
+  ],
+  "mobileBytes": 136383,
+  "mobileRGBA": 432016,
+  "video": {
+    "codec_name": "h264",
+    "width": 780,
+    "height": 1132,
+    "r_frame_rate": "60/1",
+    "duration": "6.000000",
+    "nb_frames": "360"
+  }
+}

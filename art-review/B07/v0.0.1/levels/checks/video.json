@@ -1,0 +1,567 @@
+{
+  "route": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 1,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "new": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 1,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "gate": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 2,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "exact": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 2,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "promo": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 3,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "fresh": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 5,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "night": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 7,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "final": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 10,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "perfect": {
+    "width": 1640,
+    "height": 1059,
+    "chapter": 10,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 852,
+    "seconds": 14.2,
+    "bytes": 2618958,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "pages": [
+      {
+        "name": "第二章的两种锁定",
+        "frames": 294,
+        "panels": [
+          {
+            "id": "route",
+            "title": "星够了，前关未过",
+            "chapter": 1,
+            "press": "next",
+            "release": 84,
+            "destination": 2,
+            "turn": true
+          },
+          {
+            "id": "gate",
+            "title": "首章已过，还差一星",
+            "chapter": 1,
+            "press": "next",
+            "release": 102,
+            "destination": 2,
+            "turn": true
+          },
+          {
+            "id": "exact",
+            "title": "刚好达标，开放第 11 关",
+            "chapter": 1,
+            "press": "next",
+            "release": 120,
+            "destination": 2,
+            "turn": true
+          }
+        ],
+        "startFrame": 0
+      },
+      {
+        "name": "跨主题翻页",
+        "frames": 258,
+        "panels": [
+          {
+            "id": "promo",
+            "title": "社区片区  →  电商大促",
+            "chapter": 2,
+            "press": "next",
+            "release": 72,
+            "destination": 3,
+            "turn": true
+          },
+          {
+            "id": "fresh",
+            "title": "电商大促  →  同城鲜活",
+            "chapter": 4,
+            "press": "next",
+            "release": 90,
+            "destination": 5,
+            "turn": true
+          },
+          {
+            "id": "night",
+            "title": "同城鲜活  →  夜市潮玩",
+            "chapter": 6,
+            "press": "next",
+            "release": 108,
+            "destination": 7,
+            "turn": true
+          }
+        ],
+        "startFrame": 294
+      },
+      {
+        "name": "关卡按压与回弹",
+        "frames": 300,
+        "panels": [
+          {
+            "id": "route",
+            "title": "第 7 关  ·  普通卡",
+            "chapter": 1,
+            "press": "lv7",
+            "release": 78,
+            "destination": 1,
+            "turn": false
+          },
+          {
+            "id": "final",
+            "title": "第 99 关  ·  待挑战",
+            "chapter": 10,
+            "press": "lv99",
+            "release": 114,
+            "destination": 10,
+            "turn": false
+          },
+          {
+            "id": "perfect",
+            "title": "第 99 关  ·  满星重玩",
+            "chapter": 10,
+            "press": "lv99",
+            "release": 150,
+            "destination": 10,
+            "turn": false
+          }
+        ],
+        "startFrame": 552
+      }
+    ],
+    "decoded": [
+      {
+        "frame": 0,
+        "lumaMAE": [
+          1.591,
+          1.615,
+          1.616
+        ]
+      },
+      {
+        "frame": 81,
+        "lumaMAE": [
+          1.581,
+          1.598,
+          1.613
+        ]
+      },
+      {
+        "frame": 106,
+        "lumaMAE": [
+          1.648,
+          1.678,
+          1.613
+        ]
+      },
+      {
+        "frame": 136,
+        "lumaMAE": [
+          1.634,
+          1.65,
+          1.639
+        ]
+      },
+      {
+        "frame": 293,
+        "lumaMAE": [
+          1.442,
+          1.466,
+          1.443
+        ]
+      },
+      {
+        "frame": 294,
+        "lumaMAE": [
+          1.622,
+          1.635,
+          1.655
+        ]
+      },
+      {
+        "frame": 363,
+        "lumaMAE": [
+          1.609,
+          1.623,
+          1.647
+        ]
+      },
+      {
+        "frame": 388,
+        "lumaMAE": [
+          1.689,
+          1.662,
+          1.646
+        ]
+      },
+      {
+        "frame": 418,
+        "lumaMAE": [
+          1.663,
+          1.688,
+          1.682
+        ]
+      },
+      {
+        "frame": 551,
+        "lumaMAE": [
+          1.472,
+          1.502,
+          1.478
+        ]
+      },
+      {
+        "frame": 552,
+        "lumaMAE": [
+          1.565,
+          1.576,
+          1.586
+        ]
+      },
+      {
+        "frame": 627,
+        "lumaMAE": [
+          1.568,
+          1.57,
+          1.582
+        ]
+      },
+      {
+        "frame": 670,
+        "lumaMAE": [
+          1.556,
+          1.617,
+          1.583
+        ]
+      },
+      {
+        "frame": 718,
+        "lumaMAE": [
+          1.569,
+          1.559,
+          1.589
+        ]
+      },
+      {
+        "frame": 851,
+        "lumaMAE": [
+          1.488,
+          1.503,
+          1.513
+        ]
+      }
+    ],
+    "previewOnly": true,
+    "pressMs": 70,
+    "releaseMs": 110,
+    "pageMs": 220,
+    "noticeMs": 1400
+  }
+}

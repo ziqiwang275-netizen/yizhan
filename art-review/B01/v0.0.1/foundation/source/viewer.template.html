@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>驿站不慌 · B01 通用控件校样</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#35251f;background:#e2efeb;--pine:#12624f;--edge:#d9c9b7;--quiet:#725846;--paper:#fffcf4}
+body,h1,h2,figure,p{margin:0}
+body{padding:22px 20px}
+main{display:grid;align-items:start;grid-template-columns:minmax(0,440px) minmax(330px,366px);gap:22px 50px;max-width:856px;margin:auto}
+header{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:16px}
+h1{margin:3px 0 0;font-size:26px;letter-spacing:.025em}
+h2{font-size:14px;color:var(--quiet);font-weight:600;margin:0 0 8px}
+small{display:block;font-size:13px;color:var(--pine);font-weight:650;letter-spacing:.03em}
+#zoom{font-size:13px;font-variant-numeric:tabular-nums;color:var(--quiet)}
+#viewport{position:sticky;top:22px;grid-row:1/5;grid-column:1;min-width:0;min-height:0;height:calc(100vh - 44px);height:calc(100dvh - 44px);overflow:auto;overscroll-behavior:contain}
+#screen{position:relative;isolation:isolate;margin:0 auto;overflow:hidden;background:#ffe4bd;user-select:none}
+#scene,#plate,#mask{display:block;position:absolute;inset:0;width:100%;height:100%}
+#mask{pointer-events:none}
+.gray{filter:grayscale(1)}
+#controls,#details{grid-column:2;min-width:0}
+#controls{display:grid;gap:18px}
+nav,.options{display:grid;gap:8px}
+#sizes{grid-template-columns:repeat(2,minmax(0,1fr))}
+#modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+label,button,select{font:inherit;font-weight:550;color:inherit;cursor:pointer;min-height:46px;min-width:0;line-height:1.35;padding:9px 6px;border:1px solid var(--edge);border-radius:13px;background:var(--paper);white-space:nowrap}
+button[aria-pressed=true]{color:#fff;background:var(--pine);border-color:var(--pine);box-shadow:inset 0 -2px #00362944}
+button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #bc4826;outline-offset:2px}
+label{display:flex;justify-content:center;align-items:center;gap:7px}
+input{accent-color:var(--pine);width:17px;height:17px;margin:0}
+#sizes span{display:block;font-weight:450;font-size:13px;margin-top:2px;font-variant-numeric:tabular-nums}
+.options{grid-template-columns:repeat(3,minmax(0,1fr))}
+select{grid-column:1/-1;width:100%;padding-left:12px}
+#details{font-size:13px;color:var(--quiet);line-height:1.65;border-top:1px solid var(--edge);padding-top:14px}
+#details p{margin-bottom:9px}
+#note{color:#523c2d;font-size:14px;font-weight:600}
+#reset{width:100%;margin:4px 0 0;font-size:14px}
+#measures{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+#measures:empty{display:none}
+#measures span{padding:2px 7px;border-radius:7px;color:#0a5647;background:#ddecdf;font-variant-numeric:tabular-nums}
+.compact{display:none}
+@media(max-width:780px) {
+  body{padding:0}
+  main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr) auto;gap:7px;align-items:stretch;width:100%;max-width:520px;height:100vh;height:100dvh;padding:max(6px,env(safe-area-inset-top)) env(safe-area-inset-right) max(8px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+  header,#controls,#viewport{position:static;grid-column:1;grid-row:auto;min-width:0;padding:0 10px}
+  header{min-height:44px;gap:5px}
+  h1{font-size:16px;letter-spacing:0;margin:0}
+  #zoom{font-size:12px}
+  .full,small,h2{display:none}
+  .compact{display:inline}
+  #viewport{height:auto;padding:0}
+  #controls{gap:6px}
+  nav,.options{gap:5px}
+  #sizes{grid-template-columns:repeat(4,minmax(0,1fr))}
+  button,select,label{border-radius:11px;font-size:14px;min-height:44px;padding:4px 2px}
+  label{gap:4px}
+  input{width:15px;height:15px}
+  #one{padding:0 8px}
+  #sizes button{font-size:13px}
+  #sizes span{font-size:12px;line-height:1.2;letter-spacing:-.02em}
+  .options{grid-template-columns:1.55fr 1.18fr 1fr 1fr}
+  select{grid-column:auto;padding-left:5px}
+  #details{max-width:520px;margin:14px auto 0;padding:12px 14px max(22px,env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){
+  .options label,select{font-size:12px}
+  #sizes span{font-size:11px}
+  #sizes button{padding:4px 0}
+}
+#contact{position:absolute;inset:0;pointer-events:none}
+#contact img,#contact button{position:absolute;display:block;margin:0;padding:0;min-width:0;min-height:0;inset:auto;border:0;background:none;border-radius:0;transform:none}
+#contact img{pointer-events:none;user-select:none}
+#contact button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#contact button:focus-visible{outline:3px solid #115949;outline-offset:-3px}
+#contact i{position:absolute;pointer-events:none;border:2.5px solid #1c5047}
+#notice:not(:empty){position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;padding:9px 15px;background:#144e43;color:white;border-radius:12px;white-space:nowrap;pointer-events:none;z-index:3}
+#plate{pointer-events:none}
+@media(max-width:780px){
+  main:has(#actual:checked){height:auto;grid-template-rows:auto auto auto;padding-top:0}
+  main:has(#actual:checked) header{grid-row:2}
+  main:has(#actual:checked) #viewport{grid-row:1}
+  main:has(#actual:checked) #viewport{overscroll-behavior:auto}
+  .options{grid-template-columns:repeat(3,1fr)}
+  .options select{grid-column:span 2}
+  main:not(:has(#actual:checked)){height:auto;min-height:100dvh;grid-template-rows:auto max(380px,100dvh - 261px) auto}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <small>驿站不慌　/　B01 · v0.0.1</small>
+      <h1><span class="compact">B01 </span>通用控件校样</h1>
+      <p id="zoom" aria-live="polite"></p>
+    </div>
+    <label id="one"><input id="actual" type="checkbox">原大 1×</label>
+  </header>
+  <figure id="viewport" tabindex="0" aria-label="校样图片，原大时可滚动">
+    <div id="screen">
+      <div id="scene"></div>
+      <canvas id="mask" aria-hidden="true"></canvas>
+    </div>
+  </figure>
+  <section id="controls" aria-label="校样选项">
+    <div>
+      <h2>控件组合</h2>
+      <nav id="modes" aria-label="选择控件组合">
+        <button id="view-task" data-view="task">任务卡片</button>
+        <button id="view-play" data-view="play">局内提示</button>
+        <button id="view-pause" data-view="pause">暂停弹窗</button>
+      </nav>
+    </div>
+    <div>
+      <h2>手机窗口</h2>
+      <nav id="sizes" aria-label="选择手机窗口"></nav>
+    </div>
+    <div>
+      <h2>模拟占位与试读</h2>
+      <div class="options">
+        <select id="platform" aria-label="模拟平台菜单">
+          <option value="">无占位</option>
+          <option value="wx">微信占位</option>
+          <option value="dy">抖音占位</option>
+        </select>
+        <label><input id="low" type="checkbox">低动效</label>
+        <label><input id="safe" type="checkbox">安全区</label>
+        <label><input id="targets" type="checkbox">热区<span class="full">示意</span></label>
+        <label><input id="gray" type="checkbox">灰度<span class="full">试读</span></label>
+      </div>
+    </div>
+  </section>
+</main>
+<aside id="details">
+  <p id="note"></p>
+  <div id="measures"></div>
+  <p id="legend"></p>
+  <p>按住按钮试读，拖出即取消。暂停与继续可切换，其余只提示，不发奖励。货架按整列标注，未模拟拖拽。菜单、安全区和热区仅供试排，需在微信和抖音真机复核。</p>
+  <p>原大时每个逻辑像素对应 1 个 CSS 像素。关闭原大仅供缩览。画面超出窗口时可在滑动查看。</p>
+  <button id="reset">恢复默认</button>
+</aside>
+<p id="notice" role="status"></p>
+<script>__CONTACT__</script>
+<script id="data" type="application/json">__SCREENS__</script>
+<script>
+'use strict'
+const screens = JSON.parse(document.getElementById('data').textContent)
+const $ = id => document.getElementById(id)
+const viewport = $('viewport')
+const narrow = matchMedia('(max-width:780px)')
+function arrange(){
+  const parent = narrow.matches ? document.body : document.querySelector('main')
+  if ($('details').parentNode !== parent) parent.append($('details'))
+}
+arrange()
+const matched = screens.find(s=>s.width===innerWidth && s.height===innerHeight)
+const initial = matched||screens.find(win => win.id === '390x845')
+$('actual').checked=Boolean(matched)
+let win = initial
+let view = 'task'
+const image = new Image()
+image.id = 'plate'
+image.src = initial.frames.task.src
+$('scene').append(image)
+const contact=B01Contact.setup($('scene'),$('screen'),$('low'),$('notice'),name=>{
+  if(name==='暂停'||name==='继续分拣'){
+    view=name==='暂停'?'pause':'play'
+    show()
+  }else contact.tell(name+(name==='领取'?' · 试按不发奖励':' · 仅供试按'))
+})
+
+function guides(){
+  const {width:w,height:h,inset,bottom,frames} = win
+  const menu = $('platform').value
+  const canvas = $('mask')
+  canvas.width = w*2
+  canvas.height = h*2
+  const g = canvas.getContext('2d')
+  g.scale(2,2)
+  const keys = []
+  const pill = (x,y,b,d) => {
+    g.fillStyle = '#211a17e8'
+    g.beginPath()
+    g.roundRect(x,y,b,d,d/2)
+    g.fill()
+  }
+  if ($('safe').checked) {
+    g.fillStyle = '#a529244a'
+    g.fillRect(0,0,w,inset)
+    g.fillRect(0,h-bottom,w,bottom)
+    g.fillStyle = '#902e28'
+    g.fillRect(0,inset-1,w,1)
+    g.fillRect(0,h-bottom,w,1)
+    pill((w-103)/2,3,103,Math.min(inset-5,24))
+    pill((w-126)/2,h-12,126,5)
+    keys.push('红色为避让区，顶部 '+inset+'、底部 '+bottom)
+  }
+  if (menu) {
+    const [x,y,b,d] = win[menu]
+    pill(x,y,b,d)
+    const name = menu==='wx' ? '微信' : '抖音'
+    g.fillStyle='#fff'
+    g.font='bold 12px sans-serif'
+    g.textAlign='center'
+    g.textBaseline='middle'
+    g.fillText(name+'占位',x+b/2,y+d/2)
+    keys.push(name+'菜单 '+b+' × '+d)
+  }
+  $('measures').replaceChildren()
+  if ($('targets').checked) {
+    for (const {name,rect} of frames[view].targets) {
+      g.fillStyle='#00f6af22'
+      g.fillRect(...rect)
+      g.strokeStyle='#005140'
+      g.lineWidth=2
+      g.setLineDash([])
+      g.strokeRect(...rect)
+      g.strokeStyle='#f4fffd'
+      g.lineWidth=.8
+      g.setLineDash([3,3])
+      g.strokeRect(...rect)
+      const tag = document.createElement('span')
+      tag.textContent = name+' '+rect[2]+' × '+rect[3]
+      $('measures').append(tag)
+    }
+    keys.push('绿色框标出热区，尺寸均为逻辑像素')
+  }
+  $('legend').textContent = keys.length ? keys.join('。')+'。' : '切换平台会同时显示安全区，可单独取消勾选。'
+}
+
+function resize(){
+  contact.cancel()
+  const {width:w,height:h} = win
+  const scale = $('actual').checked ? 1 : Math.min(1,viewport.clientWidth/w,viewport.clientHeight/h)
+  const frame = $('screen')
+  frame.style.width = w*scale+'px'
+  frame.style.height = h*scale+'px'
+  $('zoom').textContent = w+' × '+h+'　·　'+(scale<.999?'缩览 ':'')+Math.round(scale*100)+'%'
+}
+function show(){
+  for (const button of $('modes').children) button.setAttribute('aria-pressed',button.dataset.view === view)
+  for (const button of $('sizes').children) button.setAttribute('aria-pressed',button.id === 'size-'+win.id)
+  const title = win.label+' · '+$('view-'+view).textContent
+  const frame = win.frames[view]
+  $('plate').alt = title+'按钮校样'
+  $('plate').src = frame.src
+  contact.install(win,frame.targets,image)
+  $('scene').classList.toggle('gray',$('gray').checked)
+  $('note').textContent = title+'　/　'+frame.targets.length+' 处热区'
+  guides()
+  resize()
+  viewport.scrollTop = viewport.scrollLeft = 0
+  if (narrow.matches) window.scrollTo(0,0)
+}
+for (const item of screens) {
+  const button = document.createElement('button')
+  button.id = 'size-'+item.id
+  const span = document.createElement('span')
+  span.textContent = item.width+' × '+item.height
+  button.append(item.label,span)
+  button.onclick = () => {win = item; show()}
+  $('sizes').append(button)
+}
+for (const button of $('modes').children) button.onclick = () => {view = button.dataset.view; show()}
+$('platform').onchange = () => {
+  $('safe').checked = Boolean($('platform').value)
+  guides()
+}
+$('safe').onchange = $('targets').onchange = guides
+$('gray').onchange = () => $('scene').classList.toggle('gray',$('gray').checked)
+$('actual').onchange = () => {
+  viewport.scrollTop = viewport.scrollLeft = 0
+  resize()
+  if(narrow.matches)window.scrollTo(0,0)
+}
+$('reset').onclick = () => {
+  win = initial
+  view = 'task'
+  $('platform').value = ''
+  for (const id of ['safe','targets','gray']) $(id).checked = false
+  $('actual').checked=Boolean(matched)
+  contact.defaults()
+  show()
+}
+window.addEventListener('resize', () => {arrange(); resize()})
+new ResizeObserver(resize).observe(viewport)
+show()
+</script>
+</body>
+</html>

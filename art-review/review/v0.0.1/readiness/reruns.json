@@ -1,0 +1,158 @@
+{
+  "B01/source/check-contact": {
+    "ok": true,
+    "status": 0
+  },
+  "B01/foundation/source/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B01/foundation/lighting/source/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B02/source/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B02/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B02/source/check-native": {
+    "ok": true,
+    "status": 0
+  },
+  "B02/source/check-press": {
+    "ok": true,
+    "status": 0
+  },
+  "B03/source/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B03/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/source/check-core": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/source/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/source/check-alignment": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/buttons/source/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/pressure/source/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/pressure/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/belt/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/seal/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B04/meter/check-browser": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/special/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/special/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/stations/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/stations/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/dispatch/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/dispatch/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/lessons/source/check": {
+    "ok": true,
+    "status": 0
+  },
+  "B05/lessons/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B06/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B06/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B06/fresh/market/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B06/fresh/market/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B06/night/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B06/night/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B06/mega/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B06/mega/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  },
+  "B07/levels/source/check-scenes": {
+    "ok": true,
+    "status": 0
+  },
+  "B07/levels/source/check-viewer": {
+    "ok": true,
+    "status": 0
+  }
+}

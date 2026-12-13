@@ -1,0 +1,276 @@
+{
+  "source": "144 px mobile",
+  "threshold": 128,
+  "comparisons": [
+    {
+      "pair": [
+        "mirror",
+        "watch"
+      ],
+      "at16": {
+        "unique": 63,
+        "union": 152,
+        "distinctFraction": 0.414,
+        "grayMAE": 58.478
+      },
+      "at24": {
+        "unique": 148,
+        "union": 360,
+        "distinctFraction": 0.411,
+        "grayMAE": 61.577
+      }
+    },
+    {
+      "pair": [
+        "mirror",
+        "cream"
+      ],
+      "at16": {
+        "unique": 76,
+        "union": 167,
+        "distinctFraction": 0.455,
+        "grayMAE": 41.851
+      },
+      "at24": {
+        "unique": 174,
+        "union": 387,
+        "distinctFraction": 0.45,
+        "grayMAE": 41.488
+      }
+    },
+    {
+      "pair": [
+        "watch",
+        "cream"
+      ],
+      "at16": {
+        "unique": 49,
+        "union": 149,
+        "distinctFraction": 0.329,
+        "grayMAE": 49.613
+      },
+      "at24": {
+        "unique": 122,
+        "union": 355,
+        "distinctFraction": 0.344,
+        "grayMAE": 52.691
+      }
+    },
+    {
+      "pair": [
+        "mirror",
+        "polish"
+      ],
+      "at16": {
+        "unique": 106,
+        "union": 179,
+        "distinctFraction": 0.592,
+        "grayMAE": 68.794
+      },
+      "at24": {
+        "unique": 239,
+        "union": 406,
+        "distinctFraction": 0.589,
+        "grayMAE": 66.426
+      }
+    },
+    {
+      "pair": [
+        "watch",
+        "polish"
+      ],
+      "at16": {
+        "unique": 91,
+        "union": 167,
+        "distinctFraction": 0.545,
+        "grayMAE": 69.064
+      },
+      "at24": {
+        "unique": 203,
+        "union": 382,
+        "distinctFraction": 0.531,
+        "grayMAE": 66.854
+      }
+    },
+    {
+      "pair": [
+        "cream",
+        "polish"
+      ],
+      "at16": {
+        "unique": 62,
+        "union": 161,
+        "distinctFraction": 0.385,
+        "grayMAE": 54.272
+      },
+      "at24": {
+        "unique": 129,
+        "union": 359,
+        "distinctFraction": 0.359,
+        "grayMAE": 53.729
+      }
+    },
+    {
+      "pair": [
+        "mirror",
+        "burger"
+      ],
+      "at16": {
+        "unique": 60,
+        "union": 168,
+        "distinctFraction": 0.357,
+        "grayMAE": 50.863
+      },
+      "at24": {
+        "unique": 140,
+        "union": 386,
+        "distinctFraction": 0.363,
+        "grayMAE": 54.622
+      }
+    },
+    {
+      "pair": [
+        "watch",
+        "burger"
+      ],
+      "at16": {
+        "unique": 59,
+        "union": 163,
+        "distinctFraction": 0.362,
+        "grayMAE": 55.506
+      },
+      "at24": {
+        "unique": 136,
+        "union": 378,
+        "distinctFraction": 0.36,
+        "grayMAE": 57.112
+      }
+    },
+    {
+      "pair": [
+        "cream",
+        "burger"
+      ],
+      "at16": {
+        "unique": 26,
+        "union": 155,
+        "distinctFraction": 0.168,
+        "grayMAE": 35.014
+      },
+      "at24": {
+        "unique": 58,
+        "union": 353,
+        "distinctFraction": 0.164,
+        "grayMAE": 38.49
+      }
+    },
+    {
+      "pair": [
+        "polish",
+        "burger"
+      ],
+      "at16": {
+        "unique": 64,
+        "union": 171,
+        "distinctFraction": 0.374,
+        "grayMAE": 52.959
+      },
+      "at24": {
+        "unique": 149,
+        "union": 385,
+        "distinctFraction": 0.387,
+        "grayMAE": 55.067
+      }
+    },
+    {
+      "pair": [
+        "mirror",
+        "sushi"
+      ],
+      "at16": {
+        "unique": 75,
+        "union": 164,
+        "distinctFraction": 0.457,
+        "grayMAE": 45.963
+      },
+      "at24": {
+        "unique": 173,
+        "union": 377,
+        "distinctFraction": 0.459,
+        "grayMAE": 48.004
+      }
+    },
+    {
+      "pair": [
+        "watch",
+        "sushi"
+      ],
+      "at16": {
+        "unique": 56,
+        "union": 150,
+        "distinctFraction": 0.373,
+        "grayMAE": 56.809
+      },
+      "at24": {
+        "unique": 137,
+        "union": 353,
+        "distinctFraction": 0.388,
+        "grayMAE": 60.404
+      }
+    },
+    {
+      "pair": [
+        "cream",
+        "sushi"
+      ],
+      "at16": {
+        "unique": 17,
+        "union": 139,
+        "distinctFraction": 0.122,
+        "grayMAE": 35.029
+      },
+      "at24": {
+        "unique": 37,
+        "union": 317,
+        "distinctFraction": 0.117,
+        "grayMAE": 34.647
+      }
+    },
+    {
+      "pair": [
+        "polish",
+        "sushi"
+      ],
+      "at16": {
+        "unique": 57,
+        "union": 156,
+        "distinctFraction": 0.365,
+        "grayMAE": 54.118
+      },
+      "at24": {
+        "unique": 124,
+        "union": 347,
+        "distinctFraction": 0.357,
+        "grayMAE": 53.379
+      }
+    },
+    {
+      "pair": [
+        "burger",
+        "sushi"
+      ],
+      "at16": {
+        "unique": 27,
+        "union": 153,
+        "distinctFraction": 0.176,
+        "grayMAE": 38.211
+      },
+      "at24": {
+        "unique": 63,
+        "union": 346,
+        "distinctFraction": 0.182,
+        "grayMAE": 40.007
+      }
+    }
+  ]
+}

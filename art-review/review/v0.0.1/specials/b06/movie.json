@@ -1,0 +1,110 @@
+[
+  {
+    "name": "themes",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "396"
+      }
+    ],
+    "format": {
+      "duration": "13.200000"
+    },
+    "cuts": [
+      {
+        "id": "promo-five",
+        "firstFrame": 0
+      },
+      {
+        "id": "fresh-twin",
+        "firstFrame": 96
+      },
+      {
+        "id": "night-open",
+        "firstFrame": 192
+      },
+      {
+        "id": "mega-arrival",
+        "firstFrame": 300
+      }
+    ],
+    "sha256": "fab99860a4775ecaba3b958a15186db4e5b35e92d4517371f94b9b691d4cf37b"
+  },
+  {
+    "name": "daily",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "510"
+      }
+    ],
+    "format": {
+      "duration": "17.000000"
+    },
+    "cuts": [
+      {
+        "id": "modes-night_rush",
+        "firstFrame": 0
+      },
+      {
+        "id": "modes-scan_mystery",
+        "firstFrame": 102
+      },
+      {
+        "id": "modes-heavy_express",
+        "firstFrame": 204
+      },
+      {
+        "id": "modes-return_storm",
+        "firstFrame": 306
+      },
+      {
+        "id": "modes-dual_turbo",
+        "firstFrame": 408
+      }
+    ],
+    "sha256": "7eca48cdc5e9032bbcc06e18836cd18e675f7ef88171f4c56ef466a49217ebe7"
+  },
+  {
+    "name": "relax",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "306"
+      }
+    ],
+    "format": {
+      "duration": "10.200000"
+    },
+    "cuts": [
+      {
+        "id": "modes-easy",
+        "firstFrame": 0
+      },
+      {
+        "id": "modes-mild",
+        "firstFrame": 102
+      },
+      {
+        "id": "modes-brisk",
+        "firstFrame": 204
+      }
+    ],
+    "sha256": "e24b6549d911e40b351c8ab9324b89d4241c85874504d08dd6460b55572778cc"
+  }
+]

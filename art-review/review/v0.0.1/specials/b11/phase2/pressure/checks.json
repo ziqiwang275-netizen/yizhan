@@ -1,0 +1,98 @@
+{
+  "summary": {
+    "windows": 4,
+    "frames": 216,
+    "probes": 224,
+    "replacement": 8
+  },
+  "results": [
+    {
+      "window": "360x640",
+      "frames": 54,
+      "probes": 56,
+      "moved": 6,
+      "hidden": 20,
+      "peak": {
+        "standard": {
+          "points": 8160,
+          "total": 56790,
+          "main": 1,
+          "particles": 6
+        },
+        "low": {
+          "points": 8160,
+          "total": 56790,
+          "main": 0,
+          "particles": 0
+        }
+      },
+      "replacement": 2
+    },
+    {
+      "window": "390x845",
+      "frames": 54,
+      "probes": 56,
+      "moved": 6,
+      "hidden": 20,
+      "peak": {
+        "standard": {
+          "points": 8160,
+          "total": 56790,
+          "main": 1,
+          "particles": 6
+        },
+        "low": {
+          "points": 8160,
+          "total": 56790,
+          "main": 0,
+          "particles": 0
+        }
+      },
+      "replacement": 2
+    },
+    {
+      "window": "430x932",
+      "frames": 54,
+      "probes": 56,
+      "moved": 6,
+      "hidden": 20,
+      "peak": {
+        "standard": {
+          "points": 8160,
+          "total": 56790,
+          "main": 1,
+          "particles": 6
+        },
+        "low": {
+          "points": 8160,
+          "total": 56790,
+          "main": 0,
+          "particles": 0
+        }
+      },
+      "replacement": 2
+    },
+    {
+      "window": "360x840",
+      "frames": 54,
+      "probes": 56,
+      "moved": 6,
+      "hidden": 20,
+      "peak": {
+        "standard": {
+          "points": 8160,
+          "total": 56790,
+          "main": 1,
+          "particles": 6
+        },
+        "low": {
+          "points": 8160,
+          "total": 56790,
+          "main": 0,
+          "particles": 0
+        }
+      },
+      "replacement": 2
+    }
+  ]
+}

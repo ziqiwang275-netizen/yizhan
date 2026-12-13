@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>发货清单 · 驿站不慌 B07</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px/1.58 "Microsoft YaHei","PingFang SC",sans-serif;color:#fff8ed;background:#132e29;--gold:#ffd382;--mint:#a4ecc8}
+body{margin:0}
+main{display:flex;justify-content:center;align-items:center;min-height:100svh;padding:18px;gap:clamp(30px,6vw,112px)}
+figure{margin:0;display:grid;place-items:center}
+#stage{position:relative;user-select:none;box-shadow:0 15px 55px #051d18c9}
+canvas{width:100%;height:100%;display:block}
+[data-act]{position:absolute;border:0;background:none;border-radius:18px;touch-action:none;-webkit-tap-highlight-color:transparent}
+[data-act]:focus-visible{outline:3px solid white;box-shadow:0 0 0 6px #0a5c4b}
+.show [data-act]{outline:2px dashed white;box-shadow:0 0 0 3px #008269;background:#a5e4df33}
+.show [data-act]:disabled{outline-color:#dfb6a3;background:#753e2f17}
+section{width:min(400px,42vw)}
+header,nav,.split,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer,label{font-size:14px;color:#beddd2}
+header strong{color:var(--mint);letter-spacing:.1em}
+h1{font-size:32px;letter-spacing:.06em;margin:9px 0 0}
+p{margin:3px 0 20px;color:#cfe2db}
+button,select,input{font:inherit;accent-color:var(--mint)}
+button,select{cursor:pointer}
+button:disabled{cursor:default}
+section button,select{border:1px solid #4a7668;background:#20463c;color:#f0fff6;border-radius:12px;padding:8px 11px;min-height:46px}
+section button:hover,select:hover{border-color:var(--mint)}
+select{display:block;width:100%;font-size:16px;margin:5px 0 14px}
+.split>*{flex:1;min-width:0}
+nav button{flex:1}
+nav button:first-child{background:var(--mint);color:#123328;font-weight:bold}
+#notice{display:block;border-top:1px solid #437461;padding-top:14px;margin:20px 0 8px;color:var(--gold);min-height:52px}
+fieldset{display:grid;grid-template-columns:1fr 1fr 1fr;border:0;padding:0;margin:10px 0 0}
+fieldset label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+input{width:19px;height:19px}
+footer{margin-top:12px;font-size:13px;color:#bdd3cd}
+@media(max-width:780px){
+ main{display:block;padding:0}
+ section{width:100%;padding:24px 16px 36px}
+ #stage{box-shadow:none}
+}
+</style>
+<main>
+ <figure><div id="stage" role="group" aria-label="发货清单，轻触单据可跳过演出"><canvas></canvas></div></figure>
+ <section>
+  <header><strong>驿站不慌　·　B07</strong><span>离线美术校样</span></header>
+  <h1>发货清单</h1>
+  <p>轻触纸面跳至最终结果。下方按钮可直接试按。切回已看过的清单会保留领取结果。</p>
+  <label>结算情形<select id="sample"></select></label>
+  <div class="split"><label>手机窗口<select id="size"></select></label>
+  <label>模拟广告结果<select id="outcome"><option value="claimed">成功到账</option><option value="cancelled">中途取消</option><option value="error">未能播放</option></select></label></div>
+  <nav><button id="reset">新一局样例</button><button id="skip">跳过演出</button><button id="back">回看本单</button></nav>
+  <output id="notice" aria-live="polite"></output>
+  <fieldset>
+   <label><input id="low" type="checkbox">低动效</label>
+   <label><input id="mono" type="checkbox">灰阶</label>
+   <label><input id="hits" type="checkbox">热区</label>
+  </fieldset>
+  <fieldset>
+   <label><input id="wx" type="checkbox">微信占位</label>
+   <label><input id="dy" type="checkbox">抖音占位</label>
+  </fieldset>
+  <footer>仅展示去向和模拟结果，不加载广告，不写入游戏存档。</footer>
+ </section>
+</main>
+<script>const DATA=__DATA__;</script><script>__CODE__</script>
+</html>

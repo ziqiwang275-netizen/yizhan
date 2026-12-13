@@ -1,0 +1,542 @@
+{
+  "challenge": {
+    "width": 1640,
+    "height": 1059,
+    "live": {
+      "stage": "open",
+      "ms": 800
+    },
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "stock": {
+    "width": 1640,
+    "height": 1059,
+    "live": {
+      "stage": "open",
+      "ms": 800
+    },
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "clear": {
+    "width": 1640,
+    "height": 1059,
+    "live": {
+      "stage": "pick",
+      "ms": 800,
+      "method": "video"
+    },
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "revive": {
+    "width": 1640,
+    "height": 1059,
+    "live": {
+      "stage": "open",
+      "ms": 800
+    },
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 510,
+    "seconds": 8.5,
+    "bytes": 2390908,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "pages": [
+      {
+        "name": "暂停和道具",
+        "frames": 276,
+        "panels": [
+          {
+            "id": "challenge",
+            "title": "继续挑战",
+            "events": [
+              {
+                "at": 0,
+                "stage": "open"
+              },
+              {
+                "at": 77,
+                "stage": "closed",
+                "press": "resume",
+                "method": "resume"
+              }
+            ]
+          },
+          {
+            "id": "stock",
+            "title": "使用库存",
+            "events": [
+              {
+                "at": 0,
+                "stage": "open"
+              },
+              {
+                "at": 105,
+                "stage": "done",
+                "press": "stock",
+                "method": "stock"
+              }
+            ]
+          },
+          {
+            "id": "clear",
+            "title": "清仓前选择货架",
+            "events": [
+              {
+                "at": 0,
+                "stage": "open"
+              },
+              {
+                "at": 55,
+                "stage": "pick",
+                "press": "video",
+                "method": "video"
+              },
+              {
+                "at": 125,
+                "stage": "waiting",
+                "press": "rack0",
+                "method": "video",
+                "selected": 0
+              },
+              {
+                "at": 197,
+                "stage": "done",
+                "press": null,
+                "method": "video",
+                "selected": 0
+              }
+            ]
+          }
+        ],
+        "startFrame": 0
+      },
+      {
+        "name": "复活视频的三种结果",
+        "frames": 234,
+        "panels": [
+          {
+            "id": "revive",
+            "title": "确认成功",
+            "events": [
+              {
+                "at": 0,
+                "stage": "open"
+              },
+              {
+                "at": 76,
+                "stage": "waiting",
+                "press": "video",
+                "method": "video"
+              },
+              {
+                "at": 148,
+                "stage": "done",
+                "press": null,
+                "method": "video"
+              }
+            ]
+          },
+          {
+            "id": "revive",
+            "title": "中途取消",
+            "events": [
+              {
+                "at": 0,
+                "stage": "open"
+              },
+              {
+                "at": 76,
+                "stage": "waiting",
+                "press": "video",
+                "method": "video"
+              },
+              {
+                "at": 148,
+                "stage": "cancelled",
+                "press": null,
+                "method": "video"
+              }
+            ]
+          },
+          {
+            "id": "revive",
+            "title": "视频失败",
+            "events": [
+              {
+                "at": 0,
+                "stage": "open"
+              },
+              {
+                "at": 76,
+                "stage": "waiting",
+                "press": "video",
+                "method": "video"
+              },
+              {
+                "at": 148,
+                "stage": "failed",
+                "press": null,
+                "method": "video"
+              }
+            ]
+          }
+        ],
+        "startFrame": 276
+      }
+    ],
+    "decoded": [
+      {
+        "frame": 24,
+        "lumaMAE": [
+          1.484,
+          1.501,
+          1.464
+        ]
+      },
+      {
+        "frame": 52,
+        "lumaMAE": [
+          1.484,
+          1.5,
+          1.5
+        ]
+      },
+      {
+        "frame": 74,
+        "lumaMAE": [
+          1.503,
+          1.499,
+          1.491
+        ]
+      },
+      {
+        "frame": 102,
+        "lumaMAE": [
+          1.602,
+          1.504,
+          1.492
+        ]
+      },
+      {
+        "frame": 122,
+        "lumaMAE": [
+          1.601,
+          1.438,
+          1.528
+        ]
+      },
+      {
+        "frame": 158,
+        "lumaMAE": [
+          1.6,
+          1.439,
+          1.444
+        ]
+      },
+      {
+        "frame": 196,
+        "lumaMAE": [
+          1.6,
+          1.438,
+          1.443
+        ]
+      },
+      {
+        "frame": 198,
+        "lumaMAE": [
+          1.6,
+          1.439,
+          1.468
+        ]
+      },
+      {
+        "frame": 240,
+        "lumaMAE": [
+          1.6,
+          1.439,
+          1.445
+        ]
+      },
+      {
+        "frame": 281,
+        "lumaMAE": [
+          1.558,
+          1.783,
+          1.782
+        ]
+      },
+      {
+        "frame": 302,
+        "lumaMAE": [
+          1.542,
+          1.531,
+          1.538
+        ]
+      },
+      {
+        "frame": 349,
+        "lumaMAE": [
+          1.548,
+          1.551,
+          1.55
+        ]
+      },
+      {
+        "frame": 385,
+        "lumaMAE": [
+          1.453,
+          1.456,
+          1.452
+        ]
+      },
+      {
+        "frame": 423,
+        "lumaMAE": [
+          1.454,
+          1.463,
+          1.455
+        ]
+      },
+      {
+        "frame": 425,
+        "lumaMAE": [
+          1.589,
+          1.49,
+          1.492
+        ]
+      },
+      {
+        "frame": 462,
+        "lumaMAE": [
+          1.584,
+          1.464,
+          1.458
+        ]
+      },
+      {
+        "frame": 507,
+        "lumaMAE": [
+          1.597,
+          1.453,
+          1.448
+        ]
+      }
+    ],
+    "effects": {
+      "stock_open": {
+        "frame": 0,
+        "board": "challenge",
+        "score": 1260,
+        "packed": 2,
+        "counts": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "left": 2,
+        "granted": false
+      },
+      "clear_open": {
+        "frame": 0,
+        "board": "challenge",
+        "score": 1260,
+        "packed": 2,
+        "counts": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "left": 1,
+        "granted": false
+      },
+      "clear_pick": {
+        "frame": 55,
+        "board": "challenge",
+        "score": 1260,
+        "packed": 2,
+        "counts": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "left": 1,
+        "granted": false
+      },
+      "stock_done": {
+        "frame": 105,
+        "board": "breathUsed",
+        "score": 1260,
+        "packed": 2,
+        "counts": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "left": 1,
+        "granted": true
+      },
+      "clear_waiting": {
+        "frame": 125,
+        "board": "challenge",
+        "score": 1260,
+        "packed": 2,
+        "counts": [
+          3,
+          0,
+          2,
+          1
+        ],
+        "left": 1,
+        "granted": false
+      },
+      "clear_done": {
+        "frame": 197,
+        "board": "clearUsed0",
+        "score": 1393,
+        "packed": 3,
+        "counts": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "left": 0,
+        "granted": true
+      }
+    },
+    "previewOnly": true,
+    "pressMs": 70,
+    "entryMs": 220,
+    "ruptureMs": 180,
+    "waitingMs": 1200
+  }
+}

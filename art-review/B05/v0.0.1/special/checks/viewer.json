@@ -1,0 +1,44 @@
+{
+  "environment": "Chrome, offline, emulated CDP touch",
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "reduced": false,
+      "pause": true,
+      "cancel": true,
+      "retry": true,
+      "revealAt600": true
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "reduced": true,
+      "pause": true,
+      "cancel": true,
+      "retry": true,
+      "revealAt600": true
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "reduced": false,
+      "pause": true,
+      "cancel": true,
+      "retry": true,
+      "revealAt600": true
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "reduced": true,
+      "pause": true,
+      "cancel": true,
+      "retry": true,
+      "revealAt600": true
+    }
+  ],
+  "gestures": 20,
+  "jumps": 80,
+  "errors": []
+}

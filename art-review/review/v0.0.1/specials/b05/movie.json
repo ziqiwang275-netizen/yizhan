@@ -1,0 +1,114 @@
+[
+  {
+    "name": "stations",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "576"
+      }
+    ],
+    "format": {
+      "duration": "19.200000"
+    },
+    "cuts": [
+      {
+        "id": "stations-weigh",
+        "firstFrame": 0
+      },
+      {
+        "id": "stations-lock",
+        "firstFrame": 117
+      },
+      {
+        "id": "stations-delay",
+        "firstFrame": 261
+      },
+      {
+        "id": "stations-returns",
+        "firstFrame": 408
+      },
+      {
+        "id": "stations-reject",
+        "firstFrame": 492
+      }
+    ],
+    "sha256": "c8054c810cb2083331adf8a0a73e97c0d5731f4d7c28a60b48e8b9688191ecc9"
+  },
+  {
+    "name": "parcels",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "423"
+      }
+    ],
+    "format": {
+      "duration": "14.100000"
+    },
+    "cuts": [
+      {
+        "id": "special-large",
+        "firstFrame": 0
+      },
+      {
+        "id": "wrap-manual",
+        "firstFrame": 84
+      },
+      {
+        "id": "special-scan",
+        "firstFrame": 209
+      },
+      {
+        "id": "dispatch-gold",
+        "firstFrame": 335
+      }
+    ],
+    "sha256": "8a7bd1ec864e1a124662649250061a999ca6c6348d699a3b276057c7eb809cf6"
+  },
+  {
+    "name": "events",
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "567"
+      }
+    ],
+    "format": {
+      "duration": "18.900000"
+    },
+    "cuts": [
+      {
+        "id": "dispatch-helper",
+        "firstFrame": 0
+      },
+      {
+        "id": "dispatch-clear",
+        "firstFrame": 123
+      },
+      {
+        "id": "dispatch-group",
+        "firstFrame": 211
+      },
+      {
+        "id": "dispatch-daily",
+        "firstFrame": 282
+      }
+    ],
+    "sha256": "9652ab1614905fc147c516f8e36e04b81875c50ac2fce6dc9234ed15403c73a3"
+  }
+]

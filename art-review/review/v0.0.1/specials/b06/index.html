@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驿站不慌 · 主题驿站分层校样</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b2926;color:#f0faf5;font:15px/1.45 "Microsoft YaHei",sans-serif;--mint:#a8ecd2;--gold:#ffda83}
+main{display:grid;grid-template-columns:minmax(360px,440px) minmax(0,480px);justify-content:center;align-items:start;gap:4vw;padding:3vh 20px}
+figure{position:sticky;top:3vh;display:flex;align-items:center;justify-content:center;margin:0;height:94vh}
+canvas{display:block;width:auto;max-height:94vh;max-width:100%;box-shadow:0 10px 44px #001c1999}
+section{min-width:0;padding:1vh 0}header,footer,.row{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between;color:var(--mint)}
+h1{font-size:25px;letter-spacing:1px;margin:4px 0 18px}h2{font-size:16px;margin:0 auto 0 0}
+select,button{font:inherit;color:#f0faf5;background:#17453f;border:1px solid #34665b;border-radius:9px;min-height:44px;padding:6px 10px;cursor:pointer}
+select{flex:1;min-width:0;max-width:100%;font-size:16px}
+#scene{width:100%;text-overflow:ellipsis}
+#win{flex:0 0 136px}
+#play{background:#ffda83;color:#2a200b;font-weight:bold;min-width:78px}
+button[aria-pressed=true]{background:#155046;color:#f3fff8;border-color:#489481}
+button[aria-pressed=false]{color:#c1dcd5;background:#0b2926;border-style:dashed}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold)}
+button:hover{border-color:var(--gold)}
+input{accent-color:var(--gold)}input[type=range]{flex:1;min-width:46px;height:40px}output{min-width:70px;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold)}
+.row{margin:10px 0}
+#steps,#parts{display:flex;flex-wrap:wrap;gap:7px}
+#steps button{background:#0b2926;color:#f0faf5;border-color:#41675f;font-size:14px}
+#steps [aria-current=true]{color:var(--gold);border-color:var(--gold)}
+#parts{display:grid;grid-template-columns:repeat(4,1fr)}
+#parts button{font-size:14px;padding:5px 0}
+hr{margin:18px 0 12px;border:0;border-top:1px solid #32554e}
+a{color:var(--mint);text-underline-offset:4px}footer{margin-top:18px;font-size:14px}
+#fit{display:none}
+@media(max-width:795px){
+ #fit{display:block;min-width:64px}
+ header{font-size:12px;gap:4px}
+ canvas:not(.compact){width:min(var(--w),100%);height:auto;max-height:none}
+ main{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 0 24px}
+ figure{position:static;height:auto;width:100%}canvas{width:auto;height:auto;max-height:calc(100svh - 246px);max-width:min(var(--w),100%)}
+ section{width:min(100%,480px);padding:0 12px}h1{font-size:21px;margin:4px 0}
+#parts{grid-template-columns:repeat(3,1fr)}
+ .row{gap:6px}
+button,select{padding:6px}
+#win{flex-basis:122px}
+#play{min-width:60px}
+}
+[hidden]{display:none!important}
+#choices select{width:100%}
+#parts button{overflow-wrap:anywhere}
+</style>
+<main>
+<figure><canvas id="phone" aria-label="竖屏主题驿站动画"></canvas></figure>
+<section>
+<header><span>驿站不慌　/　B06</span><span id="status" role="status">载入中</span><button id="fit" aria-pressed="false" aria-label="缩览画面">缩览</button></header>
+<h1>主题驿站 · 分层校样</h1>
+<div class="row"><select id="scene" aria-label="场景"></select><select id="win" aria-label="屏幕"></select></div>
+<div class="row" id="choices">
+<select id="goods" aria-label="切换商品"></select>
+<select id="stage" aria-label="模式卡状态"><option value="play">分拣回放</option><option value="entry">入口卡</option><option value="pause">暂停卡</option><option value="end">结束卡</option></select>
+</div>
+<div class="row"><button id="play">播放</button><input type="range" id="time" min="0" step="1" aria-label="时间轴"><output id="ms" for="time"></output><button id="low" aria-pressed="false">低动效</button></div>
+<div id="steps"></div>
+<hr>
+<div class="row"><h2>图层</h2><button id="empty">仅底景</button><button id="all">全部显示</button></div>
+<div id="parts"></div>
+<footer><a href="proof/themes.mp4">主题短片</a><a href="proof/themes.png">主题总览</a><a href="flow.csv">复核表</a><a href="README.md">交付说明</a></footer>
+</section>
+</main>
+<script src="gallery.js"></script><script src="effects.js"></script><script src="draw.js"></script><script src="viewer.js"></script>
+</html>

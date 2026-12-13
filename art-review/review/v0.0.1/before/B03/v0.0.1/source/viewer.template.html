@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>驿站不慌 · B03 局内校样</title>
+<style>
+:root {
+  color-scheme:dark;
+  --page:#10191b; --box:#1c2b2d; --edge:#354548; --ink:#f8fbfa;
+  --mint:#95e4c6; --soft:#b5c7c6; --deep:#102e25;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink); background:var(--page)
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{padding:20px}
+main{display:grid;grid-template-columns:minmax(0,456px) minmax(340px,375px);grid-template-rows:auto auto 1fr;align-items:start;column-gap:56px;max-width:887px;margin:auto}
+.deck{display:contents}
+header,#controls,footer{grid-column:2;min-width:0}
+header{padding:20px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:27px;font-weight:680;letter-spacing:.04em}
+small{display:block;color:var(--mint);font-size:13px;font-weight:650;margin:0 0 4px}
+#notice{margin-top:7px;color:var(--soft);font-size:14px}
+#notice.active{color:var(--mint)}
+#viewport{position:sticky;grid-column:1;grid-row:1/4;top:20px;height:calc(100vh - 40px);height:calc(100dvh - 40px);min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#screen{position:relative;isolation:isolate;margin:0 auto;overflow:hidden;user-select:none;background:#1c2b2d}
+#screen[data-ready=false]{pointer-events:none}
+#scene,#mask,#pickup{position:absolute;display:block;left:0;width:100%}
+#scene,#mask{inset:0;height:100%}
+#scene.gray{filter:grayscale(1)}
+#mask{pointer-events:none}
+#pickup{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+#pickup[hidden]{display:none}
+#screen[data-dragging=true]{cursor:grabbing}
+.panel{padding-top:18px}
+h2{font-weight:550;font-size:14px;color:var(--soft);margin:0 0 8px}
+#zoom{display:inline-block;vertical-align:middle;margin-left:7px;font-size:13px;font-weight:500;color:var(--soft);letter-spacing:0}
+button,label,select{cursor:pointer;font:inherit;line-height:1.35;font-weight:550;white-space:nowrap;color:inherit;border:1px solid var(--edge);background:var(--box);border-radius:12px;min-width:0;min-height:45px;padding:7px 5px;touch-action:manipulation}
+label{display:flex;align-items:center;justify-content:center;gap:6px}
+#one{padding:0 12px}
+input{width:16px;height:16px;accent-color:var(--mint);margin:0}
+select{padding-left:8px}
+button[aria-pressed=true]{background:var(--mint);color:var(--deep);border-color:var(--mint)}
+button:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+.column4,.column3,.column2,.tools{display:grid;gap:7px}
+.column4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.column3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.column2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools{grid-template-columns:1.5fr 1.15fr 1fr 1fr}
+#sizes span{display:block;font-size:12px;letter-spacing:-.02em;font-weight:450;margin-top:3px}
+#levels span{display:block;font-size:12px;font-weight:450;margin-top:3px}
+#controls .explain{color:var(--soft);font-size:13px;margin-top:7px}
+#notice[data-result=wrong]{color:#ffad91}
+#notice[data-result=correct]{color:var(--mint)}
+.tools label{gap:4px}
+#tabs,.mobile{display:none}
+#reset{height:44px;min-height:44px;background:none;color:var(--mint);border:0;padding:0 4px}
+footer{margin-top:19px;padding:10px 0;color:var(--soft);border-top:1px solid var(--edge);font-size:13px}
+#guideText{margin-top:4px}
+@media(max-width:780px){
+  body{padding:0}
+  main{display:block;max-width:520px}
+  .deck{display:grid;width:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(180px,1fr) auto auto;align-items:stretch;gap:5px;height:100vh;height:100dvh;padding:max(5px,env(safe-area-inset-top)) env(safe-area-inset-right) max(8px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+  header,#viewport,#tabs,#controls,footer{position:static;grid-column:1;grid-row:auto;padding:0 9px;min-width:0}
+  header{position:relative}
+  header .row>div{padding-bottom:17px}
+  #notice{position:absolute;left:9px;bottom:0;margin:0;white-space:nowrap;font-size:12px;line-height:17px;pointer-events:none}
+  .mobile{display:inline}
+  h1{font-size:16px;letter-spacing:0}
+  small,h2,.panel:not(.open){display:none}
+  #viewport{padding:0;height:auto}
+  #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #tabs button{background:none;color:var(--soft);border:0;border-radius:0;border-bottom:2px solid transparent}
+  #tabs button[aria-pressed=true]{color:var(--mint);border-bottom-color:var(--mint)}
+  .panel{padding:0}
+  .tools,.column4,.column3,.column2{gap:5px}
+  button,label,select{font-size:14px;min-height:44px;padding:4px 2px}
+  label{gap:4px}
+  input{width:15px;height:15px}
+  #one{padding:0 8px}
+  select{padding-left:5px}
+  #sizes button{font-size:13px}
+  #sizes span{margin-top:2px;line-height:1.15}
+  #controls .explain{display:none}
+  footer{margin-top:12px;margin-bottom:12px;grid-row:5;align-self:start}
+}
+@media(max-width:350px){
+  label,button,select{font-size:12px}
+  #sizes span{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="deck">
+  <header>
+    <div class="row">
+      <div>
+        <small>驿站不慌　/　B03 · v0.0.1</small>
+        <h1><span class="mobile">B03 · </span>局内校样<span id="zoom"></span></h1>
+      </div>
+      <label id="one"><input id="actual" type="checkbox">原大 1×</label>
+    </div>
+    <p id="notice" role="status">完整静态图 · 选「拖放」试读来件</p>
+  </header>
+  <figure id="viewport" aria-label="驿站不慌局内预览，原大时可滑动">
+    <div id="screen" data-ready="false">
+      <canvas id="scene" aria-label="驿站不慌局内图"></canvas>
+      <div id="pickup" hidden></div>
+      <canvas id="mask" aria-hidden="true"></canvas>
+    </div>
+  </figure>
+  <nav id="tabs" aria-label="预览选项">
+    <button id="tab-levels" aria-controls="panel-levels">关卡</button>
+    <button id="tab-sizes" aria-controls="panel-sizes">屏幕</button>
+    <button id="tab-trial" aria-controls="panel-trial">拖放</button>
+    <button id="tab-guides" aria-controls="panel-guides">试读标记</button>
+  </nav>
+  <div id="controls">
+    <section id="panel-levels" class="panel open">
+      <h2>画面</h2>
+      <nav class="column3" id="levels" aria-label="选择关卡">
+        <button id="level-1">第 1 关<span>两列教学</span></button>
+        <button id="level-2">第 2 关<span>三列分拣</span></button>
+        <button id="level-56">第 56 关<span>六列双带</span></button>
+      </nav>
+    </section>
+    <section id="panel-sizes" class="panel">
+      <h2>手机窗口</h2>
+      <nav class="column4" id="sizes" aria-label="选择手机尺寸"></nav>
+    </section>
+    <section id="panel-trial" class="panel">
+      <h2>传送带与拖放</h2>
+      <nav class="column3" id="views" aria-label="选择试读方式">
+        <button id="view-still">静态画面</button>
+        <button id="view-drag">停带拖放</button>
+        <button id="view-run">运行拖放</button>
+      </nav>
+      <p class="explain">拖动带上的包裹，用指尖对准货架。抓起后停带，松手回位。</p>
+    </section>
+    <section id="panel-guides" class="panel">
+      <h2>平台占位与试读</h2>
+      <div class="tools">
+        <select id="platform" aria-label="平台菜单占位">
+          <option value="">无占位</option>
+          <option value="wx">微信占位</option>
+          <option value="dy">抖音占位</option>
+        </select>
+        <label><input id="safe" type="checkbox">安全区</label>
+        <label><input id="targets" type="checkbox">热区</label>
+        <label><input id="gray" type="checkbox">灰度</label>
+      </div>
+    </section>
+  </div>
+  </div>
+  <footer>
+    <div class="row">
+      <p id="dimensions">适应窗口</p>
+      <button id="reset">恢复默认</button>
+    </div>
+    <p>仅供离线试读。判断落点后包裹回到带上，货架和分数保持不变。</p>
+    <p id="guideText"></p>
+  </footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const {screens,packages:source} = JSON.parse($('data').textContent)
+const viewport = $('viewport'), frame = $('screen'), pickup = $('pickup')
+const ctx = $('scene').getContext('2d'), mask = $('mask').getContext('2d')
+const compact = matchMedia('(max-width:780px)')
+const clamp = (v,a,b) => Math.max(a,Math.min(v,b))
+const active = () => frame.dataset.ready==='true'
+let win, plate, still, icons, view='still', version=0
+let drag=null, boxes=[], elapsed=0, last=null, animation=0
+
+async function decode(src) {
+  const image = new Image()
+  image.src = src
+  await image.decode()
+  return image
+}
+const iconsReady = Promise.all(Object.entries(source).map(async ([id,src])=>[id,await decode(src)]))
+  .then(list=>Object.fromEntries(list))
+function say(text,result='') {
+  $('notice').textContent = text
+  frame.dataset.result = $('notice').dataset.result = result
+}
+function hint() {
+  say(view==='still' ? '完整静态图 · 选「拖放」试读来件' :
+    (view==='run'?'运行中':'停带中')+' · 拖至货架，松手回位')
+}
+function resize() {
+  const {W,H} = win
+  const scale = $('actual').checked ? 1 : Math.min(1,viewport.clientWidth/W,viewport.clientHeight/H)
+  frame.style.width = W*scale+'px'
+  frame.style.height = H*scale+'px'
+  const ratio = Math.round(scale*100)+'%'
+  $('zoom').textContent = ratio
+  $('dimensions').textContent = W+' × '+H+'　/　'+ratio
+  $('one').title = '原大时可在传送带外滑动画面'
+}
+function guides() {
+  const {W,H,targets,inset,bottom,hits} = win
+  const menu = $('platform').value
+  mask.clearRect(0,0,W,H)
+  const keys = []
+  function pill(x,y,w,h) {
+    mask.fillStyle='#171915ec'
+    mask.beginPath()
+    mask.roundRect(x,y,w,h,h/2)
+    mask.fill()
+  }
+  if ($('safe').checked) {
+    mask.fillStyle='#ac283d4a'
+    mask.fillRect(0,0,W,inset)
+    mask.fillRect(0,H-bottom,W,bottom)
+    mask.fillStyle='#902e28'
+    mask.fillRect(0,inset-1,W,1)
+    mask.fillRect(0,H-bottom,W,1)
+    pill((W-103)/2,3,103,Math.min(inset-5,24))
+    pill((W-126)/2,H-12,126,5)
+    keys.push('顶部避让 '+inset+'、底部避让 '+bottom)
+  }
+  if (menu) {
+    const [x,y,w,h]=win[menu]
+    const name=menu==='wx'?'微信':'抖音'
+    pill(x,y,w,h)
+    mask.fillStyle='#fff'
+    mask.font='bold 12px sans-serif'
+    mask.textAlign='center'
+    mask.textBaseline='middle'
+    mask.fillText(name+'占位',x+w/2,y+h/2)
+    keys.push(name+'菜单 '+w+' × '+h)
+  }
+  if ($('targets').checked) {
+    const path = new Path2D()
+    for(const rect of [...targets,...hits.map(hit=>hit.rect)]) path.rect(...rect)
+    mask.save()
+    mask.fillStyle='#00f6af20'
+    mask.fill(path)
+    mask.strokeStyle='#004d3c'
+    mask.lineWidth=2
+    mask.stroke(path)
+    mask.strokeStyle='#f4fffd'
+    mask.lineWidth=.8
+    mask.setLineDash([3,3])
+    mask.stroke(path)
+    mask.restore()
+    keys.push('绿框标出货架与控件。蓝圈为抓取范围，重叠时取最近中心')
+  }
+  $('guideText').textContent=keys.length ? keys.join('。')+'。' : '菜单与安全区为模拟值，需在微信和抖音真机复核。'
+}
+
+// All coordinates below stay in logical pixels, independently of the CSS zoom.
+const radius=()=>win.W*94/1080
+function position(box) {
+  const {lane,index} = box
+  const start=70/1080, span=940/1080
+  const turns=(lane.positions[index]-start)/span-elapsed/lane.seconds
+  const unit=turns-Math.floor(turns)
+  box.x=win.W*(start+span*unit)
+  box.alpha=Math.min(1,unit/.055,(1-unit)/.055)
+}
+function shadow(x,y,w) {
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(w*.58,w*.105)
+  const fade=ctx.createRadialGradient(0,0,0,0,0,1)
+  fade.addColorStop(0,'#3c210bdd')
+  fade.addColorStop(.6,'#30180d91')
+  fade.addColorStop(1,'#30180d00')
+  ctx.fillStyle=fade
+  ctx.fillRect(-1,-1,2,2)
+  ctx.restore()
+}
+function parcel(box,x,y,w,angle=0) {
+  const icon=icons[(win.level===56?'fresh_':'region_')+box.col]
+  const h=w*icon.naturalHeight/icon.naturalWidth
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.rotate(angle)
+  ctx.drawImage(icon,-w/2,-h/2,w,h)
+  ctx.restore()
+}
+function targetAt(x,y) {
+  return win.targets.findIndex(([l,t,w,h])=>x>=l&&x<=l+w&&y>=t&&y<=t+h)
+}
+function showDrop() {
+  const {box,x,y}=drag
+  const target=targetAt(x,y)
+  if(target!==drag.over) {
+    drag.over=target
+    frame.dataset.over=String(target)
+    if(target<0) say('拖入对应货架 · 松手自动复位')
+    else say((target===box.col?'位置正确 · ':'放错列 · ')+win.labels[target],target===box.col?'correct':'wrong')
+  }
+  if(target>=0) {
+    const [l,t,w,h]=win.cells[target][win.counts[target]]
+    const size=Math.min(w,h), cx=l+w/2, cy=t+h*.61
+    ctx.save()
+    if(target===box.col) {
+      const width=Math.min(w*.85,h*1.29)
+      ctx.lineCap='round'
+      ctx.lineWidth=clamp(size*.042,1.6,3.3)
+      ctx.setLineDash([clamp(size*.11,4,11),clamp(size*.09,4,9)])
+      ctx.strokeStyle='#fff68e'
+      ctx.shadowBlur=size*.19
+      ctx.shadowColor='#ffb300'
+      ctx.beginPath()
+      ctx.roundRect(cx-width/2,cy-h*.26,width,h*.55,size*.1)
+      ctx.stroke()
+      ctx.stroke()
+    } else {
+      const d=Math.min(14,size*.36)
+      ctx.fillStyle='#ab2922'
+      ctx.strokeStyle='#fff7dd'
+      ctx.lineWidth=1.6
+      ctx.beginPath()
+      ctx.arc(cx,cy,d,0,Math.PI*2)
+      ctx.fill()
+      ctx.stroke()
+      ctx.lineWidth=3
+      ctx.lineCap='round'
+      ctx.beginPath()
+      for(const side of [-1,1]) {
+        ctx.moveTo(cx-d*.4,cy+side*d*.4)
+        ctx.lineTo(cx+d*.4,cy-side*d*.4)
+      }
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+  const w=box.lane.boxW*1.07, pad=w*.57
+  const cx=clamp(x,pad,win.W-pad), cy=clamp(y-clamp(w*.75,35,45),pad,win.H-pad)
+  parcel(box,cx,cy,w,-.14)
+}
+function render(now) {
+  animation=0
+  if (!active() || document.hidden) return
+  const moving=view==='run'&&!drag
+  if(moving && last!==null) elapsed+=Math.max(0,now-last)/1000
+  last=moving?now:null
+  ctx.drawImage(view==='still'?still:plate,0,0,win.W,win.H)
+  for(const box of boxes) {
+    position(box)
+    if(view==='still') continue
+    const {x,lane}=box
+    ctx.save()
+    ctx.globalAlpha=box.alpha
+    shadow(x,lane.foot,lane.boxW)
+    if (drag?.box!==box) parcel(box,x,lane.cy,lane.boxW)
+    ctx.restore()
+  }
+  if(drag) showDrop()
+  if($('targets').checked) {
+    ctx.save()
+    for(const {x,lane,alpha} of boxes) {
+      ctx.globalAlpha=alpha
+      ctx.beginPath()
+      ctx.arc(x,lane.cy,radius(),0,Math.PI*2)
+      ctx.strokeStyle='#0a4475'
+      ctx.lineWidth=2
+      ctx.stroke()
+      ctx.strokeStyle='#defbff'
+      ctx.lineWidth=.9
+      ctx.setLineDash([3,3])
+      ctx.stroke()
+      ctx.setLineDash([])
+    }
+    ctx.restore()
+  }
+  if(moving) animation=requestAnimationFrame(render)
+}
+function redraw() {
+  cancelAnimationFrame(animation)
+  render(performance.now())
+}
+function point(e) {
+  const rect=frame.getBoundingClientRect()
+  return {x:(e.clientX-rect.left)*win.W/rect.width,y:(e.clientY-rect.top)*win.H/rect.height}
+}
+pickup.onpointerdown=e=>{
+  if(!active()||view==='still'||drag||!e.isPrimary||e.button!==0) return
+  const {x,y}=point(e)
+  let nearest=radius(), box
+  for(const item of boxes) {
+    const dist=Math.hypot(x-item.x,y-item.lane.cy)
+    if(dist<=nearest && item.alpha>.08) {
+      nearest=dist
+      box=item
+    }
+  }
+  if(!box) return
+  pickup.setPointerCapture(e.pointerId)
+  drag={box,x,y,id:e.pointerId}
+  frame.dataset.dragging='true'
+  redraw()
+}
+pickup.onpointermove=e=>{
+  if(e.pointerId!==drag?.id) return
+  Object.assign(drag,point(e))
+  redraw()
+}
+function cancel() {
+  if(!drag) return
+  const id=drag.id
+  drag=null
+  if (pickup.hasPointerCapture(id)) pickup.releasePointerCapture(id)
+  frame.dataset.dragging='false'
+  frame.dataset.over=''
+  say('已取消 · 包裹回位','cancel')
+  redraw()
+}
+pickup.onpointerup=e=>{
+  if(e.pointerId!==drag?.id) return
+  const {x,y}=point(e), target=targetAt(x,y), col=drag.box.col
+  cancel()
+  if(target>=0) {
+    const result=col===target?'correct':'wrong'
+    say((result==='correct'?'位置正确 · ':'放错列 · ')+win.labels[target]+' · 已回位',result)
+  }
+}
+pickup.onpointercancel=pickup.onlostpointercapture=e=>{if(e.pointerId===drag?.id) cancel()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape') cancel()})
+window.addEventListener('blur',cancel)
+document.addEventListener('visibilitychange',()=>{
+  last=null
+  cancel()
+  redraw()
+})
+function select(group,id) {
+  for(const b of $(group).children) b.setAttribute('aria-pressed',b.id===id)
+}
+function setView(id) {
+  cancel()
+  view=id
+  frame.dataset.view=id
+  pickup.hidden=view==='still'
+  if(view==='still') elapsed=0
+  select('views','view-'+view)
+  hint()
+  redraw()
+}
+async function show(level,size) {
+  cancel()
+  const request=++version
+  frame.dataset.ready='false'
+  cancelAnimationFrame(animation)
+  win=screens.find(o=>o.id===size&&o.level===level)
+  const {W,H,lanes}=win
+  Object.assign(frame.dataset,{size,level,dragging:'false',over:''})
+  select('levels','level-'+level)
+  select('sizes','size-'+size)
+  for(const layer of [$('scene'),$('mask')]) {
+    layer.width=W*2
+    layer.height=H*2
+    layer.getContext('2d').scale(2,2)
+  }
+  elapsed=0
+  last=null
+  boxes=lanes.flatMap(lane=>lane.order.map((col,index)=>({lane,col,index})))
+  const top=lanes[0].cy-radius(), bottom=lanes[lanes.length-1].cy+radius()
+  pickup.style.top=top/H*100+'%'
+  pickup.style.height=(bottom-top)/H*100+'%'
+  viewport.scrollTop=viewport.scrollLeft=0
+  if(compact.matches) window.scrollTo(0,0)
+  guides()
+  resize()
+  hint()
+  try {
+    const images=await Promise.all([decode(win.still),decode(win.plate),iconsReady])
+    if(request!==version) return
+    ;[still,plate,icons]=images
+    frame.dataset.ready='true'
+    redraw()
+  } catch(error) {
+    if(request!==version) return
+    frame.dataset.ready='false'
+    say('图片载入失败，请重新打开预览')
+    console.error(error)
+  }
+}
+function tab(id) {
+  select('tabs',id)
+  for(const b of $('tabs').children) $(b.getAttribute('aria-controls')).classList.toggle('open',b.id===id)
+  if(compact.matches) window.scrollTo(0,0)
+}
+const names={'360x640':'短屏','390x845':'基准屏','430x932':'宽屏','360x840':'长屏'}
+for(const [id,name] of Object.entries(names)) {
+  const b=document.createElement('button'), span=document.createElement('span')
+  b.id='size-'+id
+  span.textContent=id.replace('x',' × ')
+  b.append(name,span)
+  b.onclick=()=>show(win.level,id)
+  $('sizes').append(b)
+}
+for(const b of $('levels').children) b.onclick=()=>show(Number(b.id.split('-')[1]),win.id)
+for(const b of $('tabs').children) b.onclick=()=>tab(b.id)
+for(const b of $('views').children) b.onclick=()=>setView(b.id.split('-')[1])
+$('platform').onchange=()=>{
+  $('safe').checked=Boolean($('platform').value)
+  guides()
+}
+$('safe').onchange=guides
+$('targets').onchange=()=>{guides();redraw()}
+$('gray').onchange=()=>$('scene').classList.toggle('gray',$('gray').checked)
+$('actual').onchange=()=>{
+  cancel()
+  viewport.scrollTop=viewport.scrollLeft=0
+  resize()
+}
+function defaults() {
+  for(const key of ['safe','targets','gray','actual']) $(key).checked=false
+  $('platform').value=''
+  $('scene').classList.remove('gray')
+  tab('tab-levels')
+  setView('still')
+  show(2,'390x845')
+}
+$('reset').onclick=defaults
+new ResizeObserver(resize).observe(viewport)
+defaults()
+</script>
+</body>
+</html>

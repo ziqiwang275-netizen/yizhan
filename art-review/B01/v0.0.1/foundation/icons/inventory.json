@@ -1,0 +1,221 @@
+{
+  "version": "0.0.1",
+  "size": [
+    192,
+    192
+  ],
+  "origin": [
+    96,
+    96
+  ],
+  "minLogicalPx": 24,
+  "maxLogicalPx": 48,
+  "insetOrder": [
+    "left",
+    "top",
+    "right",
+    "bottom"
+  ],
+  "totalBytes": 432353,
+  "rgba8UpperBound": 2654208,
+  "files": [
+    {
+      "name": "check",
+      "title": "确认",
+      "bytes": 17874,
+      "margins": [
+        18,
+        31,
+        16,
+        35
+      ]
+    },
+    {
+      "name": "error",
+      "title": "错误",
+      "bytes": 28733,
+      "margins": [
+        21,
+        18,
+        20,
+        18
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "警示",
+      "bytes": 15661,
+      "margins": [
+        67,
+        17,
+        67,
+        18
+      ]
+    },
+    {
+      "name": "lock",
+      "title": "锁定",
+      "bytes": 31324,
+      "margins": [
+        25,
+        10,
+        25,
+        17
+      ]
+    },
+    {
+      "name": "disabled",
+      "title": "禁用",
+      "bytes": 28211,
+      "margins": [
+        18,
+        15,
+        17,
+        17
+      ]
+    },
+    {
+      "name": "pause",
+      "title": "暂停",
+      "bytes": 22505,
+      "margins": [
+        34,
+        20,
+        34,
+        20
+      ]
+    },
+    {
+      "name": "waiting",
+      "title": "等待",
+      "bytes": 27722,
+      "margins": [
+        21,
+        18,
+        19,
+        19
+      ]
+    },
+    {
+      "name": "prev",
+      "title": "上页",
+      "bytes": 15335,
+      "margins": [
+        46,
+        18,
+        51,
+        19
+      ]
+    },
+    {
+      "name": "next",
+      "title": "下页",
+      "bytes": 15373,
+      "margins": [
+        52,
+        18,
+        45,
+        19
+      ]
+    },
+    {
+      "name": "back",
+      "title": "返回",
+      "bytes": 18599,
+      "margins": [
+        19,
+        26,
+        16,
+        26
+      ]
+    },
+    {
+      "name": "close",
+      "title": "关闭",
+      "bytes": 21899,
+      "margins": [
+        23,
+        20,
+        22,
+        20
+      ]
+    },
+    {
+      "name": "retry",
+      "title": "重试",
+      "bytes": 27451,
+      "margins": [
+        15,
+        22,
+        19,
+        13
+      ]
+    },
+    {
+      "name": "video",
+      "title": "视频",
+      "bytes": 29865,
+      "margins": [
+        15,
+        36,
+        13,
+        35
+      ]
+    },
+    {
+      "name": "double",
+      "title": "双倍",
+      "bytes": 25439,
+      "margins": [
+        14,
+        29,
+        14,
+        36
+      ]
+    },
+    {
+      "name": "claim",
+      "title": "领取",
+      "bytes": 41764,
+      "margins": [
+        17,
+        12,
+        16,
+        21
+      ]
+    },
+    {
+      "name": "claimed",
+      "title": "已领取",
+      "bytes": 24610,
+      "margins": [
+        18,
+        20,
+        17,
+        18
+      ]
+    },
+    {
+      "name": "check_cream",
+      "title": "确认",
+      "bytes": 17246,
+      "margins": [
+        18,
+        31,
+        16,
+        35
+      ]
+    },
+    {
+      "name": "pause_cream",
+      "title": "暂停",
+      "bytes": 22742,
+      "margins": [
+        34,
+        20,
+        34,
+        20
+      ]
+    }
+  ]
+}

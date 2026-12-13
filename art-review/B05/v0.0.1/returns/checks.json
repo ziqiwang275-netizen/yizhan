@@ -1,0 +1,142 @@
+{
+  "files": {
+    "rtnMail": {
+      "rel": "png/mail.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 132825,
+      "decoded": 462240
+    },
+    "rtnBed": {
+      "rel": "parts/bin.png",
+      "width": 600,
+      "height": 200,
+      "bytes": 70728,
+      "decoded": 480000
+    },
+    "rtnLid": {
+      "rel": "parts/lid.png",
+      "width": 544,
+      "height": 62,
+      "bytes": 40813,
+      "decoded": 134912
+    },
+    "rtnFace": {
+      "rel": "parts/front.png",
+      "width": 600,
+      "height": 200,
+      "bytes": 89317,
+      "decoded": 480000
+    },
+    "rtnArrow": {
+      "rel": "parts/turn.png",
+      "width": 192,
+      "height": 120,
+      "bytes": 28960,
+      "decoded": 92160
+    },
+    "rtnError": {
+      "rel": "../../../B01/v0.0.1/foundation/icons/png/error.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 28733,
+      "decoded": 147456
+    },
+    "rtnCheck": {
+      "rel": "../../../B01/v0.0.1/foundation/icons/png/check.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 17874,
+      "decoded": 147456
+    }
+  },
+  "ora": [
+    {
+      "name": "mail",
+      "layers": 4,
+      "mergedMatches": true,
+      "maxDelta": 0
+    },
+    {
+      "name": "bin",
+      "layers": 7,
+      "mergedMatches": true,
+      "maxDelta": 2
+    }
+  ],
+  "windows": [
+    {
+      "id": "360x640",
+      "rect": [
+        190,
+        489,
+        150,
+        50
+      ],
+      "mailWidth": 41.760000000000005,
+      "anchor": {
+        "x": 265,
+        "y": 501.5,
+        "w": 25.5,
+        "h": 22.7205
+      },
+      "frames": 443
+    },
+    {
+      "id": "390x845",
+      "rect": [
+        205.83333333333334,
+        650.6666666666666,
+        162.5,
+        56.33333333333333
+      ],
+      "mailWidth": 45.24,
+      "anchor": {
+        "x": 287.08333333333337,
+        "y": 664.75,
+        "w": 28.729999999999997,
+        "h": 25.598429999999997
+      },
+      "frames": 443
+    },
+    {
+      "id": "430x932",
+      "rect": [
+        226.94444444444446,
+        721.8888888888889,
+        179.16666666666666,
+        62.11111111111111
+      ],
+      "mailWidth": 49.88,
+      "anchor": {
+        "x": 316.52777777777777,
+        "y": 737.4166666666667,
+        "w": 31.676666666666666,
+        "h": 28.22391
+      },
+      "frames": 443
+    },
+    {
+      "id": "360x840",
+      "rect": [
+        190,
+        664,
+        150,
+        52
+      ],
+      "mailWidth": 41.760000000000005,
+      "anchor": {
+        "x": 265,
+        "y": 677,
+        "w": 26.52,
+        "h": 23.62932
+      },
+      "frames": 443
+    }
+  ],
+  "frames": 1772,
+  "local": {
+    "bytes": 362643,
+    "decoded": 1649312
+  }
+}

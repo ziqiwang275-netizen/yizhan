@@ -1,0 +1,17 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 1280,
+      "r_frame_rate": "30/1",
+      "nb_read_frames": "198"
+    }
+  ],
+  "format": {
+    "duration": "6.600000"
+  },
+  "sha256": "bded5f2f72130f0eaee6fad58d07a9d9e6e84a18d08e0d6d6d2665abe920e16a"
+}

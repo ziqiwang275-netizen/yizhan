@@ -1,0 +1,30 @@
+{
+  "format": "lossless WebP",
+  "results": [
+    {
+      "id": "360x640",
+      "hidden": 3612,
+      "visible": 48,
+      "auto": 128
+    },
+    {
+      "id": "390x845",
+      "hidden": 3612,
+      "visible": 48,
+      "auto": 128
+    },
+    {
+      "id": "430x932",
+      "hidden": 3612,
+      "visible": 48,
+      "auto": 128
+    },
+    {
+      "id": "360x840",
+      "hidden": 3612,
+      "visible": 48,
+      "auto": 128
+    }
+  ],
+  "errors": []
+}

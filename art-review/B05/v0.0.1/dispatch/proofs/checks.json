@@ -1,0 +1,313 @@
+{
+  "overview": {
+    "width": 1490,
+    "height": 1320,
+    "crops": [
+      {
+        "id": "vip",
+        "t": 180,
+        "step": "ready",
+        "score": 1500,
+        "combo": 10,
+        "overflow": 0
+      },
+      {
+        "id": "vip",
+        "t": 1740,
+        "step": "land",
+        "score": 1550,
+        "combo": 11,
+        "overflow": 0
+      },
+      {
+        "id": "gold",
+        "t": 1920,
+        "step": "pack",
+        "score": 1951,
+        "combo": 11,
+        "overflow": 0
+      },
+      {
+        "id": "gold",
+        "t": 1970,
+        "step": "pack",
+        "score": 1951,
+        "combo": 11,
+        "overflow": 0
+      },
+      {
+        "id": "breath",
+        "t": 1650,
+        "step": "stop",
+        "score": 650,
+        "combo": 1,
+        "overflow": 0
+      },
+      {
+        "id": "clear",
+        "t": 1150,
+        "step": "select",
+        "score": 820,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "helper",
+        "t": 1820,
+        "step": "fly",
+        "score": 430,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "clerk",
+        "t": 850,
+        "step": "land",
+        "score": 830,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "urge",
+        "t": 1480,
+        "step": "urge",
+        "score": 820,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "stall",
+        "t": 1270,
+        "step": "stop",
+        "score": 820,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "group",
+        "t": 1100,
+        "step": "pack",
+        "score": 987,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "skip",
+        "t": 1100,
+        "step": "skip",
+        "score": 820,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "rescue",
+        "t": 1350,
+        "step": "ask",
+        "score": 820,
+        "combo": 3,
+        "overflow": 3
+      },
+      {
+        "id": "rescue",
+        "t": 2070,
+        "step": "wait",
+        "score": 820,
+        "combo": 3,
+        "overflow": 3
+      },
+      {
+        "id": "rescue",
+        "t": 2760,
+        "step": "revived",
+        "score": 820,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "daily",
+        "t": 2780,
+        "step": "revived",
+        "score": 2670,
+        "combo": 3,
+        "overflow": 0
+      }
+    ]
+  },
+  "vip": {
+    "width": 1640,
+    "height": 1052,
+    "t": 180,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 100
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 100
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 100
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 100
+      }
+    ]
+  },
+  "clear": {
+    "width": 1640,
+    "height": 1052,
+    "t": 1180,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 100
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 100
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 100
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 100
+      }
+    ]
+  },
+  "rescue": {
+    "width": 1640,
+    "height": 1052,
+    "t": 1270,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 100
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 100
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 100
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 100
+      }
+    ]
+  },
+  "actions": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 464,
+    "seconds": 7.733333,
+    "bytes": 2878951,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "decodedFrame": 242,
+    "lumaMAE": 1.943,
+    "secondSectionFrame": 176,
+    "panels": [
+      [
+        {
+          "id": "vip",
+          "duration": 2920
+        },
+        {
+          "id": "gold",
+          "duration": 2920
+        },
+        {
+          "id": "clear",
+          "duration": 2930
+        },
+        {
+          "id": "clerk",
+          "duration": 2560
+        }
+      ],
+      [
+        {
+          "id": "group",
+          "duration": 2360
+        },
+        {
+          "id": "skip",
+          "duration": 2360
+        },
+        {
+          "id": "helper",
+          "duration": 4100
+        },
+        {
+          "id": "stall",
+          "duration": 4800
+        }
+      ]
+    ]
+  },
+  "timers": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 714,
+    "seconds": 11.9,
+    "bytes": 3302357,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "decodedFrame": 160,
+    "lumaMAE": 1.893,
+    "secondSectionFrame": null,
+    "panels": [
+      [
+        {
+          "id": "breath",
+          "duration": 11900
+        },
+        {
+          "id": "urge",
+          "duration": 11500
+        },
+        {
+          "id": "rescue",
+          "duration": 9500
+        },
+        {
+          "id": "daily",
+          "duration": 9500
+        }
+      ]
+    ]
+  }
+}

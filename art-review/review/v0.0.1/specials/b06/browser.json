@@ -1,0 +1,18 @@
+{
+  "windows": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "tracks": 22,
+  "views": 88,
+  "toggles": 56,
+  "steps": 560,
+  "items": 784,
+  "cards": 96,
+  "profiles": 392,
+  "errors": [],
+  "fitChecks": 4,
+  "served": 0
+}

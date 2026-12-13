@@ -1,0 +1,223 @@
+{
+  "step": 10,
+  "frames": 3260,
+  "viewSteps": 785,
+  "autoBoundary": {
+    "configuredMs": 3490,
+    "raw10msFinish": 3500
+  },
+  "verified": {
+    "teach": {
+      "frames": 416,
+      "seed": 2,
+      "zone": 0,
+      "tap": 2650,
+      "unlock": 3050,
+      "source": "manual",
+      "points": 146,
+      "combo": 1,
+      "packed": 1,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "manual": {
+      "frames": 416,
+      "seed": 2,
+      "zone": 0,
+      "tap": 2650,
+      "unlock": 3050,
+      "source": "manual",
+      "points": 146,
+      "combo": 1,
+      "packed": 1,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "partial": {
+      "frames": 406,
+      "seed": 3,
+      "zone": 1,
+      "tap": 2650,
+      "unlock": 3050,
+      "source": "manual",
+      "points": 13,
+      "combo": 1,
+      "packed": 0,
+      "counts": [
+        3,
+        1,
+        0
+      ]
+    },
+    "flow": {
+      "frames": 396,
+      "seed": 2,
+      "zone": 0,
+      "tap": 2650,
+      "unlock": 2850,
+      "source": "manual",
+      "points": 583,
+      "combo": 12,
+      "packed": 1,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "auto": {
+      "frames": 605,
+      "seed": 2,
+      "zone": 0,
+      "tap": null,
+      "unlock": 4940,
+      "source": "auto",
+      "points": 146,
+      "combo": 1,
+      "packed": 1,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "late": {
+      "frames": 605,
+      "seed": 2,
+      "zone": 0,
+      "tap": 4790,
+      "unlock": 4940,
+      "source": "auto",
+      "points": 146,
+      "combo": 1,
+      "packed": 1,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    "blocked": {
+      "frames": 416,
+      "seed": 2,
+      "zone": 0,
+      "tap": 2650,
+      "unlock": 3050,
+      "source": "manual",
+      "points": 146,
+      "combo": 1,
+      "packed": 1,
+      "counts": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "followUp": {
+    "clip": "teach",
+    "id": 4,
+    "col": 0,
+    "fastAbove": 0,
+    "fastThrough": 0.38,
+    "cases": [
+      {
+        "grab": 3050,
+        "release": 3050,
+        "p": 0.3523,
+        "fast": true,
+        "points": 13,
+        "score": 159,
+        "combo": 2,
+        "packed": 1,
+        "chain": 1,
+        "counts": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "grab": 3050,
+        "release": 3900,
+        "p": 0.3523,
+        "fast": true,
+        "points": 13,
+        "score": 159,
+        "combo": 2,
+        "packed": 1,
+        "chain": 1,
+        "counts": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "grab": 3270,
+        "release": 4050,
+        "p": 0.378935,
+        "fast": true,
+        "points": 13,
+        "score": 159,
+        "combo": 2,
+        "packed": 1,
+        "chain": 1,
+        "counts": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "grab": 3280,
+        "release": 4050,
+        "p": 0.380145,
+        "fast": false,
+        "points": 10,
+        "score": 156,
+        "combo": 2,
+        "packed": 1,
+        "chain": 1,
+        "counts": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "grab": 4150,
+        "release": 4150,
+        "p": 0.485472,
+        "fast": false,
+        "points": 10,
+        "score": 156,
+        "combo": 2,
+        "packed": 1,
+        "chain": 1,
+        "counts": [
+          1,
+          0,
+          0
+        ]
+      }
+    ],
+    "afterMiss": {
+      "p": 0.485472,
+      "returned": 0.285472,
+      "score": 159,
+      "combo": 1
+    }
+  },
+  "rejected": {
+    "whileWrapping": "locked",
+    "repeatedTap": "already_wrapping",
+    "mismatch": "wrong_zone"
+  }
+}

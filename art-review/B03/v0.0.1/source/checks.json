@@ -1,0 +1,647 @@
+{
+  "screens": [
+    {
+      "id": "360x640",
+      "level": 2,
+      "buttons": 4,
+      "buttonGap": 10,
+      "columns": 3,
+      "minColumn": 114.62564102564102,
+      "inRack": 59.52947759344947,
+      "moving": 53,
+      "radius": 31.333333333333332,
+      "minDistance": 90.35999999999996,
+      "minCross": null,
+      "circlesCanOverlap": false,
+      "samples": 3240,
+      "wrong": 0
+    },
+    {
+      "id": "390x845",
+      "level": 2,
+      "buttons": 4,
+      "buttonGap": 10.833333333333314,
+      "columns": 3,
+      "minColumn": 124.17777777777776,
+      "inRack": 75.76694042428659,
+      "moving": 66.08333333333333,
+      "radius": 33.94444444444444,
+      "minDistance": 97.88999999999999,
+      "minCross": null,
+      "circlesCanOverlap": false,
+      "samples": 3240,
+      "wrong": 0
+    },
+    {
+      "id": "430x932",
+      "level": 2,
+      "buttons": 4,
+      "buttonGap": 11.944444444444443,
+      "columns": 3,
+      "minColumn": 136.91396011396012,
+      "inRack": 85.00232697112135,
+      "moving": 72.86111111111111,
+      "radius": 37.425925925925924,
+      "minDistance": 107.92999999999995,
+      "minCross": null,
+      "circlesCanOverlap": false,
+      "samples": 3240,
+      "wrong": 0
+    },
+    {
+      "id": "360x840",
+      "level": 2,
+      "buttons": 4,
+      "buttonGap": 10,
+      "columns": 3,
+      "minColumn": 114.62564102564102,
+      "inRack": 76.032,
+      "moving": 61,
+      "radius": 31.333333333333332,
+      "minDistance": 90.35999999999996,
+      "minCross": null,
+      "circlesCanOverlap": false,
+      "samples": 3240,
+      "wrong": 0
+    },
+    {
+      "id": "360x640",
+      "level": 1,
+      "buttons": 4,
+      "buttonGap": 10,
+      "columns": 2,
+      "minColumn": 173.96923076923076,
+      "inRack": 59.52947759344947,
+      "moving": 53,
+      "radius": 31.333333333333332,
+      "minDistance": 123.47999999999993,
+      "minCross": null,
+      "circlesCanOverlap": false,
+      "samples": 2160,
+      "wrong": 0
+    },
+    {
+      "id": "390x845",
+      "level": 1,
+      "buttons": 4,
+      "buttonGap": 10.833333333333314,
+      "columns": 2,
+      "minColumn": 188.46666666666667,
+      "inRack": 63.98761760309901,
+      "moving": 66.08333333333333,
+      "radius": 33.94444444444444,
+      "minDistance": 133.76999999999998,
+      "minCross": null,
+      "circlesCanOverlap": false,
+      "samples": 2160,
+      "wrong": 0
+    },
+    {
+      "id": "430x932",
+      "level": 1,
+      "buttons": 4,
+      "buttonGap": 11.944444444444443,
+      "columns": 2,
+      "minColumn": 207.7965811965812,
+      "inRack": 73.22300414993391,
+      "moving": 72.86111111111111,
+      "radius": 37.425925925925924,
+      "minDistance": 147.48999999999995,
+      "minCross": null,
+      "circlesCanOverlap": false,
+      "samples": 2160,
+      "wrong": 0
+    },
+    {
+      "id": "360x840",
+      "level": 1,
+      "buttons": 4,
+      "buttonGap": 10,
+      "columns": 2,
+      "minColumn": 173.96923076923076,
+      "inRack": 64.9413708073329,
+      "moving": 61,
+      "radius": 31.333333333333332,
+      "minDistance": 123.47999999999993,
+      "minCross": null,
+      "circlesCanOverlap": false,
+      "samples": 2160,
+      "wrong": 0
+    },
+    {
+      "id": "360x640",
+      "level": 56,
+      "buttons": 6,
+      "buttonGap": 9,
+      "columns": 6,
+      "minColumn": 55.28205128205128,
+      "inRack": 35.671326230769225,
+      "moving": 40,
+      "radius": 31.333333333333332,
+      "minDistance": 66.70852852355362,
+      "minCross": 66.70852852355362,
+      "circlesCanOverlap": false,
+      "samples": 8640,
+      "wrong": 0
+    },
+    {
+      "id": "390x845",
+      "level": 56,
+      "buttons": 6,
+      "buttonGap": 10.833333333333314,
+      "columns": 6,
+      "minColumn": 59.888888888888886,
+      "inRack": 40.41061133252846,
+      "moving": 43.33333333333333,
+      "radius": 33.94444444444444,
+      "minDistance": 76.19444444444434,
+      "minCross": 77.25161810603059,
+      "circlesCanOverlap": false,
+      "samples": 8640,
+      "wrong": 0
+    },
+    {
+      "id": "430x932",
+      "level": 56,
+      "buttons": 6,
+      "buttonGap": 11.944444444444443,
+      "columns": 6,
+      "minColumn": 66.03133903133903,
+      "inRack": 46.14325372755242,
+      "moving": 47.77777777777778,
+      "radius": 37.425925925925924,
+      "minDistance": 84.00925925925918,
+      "minCross": 85.17486098870043,
+      "circlesCanOverlap": false,
+      "samples": 8640,
+      "wrong": 0
+    },
+    {
+      "id": "360x840",
+      "level": 56,
+      "buttons": 6,
+      "buttonGap": 10,
+      "columns": 6,
+      "minColumn": 55.28205128205128,
+      "inRack": 39.65674666666663,
+      "moving": 40,
+      "radius": 31.333333333333332,
+      "minDistance": 70.33333333333317,
+      "minCross": 71.30918594402824,
+      "circlesCanOverlap": false,
+      "samples": 8640,
+      "wrong": 0
+    }
+  ],
+  "masters": [
+    {
+      "level": 1,
+      "layers": 16,
+      "visible": 11,
+      "pixelsMatch": true,
+      "crc": true
+    },
+    {
+      "level": 2,
+      "layers": 16,
+      "visible": 11,
+      "pixelsMatch": true,
+      "crc": true
+    },
+    {
+      "level": 56,
+      "layers": 16,
+      "visible": 11,
+      "pixelsMatch": true,
+      "crc": true
+    }
+  ],
+  "samples": [
+    {
+      "src": "belt/arrow.png",
+      "width": 340,
+      "height": 265,
+      "bytes": 112384
+    },
+    {
+      "src": "belt/hood.png",
+      "width": 470,
+      "height": 424,
+      "bytes": 313633
+    },
+    {
+      "src": "belt/track.png",
+      "width": 1729,
+      "height": 292,
+      "bytes": 842874
+    },
+    {
+      "src": "belt/tread.png",
+      "width": 204,
+      "height": 92,
+      "bytes": 35514
+    },
+    {
+      "src": "belt/wheel.png",
+      "width": 271,
+      "height": 280,
+      "bytes": 125982
+    },
+    {
+      "src": "props/breath.png",
+      "width": 288,
+      "height": 385,
+      "bytes": 173563
+    },
+    {
+      "src": "props/breath_clay.png",
+      "width": 312,
+      "height": 210,
+      "bytes": 96423
+    },
+    {
+      "src": "props/claw_l.png",
+      "width": 445,
+      "height": 336,
+      "bytes": 18914
+    },
+    {
+      "src": "props/claw_r.png",
+      "width": 445,
+      "height": 336,
+      "bytes": 17489
+    },
+    {
+      "src": "props/clear.png",
+      "width": 367,
+      "height": 367,
+      "bytes": 214991
+    },
+    {
+      "src": "props/drone.png",
+      "width": 445,
+      "height": 336,
+      "bytes": 83140
+    },
+    {
+      "src": "props/hand.png",
+      "width": 276,
+      "height": 405,
+      "bytes": 168116
+    },
+    {
+      "src": "props/helper.png",
+      "width": 445,
+      "height": 336,
+      "bytes": 213540
+    },
+    {
+      "src": "props/rotor_l.png",
+      "width": 445,
+      "height": 336,
+      "bytes": 28171
+    },
+    {
+      "src": "props/rotor_r.png",
+      "width": 445,
+      "height": 336,
+      "bytes": 28581
+    },
+    {
+      "src": "props/sole.png",
+      "width": 336,
+      "height": 345,
+      "bytes": 204615
+    },
+    {
+      "src": "props/stamp.png",
+      "width": 294,
+      "height": 424,
+      "bytes": 199360
+    },
+    {
+      "src": "samples/donut.png",
+      "width": 418,
+      "height": 415,
+      "bytes": 297178
+    },
+    {
+      "src": "samples/fish.png",
+      "width": 454,
+      "height": 345,
+      "bytes": 259239
+    },
+    {
+      "src": "samples/noodles.png",
+      "width": 414,
+      "height": 446,
+      "bytes": 285390
+    },
+    {
+      "src": "samples/pill.png",
+      "width": 356,
+      "height": 369,
+      "bytes": 203146
+    },
+    {
+      "src": "samples/tea.png",
+      "width": 346,
+      "height": 443,
+      "bytes": 235802
+    },
+    {
+      "src": "samples/tulip.png",
+      "width": 374,
+      "height": 427,
+      "bytes": 256210
+    },
+    {
+      "src": "packages/fresh_0.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 145056
+    },
+    {
+      "src": "packages/fresh_1.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 147891
+    },
+    {
+      "src": "packages/fresh_2.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 146567
+    },
+    {
+      "src": "packages/fresh_3.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 150406
+    },
+    {
+      "src": "packages/fresh_4.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 157163
+    },
+    {
+      "src": "packages/fresh_5.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 157910
+    },
+    {
+      "src": "packages/region_0.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 162002
+    },
+    {
+      "src": "packages/region_1.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 157284
+    },
+    {
+      "src": "packages/region_2.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 160351
+    },
+    {
+      "src": "actor/avatar.png",
+      "width": 240,
+      "height": 186,
+      "bytes": 75258
+    },
+    {
+      "src": "actor/avatar_left.png",
+      "width": 240,
+      "height": 186,
+      "bytes": 75356
+    },
+    {
+      "src": "actor/desk.png",
+      "width": 900,
+      "height": 799,
+      "bytes": 756964
+    },
+    {
+      "src": "actor/desk_left.png",
+      "width": 900,
+      "height": 799,
+      "bytes": 760741
+    },
+    {
+      "src": "actor/small.png",
+      "width": 390,
+      "height": 346,
+      "bytes": 187301
+    },
+    {
+      "src": "actor/small_left.png",
+      "width": 390,
+      "height": 346,
+      "bytes": 187140
+    },
+    {
+      "src": "actor/stamp_block.png",
+      "width": 294,
+      "height": 212,
+      "bytes": 94789
+    },
+    {
+      "src": "actor/stamp_handle.png",
+      "width": 184,
+      "height": 234,
+      "bytes": 55871
+    },
+    {
+      "src": "actor/stamp_imprint.png",
+      "width": 300,
+      "height": 260,
+      "bytes": 19097
+    },
+    {
+      "src": "actor/stamp_shadow.png",
+      "width": 384,
+      "height": 72,
+      "bytes": 11846
+    },
+    {
+      "src": "shelf/png/label_almond.png",
+      "width": 152,
+      "height": 120,
+      "bytes": 19711
+    },
+    {
+      "src": "shelf/png/label_blue.png",
+      "width": 152,
+      "height": 120,
+      "bytes": 19853
+    },
+    {
+      "src": "shelf/png/label_lavender.png",
+      "width": 152,
+      "height": 120,
+      "bytes": 19610
+    },
+    {
+      "src": "shelf/png/label_pea.png",
+      "width": 152,
+      "height": 120,
+      "bytes": 19932
+    },
+    {
+      "src": "shelf/png/label_peach.png",
+      "width": 152,
+      "height": 120,
+      "bytes": 19378
+    },
+    {
+      "src": "shelf/png/label_small_almond.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 13254
+    },
+    {
+      "src": "shelf/png/label_small_blue.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 13328
+    },
+    {
+      "src": "shelf/png/label_small_lavender.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 13218
+    },
+    {
+      "src": "shelf/png/label_small_pea.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 13381
+    },
+    {
+      "src": "shelf/png/label_small_peach.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 12937
+    },
+    {
+      "src": "shelf/png/label_small_wheat.png",
+      "width": 120,
+      "height": 96,
+      "bytes": 13511
+    },
+    {
+      "src": "shelf/png/label_wheat.png",
+      "width": 152,
+      "height": 120,
+      "bytes": 19980
+    },
+    {
+      "src": "shelf/png/plaque_almond.png",
+      "width": 408,
+      "height": 150,
+      "bytes": 86723
+    },
+    {
+      "src": "shelf/png/plaque_blue.png",
+      "width": 408,
+      "height": 150,
+      "bytes": 94477
+    },
+    {
+      "src": "shelf/png/plaque_lavender.png",
+      "width": 408,
+      "height": 150,
+      "bytes": 89713
+    },
+    {
+      "src": "shelf/png/plaque_pea.png",
+      "width": 408,
+      "height": 150,
+      "bytes": 91676
+    },
+    {
+      "src": "shelf/png/plaque_peach.png",
+      "width": 408,
+      "height": 150,
+      "bytes": 86080
+    },
+    {
+      "src": "shelf/png/plaque_wheat.png",
+      "width": 408,
+      "height": 150,
+      "bytes": 90584
+    }
+  ],
+  "groups": {
+    "belt": {
+      "files": 5,
+      "bytes": 1430387,
+      "rgba8": 3555584
+    },
+    "props": {
+      "files": 12,
+      "bytes": 1446903,
+      "rgba8": 6242260
+    },
+    "samples": {
+      "files": 6,
+      "bytes": 1536965,
+      "rgba8": 3836336
+    },
+    "packages": {
+      "files": 9,
+      "bytes": 1384630,
+      "rgba8": 4160160
+    },
+    "actor": {
+      "files": 10,
+      "bytes": 2224363,
+      "rgba8": 8033568
+    },
+    "shelf/png": {
+      "files": 18,
+      "bytes": 737346,
+      "rgba8": 2183040
+    }
+  },
+  "drone": {
+    "parts": [
+      "rotor_l",
+      "rotor_r",
+      "drone",
+      "claw_l",
+      "claw_r"
+    ],
+    "allVisiblePixelsMatch": true
+  },
+  "edgeCases": [
+    {
+      "dx": 18,
+      "dy": 54,
+      "separation": 56.92099788303083,
+      "competingEdges": 5.7456687836358356,
+      "unambiguousCoreDiameter": 48
+    },
+    {
+      "dx": 0,
+      "dy": 54,
+      "separation": 54,
+      "competingEdges": 8.666666666666664,
+      "unambiguousCoreDiameter": 48
+    }
+  ],
+  "summary": {
+    "screens": 12,
+    "buttons": 56,
+    "columns": 44,
+    "samples": 56160,
+    "overlap": [],
+    "minColumn": 55.28205128205128
+  }
+}

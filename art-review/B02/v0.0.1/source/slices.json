@@ -1,0 +1,121 @@
+{
+  "sign": {
+    "sheet": "frontage",
+    "sourceRect": [
+      87,
+      30,
+      1075,
+      305
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      1075,
+      305
+    ]
+  },
+  "canopy": {
+    "sheet": "frontage",
+    "sourceRect": [
+      6,
+      403,
+      1243,
+      202
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      1243,
+      202
+    ]
+  },
+  "stockroom": {
+    "sheet": "cabinet",
+    "sourceRect": [
+      26,
+      36,
+      1489,
+      961
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      1489,
+      961
+    ]
+  },
+  "van": {
+    "sheet": "garden",
+    "sourceRect": [
+      84,
+      114,
+      483,
+      438
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      483,
+      438
+    ]
+  },
+  "vine": {
+    "sheet": "garden",
+    "sourceRect": [
+      724,
+      20,
+      432,
+      575
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      432,
+      575
+    ]
+  },
+  "leaves": {
+    "sheet": "garden",
+    "sourceRect": [
+      53,
+      669,
+      508,
+      462
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      508,
+      462
+    ]
+  },
+  "succulent": {
+    "sheet": "garden",
+    "sourceRect": [
+      749,
+      721,
+      397,
+      405
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      397,
+      405
+    ]
+  }
+}

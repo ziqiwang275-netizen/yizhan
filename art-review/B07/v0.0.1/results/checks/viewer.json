@@ -1,0 +1,519 @@
+{
+  "chrome": "159.0.8154.59",
+  "offline": true,
+  "errors": [],
+  "totals": {
+    "inputs": 368,
+    "pages": 48,
+    "skips": 52,
+    "cancels": 16,
+    "credits": 8,
+    "aborts": 4,
+    "locks": 12,
+    "interrupted": 4
+  },
+  "desktop": {
+    "W": 390,
+    "H": 845,
+    "low": false,
+    "mobile": false,
+    "pages": 0,
+    "inputs": 1,
+    "cancels": 0,
+    "aborts": 0,
+    "skips": 1,
+    "credits": 0,
+    "interrupted": 0,
+    "locks": 0,
+    "minWidth": 103,
+    "minHeight": 48,
+    "minGap": 8,
+    "scenes": []
+  },
+  "reports": [
+    {
+      "W": 360,
+      "H": 640,
+      "low": false,
+      "mobile": true,
+      "pages": 12,
+      "inputs": 92,
+      "cancels": 4,
+      "aborts": 1,
+      "skips": 13,
+      "credits": 2,
+      "interrupted": 1,
+      "locks": 3,
+      "minWidth": 103,
+      "minHeight": 48,
+      "minGap": 8,
+      "scenes": [
+        {
+          "id": "win",
+          "actions": [
+            "double",
+            "next",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "again",
+          "actions": [
+            "next",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "gate",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "burst",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "timeout",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "finale",
+          "actions": [
+            "double",
+            "board",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "daily",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "top",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "bronze",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "silver",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "platinum",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "relax",
+          "actions": [
+            "again",
+            "home"
+          ]
+        }
+      ]
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "low": true,
+      "mobile": true,
+      "pages": 12,
+      "inputs": 92,
+      "cancels": 4,
+      "aborts": 1,
+      "skips": 13,
+      "credits": 2,
+      "interrupted": 1,
+      "locks": 3,
+      "minWidth": 111.578125,
+      "minHeight": 52,
+      "minGap": 8.671875,
+      "scenes": [
+        {
+          "id": "win",
+          "actions": [
+            "double",
+            "next",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "again",
+          "actions": [
+            "next",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "gate",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "burst",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "timeout",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "finale",
+          "actions": [
+            "double",
+            "board",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "daily",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "top",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "bronze",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "silver",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "platinum",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "relax",
+          "actions": [
+            "again",
+            "home"
+          ]
+        }
+      ]
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "low": false,
+      "mobile": true,
+      "pages": 12,
+      "inputs": 92,
+      "cancels": 4,
+      "aborts": 1,
+      "skips": 13,
+      "credits": 2,
+      "interrupted": 1,
+      "locks": 3,
+      "minWidth": 123.015625,
+      "minHeight": 57.328125,
+      "minGap": 9.5625,
+      "scenes": [
+        {
+          "id": "win",
+          "actions": [
+            "double",
+            "next",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "again",
+          "actions": [
+            "next",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "gate",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "burst",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "timeout",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "finale",
+          "actions": [
+            "double",
+            "board",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "daily",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "top",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "bronze",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "silver",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "platinum",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "relax",
+          "actions": [
+            "again",
+            "home"
+          ]
+        }
+      ]
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "low": true,
+      "mobile": true,
+      "pages": 12,
+      "inputs": 92,
+      "cancels": 4,
+      "aborts": 1,
+      "skips": 13,
+      "credits": 2,
+      "interrupted": 1,
+      "locks": 3,
+      "minWidth": 103,
+      "minHeight": 48,
+      "minGap": 8,
+      "scenes": [
+        {
+          "id": "win",
+          "actions": [
+            "double",
+            "next",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "again",
+          "actions": [
+            "next",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "gate",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "burst",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "timeout",
+          "actions": [
+            "double",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "finale",
+          "actions": [
+            "double",
+            "board",
+            "retry",
+            "levels"
+          ]
+        },
+        {
+          "id": "daily",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "top",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "bronze",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "silver",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "platinum",
+          "actions": [
+            "double",
+            "daily",
+            "board",
+            "home"
+          ]
+        },
+        {
+          "id": "relax",
+          "actions": [
+            "again",
+            "home"
+          ]
+        }
+      ]
+    }
+  ]
+}

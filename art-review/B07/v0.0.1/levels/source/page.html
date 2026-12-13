@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>章节选关 · B07｜驿站不慌</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff9ed;--muted:#bbd5cb;--mint:#9ae7c3;--gold:#ffd68a;--line:#446158;--btn:#21483f}
+body{margin:0;background:#142f2a;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+main{display:flex;justify-content:center;align-items:center;gap:clamp(28px,6vw,96px);min-height:100svh;padding:18px 24px}
+figure{margin:0;align-self:stretch;display:grid;place-items:center}
+#stage{position:relative;user-select:none;-webkit-user-select:none;box-shadow:0 14px 44px #091d1899}
+canvas{display:block;width:100%;height:100%}
+[data-act]{position:absolute;margin:0;touch-action:none;cursor:pointer;border:0;border-radius:12px;background:transparent;-webkit-tap-highlight-color:transparent}
+[data-act=back]{border-radius:27px}
+[data-act]:disabled{cursor:default;touch-action:pan-y}
+.show [data-act]:disabled{outline-color:#e3cfba;background:#534c5929;box-shadow:0 0 0 2px #745c64}
+[data-act]:focus-visible{outline:3px solid white;box-shadow:0 0 0 6px #13534d;outline-offset:0}
+.show [data-act]{outline:2px dashed #fff;box-shadow:0 0 0 3px #167970;background:#0e7f8e40}
+section{width:min(393px,43vw)}
+header,.row,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header,footer{font-size:13px;color:var(--muted)}
+strong{letter-spacing:.12em;color:var(--mint)}
+h1{margin:6px 0 0;font-size:29px;line-height:1.45}
+h2{font-size:16px;margin:0}
+#sample{width:94px;height:82px;margin-right:8px}
+#inspector{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#inspector>div{flex:1}
+#inspector p{font-size:13px;min-height:0;margin:4px 0 9px}
+#count{margin-top:6px}
+#grade button,#count button{min-height:44px;font-size:16px;line-height:1}
+#profileLabel{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+.show [data-act]{outline-offset:-2px}
+p{font-size:14px;line-height:1.7;margin:5px 0 16px;color:#d5e9e0;min-height:3.4em}
+.row{margin:9px 0}
+.row label{flex:1;display:grid;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+.row label:first-child{flex:1.38}
+button,select,input{font:inherit;accent-color:var(--gold);cursor:pointer}
+section button,select{color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:9px;font-size:14px;min-height:46px;padding:5px 8px;font-weight:600}
+select{min-width:0;width:100%}
+nav button{flex:1}
+section button[aria-pressed=true]{background:var(--gold);color:#372a1b;border-color:transparent}
+section button:active{background:#2b6353}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(hover:hover){section button:hover,select:hover{border-color:var(--mint)}}
+hr{border:0;border-top:1px solid var(--line);margin:21px 0 16px}
+#hint{font-size:14px;font-weight:600;color:var(--gold);min-height:26px;margin:12px 0 0}
+output{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
+fieldset{border:0;padding:0;margin:13px 0;display:grid;grid-template-columns:1fr 1fr 1fr}
+fieldset label{display:flex;align-items:center;min-height:44px;gap:8px;cursor:pointer;font-size:14px}
+input[type=checkbox]{height:18px;width:18px;margin:0}
+footer{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;line-height:1.8}
+#loading{position:fixed;inset:0;background:#142f2a;display:grid;place-items:center;z-index:3}
+#loading[hidden]{display:none}
+@media(max-width:780px){
+ main{display:block;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+ figure{display:flex;justify-content:center}
+ #stage{box-shadow:none}
+ section{width:min(92%,440px);margin:18px auto 0}
+ h1{font-size:23px}p{min-height:0}
+ .row{gap:5px}
+ section button,select{font-size:13px;padding:4px}
+}
+</style>
+</head>
+<body>
+<main>
+ <figure aria-label="手机画面">
+  <div id="stage"><canvas aria-label="章节选关布告板"></canvas></div>
+ </figure>
+ <section aria-label="美术评审控制">
+  <header><strong>驿站不慌</strong><span>B07　/　选关与成绩章</span></header>
+  <h1 id="title">章节选关</h1>
+  <p id="detail"></p>
+  <label for="profile" id="profileLabel">示例进度</label>
+  <select id="profile"></select>
+  <div class="row">
+   <label>预览章节<select id="chapter"></select></label>
+   <label>手机尺寸<select id="size"></select></label>
+  </div>
+  <div id="hint" aria-live="polite"></div>
+  <fieldset aria-label="校对选项">
+   <label><input type="checkbox" id="low">减弱动效</label>
+   <label><input type="checkbox" id="mono">灰度校对</label>
+   <label><input type="checkbox" id="hit">点击区</label>
+   <label><input type="checkbox" id="wx">微信胶囊</label>
+   <label><input type="checkbox" id="dy">抖音胶囊</label>
+  </fieldset>
+  <hr>
+  <div id="inspector">
+   <canvas id="sample" width="282" height="246" role="img" aria-label="独立成绩章"></canvas>
+   <div>
+    <h2>成绩章试排</h2>
+    <p>字母和星数可单独调整，仅在左侧试排。</p>
+    <nav id="grade" aria-label="评级"></nav>
+    <nav id="count" aria-label="星章数量"></nav>
+   </div>
+  </div>
+  <footer>点站牌两侧的箭头翻章。选关和返回只显示去向，不启动游戏，不读写存档。按下后滑出按钮可取消。</footer>
+ </section>
+</main>
+<div id="loading" role="status">正在整理配送单…</div>
+<script>const DATA=__DATA__</script>
+<script>__CODE__</script>
+</body>
+</html>

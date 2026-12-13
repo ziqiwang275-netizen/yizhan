@@ -1,0 +1,422 @@
+{
+  "offline": true,
+  "errors": [],
+  "rows": [
+    {
+      "win": "360x640",
+      "low": false,
+      "id": "five",
+      "at": 64,
+      "catchAt": {
+        "x": 61.359375,
+        "y": 343.234375,
+        "id": 1
+      },
+      "score": 1270,
+      "step": "land"
+    },
+    {
+      "win": "360x640",
+      "low": false,
+      "id": "twin",
+      "at": 64,
+      "catchAt": {
+        "x": 67.890625,
+        "y": 370.953125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x640",
+      "low": false,
+      "id": "open",
+      "at": 64,
+      "catchAt": {
+        "x": 83.796875,
+        "y": 364.78125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x640",
+      "low": false,
+      "id": "arrival",
+      "at": 64,
+      "catchAt": {
+        "x": 78.234375,
+        "y": 369.984375,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "id": "five",
+      "at": 64,
+      "catchAt": {
+        "x": 145.515625,
+        "y": 191.4375,
+        "id": 1
+      },
+      "score": 1270,
+      "step": "land"
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "id": "twin",
+      "at": 64,
+      "catchAt": {
+        "x": 236.390625,
+        "y": 167.953125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "id": "open",
+      "at": 64,
+      "catchAt": {
+        "x": 236.390625,
+        "y": 221.953125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "id": "arrival",
+      "at": 64,
+      "catchAt": {
+        "x": 236.390625,
+        "y": 221.953125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "id": "five",
+      "at": 64,
+      "catchAt": {
+        "x": 67.8359375,
+        "y": 451.359375,
+        "id": 1
+      },
+      "score": 1270,
+      "step": "land"
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "id": "twin",
+      "at": 64,
+      "catchAt": {
+        "x": 76.1953125,
+        "y": 484.515625,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "id": "open",
+      "at": 64,
+      "catchAt": {
+        "x": 93.8515625,
+        "y": 478.890625,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "id": "arrival",
+      "at": 64,
+      "catchAt": {
+        "x": 87.6953125,
+        "y": 485.375,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "id": "five",
+      "at": 64,
+      "catchAt": {
+        "x": 157.6484375,
+        "y": 253.390625,
+        "id": 1
+      },
+      "score": 1270,
+      "step": "land"
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "id": "twin",
+      "at": 64,
+      "catchAt": {
+        "x": 256.0859375,
+        "y": 233.203125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "id": "open",
+      "at": 64,
+      "catchAt": {
+        "x": 256.0859375,
+        "y": 307.953125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "id": "arrival",
+      "at": 64,
+      "catchAt": {
+        "x": 256.0859375,
+        "y": 307.953125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "id": "five",
+      "at": 64,
+      "catchAt": {
+        "x": 73.9921875,
+        "y": 503.515625,
+        "id": 1
+      },
+      "score": 1270,
+      "step": "land"
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "id": "twin",
+      "at": 64,
+      "catchAt": {
+        "x": 82.6015625,
+        "y": 540.671875,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "id": "open",
+      "at": 64,
+      "catchAt": {
+        "x": 101.8359375,
+        "y": 533.5,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "id": "arrival",
+      "at": 64,
+      "catchAt": {
+        "x": 95.1171875,
+        "y": 540.828125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "id": "five",
+      "at": 64,
+      "catchAt": {
+        "x": 173.8203125,
+        "y": 276.875,
+        "id": 1
+      },
+      "score": 1270,
+      "step": "land"
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "id": "twin",
+      "at": 64,
+      "catchAt": {
+        "x": 282.3515625,
+        "y": 254.03125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "id": "open",
+      "at": 64,
+      "catchAt": {
+        "x": 282.3515625,
+        "y": 336.453125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "id": "arrival",
+      "at": 64,
+      "catchAt": {
+        "x": 282.3515625,
+        "y": 336.453125,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "id": "five",
+      "at": 64,
+      "catchAt": {
+        "x": 62.03125,
+        "y": 453.671875,
+        "id": 1
+      },
+      "score": 1270,
+      "step": "land"
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "id": "twin",
+      "at": 64,
+      "catchAt": {
+        "x": 69.125,
+        "y": 484.546875,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "id": "open",
+      "at": 64,
+      "catchAt": {
+        "x": 85.234375,
+        "y": 475.34375,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "id": "arrival",
+      "at": 64,
+      "catchAt": {
+        "x": 79.609375,
+        "y": 482.59375,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "id": "five",
+      "at": 64,
+      "catchAt": {
+        "x": 145.515625,
+        "y": 256.28125,
+        "id": 1
+      },
+      "score": 1270,
+      "step": "land"
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "id": "twin",
+      "at": 64,
+      "catchAt": {
+        "x": 236.390625,
+        "y": 211.34375,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "id": "open",
+      "at": 64,
+      "catchAt": {
+        "x": 236.390625,
+        "y": 280.34375,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "id": "arrival",
+      "at": 64,
+      "catchAt": {
+        "x": 236.390625,
+        "y": 280.34375,
+        "id": 1
+      },
+      "score": 1273,
+      "step": "land"
+    }
+  ]
+}

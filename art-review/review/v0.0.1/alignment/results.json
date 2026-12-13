@@ -1,0 +1,37 @@
+{
+  "FLOW-08": [
+    "通用发货清单按 11 行和 8 行排版。",
+    "保留按钮区，核对最长统计、金额和短屏。",
+    "art-review/B07/v0.0.1/results/proofs/overview.png"
+  ],
+  "FLOW-09": [
+    "挑战通关、爆仓、时间不足、缺星和末关去向。",
+    "区分未过关与下一章缺星，爆仓不播放升星。",
+    "art-review/B07/v0.0.1/results/proofs/gate.png"
+  ],
+  "FLOW-10": [
+    "每日段位、追分、登顶及两种纪录。",
+    "今日与历史纪录可并列，第一名不再显示追分对象。",
+    "art-review/B07/v0.0.1/results/proofs/daily.png"
+  ],
+  "FLOW-11": [
+    "整理量、本轮与累计记录、再来和首页。",
+    "主动收工去掉失败色、星章与分级。",
+    "art-review/B07/v0.0.1/results/proofs/relax.png"
+  ],
+  "FLOW-12": [
+    "首通、新图鉴、钞票和模拟翻倍。",
+    "到账仅增加一次钞票，好评保持不变。",
+    "art-review/B07/v0.0.1/results/proofs/rewards.png"
+  ],
+  "FLOW-13": [
+    "阿柴举单、扶箱正帽、舒展三套动作。",
+    "核对 273 个姿态采样。举单时印章始终可见，扶稳箱子再触帽檐，收工两爪错开起势。",
+    "art-review/B07/v0.0.1/results/proofs/actor.png"
+  ],
+  "FLOW-14": [
+    "翻页、开合、评级、升星与奖励反馈。",
+    "可跳过或中断，回看不再播放奖励。",
+    "art-review/B07/v0.0.1/results/proofs/motion.png"
+  ]
+}

@@ -1,0 +1,781 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B06b, offline, standalone",
+  "mobileBytes": 138911,
+  "simultaneousRGBA8": 497664,
+  "layers": 54,
+  "maxMeanError": 3.177,
+  "allLayerStacksMatch": true,
+  "edgeOrder": "left, top, right, bottom",
+  "comparisonBackings": [
+    "#fffcf4",
+    "#303654",
+    "column tint"
+  ],
+  "samples16": [
+    {
+      "keys": [
+        "lobster",
+        "steak"
+      ],
+      "gray": 51.432,
+      "silhouette": 59.159
+    },
+    {
+      "keys": [
+        "lobster",
+        "strawberry"
+      ],
+      "gray": 44.913,
+      "silhouette": 46.605
+    },
+    {
+      "keys": [
+        "steak",
+        "strawberry"
+      ],
+      "gray": 39.585,
+      "silhouette": 35.871
+    },
+    {
+      "keys": [
+        "lobster",
+        "coffee"
+      ],
+      "gray": 52.896,
+      "silhouette": 60.277
+    },
+    {
+      "keys": [
+        "steak",
+        "coffee"
+      ],
+      "gray": 41.159,
+      "silhouette": 21.897
+    },
+    {
+      "keys": [
+        "strawberry",
+        "coffee"
+      ],
+      "gray": 44.056,
+      "silhouette": 31.357
+    },
+    {
+      "keys": [
+        "lobster",
+        "juice"
+      ],
+      "gray": 48.383,
+      "silhouette": 49.991
+    },
+    {
+      "keys": [
+        "steak",
+        "juice"
+      ],
+      "gray": 40.964,
+      "silhouette": 38.428
+    },
+    {
+      "keys": [
+        "strawberry",
+        "juice"
+      ],
+      "gray": 48.858,
+      "silhouette": 34.068
+    },
+    {
+      "keys": [
+        "coffee",
+        "juice"
+      ],
+      "gray": 41.956,
+      "silhouette": 48.607
+    },
+    {
+      "keys": [
+        "lobster",
+        "tea"
+      ],
+      "gray": 48.128,
+      "silhouette": 48.796
+    },
+    {
+      "keys": [
+        "steak",
+        "tea"
+      ],
+      "gray": 37.534,
+      "silhouette": 23.793
+    },
+    {
+      "keys": [
+        "strawberry",
+        "tea"
+      ],
+      "gray": 36.689,
+      "silhouette": 23.719
+    },
+    {
+      "keys": [
+        "coffee",
+        "tea"
+      ],
+      "gray": 35.945,
+      "silhouette": 30.719
+    },
+    {
+      "keys": [
+        "juice",
+        "tea"
+      ],
+      "gray": 31.753,
+      "silhouette": 30.445
+    }
+  ],
+  "records": [
+    {
+      "key": "lobster",
+      "id": "ITEM-01",
+      "title": "龙虾",
+      "category": "生鲜",
+      "layers": [
+        "卷腹下缘",
+        "尾扇上瓣",
+        "尾扇外瓣",
+        "尾节",
+        "腹节末",
+        "腹节前",
+        "左钳臂",
+        "左钳",
+        "右钳臂",
+        "右钳",
+        "额须",
+        "头胸甲",
+        "眼圈",
+        "眼点"
+      ],
+      "master": {
+        "file": "png/lobster.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 235906,
+        "edge": {
+          "padding": [
+            30,
+            19,
+            23,
+            22
+          ],
+          "count": 139698,
+          "extentPercent": 91.99
+        },
+        "signal": {
+          "padding": [
+            32,
+            21,
+            24,
+            24
+          ],
+          "count": 134633,
+          "extentPercent": 91.21
+        }
+      },
+      "mobile": {
+        "file": "mobile/lobster.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 26538,
+        "edge": {
+          "padding": [
+            6,
+            3,
+            4,
+            4
+          ],
+          "count": 11834,
+          "extentPercent": 95.14
+        },
+        "signal": {
+          "padding": [
+            9,
+            6,
+            7,
+            7
+          ],
+          "count": 10652,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 132,
+          "meanAbsoluteRGBError": [
+            2.249,
+            1.484,
+            2.014
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 164,
+          "meanAbsoluteRGBError": [
+            2.503,
+            1.716,
+            2.244
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 228,
+          "meanAbsoluteRGBError": [
+            2.489,
+            1.813,
+            2.207
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 527,
+          "meanAbsoluteRGBError": [
+            2.249,
+            1.602,
+            1.999
+          ]
+        }
+      ]
+    },
+    {
+      "key": "steak",
+      "id": "ITEM-03",
+      "title": "牛排",
+      "category": "生鲜",
+      "layers": [
+        "深色切沿",
+        "奶白脂边",
+        "里脊",
+        "外侧脂肪纹",
+        "内侧脂肪纹",
+        "肉纹",
+        "肉芯"
+      ],
+      "master": {
+        "file": "png/steak.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 215310,
+        "edge": {
+          "padding": [
+            26,
+            78,
+            20,
+            45
+          ],
+          "count": 140278,
+          "extentPercent": 91.02
+        },
+        "signal": {
+          "padding": [
+            28,
+            80,
+            22,
+            47
+          ],
+          "count": 137744,
+          "extentPercent": 90.23
+        }
+      },
+      "mobile": {
+        "file": "mobile/steak.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 23363,
+        "edge": {
+          "padding": [
+            5,
+            20,
+            4,
+            11
+          ],
+          "count": 11522,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            8,
+            23,
+            6,
+            13
+          ],
+          "count": 10892,
+          "extentPercent": 90.28
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 130,
+          "meanAbsoluteRGBError": [
+            1.365,
+            1.018,
+            1.258
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 170,
+          "meanAbsoluteRGBError": [
+            1.769,
+            1.724,
+            1.731
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 232,
+          "meanAbsoluteRGBError": [
+            1.918,
+            1.781,
+            1.843
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 539,
+          "meanAbsoluteRGBError": [
+            1.769,
+            1.659,
+            1.639
+          ]
+        }
+      ]
+    },
+    {
+      "key": "strawberry",
+      "id": "ITEM-04",
+      "title": "草莓",
+      "category": "生鲜",
+      "layers": [
+        "心形果肉",
+        "果粒",
+        "果梗",
+        "萼片后叶",
+        "萼片左右",
+        "中心萼片"
+      ],
+      "master": {
+        "file": "png/strawberry.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 210741,
+        "edge": {
+          "padding": [
+            48,
+            20,
+            52,
+            22
+          ],
+          "count": 134616,
+          "extentPercent": 91.8
+        },
+        "signal": {
+          "padding": [
+            50,
+            22,
+            54,
+            24
+          ],
+          "count": 131766,
+          "extentPercent": 91.02
+        }
+      },
+      "mobile": {
+        "file": "mobile/strawberry.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 22722,
+        "edge": {
+          "padding": [
+            11,
+            4,
+            13,
+            4
+          ],
+          "count": 11105,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            14,
+            6,
+            15,
+            7
+          ],
+          "count": 10431,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 129,
+          "meanAbsoluteRGBError": [
+            1.439,
+            1.077,
+            1.292
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 164,
+          "meanAbsoluteRGBError": [
+            2.027,
+            1.544,
+            1.877
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 223,
+          "meanAbsoluteRGBError": [
+            2.249,
+            1.389,
+            2.018
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 517,
+          "meanAbsoluteRGBError": [
+            1.874,
+            1.337,
+            1.715
+          ]
+        }
+      ]
+    },
+    {
+      "key": "coffee",
+      "id": "ITEM-06",
+      "title": "咖啡",
+      "category": "饮品",
+      "layers": [
+        "环形杯耳",
+        "杯座",
+        "矮胖杯身",
+        "瓷口",
+        "咖啡",
+        "油脂面",
+        "心形奶泡"
+      ],
+      "master": {
+        "file": "png/coffee.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 198004,
+        "edge": {
+          "padding": [
+            22,
+            68,
+            21,
+            78
+          ],
+          "count": 130312,
+          "extentPercent": 91.6
+        },
+        "signal": {
+          "padding": [
+            24,
+            70,
+            23,
+            80
+          ],
+          "count": 127423,
+          "extentPercent": 90.82
+        }
+      },
+      "mobile": {
+        "file": "mobile/coffee.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 22223,
+        "edge": {
+          "padding": [
+            4,
+            17,
+            4,
+            20
+          ],
+          "count": 10785,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            7,
+            20,
+            6,
+            23
+          ],
+          "count": 10051,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 121,
+          "meanAbsoluteRGBError": [
+            1.492,
+            1.44,
+            1.453
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 154,
+          "meanAbsoluteRGBError": [
+            2.171,
+            2.241,
+            2.135
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 217,
+          "meanAbsoluteRGBError": [
+            2.121,
+            1.933,
+            2.025
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 497,
+          "meanAbsoluteRGBError": [
+            1.776,
+            1.771,
+            1.728
+          ]
+        }
+      ]
+    },
+    {
+      "key": "juice",
+      "id": "ITEM-07",
+      "title": "果汁",
+      "category": "饮品",
+      "layers": [
+        "弯吸管",
+        "吸管口",
+        "折顶",
+        "压封边",
+        "纸盒侧面",
+        "纸盒正面",
+        "底沿",
+        "果皮",
+        "果肉",
+        "果瓣",
+        "瓣膜",
+        "果叶"
+      ],
+      "master": {
+        "file": "png/juice.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 226357,
+        "edge": {
+          "padding": [
+            60,
+            22,
+            38,
+            22
+          ],
+          "count": 145000,
+          "extentPercent": 91.41
+        },
+        "signal": {
+          "padding": [
+            62,
+            24,
+            40,
+            24
+          ],
+          "count": 141669,
+          "extentPercent": 90.63
+        }
+      },
+      "mobile": {
+        "file": "mobile/juice.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 20447,
+        "edge": {
+          "padding": [
+            15,
+            4,
+            9,
+            4
+          ],
+          "count": 11992,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            17,
+            7,
+            11,
+            7
+          ],
+          "count": 11212,
+          "extentPercent": 90.28
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 139,
+          "meanAbsoluteRGBError": [
+            1.837,
+            1.487,
+            1.768
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 176,
+          "meanAbsoluteRGBError": [
+            2.426,
+            2.2,
+            2.435
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 235,
+          "meanAbsoluteRGBError": [
+            1.896,
+            2.239,
+            1.96
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 536,
+          "meanAbsoluteRGBError": [
+            1.667,
+            1.523,
+            1.611
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tea",
+      "id": "ITEM-08",
+      "title": "茗茶",
+      "category": "饮品",
+      "layers": [
+        "高圈足",
+        "敞口茶盏",
+        "釉白盏沿",
+        "茶汤边",
+        "茶汤",
+        "左叶",
+        "嫩芽",
+        "叶脉"
+      ],
+      "master": {
+        "file": "png/tea.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 218186,
+        "edge": {
+          "padding": [
+            20,
+            32,
+            20,
+            38
+          ],
+          "count": 143647,
+          "extentPercent": 92.19
+        },
+        "signal": {
+          "padding": [
+            22,
+            34,
+            22,
+            40
+          ],
+          "count": 140883,
+          "extentPercent": 91.41
+        }
+      },
+      "mobile": {
+        "file": "mobile/tea.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 23618,
+        "edge": {
+          "padding": [
+            4,
+            7,
+            4,
+            9
+          ],
+          "count": 11824,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            6,
+            10,
+            6,
+            11
+          ],
+          "count": 11150,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 141,
+          "meanAbsoluteRGBError": [
+            1.645,
+            1.257,
+            1.59
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 167,
+          "meanAbsoluteRGBError": [
+            3.177,
+            2.042,
+            2.985
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 239,
+          "meanAbsoluteRGBError": [
+            1.88,
+            1.577,
+            1.811
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 552,
+          "meanAbsoluteRGBError": [
+            2.118,
+            1.747,
+            2.026
+          ]
+        }
+      ]
+    }
+  ]
+}

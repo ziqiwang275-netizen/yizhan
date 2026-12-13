@@ -1,0 +1,567 @@
+{
+  "source": "mobile",
+  "backing": "#fffcf4",
+  "maskAlpha": 128,
+  "tests": [
+    {
+      "size": 16,
+      "keys": [
+        "kibble",
+        "catcan"
+      ],
+      "distinct": 37,
+      "union": 184,
+      "grayMAE": 46.883
+    },
+    {
+      "size": 16,
+      "keys": [
+        "kibble",
+        "yarn"
+      ],
+      "distinct": 44,
+      "union": 177,
+      "grayMAE": 49.789
+    },
+    {
+      "size": 16,
+      "keys": [
+        "kibble",
+        "bed"
+      ],
+      "distinct": 69,
+      "union": 178,
+      "grayMAE": 54.969
+    },
+    {
+      "size": 16,
+      "keys": [
+        "kibble",
+        "guitar"
+      ],
+      "distinct": 75,
+      "union": 173,
+      "grayMAE": 58.34
+    },
+    {
+      "size": 16,
+      "keys": [
+        "kibble",
+        "vinyl"
+      ],
+      "distinct": 35,
+      "union": 182,
+      "grayMAE": 73.41
+    },
+    {
+      "size": 16,
+      "keys": [
+        "kibble",
+        "mic"
+      ],
+      "distinct": 79,
+      "union": 174,
+      "grayMAE": 62.973
+    },
+    {
+      "size": 16,
+      "keys": [
+        "kibble",
+        "disc"
+      ],
+      "distinct": 39,
+      "union": 180,
+      "grayMAE": 54.629
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catcan",
+        "yarn"
+      ],
+      "distinct": 53,
+      "union": 182,
+      "grayMAE": 50.836
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catcan",
+        "bed"
+      ],
+      "distinct": 50,
+      "union": 169,
+      "grayMAE": 39.734
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catcan",
+        "guitar"
+      ],
+      "distinct": 70,
+      "union": 171,
+      "grayMAE": 51.043
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catcan",
+        "vinyl"
+      ],
+      "distinct": 26,
+      "union": 178,
+      "grayMAE": 78.23
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catcan",
+        "mic"
+      ],
+      "distinct": 98,
+      "union": 184,
+      "grayMAE": 57.949
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catcan",
+        "disc"
+      ],
+      "distinct": 44,
+      "union": 183,
+      "grayMAE": 51.207
+    },
+    {
+      "size": 16,
+      "keys": [
+        "yarn",
+        "bed"
+      ],
+      "distinct": 51,
+      "union": 159,
+      "grayMAE": 49.133
+    },
+    {
+      "size": 16,
+      "keys": [
+        "yarn",
+        "guitar"
+      ],
+      "distinct": 79,
+      "union": 165,
+      "grayMAE": 59.926
+    },
+    {
+      "size": 16,
+      "keys": [
+        "yarn",
+        "vinyl"
+      ],
+      "distinct": 35,
+      "union": 172,
+      "grayMAE": 60.168
+    },
+    {
+      "size": 16,
+      "keys": [
+        "yarn",
+        "mic"
+      ],
+      "distinct": 59,
+      "union": 154,
+      "grayMAE": 47.684
+    },
+    {
+      "size": 16,
+      "keys": [
+        "yarn",
+        "disc"
+      ],
+      "distinct": 39,
+      "union": 170,
+      "grayMAE": 50.98
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bed",
+        "guitar"
+      ],
+      "distinct": 64,
+      "union": 146,
+      "grayMAE": 47.934
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bed",
+        "vinyl"
+      ],
+      "distinct": 46,
+      "union": 166,
+      "grayMAE": 79.387
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bed",
+        "mic"
+      ],
+      "distinct": 74,
+      "union": 150,
+      "grayMAE": 51.066
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bed",
+        "disc"
+      ],
+      "distinct": 44,
+      "union": 161,
+      "grayMAE": 52.121
+    },
+    {
+      "size": 16,
+      "keys": [
+        "guitar",
+        "vinyl"
+      ],
+      "distinct": 78,
+      "union": 174,
+      "grayMAE": 97.867
+    },
+    {
+      "size": 16,
+      "keys": [
+        "guitar",
+        "mic"
+      ],
+      "distinct": 106,
+      "union": 158,
+      "grayMAE": 63.242
+    },
+    {
+      "size": 16,
+      "keys": [
+        "guitar",
+        "disc"
+      ],
+      "distinct": 82,
+      "union": 172,
+      "grayMAE": 56.211
+    },
+    {
+      "size": 16,
+      "keys": [
+        "vinyl",
+        "mic"
+      ],
+      "distinct": 80,
+      "union": 174,
+      "grayMAE": 87.531
+    },
+    {
+      "size": 16,
+      "keys": [
+        "vinyl",
+        "disc"
+      ],
+      "distinct": 26,
+      "union": 173,
+      "grayMAE": 80.547
+    },
+    {
+      "size": 16,
+      "keys": [
+        "mic",
+        "disc"
+      ],
+      "distinct": 66,
+      "union": 163,
+      "grayMAE": 50.336
+    },
+    {
+      "size": 18,
+      "keys": [
+        "kibble",
+        "catcan"
+      ],
+      "distinct": 48,
+      "union": 234,
+      "grayMAE": 44.123
+    },
+    {
+      "size": 18,
+      "keys": [
+        "kibble",
+        "yarn"
+      ],
+      "distinct": 59,
+      "union": 222,
+      "grayMAE": 49.475
+    },
+    {
+      "size": 18,
+      "keys": [
+        "kibble",
+        "bed"
+      ],
+      "distinct": 87,
+      "union": 227,
+      "grayMAE": 52.707
+    },
+    {
+      "size": 18,
+      "keys": [
+        "kibble",
+        "guitar"
+      ],
+      "distinct": 96,
+      "union": 222,
+      "grayMAE": 55.889
+    },
+    {
+      "size": 18,
+      "keys": [
+        "kibble",
+        "vinyl"
+      ],
+      "distinct": 48,
+      "union": 232,
+      "grayMAE": 74.401
+    },
+    {
+      "size": 18,
+      "keys": [
+        "kibble",
+        "mic"
+      ],
+      "distinct": 100,
+      "union": 221,
+      "grayMAE": 59.654
+    },
+    {
+      "size": 18,
+      "keys": [
+        "kibble",
+        "disc"
+      ],
+      "distinct": 52,
+      "union": 229,
+      "grayMAE": 52.858
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catcan",
+        "yarn"
+      ],
+      "distinct": 73,
+      "union": 231,
+      "grayMAE": 55.302
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catcan",
+        "bed"
+      ],
+      "distinct": 63,
+      "union": 217,
+      "grayMAE": 40.781
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catcan",
+        "guitar"
+      ],
+      "distinct": 88,
+      "union": 220,
+      "grayMAE": 47.469
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catcan",
+        "vinyl"
+      ],
+      "distinct": 34,
+      "union": 227,
+      "grayMAE": 80.259
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catcan",
+        "mic"
+      ],
+      "distinct": 130,
+      "union": 238,
+      "grayMAE": 55.364
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catcan",
+        "disc"
+      ],
+      "distinct": 56,
+      "union": 233,
+      "grayMAE": 51.414
+    },
+    {
+      "size": 18,
+      "keys": [
+        "yarn",
+        "bed"
+      ],
+      "distinct": 62,
+      "union": 199,
+      "grayMAE": 48.633
+    },
+    {
+      "size": 18,
+      "keys": [
+        "yarn",
+        "guitar"
+      ],
+      "distinct": 105,
+      "union": 211,
+      "grayMAE": 63.716
+    },
+    {
+      "size": 18,
+      "keys": [
+        "yarn",
+        "vinyl"
+      ],
+      "distinct": 49,
+      "union": 217,
+      "grayMAE": 61.889
+    },
+    {
+      "size": 18,
+      "keys": [
+        "yarn",
+        "mic"
+      ],
+      "distinct": 71,
+      "union": 191,
+      "grayMAE": 47.019
+    },
+    {
+      "size": 18,
+      "keys": [
+        "yarn",
+        "disc"
+      ],
+      "distinct": 57,
+      "union": 216,
+      "grayMAE": 52.889
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bed",
+        "guitar"
+      ],
+      "distinct": 83,
+      "union": 191,
+      "grayMAE": 48.256
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bed",
+        "vinyl"
+      ],
+      "distinct": 53,
+      "union": 210,
+      "grayMAE": 75.664
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bed",
+        "mic"
+      ],
+      "distinct": 103,
+      "union": 198,
+      "grayMAE": 51.867
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bed",
+        "disc"
+      ],
+      "distinct": 55,
+      "union": 206,
+      "grayMAE": 54.096
+    },
+    {
+      "size": 18,
+      "keys": [
+        "guitar",
+        "vinyl"
+      ],
+      "distinct": 102,
+      "union": 225,
+      "grayMAE": 100.537
+    },
+    {
+      "size": 18,
+      "keys": [
+        "guitar",
+        "mic"
+      ],
+      "distinct": 144,
+      "union": 209,
+      "grayMAE": 61.037
+    },
+    {
+      "size": 18,
+      "keys": [
+        "guitar",
+        "disc"
+      ],
+      "distinct": 108,
+      "union": 223,
+      "grayMAE": 56.148
+    },
+    {
+      "size": 18,
+      "keys": [
+        "vinyl",
+        "mic"
+      ],
+      "distinct": 110,
+      "union": 226,
+      "grayMAE": 93.34
+    },
+    {
+      "size": 18,
+      "keys": [
+        "vinyl",
+        "disc"
+      ],
+      "distinct": 38,
+      "union": 222,
+      "grayMAE": 80.944
+    },
+    {
+      "size": 18,
+      "keys": [
+        "mic",
+        "disc"
+      ],
+      "distinct": 90,
+      "union": 211,
+      "grayMAE": 54.469
+    }
+  ]
+}

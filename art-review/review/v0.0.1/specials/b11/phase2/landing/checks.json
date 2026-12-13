@@ -1,0 +1,33 @@
+{
+  "windows": [
+    {
+      "id": "360x640",
+      "count": 111,
+      "oldMaxJumpPx": 5.3041,
+      "newMaxJumpPx": 0
+    },
+    {
+      "id": "390x845",
+      "count": 111,
+      "oldMaxJumpPx": 6.7508,
+      "newMaxJumpPx": 0
+    },
+    {
+      "id": "430x932",
+      "count": 111,
+      "oldMaxJumpPx": 7.5737,
+      "newMaxJumpPx": 0
+    },
+    {
+      "id": "360x840",
+      "count": 111,
+      "oldMaxJumpPx": 6.7745,
+      "newMaxJumpPx": 0
+    }
+  ],
+  "samples": 444,
+  "handoffs": 36,
+  "checks": 396,
+  "stars": 56,
+  "low": 96
+}

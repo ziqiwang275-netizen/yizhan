@@ -1,0 +1,138 @@
+{
+  "format": "H.264 / yuv420p / bt709",
+  "W": 1920,
+  "H": 1080,
+  "fps": 60,
+  "frameCount": 600,
+  "seconds": 10,
+  "bytes": 2416296,
+  "checks": [
+    {
+      "frame": 15,
+      "meanLumaError": [
+        1.626,
+        1.64,
+        1.594
+      ]
+    },
+    {
+      "frame": 41,
+      "meanLumaError": [
+        1.614,
+        1.642,
+        1.589
+      ]
+    },
+    {
+      "frame": 85,
+      "meanLumaError": [
+        1.613,
+        1.627,
+        1.585
+      ]
+    },
+    {
+      "frame": 196,
+      "meanLumaError": [
+        1.648,
+        1.644,
+        1.665
+      ]
+    },
+    {
+      "frame": 271,
+      "meanLumaError": [
+        1.513,
+        1.507,
+        1.561
+      ]
+    },
+    {
+      "frame": 349,
+      "meanLumaError": [
+        1.517,
+        1.51,
+        1.564
+      ]
+    },
+    {
+      "frame": 406,
+      "meanLumaError": [
+        1.516,
+        1.51,
+        1.564
+      ]
+    },
+    {
+      "frame": 442,
+      "meanLumaError": [
+        1.648,
+        1.634,
+        1.586
+      ]
+    },
+    {
+      "frame": 517,
+      "meanLumaError": [
+        1.439,
+        1.421,
+        1.413
+      ]
+    },
+    {
+      "frame": 555,
+      "meanLumaError": [
+        1.428,
+        1.412,
+        1.415
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "ids": [
+        "win",
+        "burst",
+        "relax"
+      ],
+      "title": "发货清单",
+      "note": "付出有回音",
+      "captions": [
+        "通关 · 举起签收单",
+        "爆仓 · 扶箱正帽",
+        "收工 · 舒展身体"
+      ],
+      "seconds": 3
+    },
+    {
+      "ids": [
+        "daily",
+        "top",
+        "timeout"
+      ],
+      "title": "双倍奖励",
+      "note": "模拟视频",
+      "captions": [
+        "今日与历史新高 · 模拟到账",
+        "登顶 · 模拟取消",
+        "时间到未达线 · 模拟失败"
+      ],
+      "seconds": 4
+    },
+    {
+      "ids": [
+        "gate",
+        "finale",
+        "again"
+      ],
+      "title": "收起与转场",
+      "note": "无重复入账",
+      "captions": [
+        "缺一星 · 重玩",
+        "第 99 关 · 前往今日榜",
+        "两星 · 低动效进入下一关"
+      ],
+      "seconds": 3
+    }
+  ]
+}

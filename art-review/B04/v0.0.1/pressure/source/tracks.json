@@ -1,0 +1,6193 @@
+{
+  "rush": {
+    "title": "警报中的三连包",
+    "duration": 3520,
+    "scene": "six",
+    "marks": [
+      [
+        0,
+        "高峰"
+      ],
+      [
+        440,
+        "提起"
+      ],
+      [
+        900,
+        "警报"
+      ],
+      [
+        1210,
+        "狂热"
+      ],
+      [
+        1510,
+        "落章"
+      ],
+      [
+        1900,
+        "急件"
+      ],
+      [
+        2240,
+        "入柜"
+      ],
+      [
+        3240,
+        "再放"
+      ]
+    ],
+    "events": [
+      {
+        "t": 850,
+        "kind": "leak",
+        "id": 100,
+        "lane": 1,
+        "zone": 3,
+        "cost": 0
+      },
+      {
+        "kind": "pack",
+        "t": 1210,
+        "zone": 0,
+        "auto": false,
+        "row": 5,
+        "id": 102,
+        "points": 2480,
+        "gain": 80,
+        "fast": false,
+        "combo": 12,
+        "pack": {
+          "zone": 0,
+          "at": 114.76,
+          "gain": 2400,
+          "chain": 1,
+          "count": 6,
+          "multipliers": {
+            "chain": 1,
+            "combo": 2,
+            "flow": 2,
+            "alert": 2
+          },
+          "vipBonus": 800
+        }
+      },
+      {
+        "kind": "pack",
+        "t": 1310,
+        "zone": 1,
+        "auto": true,
+        "row": 5,
+        "id": 101,
+        "points": 2440,
+        "gain": 40,
+        "fast": false,
+        "combo": 13,
+        "pack": {
+          "zone": 1,
+          "at": 114.86,
+          "gain": 2400,
+          "chain": 2,
+          "count": 6,
+          "multipliers": {
+            "chain": 1.5,
+            "combo": 2,
+            "flow": 2,
+            "alert": 2
+          }
+        }
+      },
+      {
+        "kind": "pack",
+        "t": 1410,
+        "zone": 2,
+        "auto": true,
+        "row": 5,
+        "id": 104,
+        "points": 3240,
+        "gain": 40,
+        "fast": false,
+        "combo": 14,
+        "pack": {
+          "zone": 2,
+          "at": 114.96,
+          "gain": 3200,
+          "chain": 3,
+          "count": 6,
+          "multipliers": {
+            "chain": 2,
+            "combo": 2,
+            "flow": 2,
+            "alert": 2
+          }
+        }
+      },
+      {
+        "kind": "land",
+        "t": 2170,
+        "zone": 5,
+        "auto": false,
+        "row": 2,
+        "id": 105,
+        "points": 60,
+        "gain": 60,
+        "fast": false,
+        "combo": 15
+      },
+      {
+        "kind": "land",
+        "t": 3180,
+        "zone": 4,
+        "auto": false,
+        "row": 3,
+        "id": 103,
+        "points": 40,
+        "gain": 40,
+        "fast": false,
+        "combo": 16
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "score": 48630,
+        "combo": 11,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0,
+        "seconds": 11.45,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          5,
+          5,
+          5,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 1,
+            "col": 3,
+            "p": 0.79,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 1,
+            "col": 1,
+            "p": 0.56,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 1,
+            "col": -1,
+            "p": 0.32,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.09,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.62,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.404,
+            "drag": false,
+            "urgent": 2.43,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.116,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 320,
+        "score": 48630,
+        "combo": 11,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.079208,
+        "seconds": 11.13,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          5,
+          5,
+          5,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 1,
+            "col": 3,
+            "p": 0.869208,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 1,
+            "col": 1,
+            "p": 0.639208,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 1,
+            "col": -1,
+            "p": 0.399208,
+            "drag": true
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.169208,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.699208,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.483208,
+            "drag": false,
+            "urgent": 2.11,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.195208,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 590,
+        "score": 48630,
+        "combo": 11,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.14604,
+        "seconds": 10.86,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          5,
+          5,
+          5,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 1,
+            "col": 3,
+            "p": 0.93604,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 1,
+            "col": 1,
+            "p": 0.70604,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 1,
+            "col": -1,
+            "p": 0.399208,
+            "drag": true
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.23604,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.76604,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.55004,
+            "drag": false,
+            "urgent": 1.84,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.26204,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 820,
+        "score": 48630,
+        "combo": 11,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.20297,
+        "seconds": 10.63,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          5,
+          5,
+          5,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 1,
+            "col": 3,
+            "p": 0.99297,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 1,
+            "col": 1,
+            "p": 0.76297,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 1,
+            "col": -1,
+            "p": 0.399208,
+            "drag": true
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.29297,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.82297,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.60697,
+            "drag": false,
+            "urgent": 1.61,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.31897,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.056931,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 850,
+        "score": 48630,
+        "combo": 11,
+        "overflow": 2,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "travel": 0.210396,
+        "seconds": 10.6,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          5,
+          5,
+          5,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 1,
+            "col": 1,
+            "p": 0.770396,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 1,
+            "col": -1,
+            "p": 0.399208,
+            "drag": true
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.300396,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.830396,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.614396,
+            "drag": false,
+            "urgent": 1.58,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.326396,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.064356,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.007426,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1210,
+        "score": 51110,
+        "combo": 12,
+        "overflow": 2,
+        "packed": 14,
+        "chain": 1,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "travel": 0.299505,
+        "seconds": 10.24,
+        "flowLeft": 7,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          5,
+          5,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 1,
+            "col": 1,
+            "p": 0.859505,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.389505,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.919505,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.703505,
+            "drag": false,
+            "urgent": 1.22,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.415505,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.153465,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.096535,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1310,
+        "score": 53550,
+        "combo": 13,
+        "overflow": 2,
+        "packed": 15,
+        "chain": 2,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "travel": 0.324257,
+        "seconds": 10.14,
+        "flowLeft": 6.9,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          5,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.414257,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.944257,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.728257,
+            "drag": false,
+            "urgent": 1.12,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.440257,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.178218,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.121287,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1410,
+        "score": 56790,
+        "combo": 14,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "travel": 0.34901,
+        "seconds": 10.04,
+        "flowLeft": 6.8,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.43901,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.75301,
+            "drag": false,
+            "urgent": 1.02,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.46501,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.20297,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.14604,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1450,
+        "score": 56790,
+        "combo": 14,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.358911,
+        "seconds": 10,
+        "flowLeft": 6.76,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.448911,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.762911,
+            "drag": false,
+            "urgent": 0.98,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.474911,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.212871,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.155941,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1470,
+        "score": 56790,
+        "combo": 14,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.363861,
+        "seconds": 9.98,
+        "flowLeft": 6.74,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.453861,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.767861,
+            "drag": true,
+            "urgent": 0.96,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.479861,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.217822,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.160891,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1600,
+        "score": 56790,
+        "combo": 14,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.39604,
+        "seconds": 9.85,
+        "flowLeft": 6.61,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.48604,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.767861,
+            "drag": true,
+            "urgent": 0.83,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.51204,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.25,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.193069,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 0,
+            "col": 3,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1880,
+        "score": 56790,
+        "combo": 14,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.465347,
+        "seconds": 9.57,
+        "flowLeft": 6.33,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.555347,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 5,
+            "p": 0.767861,
+            "drag": true,
+            "urgent": 0.55,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.581347,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.319307,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.262376,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 0,
+            "col": 3,
+            "p": 0.069307,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 1,
+            "col": 2,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2170,
+        "score": 56850,
+        "combo": 15,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.537129,
+        "seconds": 9.28,
+        "flowLeft": 6.04,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.627129,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.653129,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.391089,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.334158,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 0,
+            "col": 3,
+            "p": 0.141089,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 1,
+            "col": 2,
+            "p": 0.071782,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2470,
+        "score": 56850,
+        "combo": 15,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.611386,
+        "seconds": 8.98,
+        "flowLeft": 5.74,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.701386,
+            "drag": true
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.727386,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.465347,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.408416,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 0,
+            "col": 3,
+            "p": 0.215347,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 1,
+            "col": 2,
+            "p": 0.14604,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2630,
+        "score": 56850,
+        "combo": 15,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.65099,
+        "seconds": 8.82,
+        "flowLeft": 5.58,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.701386,
+            "drag": true
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.76699,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.50495,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.44802,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 0,
+            "col": 3,
+            "p": 0.25495,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 1,
+            "col": 2,
+            "p": 0.185644,
+            "drag": false
+          },
+          {
+            "id": 111,
+            "l": 0,
+            "col": 4,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2920,
+        "score": 56850,
+        "combo": 15,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.722772,
+        "seconds": 8.53,
+        "flowLeft": 5.29,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.701386,
+            "drag": true
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.838772,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.576733,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.519802,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 0,
+            "col": 3,
+            "p": 0.326733,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 1,
+            "col": 2,
+            "p": 0.257426,
+            "drag": false
+          },
+          {
+            "id": 111,
+            "l": 0,
+            "col": 4,
+            "p": 0.071782,
+            "drag": false
+          },
+          {
+            "id": 112,
+            "l": 1,
+            "col": 5,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 3180,
+        "score": 56890,
+        "combo": 16,
+        "overflow": 2,
+        "packed": 16,
+        "chain": 3,
+        "flow": true,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 2,
+        "leakAt": 850,
+        "leakLane": 1,
+        "warningAt": 850,
+        "flowAt": 1210,
+        "clockAt": 1450,
+        "travel": 0.787129,
+        "seconds": 8.27,
+        "flowLeft": 5.03,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          0,
+          0,
+          0,
+          2,
+          4,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 106,
+            "l": 0,
+            "col": 0,
+            "p": 0.903129,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 1,
+            "p": 0.641089,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 5,
+            "p": 0.584158,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 0,
+            "col": 3,
+            "p": 0.391089,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 1,
+            "col": 2,
+            "p": 0.321782,
+            "drag": false
+          },
+          {
+            "id": 111,
+            "l": 0,
+            "col": 4,
+            "p": 0.136139,
+            "drag": false
+          },
+          {
+            "id": 112,
+            "l": 1,
+            "col": 5,
+            "p": 0.064356,
+            "drag": false
+          }
+        ]
+      }
+    ],
+    "motions": [
+      {
+        "start": 320,
+        "end": 1210,
+        "zone": 0,
+        "id": 102,
+        "lane": 1,
+        "progress": 0.399208,
+        "row": 5,
+        "expired": false
+      },
+      {
+        "start": 1470,
+        "end": 2170,
+        "zone": 5,
+        "id": 105,
+        "lane": 0,
+        "progress": 0.767861,
+        "row": 2,
+        "expired": false
+      },
+      {
+        "start": 2470,
+        "end": 3180,
+        "zone": 4,
+        "id": 103,
+        "lane": 1,
+        "progress": 0.701386,
+        "row": 3,
+        "expired": false
+      }
+    ],
+    "mode": "challenge",
+    "level": 56,
+    "goal": 85300,
+    "limit": 3
+  },
+  "stop": {
+    "title": "喘息与急件",
+    "duration": 12100,
+    "scene": "six",
+    "marks": [
+      [
+        0,
+        "运行"
+      ],
+      [
+        900,
+        "停带"
+      ],
+      [
+        4300,
+        "加倍"
+      ],
+      [
+        6230,
+        "红表"
+      ],
+      [
+        6900,
+        "加倍结束"
+      ],
+      [
+        10400,
+        "待恢复"
+      ],
+      [
+        10950,
+        "恢复"
+      ],
+      [
+        11950,
+        "急件"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "breath",
+        "t": 900
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "score": 42160,
+        "combo": 8,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0,
+        "seconds": 16.2,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          4,
+          1,
+          4,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.437,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 3,
+            "p": 0.277,
+            "drag": false,
+            "urgent": 2.68,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.04,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.41,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 5,
+            "p": 0.16,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 480,
+        "score": 42160,
+        "combo": 8,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.118812,
+        "seconds": 15.72,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          4,
+          1,
+          4,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.555812,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 3,
+            "p": 0.395812,
+            "drag": false,
+            "urgent": 2.2,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.158812,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.528812,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 5,
+            "p": 0.278812,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 1,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 900,
+        "score": 42160,
+        "combo": 8,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": true,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 1,
+        "flowAt": 900,
+        "travel": 0.222772,
+        "seconds": 15.3,
+        "flowLeft": 6,
+        "pauseLeft": 10,
+        "beltTime": 4.04,
+        "counts": [
+          4,
+          1,
+          4,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.659772,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 3,
+            "p": 0.499772,
+            "drag": false,
+            "urgent": 1.78,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.262772,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.632772,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 5,
+            "p": 0.382772,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 1,
+            "p": 0.10396,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 6200,
+        "score": 42160,
+        "combo": 8,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": true,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 1,
+        "flowAt": 900,
+        "clockAt": 6200,
+        "travel": 0.222772,
+        "seconds": 10,
+        "flowLeft": 0.7,
+        "pauseLeft": 4.7,
+        "beltTime": 4.04,
+        "counts": [
+          4,
+          1,
+          4,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.659772,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 3,
+            "p": 0.499772,
+            "drag": false,
+            "urgent": 1.78,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.262772,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.632772,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 5,
+            "p": 0.382772,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 1,
+            "p": 0.10396,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 6900,
+        "score": 42160,
+        "combo": 8,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": true,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 1,
+        "flowAt": 900,
+        "clockAt": 6200,
+        "flowEndAt": 6900,
+        "travel": 0.222772,
+        "seconds": 9.3,
+        "flowLeft": 0,
+        "pauseLeft": 4,
+        "beltTime": 4.04,
+        "counts": [
+          4,
+          1,
+          4,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.659772,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 3,
+            "p": 0.499772,
+            "drag": false,
+            "urgent": 1.78,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.262772,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.632772,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 5,
+            "p": 0.382772,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 1,
+            "p": 0.10396,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 10900,
+        "score": 42160,
+        "combo": 8,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": true,
+        "inventory": 1,
+        "flowAt": 900,
+        "clockAt": 6200,
+        "flowEndAt": 6900,
+        "travel": 0.222772,
+        "seconds": 5.3,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          4,
+          1,
+          4,
+          2,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.659772,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 3,
+            "p": 0.499772,
+            "drag": false,
+            "urgent": 1.78,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.262772,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 4,
+            "p": 0.632772,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 5,
+            "p": 0.382772,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 1,
+            "p": 0.10396,
+            "drag": false
+          }
+        ]
+      }
+    ],
+    "motions": [],
+    "mode": "challenge",
+    "level": 56,
+    "goal": 85300,
+    "limit": 3
+  },
+  "loss": {
+    "title": "漏件与复活",
+    "duration": 10200,
+    "scene": "six",
+    "marks": [
+      [
+        0,
+        "末端"
+      ],
+      [
+        760,
+        "警报"
+      ],
+      [
+        1280,
+        "拖动"
+      ],
+      [
+        1580,
+        "超时"
+      ],
+      [
+        1820,
+        "爆仓"
+      ],
+      [
+        3060,
+        "复活"
+      ],
+      [
+        8400,
+        "停带"
+      ],
+      [
+        10000,
+        "重启"
+      ]
+    ],
+    "events": [
+      {
+        "t": 730,
+        "kind": "leak",
+        "id": 100,
+        "lane": 1,
+        "zone": 1,
+        "cost": 0
+      },
+      {
+        "t": 1580,
+        "kind": "timeout",
+        "id": 102,
+        "lane": 1,
+        "zone": 3,
+        "cost": 50
+      },
+      {
+        "kind": "revived",
+        "t": 3000
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "score": 36550,
+        "combo": 8,
+        "overflow": 1,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0,
+        "seconds": 27,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          2,
+          3,
+          1,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 1,
+            "col": 1,
+            "p": 0.82,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.564,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 1,
+            "col": 3,
+            "p": 0.53,
+            "drag": false,
+            "urgent": 1.58,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 4,
+            "p": 0.34,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 2,
+            "p": 0.192,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 1,
+            "p": 0.054,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 730,
+        "score": 36550,
+        "combo": 8,
+        "overflow": 2,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 730,
+        "leakLane": 1,
+        "warningAt": 730,
+        "travel": 0.180693,
+        "seconds": 26.27,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          2,
+          3,
+          1,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.744693,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 1,
+            "col": 3,
+            "p": 0.710693,
+            "drag": false,
+            "urgent": 0.85,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 4,
+            "p": 0.520693,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 2,
+            "p": 0.372693,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 1,
+            "p": 0.234693,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 800,
+        "score": 36550,
+        "combo": 8,
+        "overflow": 2,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 730,
+        "leakLane": 1,
+        "warningAt": 730,
+        "travel": 0.19802,
+        "seconds": 26.2,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          2,
+          3,
+          1,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.76202,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 1,
+            "col": 3,
+            "p": 0.72802,
+            "drag": true,
+            "urgent": 0.78,
+            "urgentTotal": 2.828
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 4,
+            "p": 0.53802,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 2,
+            "p": 0.39002,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 1,
+            "p": 0.25202,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1580,
+        "score": 36500,
+        "combo": 0,
+        "overflow": 3,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": true,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": true,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 1580,
+        "leakLane": 1,
+        "warningAt": 730,
+        "travel": 0.391089,
+        "seconds": 25.42,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          2,
+          3,
+          1,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.955089,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 4,
+            "p": 0.731089,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 2,
+            "p": 0.583089,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 1,
+            "p": 0.445089,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 3000,
+        "score": 36500,
+        "combo": 0,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": true,
+        "failed": false,
+        "revived": true,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 1580,
+        "leakLane": 1,
+        "warningAt": 730,
+        "clearAt": 3000,
+        "travel": 0.391089,
+        "seconds": 25.42,
+        "flowLeft": 0,
+        "pauseLeft": 6,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          2,
+          3,
+          1,
+          4,
+          2
+        ],
+        "boxes": []
+      },
+      {
+        "t": 9000,
+        "score": 36500,
+        "combo": 0,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": true,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 1580,
+        "leakLane": 1,
+        "warningAt": 730,
+        "clearAt": 3000,
+        "travel": 0.391089,
+        "seconds": 19.42,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          2,
+          3,
+          1,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 106,
+            "l": 1,
+            "col": 3,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 9500,
+        "score": 36500,
+        "combo": 0,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": true,
+        "clock": false,
+        "inventory": 2,
+        "leakAt": 1580,
+        "leakLane": 1,
+        "warningAt": 730,
+        "clearAt": 3000,
+        "travel": 0.514851,
+        "seconds": 18.92,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          2,
+          3,
+          1,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 106,
+            "l": 1,
+            "col": 3,
+            "p": 0.123762,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 0,
+            "col": 2,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      }
+    ],
+    "motions": [
+      {
+        "start": 800,
+        "end": 1580,
+        "zone": 3,
+        "id": 102,
+        "lane": 1,
+        "progress": 0.72802,
+        "row": 1,
+        "expired": true
+      }
+    ],
+    "mode": "challenge",
+    "level": 56,
+    "goal": 85300,
+    "limit": 3
+  },
+  "peak": {
+    "title": "双带提速",
+    "duration": 3650,
+    "scene": "six",
+    "marks": [
+      [
+        0,
+        "平峰"
+      ],
+      [
+        1260,
+        "提速前"
+      ],
+      [
+        1500,
+        "入峰"
+      ],
+      [
+        1850,
+        "双箭头"
+      ],
+      [
+        2740,
+        "放置"
+      ],
+      [
+        3540,
+        "连击"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "land",
+        "t": 880,
+        "zone": 2,
+        "auto": false,
+        "row": 2,
+        "id": 100,
+        "points": 15,
+        "gain": 15,
+        "fast": false,
+        "combo": 8
+      },
+      {
+        "kind": "land",
+        "t": 1800,
+        "zone": 3,
+        "auto": false,
+        "row": 3,
+        "id": 103,
+        "points": 15,
+        "gain": 15,
+        "fast": false,
+        "combo": 9
+      },
+      {
+        "kind": "land",
+        "t": 2700,
+        "zone": 0,
+        "auto": false,
+        "row": 2,
+        "id": 101,
+        "points": 20,
+        "gain": 20,
+        "fast": false,
+        "combo": 10
+      },
+      {
+        "kind": "land",
+        "t": 3510,
+        "zone": 1,
+        "auto": false,
+        "row": 3,
+        "id": 104,
+        "points": 20,
+        "gain": 20,
+        "fast": false,
+        "combo": 11
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "score": 31500,
+        "combo": 7,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.04,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0,
+        "seconds": 36.4,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 5.438462,
+        "counts": [
+          2,
+          3,
+          2,
+          3,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 2,
+            "p": 0.62,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.37,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.12,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.5,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.245,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.006,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 170,
+        "score": 31500,
+        "combo": 7,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.04,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.031259,
+        "seconds": 36.23,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 5.438462,
+        "counts": [
+          2,
+          3,
+          2,
+          3,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 2,
+            "p": 0.651259,
+            "drag": true
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.401259,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.151259,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.531259,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.276259,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.037259,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 740,
+        "score": 31500,
+        "combo": 7,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.04,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.136068,
+        "seconds": 35.66,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 5.438462,
+        "counts": [
+          2,
+          3,
+          2,
+          3,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 2,
+            "p": 0.651259,
+            "drag": true
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.506068,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.256068,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.636068,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.381068,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.142068,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 880,
+        "score": 31515,
+        "combo": 8,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.04,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.16181,
+        "seconds": 35.52,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 5.438462,
+        "counts": [
+          2,
+          3,
+          3,
+          3,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.53181,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.28181,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.66181,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.40681,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.16781,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.025743,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1020,
+        "score": 31515,
+        "combo": 8,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.04,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.187553,
+        "seconds": 35.38,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 5.438462,
+        "counts": [
+          2,
+          3,
+          3,
+          3,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.557553,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.307553,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.687553,
+            "drag": true
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.432553,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.193553,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.051485,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1400,
+        "score": 31515,
+        "combo": 8,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.258062,
+        "seconds": 35,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          2,
+          3,
+          3,
+          3,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.628062,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.378062,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.687553,
+            "drag": true
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.503062,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.264062,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.121994,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1450,
+        "score": 31515,
+        "combo": 8,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.270438,
+        "seconds": 34.95,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          2,
+          3,
+          3,
+          3,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.640438,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.390438,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.687553,
+            "drag": true
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.515438,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.276438,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.134371,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1800,
+        "score": 31530,
+        "combo": 9,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.357072,
+        "seconds": 34.6,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          2,
+          3,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.727072,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.477072,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.602072,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.363072,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.221004,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.086634,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1890,
+        "score": 31530,
+        "combo": 9,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.379349,
+        "seconds": 34.51,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          2,
+          3,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.749349,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.499349,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.624349,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.385349,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.243281,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.108911,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 4,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2020,
+        "score": 31530,
+        "combo": 9,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.411528,
+        "seconds": 34.38,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          2,
+          3,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.781528,
+            "drag": true
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.531528,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.656528,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.417528,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.27546,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.141089,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 4,
+            "p": 0.032178,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2510,
+        "score": 31530,
+        "combo": 9,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.532815,
+        "seconds": 33.89,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          2,
+          3,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.781528,
+            "drag": true
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.652815,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.777815,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.538815,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.396747,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.262376,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 4,
+            "p": 0.153465,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 3,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2700,
+        "score": 31550,
+        "combo": 10,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.579844,
+        "seconds": 33.7,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.699844,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.824844,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.585844,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.443777,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.309406,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 4,
+            "p": 0.200495,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 3,
+            "p": 0.04703,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2810,
+        "score": 31550,
+        "combo": 10,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.607072,
+        "seconds": 33.59,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.727072,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.852072,
+            "drag": true
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.613072,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.471004,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.336634,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 4,
+            "p": 0.227723,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 3,
+            "p": 0.074257,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 3020,
+        "score": 31550,
+        "combo": 10,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.659052,
+        "seconds": 33.38,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.779052,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.852072,
+            "drag": true
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.665052,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.522984,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.388614,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 4,
+            "p": 0.279703,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 3,
+            "p": 0.126238,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 0,
+            "col": 1,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 3510,
+        "score": 31570,
+        "combo": 11,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.780339,
+        "seconds": 32.89,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          4,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.900339,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.786339,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.644272,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.509901,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 4,
+            "p": 0.40099,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 3,
+            "p": 0.247525,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 0,
+            "col": 1,
+            "p": 0.121287,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 3550,
+        "score": 31570,
+        "combo": 11,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1.4,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "boostAt": 1400,
+        "travel": 0.79024,
+        "seconds": 32.85,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.04,
+        "counts": [
+          3,
+          4,
+          3,
+          4,
+          4,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 5,
+            "p": 0.91024,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 1,
+            "col": 4,
+            "p": 0.79624,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 0,
+            "col": 2,
+            "p": 0.654173,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.519802,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 4,
+            "p": 0.410891,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 3,
+            "p": 0.257426,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 0,
+            "col": 1,
+            "p": 0.131188,
+            "drag": false
+          },
+          {
+            "id": 111,
+            "l": 1,
+            "col": 2,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      }
+    ],
+    "motions": [
+      {
+        "start": 170,
+        "end": 880,
+        "zone": 2,
+        "id": 100,
+        "lane": 0,
+        "progress": 0.651259,
+        "row": 2,
+        "expired": false
+      },
+      {
+        "start": 1020,
+        "end": 1800,
+        "zone": 3,
+        "id": 103,
+        "lane": 1,
+        "progress": 0.687553,
+        "row": 3,
+        "expired": false
+      },
+      {
+        "start": 2020,
+        "end": 2700,
+        "zone": 0,
+        "id": 101,
+        "lane": 0,
+        "progress": 0.781528,
+        "row": 2,
+        "expired": false
+      },
+      {
+        "start": 2810,
+        "end": 3510,
+        "zone": 1,
+        "id": 104,
+        "lane": 1,
+        "progress": 0.852072,
+        "row": 3,
+        "expired": false
+      }
+    ],
+    "mode": "challenge",
+    "level": 56,
+    "goal": 85300,
+    "limit": 3
+  },
+  "wave": {
+    "title": "每日高峰换波",
+    "duration": 3520,
+    "scene": "daily",
+    "marks": [
+      [
+        0,
+        "第 4 波"
+      ],
+      [
+        1400,
+        "翻牌前"
+      ],
+      [
+        1610,
+        "翻牌"
+      ],
+      [
+        1930,
+        "第 5 波"
+      ],
+      [
+        2300,
+        "高峰持续"
+      ],
+      [
+        3400,
+        "上架"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "land",
+        "t": 780,
+        "zone": 0,
+        "auto": false,
+        "row": 2,
+        "id": 100,
+        "points": 15,
+        "gain": 15,
+        "fast": false,
+        "combo": 6
+      },
+      {
+        "kind": "land",
+        "t": 1680,
+        "zone": 3,
+        "auto": false,
+        "row": 2,
+        "id": 103,
+        "points": 15,
+        "gain": 15,
+        "fast": false,
+        "combo": 7
+      },
+      {
+        "kind": "land",
+        "t": 2590,
+        "zone": 2,
+        "auto": false,
+        "row": 3,
+        "id": 101,
+        "points": 15,
+        "gain": 15,
+        "fast": false,
+        "combo": 8
+      },
+      {
+        "kind": "land",
+        "t": 3390,
+        "zone": 1,
+        "auto": false,
+        "row": 3,
+        "id": 104,
+        "points": 15,
+        "gain": 15,
+        "fast": false,
+        "combo": 9
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "score": 14200,
+        "combo": 5,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 4,
+        "rate": 1.775,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0,
+        "seconds": 118.5,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 3.785915,
+        "counts": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.59,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.315,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.06,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.47,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.19,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 190,
+        "score": 14200,
+        "combo": 5,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 4,
+        "rate": 1.775,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.050186,
+        "seconds": 118.69,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 3.785915,
+        "counts": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.640186,
+            "drag": true
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.365186,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.110186,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.520186,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.240186,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 410,
+        "score": 14200,
+        "combo": 5,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 4,
+        "rate": 1.775,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.108296,
+        "seconds": 118.91,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 3.785915,
+        "counts": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 0,
+            "p": 0.640186,
+            "drag": true
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.423296,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.168296,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.578296,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.298296,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 780,
+        "score": 14215,
+        "combo": 6,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 4,
+        "rate": 1.775,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.206027,
+        "seconds": 119.28,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 3.785915,
+        "counts": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.521027,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.266027,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.676027,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.396027,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.097731,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 790,
+        "score": 14215,
+        "combo": 6,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 4,
+        "rate": 1.775,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.208668,
+        "seconds": 119.29,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 3.785915,
+        "counts": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.523668,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.268668,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.678668,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.398668,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.100372,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 890,
+        "score": 14215,
+        "combo": 6,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 4,
+        "rate": 1.775,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.235082,
+        "seconds": 119.39,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 3.785915,
+        "counts": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.550082,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.295082,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.705082,
+            "drag": true
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.425082,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.126786,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.026414,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1470,
+        "score": 14215,
+        "combo": 6,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 4,
+        "rate": 1.775,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.388281,
+        "seconds": 119.97,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 3.785915,
+        "counts": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.703281,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.448281,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.705082,
+            "drag": true
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.578281,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.279985,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.179613,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1500,
+        "score": 14215,
+        "combo": 6,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.395885,
+        "seconds": 120,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.710885,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.455885,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 1,
+            "col": 3,
+            "p": 0.705082,
+            "drag": true
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.585885,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.287589,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.187217,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.007604,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1680,
+        "score": 14230,
+        "combo": 7,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.437671,
+        "seconds": 120.18,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.752671,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.497671,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.627671,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.329375,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.229003,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.04939,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1890,
+        "score": 14230,
+        "combo": 7,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.486421,
+        "seconds": 120.39,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.801421,
+            "drag": true
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.546421,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.676421,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.378125,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.277753,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.09814,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1960,
+        "score": 14230,
+        "combo": 7,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.502671,
+        "seconds": 120.46,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 2,
+            "p": 0.801421,
+            "drag": true
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.562671,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.692671,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.394375,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.294003,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.11439,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 2,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2590,
+        "score": 14245,
+        "combo": 8,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.648921,
+        "seconds": 121.09,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          3,
+          4,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.708921,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.838921,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.540625,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.440253,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.26064,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 2,
+            "p": 0.14625,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2640,
+        "score": 14245,
+        "combo": 8,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.660528,
+        "seconds": 121.14,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          3,
+          4,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.720528,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.850528,
+            "drag": true
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.552232,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.45186,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.272247,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 2,
+            "p": 0.157857,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2700,
+        "score": 14245,
+        "combo": 8,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.674457,
+        "seconds": 121.2,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          3,
+          4,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.734457,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.850528,
+            "drag": true
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.566161,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.465789,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.286176,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 2,
+            "p": 0.171786,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 1,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 3250,
+        "score": 14245,
+        "combo": 8,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.802135,
+        "seconds": 121.75,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          3,
+          4,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.862135,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 1,
+            "col": 1,
+            "p": 0.850528,
+            "drag": true
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.693839,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.593467,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.413854,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 2,
+            "p": 0.299464,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 1,
+            "p": 0.127679,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 0,
+            "col": 0,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 3390,
+        "score": 14260,
+        "combo": 9,
+        "overflow": 0,
+        "packed": 13,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 5,
+        "rate": 1.56,
+        "boost": true,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "waveAt": 1500,
+        "travel": 0.834635,
+        "seconds": 121.89,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 4.307692,
+        "counts": [
+          3,
+          4,
+          4,
+          3
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 3,
+            "p": 0.894635,
+            "drag": false
+          },
+          {
+            "id": 106,
+            "l": 1,
+            "col": 2,
+            "p": 0.726339,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 3,
+            "p": 0.625967,
+            "drag": false
+          },
+          {
+            "id": 107,
+            "l": 1,
+            "col": 0,
+            "p": 0.446354,
+            "drag": false
+          },
+          {
+            "id": 108,
+            "l": 0,
+            "col": 2,
+            "p": 0.331964,
+            "drag": false
+          },
+          {
+            "id": 109,
+            "l": 1,
+            "col": 1,
+            "p": 0.160179,
+            "drag": false
+          },
+          {
+            "id": 110,
+            "l": 0,
+            "col": 0,
+            "p": 0.0325,
+            "drag": false
+          }
+        ]
+      }
+    ],
+    "motions": [
+      {
+        "start": 190,
+        "end": 780,
+        "zone": 0,
+        "id": 100,
+        "lane": 0,
+        "progress": 0.640186,
+        "row": 2,
+        "expired": false
+      },
+      {
+        "start": 890,
+        "end": 1680,
+        "zone": 3,
+        "id": 103,
+        "lane": 1,
+        "progress": 0.705082,
+        "row": 2,
+        "expired": false
+      },
+      {
+        "start": 1890,
+        "end": 2590,
+        "zone": 2,
+        "id": 101,
+        "lane": 0,
+        "progress": 0.801421,
+        "row": 3,
+        "expired": false
+      },
+      {
+        "start": 2640,
+        "end": 3390,
+        "zone": 1,
+        "id": 104,
+        "lane": 1,
+        "progress": 0.850528,
+        "row": 3,
+        "expired": false
+      }
+    ],
+    "mode": "daily",
+    "level": 900,
+    "goal": 3000,
+    "limit": 3
+  },
+  "flow": {
+    "title": "单带充能",
+    "duration": 8620,
+    "scene": "one",
+    "marks": [
+      [
+        0,
+        "11 连击"
+      ],
+      [
+        1000,
+        "狂热"
+      ],
+      [
+        1350,
+        "双线"
+      ],
+      [
+        3200,
+        "加倍"
+      ],
+      [
+        6580,
+        "发货"
+      ],
+      [
+        7850,
+        "尾秒"
+      ],
+      [
+        8110,
+        "消退"
+      ],
+      [
+        8590,
+        "常态"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "land",
+        "t": 1000,
+        "zone": 1,
+        "auto": false,
+        "row": 1,
+        "id": 100,
+        "points": 40,
+        "gain": 40,
+        "fast": false,
+        "combo": 12
+      },
+      {
+        "kind": "land",
+        "t": 3170,
+        "zone": 0,
+        "auto": false,
+        "row": 1,
+        "id": 101,
+        "points": 40,
+        "gain": 40,
+        "fast": false,
+        "combo": 13
+      },
+      {
+        "kind": "land",
+        "t": 5160,
+        "zone": 2,
+        "auto": false,
+        "row": 0,
+        "id": 102,
+        "points": 40,
+        "gain": 40,
+        "fast": false,
+        "combo": 14
+      },
+      {
+        "kind": "pack",
+        "t": 6540,
+        "zone": 0,
+        "auto": false,
+        "row": 2,
+        "id": 103,
+        "points": 440,
+        "gain": 40,
+        "fast": false,
+        "combo": 15,
+        "pack": {
+          "zone": 0,
+          "at": 21.54,
+          "gain": 400,
+          "chain": 1,
+          "count": 3,
+          "multipliers": {
+            "chain": 1,
+            "combo": 2,
+            "flow": 2,
+            "alert": 1
+          }
+        }
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "score": 1560,
+        "combo": 11,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0,
+        "seconds": 30,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 1,
+            "p": 0.68,
+            "drag": false
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.4,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.119,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 210,
+        "score": 1560,
+        "combo": 11,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "travel": 0.023077,
+        "seconds": 29.79,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "boxes": [
+          {
+            "id": 100,
+            "l": 0,
+            "col": 1,
+            "p": 0.703077,
+            "drag": true
+          },
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.423077,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.142077,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1000,
+        "score": 1600,
+        "combo": 12,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.10989,
+        "seconds": 29,
+        "flowLeft": 7,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          1,
+          2,
+          0
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.50989,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.22889,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 1700,
+        "score": 1600,
+        "combo": 12,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.186813,
+        "seconds": 28.3,
+        "flowLeft": 6.3,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          1,
+          2,
+          0
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.586813,
+            "drag": false
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.305813,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 0,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 2340,
+        "score": 1600,
+        "combo": 12,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.257143,
+        "seconds": 27.66,
+        "flowLeft": 5.66,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          1,
+          2,
+          0
+        ],
+        "boxes": [
+          {
+            "id": 101,
+            "l": 0,
+            "col": 0,
+            "p": 0.657143,
+            "drag": true
+          },
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.376143,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 0,
+            "p": 0.07033,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 3170,
+        "score": 1640,
+        "combo": 13,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.348352,
+        "seconds": 26.83,
+        "flowLeft": 4.83,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          2,
+          2,
+          0
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.467352,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 0,
+            "p": 0.161538,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 4070,
+        "score": 1640,
+        "combo": 13,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.447253,
+        "seconds": 25.93,
+        "flowLeft": 3.93,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          2,
+          2,
+          0
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.566253,
+            "drag": false
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 0,
+            "p": 0.26044,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 4300,
+        "score": 1640,
+        "combo": 13,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.472527,
+        "seconds": 25.7,
+        "flowLeft": 3.7,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          2,
+          2,
+          0
+        ],
+        "boxes": [
+          {
+            "id": 102,
+            "l": 0,
+            "col": 2,
+            "p": 0.591527,
+            "drag": true
+          },
+          {
+            "id": 103,
+            "l": 0,
+            "col": 0,
+            "p": 0.285714,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.025275,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 5160,
+        "score": 1680,
+        "combo": 14,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.567033,
+        "seconds": 24.84,
+        "flowLeft": 2.84,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          2,
+          2,
+          1
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 0,
+            "col": 0,
+            "p": 0.38022,
+            "drag": false
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.11978,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 5650,
+        "score": 1680,
+        "combo": 14,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.620879,
+        "seconds": 24.35,
+        "flowLeft": 2.35,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          2,
+          2,
+          1
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 0,
+            "col": 0,
+            "p": 0.434066,
+            "drag": true
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.173626,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 6510,
+        "score": 1680,
+        "combo": 14,
+        "overflow": 0,
+        "packed": 1,
+        "chain": 0,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.715385,
+        "seconds": 23.49,
+        "flowLeft": 1.49,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          2,
+          2,
+          1
+        ],
+        "boxes": [
+          {
+            "id": 103,
+            "l": 0,
+            "col": 0,
+            "p": 0.434066,
+            "drag": true
+          },
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.268132,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 1,
+            "p": 0,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 6540,
+        "score": 2120,
+        "combo": 15,
+        "overflow": 0,
+        "packed": 2,
+        "chain": 1,
+        "flow": true,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "travel": 0.718681,
+        "seconds": 23.46,
+        "flowLeft": 1.46,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          0,
+          2,
+          1
+        ],
+        "boxes": [
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.271429,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 1,
+            "p": 0.003297,
+            "drag": false
+          }
+        ]
+      },
+      {
+        "t": 8000,
+        "score": 2120,
+        "combo": 15,
+        "overflow": 0,
+        "packed": 2,
+        "chain": 1,
+        "flow": false,
+        "alarm": false,
+        "wave": 0,
+        "rate": 1,
+        "boost": false,
+        "stopped": false,
+        "failed": false,
+        "revived": false,
+        "clock": false,
+        "inventory": 2,
+        "flowAt": 1000,
+        "flowEndAt": 8000,
+        "travel": 0.879121,
+        "seconds": 22,
+        "flowLeft": 0,
+        "pauseLeft": 0,
+        "beltTime": 9.1,
+        "counts": [
+          0,
+          2,
+          1
+        ],
+        "boxes": [
+          {
+            "id": 104,
+            "l": 0,
+            "col": 2,
+            "p": 0.431868,
+            "drag": false
+          },
+          {
+            "id": 105,
+            "l": 0,
+            "col": 1,
+            "p": 0.163736,
+            "drag": false
+          }
+        ]
+      }
+    ],
+    "motions": [
+      {
+        "start": 210,
+        "end": 1000,
+        "zone": 1,
+        "id": 100,
+        "lane": 0,
+        "progress": 0.703077,
+        "row": 1,
+        "expired": false
+      },
+      {
+        "start": 2340,
+        "end": 3170,
+        "zone": 0,
+        "id": 101,
+        "lane": 0,
+        "progress": 0.657143,
+        "row": 1,
+        "expired": false
+      },
+      {
+        "start": 4300,
+        "end": 5160,
+        "zone": 2,
+        "id": 102,
+        "lane": 0,
+        "progress": 0.591527,
+        "row": 0,
+        "expired": false
+      },
+      {
+        "start": 5650,
+        "end": 6540,
+        "zone": 0,
+        "id": 103,
+        "lane": 0,
+        "progress": 0.434066,
+        "row": 2,
+        "expired": false
+      }
+    ],
+    "mode": "challenge",
+    "level": 2,
+    "goal": 8700,
+    "limit": 3
+  }
+}

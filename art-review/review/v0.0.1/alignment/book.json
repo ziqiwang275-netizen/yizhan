@@ -1,0 +1,152 @@
+{
+  "BOOK-01": [
+    "标准纸箱 · 条码纸箱，卡面、详情和锁定轮廓。",
+    "核对 n_box 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-02": [
+    "文件袋 · 折盖牛皮纸袋，卡面、详情和锁定轮廓。",
+    "核对 n_doc 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-03": [
+    "快递软包 · 鼓起的软包，卡面、详情和锁定轮廓。",
+    "核对 n_soft 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-04": [
+    "限量鞋盒 · 带掀盖的长鞋盒，卡面、详情和锁定轮廓。",
+    "核对 n_shoe 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-05": [
+    "精美礼盒 · 十字丝带礼盒，卡面、详情和锁定轮廓。",
+    "核对 n_gift 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-06": [
+    "一箱书 · 露出书脊的箱子，卡面、详情和锁定轮廓。",
+    "核对 n_book 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-07": [
+    "换季衣物袋 · 蓬松拉链袋，卡面、详情和锁定轮廓。",
+    "核对 n_cloth 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-08": [
+    "日用杂物箱 · 露出抽纸的杂物箱，卡面、详情和锁定轮廓。",
+    "核对 n_misc 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-09": [
+    "大件家具 · 带护角的沙发，卡面、详情和锁定轮廓。",
+    "核对 s_furniture 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-10": [
+    "生鲜冷链 · 保温箱与冰袋，卡面、详情和锁定轮廓。",
+    "核对 s_fresh 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-11": [
+    "易碎瓷器 · 气泡套与瓷瓶，卡面、详情和锁定轮廓。",
+    "核对 s_china 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-12": [
+    "会动的盲盒箱 · 探出小龟的箱子，卡面、详情和锁定轮廓。",
+    "核对 s_pet 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-13": [
+    "污损面单件 · 洇湿的面单，卡面、详情和锁定轮廓。",
+    "核对 s_cod 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-14": [
+    "同城急件 · 双翼闪电封签，卡面、详情和锁定轮廓。",
+    "核对 s_express 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-15": [
+    "七天退货件 · 带回转箭头的邮袋，卡面、详情和锁定轮廓。",
+    "核对 s_return 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-16": [
+    "超重工业件 · 厚底金属件箱，卡面、详情和锁定轮廓。",
+    "核对 s_heavy 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-17": [
+    "潮玩盲盒 · 撕口盲盒，卡面、详情和锁定轮廓。",
+    "核对 s_blind 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-18": [
+    "同城急药 · 带闪电的药袋，卡面、详情和锁定轮廓。",
+    "核对 s_med 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-19": [
+    "生日蛋糕 · 有蜡烛的蛋糕盒，卡面、详情和锁定轮廓。",
+    "核对 s_cake 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-20": [
+    "大号行李箱 · 拉杆与双轮，卡面、详情和锁定轮廓。",
+    "核对 s_luggage 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-21": [
+    "巨重猫砂 · 猫砂袋和小铲，卡面、详情和锁定轮廓。",
+    "核对 w_litter 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-22": [
+    "渗油腊肉 · 油迹纸包与腊肉，卡面、详情和锁定轮廓。",
+    "核对 w_bacon 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-23": [
+    "活蹦乱跳鱼 · 水袋与鱼尾，卡面、详情和锁定轮廓。",
+    "核对 w_fish 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-24": [
+    "一对哑铃 · 成对哑铃，卡面、详情和锁定轮廓。",
+    "核对 w_dumbbell 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-25": [
+    "客制化键盘 · 彩色键帽与长纸箱，卡面、详情和锁定轮廓。",
+    "核对 w_keyboard 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-26": [
+    "开口金枕榴莲 · 裂壳带刺榴莲，卡面、详情和锁定轮廓。",
+    "核对 w_durian 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-27": [
+    "一箱雪糕 · 保温箱与冰棒，卡面、详情和锁定轮廓。",
+    "核对 w_icecream 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-28": [
+    "手写情书 · 爱心封口信封，卡面、详情和锁定轮廓。",
+    "核对 w_letter 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-29": [
+    "老板的快递 · 领带和王冠封条，卡面、详情和锁定轮廓。",
+    "核对 w_boss 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ],
+  "BOOK-30": [
+    "神秘退回古董 · 回转标签与古董摆件，卡面、详情和锁定轮廓。",
+    "核对 w_mystery 的 144 px 卡面、同轮廓剪影与 320 px 详情。",
+    "art-review/B08/v0.0.1/book/sizes.png"
+  ]
+}

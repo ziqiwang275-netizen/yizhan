@@ -1,0 +1,478 @@
+{
+  "assets": {
+    "bronze": {
+      "layers": [
+        "盾底",
+        "陶边",
+        "嵌心",
+        "折带1",
+        "上铆钉"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          21,
+          6,
+          21,
+          6
+        ],
+        "bytes": 35362
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          60,
+          20,
+          60,
+          22
+        ],
+        "bytes": 209582
+      }
+    },
+    "silver": {
+      "layers": [
+        "盾底",
+        "陶边",
+        "嵌心",
+        "折带1",
+        "折带2",
+        "上铆钉"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          21,
+          6,
+          21,
+          6
+        ],
+        "bytes": 39007
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          60,
+          20,
+          60,
+          22
+        ],
+        "bytes": 223690
+      }
+    },
+    "gold": {
+      "layers": [
+        "盾底",
+        "陶边",
+        "嵌心",
+        "金星"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          21,
+          6,
+          21,
+          6
+        ],
+        "bytes": 36655
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          60,
+          20,
+          60,
+          22
+        ],
+        "bytes": 220255
+      }
+    },
+    "platinum": {
+      "layers": [
+        "左翼外沿",
+        "左翼",
+        "右翼外沿",
+        "右翼",
+        "盾底",
+        "陶边",
+        "嵌心",
+        "闪电"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          4,
+          6,
+          4,
+          6
+        ],
+        "bytes": 42556
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          16,
+          20,
+          16,
+          22
+        ],
+        "bytes": 244999
+      }
+    },
+    "legend": {
+      "layers": [
+        "左翼外沿",
+        "左翼",
+        "右翼外沿",
+        "右翼",
+        "盾底",
+        "陶边",
+        "嵌心",
+        "王冠",
+        "冠带",
+        "冠珠"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          4,
+          6,
+          4,
+          6
+        ],
+        "bytes": 42647
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          16,
+          20,
+          16,
+          22
+        ],
+        "bytes": 247808
+      }
+    },
+    "shelf": {
+      "layers": [
+        "暖木背板",
+        "两侧立柱",
+        "刻度",
+        "小件",
+        "封条",
+        "层板",
+        "增格标"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          5,
+          6,
+          5,
+          7
+        ],
+        "bytes": 39391
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          18,
+          20,
+          18,
+          24
+        ],
+        "bytes": 278487
+      }
+    },
+    "conveyor": {
+      "layers": [
+        "支脚",
+        "轨道",
+        "橡胶套",
+        "辊轮",
+        "轴心",
+        "调速轮外圈",
+        "调速轮",
+        "指针",
+        "轮心"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          5,
+          16,
+          5,
+          24
+        ],
+        "bytes": 34454
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          18,
+          48,
+          18,
+          70
+        ],
+        "bytes": 195073
+      }
+    },
+    "scanner": {
+      "layers": [
+        "外框底边",
+        "取景底板",
+        "取景框",
+        "条码",
+        "扫描光束",
+        "光束亮芯"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          5,
+          9,
+          5,
+          13
+        ],
+        "bytes": 37543
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          18,
+          28,
+          18,
+          40
+        ],
+        "bytes": 255757
+      }
+    },
+    "packTable": {
+      "layers": [
+        "压合架",
+        "横梁",
+        "压合杆",
+        "压板",
+        "纸箱",
+        "双封带",
+        "台沿",
+        "横向绒垫"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "bytes": 33606
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          22,
+          20,
+          22,
+          20
+        ],
+        "bytes": 232362
+      }
+    },
+    "clerk": {
+      "layers": [
+        "领口",
+        "衬衣",
+        "围裙肩带",
+        "围裙",
+        "围裙口袋",
+        "工牌",
+        "工牌铆钉",
+        "名牌横纹"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          5,
+          6,
+          5,
+          9
+        ],
+        "bytes": 37271
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          18,
+          20,
+          18,
+          30
+        ],
+        "bytes": 229545
+      }
+    },
+    "basket": {
+      "layers": [
+        "软篮",
+        "软垫沿",
+        "篮口",
+        "软衬",
+        "衬篮前沿",
+        "扩容圆格",
+        "保护芯",
+        "加号"
+      ],
+      "exactRecomposition": true,
+      "mobile": {
+        "width": 192,
+        "pad": [
+          5,
+          29,
+          5,
+          23
+        ],
+        "bytes": 37367
+      },
+      "png": {
+        "width": 512,
+        "pad": [
+          18,
+          82,
+          18,
+          66
+        ],
+        "bytes": 213824
+      }
+    },
+    "station": {
+      "layers": [
+        "木墙",
+        "社区天窗",
+        "窗框与雨篷",
+        "阿柴",
+        "工作板木框",
+        "薄荷软垫",
+        "阅览区柔光"
+      ],
+      "exactRecomposition": true
+    }
+  },
+  "state": {
+    "totalCost": 37337,
+    "levels": [
+      3,
+      5,
+      5,
+      3,
+      3,
+      2
+    ],
+    "rewards": 7,
+    "ranks": [
+      null,
+      11,
+      4,
+      1
+    ],
+    "beats": [
+      -100,
+      0,
+      83,
+      167,
+      267,
+      530
+    ],
+    "normalLowFinalEqual": [
+      [
+        "upgrades",
+        "shelf"
+      ],
+      [
+        "tasks",
+        "claim0"
+      ],
+      [
+        "checkin",
+        "sign"
+      ],
+      [
+        "seventh",
+        "sign"
+      ]
+    ],
+    "windows": [
+      {
+        "id": "360x640",
+        "theme": "mega",
+        "daily": 4,
+        "community": 3
+      },
+      {
+        "id": "390x845",
+        "theme": "mega",
+        "daily": 4,
+        "community": 3
+      },
+      {
+        "id": "430x932",
+        "theme": "mega",
+        "daily": 4,
+        "community": 3
+      },
+      {
+        "id": "360x840",
+        "theme": "mega",
+        "daily": 4,
+        "community": 3
+      }
+    ],
+    "press": [
+      {
+        "id": "360x640",
+        "travel": {
+          "caption": 1.8654967904090825,
+          "cash": 1.5529970884323063,
+          "cost": 1.4029972314834538
+        },
+        "low": 0
+      },
+      {
+        "id": "390x845",
+        "travel": {
+          "caption": 1.865493087034963,
+          "cash": 1.5529937289311135,
+          "cost": 1.4029940370412817
+        },
+        "low": 0
+      },
+      {
+        "id": "430x932",
+        "travel": {
+          "caption": 1.8654936517671104,
+          "cash": 1.5529938458287234,
+          "cost": 1.4029939389783124
+        },
+        "low": 0
+      },
+      {
+        "id": "360x840",
+        "travel": {
+          "caption": 1.865512049198145,
+          "cash": 1.5530123472213688,
+          "cost": 1.4030124902725163
+        },
+        "low": 0
+      }
+    ]
+  }
+}

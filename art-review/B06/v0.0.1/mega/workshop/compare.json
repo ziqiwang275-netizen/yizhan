@@ -1,0 +1,589 @@
+{
+  "source": "mobile",
+  "backing": "#fffcf4",
+  "maskAlpha": 128,
+  "boneContrast": [
+    {
+      "size": 16,
+      "pixelsAtLeast3To1": 38,
+      "quadrants": [
+        6,
+        13,
+        12,
+        7
+      ]
+    },
+    {
+      "size": 18,
+      "pixelsAtLeast3To1": 47,
+      "quadrants": [
+        6,
+        15,
+        17,
+        9
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "size": 16,
+      "keys": [
+        "pencils",
+        "puzzle"
+      ],
+      "distinct": 64,
+      "union": 150,
+      "grayMAE": 32.703
+    },
+    {
+      "size": 16,
+      "keys": [
+        "pencils",
+        "bone"
+      ],
+      "distinct": 72,
+      "union": 140,
+      "grayMAE": 41.426
+    },
+    {
+      "size": 16,
+      "keys": [
+        "pencils",
+        "catfood"
+      ],
+      "distinct": 60,
+      "union": 166,
+      "grayMAE": 34.844
+    },
+    {
+      "size": 16,
+      "keys": [
+        "pencils",
+        "vest"
+      ],
+      "distinct": 47,
+      "union": 149,
+      "grayMAE": 39.992
+    },
+    {
+      "size": 16,
+      "keys": [
+        "pencils",
+        "fishbowl"
+      ],
+      "distinct": 57,
+      "union": 166,
+      "grayMAE": 33.16
+    },
+    {
+      "size": 16,
+      "keys": [
+        "pencils",
+        "kibble"
+      ],
+      "distinct": 56,
+      "union": 165,
+      "grayMAE": 46.207
+    },
+    {
+      "size": 16,
+      "keys": [
+        "pencils",
+        "catcan"
+      ],
+      "distinct": 63,
+      "union": 169,
+      "grayMAE": 40.543
+    },
+    {
+      "size": 16,
+      "keys": [
+        "puzzle",
+        "bone"
+      ],
+      "distinct": 46,
+      "union": 136,
+      "grayMAE": 42.418
+    },
+    {
+      "size": 16,
+      "keys": [
+        "puzzle",
+        "catfood"
+      ],
+      "distinct": 62,
+      "union": 176,
+      "grayMAE": 36.594
+    },
+    {
+      "size": 16,
+      "keys": [
+        "puzzle",
+        "vest"
+      ],
+      "distinct": 59,
+      "union": 164,
+      "grayMAE": 44.656
+    },
+    {
+      "size": 16,
+      "keys": [
+        "puzzle",
+        "fishbowl"
+      ],
+      "distinct": 55,
+      "union": 174,
+      "grayMAE": 34.316
+    },
+    {
+      "size": 16,
+      "keys": [
+        "puzzle",
+        "kibble"
+      ],
+      "distinct": 68,
+      "union": 180,
+      "grayMAE": 51.301
+    },
+    {
+      "size": 16,
+      "keys": [
+        "puzzle",
+        "catcan"
+      ],
+      "distinct": 45,
+      "union": 169,
+      "grayMAE": 35.535
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bone",
+        "catfood"
+      ],
+      "distinct": 86,
+      "union": 174,
+      "grayMAE": 55.574
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bone",
+        "vest"
+      ],
+      "distinct": 73,
+      "union": 157,
+      "grayMAE": 59.535
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bone",
+        "fishbowl"
+      ],
+      "distinct": 69,
+      "union": 167,
+      "grayMAE": 50.805
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bone",
+        "kibble"
+      ],
+      "distinct": 84,
+      "union": 174,
+      "grayMAE": 61.961
+    },
+    {
+      "size": 16,
+      "keys": [
+        "bone",
+        "catcan"
+      ],
+      "distinct": 67,
+      "union": 166,
+      "grayMAE": 49.914
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catfood",
+        "vest"
+      ],
+      "distinct": 33,
+      "union": 169,
+      "grayMAE": 35.258
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catfood",
+        "fishbowl"
+      ],
+      "distinct": 37,
+      "union": 183,
+      "grayMAE": 31.754
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catfood",
+        "kibble"
+      ],
+      "distinct": 28,
+      "union": 178,
+      "grayMAE": 41.066
+    },
+    {
+      "size": 16,
+      "keys": [
+        "catfood",
+        "catcan"
+      ],
+      "distinct": 37,
+      "union": 183,
+      "grayMAE": 33.043
+    },
+    {
+      "size": 16,
+      "keys": [
+        "vest",
+        "fishbowl"
+      ],
+      "distinct": 36,
+      "union": 172,
+      "grayMAE": 35.23
+    },
+    {
+      "size": 16,
+      "keys": [
+        "vest",
+        "kibble"
+      ],
+      "distinct": 23,
+      "union": 165,
+      "grayMAE": 39.91
+    },
+    {
+      "size": 16,
+      "keys": [
+        "vest",
+        "catcan"
+      ],
+      "distinct": 42,
+      "union": 175,
+      "grayMAE": 36.949
+    },
+    {
+      "size": 16,
+      "keys": [
+        "fishbowl",
+        "kibble"
+      ],
+      "distinct": 29,
+      "union": 180,
+      "grayMAE": 38.734
+    },
+    {
+      "size": 16,
+      "keys": [
+        "fishbowl",
+        "catcan"
+      ],
+      "distinct": 22,
+      "union": 177,
+      "grayMAE": 31.508
+    },
+    {
+      "size": 16,
+      "keys": [
+        "kibble",
+        "catcan"
+      ],
+      "distinct": 37,
+      "union": 184,
+      "grayMAE": 46.883
+    },
+    {
+      "size": 18,
+      "keys": [
+        "pencils",
+        "puzzle"
+      ],
+      "distinct": 86,
+      "union": 188,
+      "grayMAE": 34.966
+    },
+    {
+      "size": 18,
+      "keys": [
+        "pencils",
+        "bone"
+      ],
+      "distinct": 88,
+      "union": 175,
+      "grayMAE": 41.781
+    },
+    {
+      "size": 18,
+      "keys": [
+        "pencils",
+        "catfood"
+      ],
+      "distinct": 67,
+      "union": 198,
+      "grayMAE": 31.858
+    },
+    {
+      "size": 18,
+      "keys": [
+        "pencils",
+        "vest"
+      ],
+      "distinct": 53,
+      "union": 187,
+      "grayMAE": 41.34
+    },
+    {
+      "size": 18,
+      "keys": [
+        "pencils",
+        "fishbowl"
+      ],
+      "distinct": 78,
+      "union": 215,
+      "grayMAE": 35.716
+    },
+    {
+      "size": 18,
+      "keys": [
+        "pencils",
+        "kibble"
+      ],
+      "distinct": 71,
+      "union": 208,
+      "grayMAE": 42.583
+    },
+    {
+      "size": 18,
+      "keys": [
+        "pencils",
+        "catcan"
+      ],
+      "distinct": 81,
+      "union": 215,
+      "grayMAE": 39.497
+    },
+    {
+      "size": 18,
+      "keys": [
+        "puzzle",
+        "bone"
+      ],
+      "distinct": 54,
+      "union": 166,
+      "grayMAE": 40.815
+    },
+    {
+      "size": 18,
+      "keys": [
+        "puzzle",
+        "catfood"
+      ],
+      "distinct": 85,
+      "union": 215,
+      "grayMAE": 38.343
+    },
+    {
+      "size": 18,
+      "keys": [
+        "puzzle",
+        "vest"
+      ],
+      "distinct": 83,
+      "union": 210,
+      "grayMAE": 48.145
+    },
+    {
+      "size": 18,
+      "keys": [
+        "puzzle",
+        "fishbowl"
+      ],
+      "distinct": 82,
+      "union": 225,
+      "grayMAE": 37.386
+    },
+    {
+      "size": 18,
+      "keys": [
+        "puzzle",
+        "kibble"
+      ],
+      "distinct": 97,
+      "union": 229,
+      "grayMAE": 51.58
+    },
+    {
+      "size": 18,
+      "keys": [
+        "puzzle",
+        "catcan"
+      ],
+      "distinct": 71,
+      "union": 218,
+      "grayMAE": 37.92
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bone",
+        "catfood"
+      ],
+      "distinct": 105,
+      "union": 211,
+      "grayMAE": 51.386
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bone",
+        "vest"
+      ],
+      "distinct": 97,
+      "union": 203,
+      "grayMAE": 61.448
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bone",
+        "fishbowl"
+      ],
+      "distinct": 94,
+      "union": 217,
+      "grayMAE": 52.738
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bone",
+        "kibble"
+      ],
+      "distinct": 109,
+      "union": 221,
+      "grayMAE": 59.321
+    },
+    {
+      "size": 18,
+      "keys": [
+        "bone",
+        "catcan"
+      ],
+      "distinct": 89,
+      "union": 213,
+      "grayMAE": 48.259
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catfood",
+        "vest"
+      ],
+      "distinct": 36,
+      "union": 206,
+      "grayMAE": 35.364
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catfood",
+        "fishbowl"
+      ],
+      "distinct": 49,
+      "union": 228,
+      "grayMAE": 33.383
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catfood",
+        "kibble"
+      ],
+      "distinct": 42,
+      "union": 221,
+      "grayMAE": 40.201
+    },
+    {
+      "size": 18,
+      "keys": [
+        "catfood",
+        "catcan"
+      ],
+      "distinct": 50,
+      "union": 227,
+      "grayMAE": 31.528
+    },
+    {
+      "size": 18,
+      "keys": [
+        "vest",
+        "fishbowl"
+      ],
+      "distinct": 45,
+      "union": 222,
+      "grayMAE": 35.056
+    },
+    {
+      "size": 18,
+      "keys": [
+        "vest",
+        "kibble"
+      ],
+      "distinct": 34,
+      "union": 213,
+      "grayMAE": 42.676
+    },
+    {
+      "size": 18,
+      "keys": [
+        "vest",
+        "catcan"
+      ],
+      "distinct": 50,
+      "union": 223,
+      "grayMAE": 35.349
+    },
+    {
+      "size": 18,
+      "keys": [
+        "fishbowl",
+        "kibble"
+      ],
+      "distinct": 37,
+      "union": 230,
+      "grayMAE": 41.046
+    },
+    {
+      "size": 18,
+      "keys": [
+        "fishbowl",
+        "catcan"
+      ],
+      "distinct": 27,
+      "union": 227,
+      "grayMAE": 32.046
+    },
+    {
+      "size": 18,
+      "keys": [
+        "kibble",
+        "catcan"
+      ],
+      "distinct": 48,
+      "union": 234,
+      "grayMAE": 44.123
+    }
+  ]
+}

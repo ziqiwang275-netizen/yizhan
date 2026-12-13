@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>驿站不慌 · B03 局内校样</title>
+<style>
+:root {
+  color-scheme:dark;
+  --page:#10191b; --box:#1c2b2d; --edge:#354548; --ink:#f8fbfa;
+  --mint:#95e4c6; --soft:#b5c7c6; --deep:#102e25;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink); background:var(--page)
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{padding:20px}
+main{display:grid;grid-template-columns:minmax(0,456px) minmax(340px,375px);grid-template-rows:auto auto 1fr;align-items:start;column-gap:56px;max-width:887px;margin:auto}
+.deck{display:contents}
+header,#controls,footer{grid-column:2;min-width:0}
+header{padding:20px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:27px;font-weight:680;letter-spacing:.04em}
+small{display:block;color:var(--mint);font-size:13px;font-weight:650;margin:0 0 4px}
+#notice{margin-top:7px;color:var(--soft);font-size:14px}
+#notice.active{color:var(--mint)}
+#viewport{position:sticky;grid-column:1;grid-row:1/4;top:20px;height:calc(100vh - 40px);height:calc(100dvh - 40px);min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#screen{position:relative;isolation:isolate;margin:0 auto;overflow:hidden;user-select:none;background:#1c2b2d}
+#screen[data-ready=false]{pointer-events:none}
+#scene,#mask,#pickup{position:absolute;display:block;left:0;width:100%}
+#scene,#mask{inset:0;height:100%}
+#scene.gray{filter:grayscale(1)}
+#mask{pointer-events:none}
+#pickup{cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+#pickup[hidden]{display:none}
+#screen[data-dragging=true]{cursor:grabbing}
+#focus,#leave,#quick{display:none}
+body.immersive{overflow:hidden}
+body.immersive #viewport{position:fixed;inset:0;display:grid;place-items:center;z-index:3;background:var(--page);overflow:hidden}
+body.immersive #leave,body.immersive #quick{display:flex;position:absolute;top:var(--safe-top);align-items:center;justify-content:center;height:44px;font-size:13px}
+body.immersive #leave{left:10px;width:64px;min-height:44px;padding:0;border:0;background:none;transform:none;-webkit-tap-highlight-color:transparent}
+#leave span{display:block;width:100%;font-size:14px;line-height:30px;color:white;background:#173b35ed;border-radius:11px;outline:1px solid #ffffffa8;font-weight:700}
+body.immersive #quick{left:75px;right:116px;color:var(--deep);font-weight:700;pointer-events:none;line-height:1.2;text-align:center}
+body.immersive #quick::before{content:attr(data-text);padding:5px 7px;border-radius:9px;background:#f7fff5eb}
+body.immersive #screen[data-result=wrong] #quick{color:#a52924}
+#focus,#leave{touch-action:none;user-select:none}
+#pause{position:absolute;min-height:0;margin:0;border:0;background:none;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+#pause:focus-visible{outline-color:#125b4b;outline-offset:-3px}
+#focus[data-down=true]{background-color:#21725a;box-shadow:inset 0 3px #102e25}
+#leave[data-down=true] span{box-shadow:inset 0 0 0 3px #0a1b1a;outline-color:var(--mint)}
+.panel{padding-top:18px}
+h2{font-weight:550;font-size:14px;color:var(--soft);margin:0 0 8px}
+#zoom{display:inline-block;vertical-align:middle;margin-left:7px;font-size:13px;font-weight:500;color:var(--soft);letter-spacing:0}
+button,label,select{cursor:pointer;font:inherit;line-height:1.35;font-weight:550;white-space:nowrap;color:inherit;border:1px solid var(--edge);background:var(--box);border-radius:12px;min-width:0;min-height:45px;padding:7px 5px;touch-action:manipulation}
+label{display:flex;align-items:center;justify-content:center;gap:6px}
+#one{padding:0 12px}
+input{width:16px;height:16px;accent-color:var(--mint);margin:0}
+select{padding-left:8px}
+button[aria-pressed=true]{background:var(--mint);color:var(--deep);border-color:var(--mint)}
+button:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+.column4,.column3,.column2,.tools{display:grid;gap:7px}
+.column4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.column3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.column2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools{grid-template-columns:1.5fr 1.15fr 1fr 1fr}
+#sizes span{display:block;font-size:12px;letter-spacing:-.02em;font-weight:450;margin-top:3px}
+#levels span{display:block;font-size:12px;font-weight:450;margin-top:3px}
+#controls .explain{color:var(--soft);font-size:13px;margin-top:7px}
+#notice[data-result=wrong]{color:#ffad91}
+#notice[data-result=correct]{color:var(--mint)}
+.tools label{gap:4px}
+#tabs,.mobile{display:none}
+#reset{height:44px;min-height:44px;background:none;color:var(--mint);border:0;padding:0 4px}
+footer{margin-top:19px;padding:10px 0;color:var(--soft);border-top:1px solid var(--edge);font-size:13px}
+#guideText{margin-top:4px}
+@media(max-width:780px){
+  body{padding:0}
+  main{display:block;max-width:520px}
+  .deck{display:grid;width:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(180px,1fr) auto auto;align-items:stretch;gap:5px;height:100vh;height:100dvh;padding:max(5px,env(safe-area-inset-top)) env(safe-area-inset-right) max(8px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+  header,#viewport,#tabs,#controls,footer{position:static;grid-column:1;grid-row:auto;padding:0 9px;min-width:0}
+  header{position:relative}
+  header .row>div{padding-bottom:17px}
+  #notice{position:absolute;left:9px;bottom:0;margin:0;white-space:nowrap;font-size:12px;line-height:17px;pointer-events:none}
+  .mobile{display:inline}
+  h1{font-size:16px;letter-spacing:0}
+  small,h2,.panel:not(.open){display:none}
+  #viewport{padding:0;height:auto}
+  #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #tabs button{background:none;color:var(--soft);border:0;border-radius:0;border-bottom:2px solid transparent}
+  #tabs button[aria-pressed=true]{color:var(--mint);border-bottom-color:var(--mint)}
+  .panel{padding:0}
+  .tools,.column4,.column3,.column2{gap:5px}
+  button,label,select{font-size:14px;min-height:44px;padding:4px 2px}
+  label{gap:4px}
+  input{width:15px;height:15px}
+  #one{padding:0 8px}
+  #focus:not([hidden]){display:block;margin-left:auto;padding:0 8px;background:var(--mint);color:var(--deep)}
+  #focus[data-down=true]{color:var(--ink)}
+  select{padding-left:5px}
+  #sizes button{font-size:13px}
+  #sizes span{margin-top:2px;line-height:1.15}
+  #controls .explain{display:none}
+  footer{margin-top:12px;margin-bottom:12px;grid-row:5;align-self:start}
+}
+@media(max-width:350px){
+  label,button,select{font-size:12px}
+  #sizes span{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="deck">
+  <header>
+    <div class="row">
+      <div>
+        <small>驿站不慌　/　B03 · v0.0.1</small>
+        <h1><span class="mobile">B03 · </span>局内校样<span id="zoom"></span></h1>
+      </div>
+      <button id="focus" hidden>整屏试拖</button>
+      <label id="one"><input id="actual" type="checkbox">原大 1×</label>
+    </div>
+    <p id="notice" role="status">选「拖放」试读来件</p>
+  </header>
+  <figure id="viewport" aria-label="驿站不慌局内预览，原大时可滑动">
+    <div id="screen" data-ready="false">
+      <canvas id="scene" aria-label="驿站不慌局内图"></canvas>
+      <div id="pickup" hidden></div>
+      <button id="pause" hidden aria-label="暂停传送带"></button>
+      <canvas id="mask" aria-hidden="true"></canvas>
+      <button id="leave" aria-label="返回缩览"><span>缩览</span></button>
+      <div id="quick" aria-hidden="true"></div>
+    </div>
+  </figure>
+  <nav id="tabs" aria-label="预览选项">
+    <button id="tab-levels" aria-controls="panel-levels">关卡</button>
+    <button id="tab-sizes" aria-controls="panel-sizes">屏幕</button>
+    <button id="tab-trial" aria-controls="panel-trial">拖放</button>
+    <button id="tab-guides" aria-controls="panel-guides">试读标记</button>
+  </nav>
+  <div id="controls">
+    <section id="panel-levels" class="panel open">
+      <h2>画面</h2>
+      <nav class="column3" id="levels" aria-label="选择关卡">
+        <button id="level-1">第 1 关<span>两列教学</span></button>
+        <button id="level-2">第 2 关<span>三列分拣</span></button>
+        <button id="level-56">第 56 关<span>六列双带</span></button>
+      </nav>
+    </section>
+    <section id="panel-sizes" class="panel">
+      <h2>手机窗口</h2>
+      <nav class="column4" id="sizes" aria-label="选择手机尺寸"></nav>
+    </section>
+    <section id="panel-trial" class="panel">
+      <h2>传送带与拖放</h2>
+      <nav class="column3" id="views" aria-label="选择试读方式">
+        <button id="view-still">静态画面</button>
+        <button id="view-drag">停带拖放</button>
+        <button id="view-run">运行拖放</button>
+      </nav>
+      <p class="explain">抓起后停带。虚线标出指向的格子，松手看结果。拖出货架松手可取消。</p>
+    </section>
+    <section id="panel-guides" class="panel">
+      <h2>平台占位与试读</h2>
+      <div class="tools">
+        <select id="platform" aria-label="平台菜单占位">
+          <option value="">无占位</option>
+          <option value="wx">微信占位</option>
+          <option value="dy">抖音占位</option>
+        </select>
+        <label><input id="safe" type="checkbox">安全区</label>
+        <label><input id="targets" type="checkbox">热区</label>
+        <label><input id="gray" type="checkbox">灰度</label>
+      </div>
+    </section>
+  </div>
+  </div>
+  <footer>
+    <div class="row">
+      <p id="dimensions">适应窗口</p>
+      <button id="reset">恢复默认</button>
+    </div>
+    <p>仅供离线试读。判断落点后包裹回到带上，货架和分数保持不变。</p>
+    <p id="guideText"></p>
+  </footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__BELT__</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const {screens,packages:source,parts} = JSON.parse($('data').textContent)
+const viewport = $('viewport'), frame = $('screen'), pickup = $('pickup')
+const ctx = $('scene').getContext('2d'), mask = $('mask').getContext('2d')
+const compact = matchMedia('(max-width:780px)')
+const reduced = matchMedia('(prefers-reduced-motion:reduce)')
+const clamp = (v,a,b) => Math.max(a,Math.min(v,b))
+const smooth = v => {const t=clamp(v,0,1); return t*t*(3-2*t)}
+const active = () => frame.dataset.ready==='true'
+let win, plate, still, icons, belt, view='still', version=0
+let drag=null, feedback=null, boxes=[], elapsed=0, last=null, animation=0
+let immersed=false, returnView='still', press=null, pulse={from:0,to:0,t:0}
+
+async function decode(src) {
+  const image = new Image()
+  image.src = src
+  await image.decode()
+  return image
+}
+const imagesReady = files => Promise.all(Object.entries(files).map(async ([id,src])=>[id,await decode(src)]))
+  .then(list=>Object.fromEntries(list))
+const iconsReady=imagesReady(source), beltReady=imagesReady(parts)
+function say(text,result='') {
+  $('notice').textContent = text
+  $('quick').dataset.text = text
+  frame.dataset.result = $('notice').dataset.result = result
+}
+function hint() {
+  say(view==='still' ? '选「拖放」试读来件' :
+    (view==='run'?'运行中':'停带中')+' · 拖至货架')
+}
+const fits=()=>compact.matches&&innerWidth>=win.W&&innerHeight>=win.H
+function resize() {
+  const {W,H} = win
+  if(immersed&&!fits())return immersive(false)
+  $('focus').hidden=!fits()
+  frame.style.setProperty('--safe-top',win.inset+'px')
+  const scale = immersed||$('actual').checked ? 1 : Math.min(1,viewport.clientWidth/W,viewport.clientHeight/H)
+  if(drag&&Math.abs(frame.getBoundingClientRect().width-W*scale)>.1)cancel()
+  frame.style.width = W*scale+'px'
+  frame.style.height = H*scale+'px'
+  const ratio = Math.round(scale*100)+'%'
+  $('zoom').textContent = ratio
+  $('dimensions').textContent = W+' × '+H+'　/　'+ratio
+  $('one').title = '原大时可在传送带外滑动画面'
+}
+function guides() {
+  const {W,H,targets,inset,bottom,hits} = win
+  const menu = $('platform').value
+  mask.clearRect(0,0,W,H)
+  const keys = []
+  function pill(x,y,w,h) {
+    mask.fillStyle='#171915ec'
+    mask.beginPath()
+    mask.roundRect(x,y,w,h,h/2)
+    mask.fill()
+  }
+  if ($('safe').checked) {
+    mask.fillStyle='#ac283d4a'
+    mask.fillRect(0,0,W,inset)
+    mask.fillRect(0,H-bottom,W,bottom)
+    mask.fillStyle='#902e28'
+    mask.fillRect(0,inset-1,W,1)
+    mask.fillRect(0,H-bottom,W,1)
+    pill((W-103)/2,3,103,Math.min(inset-5,24))
+    pill((W-126)/2,H-12,126,5)
+    keys.push('顶部避让 '+inset+'、底部避让 '+bottom)
+  }
+  if (menu) {
+    const [x,y,w,h]=win[menu]
+    const name=menu==='wx'?'微信':'抖音'
+    pill(x,y,w,h)
+    mask.fillStyle='#fff'
+    mask.font='bold 12px sans-serif'
+    mask.textAlign='center'
+    mask.textBaseline='middle'
+    mask.fillText(name+'占位',x+w/2,y+h/2)
+    keys.push(name+'菜单 '+w+' × '+h)
+  }
+  if ($('targets').checked) {
+    const path = new Path2D()
+    for(const rect of [...targets,...hits.map(hit=>hit.rect)]) path.rect(...rect)
+    mask.save()
+    mask.fillStyle='#00f6af20'
+    mask.fill(path)
+    mask.strokeStyle='#004d3c'
+    mask.lineWidth=2
+    mask.stroke(path)
+    mask.strokeStyle='#f4fffd'
+    mask.lineWidth=.8
+    mask.setLineDash([3,3])
+    mask.stroke(path)
+    mask.restore()
+    keys.push('绿框标出货架与控件。蓝圈为抓取范围，重叠时取最近中心')
+  }
+  $('guideText').textContent=keys.length ? keys.join('。')+'。' : '菜单与安全区为模拟值，需在微信和抖音真机复核。'
+}
+
+// All coordinates below stay in logical pixels, independently of the CSS zoom.
+const radius=()=>win.W*94/1080
+function position(box) {
+  const {lane,index} = box
+  const start=70/1080, span=940/1080
+  const turns=(lane.positions[index]-start)/span-elapsed/lane.seconds
+  const unit=turns-Math.floor(turns)
+  box.x=win.W*(start+span*unit)
+  box.alpha=Math.min(1,unit/.055,(1-unit)/.055)
+}
+function shadow(x,y,w) {
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(w*.58,w*.105)
+  const fade=ctx.createRadialGradient(0,0,0,0,0,1)
+  fade.addColorStop(0,'#3c210bdd')
+  fade.addColorStop(.6,'#30180d91')
+  fade.addColorStop(1,'#30180d00')
+  ctx.fillStyle=fade
+  ctx.fillRect(-1,-1,2,2)
+  ctx.restore()
+}
+function parcel(box,x,y,w,angle=0,compress=0) {
+  const icon=icons[(win.level===56?'fresh_':'region_')+box.col]
+  const h=w*icon.naturalHeight/icon.naturalWidth*(1-.126*compress)
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.rotate(angle)
+  ctx.drawImage(icon,-w/2,-h/2,w,h)
+  ctx.restore()
+}
+function targetAt(x,y) {
+  return win.targets.findIndex(([l,t,w,h])=>x>=l&&x<=l+w&&y>=t&&y<=t+h)
+}
+// The finger still owns the hit test. Project just the lifted sprite, using
+// the same top row across columns (including the gaps between their targets).
+function heldPose(box,x,y,angle=0,settle=0) {
+  const head=win.targets[0][1], [,top,width,h]=win.cells[0].at(-1)
+  const full=box.lane.boxW*1.07
+  // The 6-column shelf is narrower than a lifted parcel. Keep the printed
+  // face inside the thread, without changing the actual hit-test position.
+  const fit=win.level===56?Math.max(win.boxW,Math.min(width-6,(h-4)/.891)):full
+  const w=full+(fit-full)*smooth((y-head+24)/24), pad=w*.57
+  const lift=clamp(full*.75,35,45), free=y-lift
+  const above=head-pad-1, below=top+pad+1
+  // Stay clear at the centre of the first slot. Cross behind the sign near
+  // the divider, then smoothly return to the normal fingertip offset.
+  const span=(below-above)*.32
+  const mid=top+(win.level===56?Math.min(h,lift+3):h*.5+span)
+  const t=clamp((y-mid+span)/(span*2),0,1), blend=t*t*(3-2*t)
+  const crossing=Math.min(free,above)*(1-blend)+Math.max(free,below)*blend
+  const moving=Math.min(free,crossing)
+  // If the player pauses on the join, clear the nameplate after the crossing.
+  const lower=win.level===56?top+h*.5:top+Math.max(h*.5,w*.446+1)
+  const rest=free<lower-12?Math.min(above,free):Math.max(free,lower)
+  const cy=moving+(rest-moving)*settle
+  return {cx:clamp(x,pad,win.W-pad),cy:clamp(cy,win.work+pad,win.tray-pad),w,angle}
+}
+function poseAt(d,now) {
+  const idle=now-d.last, low=reduced.matches
+  const p=heldPose(d.box,d.x,d.y,low?0:d.angle*(1-smooth(idle/80)),low?1:smooth((now-d.vertical-15)/80))
+  if(low)return p
+  const elapsed=Math.max(0,now-d.start),flick=smooth(d.distance/12)
+  const lift=Math.max(flick,smooth((elapsed-58)/102))
+  const press=(1-flick)*Math.sin(Math.PI*clamp((elapsed+6)/115,0,1))
+  const {box}=d
+  const w=box.lane.boxW*(1-lift+.034*press)+p.w*lift
+  const cx=p.cx*lift+(box.x+d.x-d.sx)*(1-lift)
+  const cy=p.cy*lift+(box.lane.cy+d.y-d.sy+press*2.5)*(1-lift)
+  return {cx:clamp(cx,w*.54,win.W-w*.54),cy:clamp(cy,win.work+w*.495,win.tray-w*.54),w,angle:p.angle,compress:press}
+}
+function drawHeld(box,{cx,cy,w,angle,compress}) {
+  parcel(box,cx,cy,w,angle,compress)
+  const head=win.targets[0][1], top=win.cells[0].at(-1)[1]
+  if(cy+w*.57<head||cy-w*.57>top) return
+  // Reuse the printed heads on the plate, without re-typesetting any text.
+  ctx.save()
+  ctx.beginPath()
+  for(const column of win.cells) {
+    const [l,,width,h]=column.at(-1)
+    const height=top-head-1
+    ctx.roundRect(l,head,width,height,Math.min(width*.17,height*.2,h*.24))
+  }
+  ctx.clip()
+  ctx.drawImage(plate,0,0,win.W,win.H)
+  ctx.restore()
+}
+function rim([l,t,w,h],opacity) {
+  const size=Math.min(w,h), cx=l+w/2
+  const line=clamp(size*.052,1.8,3.3), inset=line/2+.6
+  const width=Math.min(w,h*1.6)-2*inset
+  ctx.save()
+  ctx.globalAlpha*=opacity
+  ctx.lineCap='round'
+  ctx.setLineDash([clamp(size*.11,4,11),clamp(size*.09,4,9)])
+  ctx.beginPath()
+  ctx.roundRect(cx-width/2,t+inset,width,h-2*inset,size*.118)
+  ctx.lineWidth=line+1.3
+  ctx.strokeStyle='#995015'
+  ctx.stroke()
+  ctx.lineWidth=line
+  ctx.strokeStyle='#fff69b'
+  ctx.shadowBlur=size*.15
+  ctx.shadowColor='#ffb023'
+  ctx.stroke()
+  ctx.stroke()
+  ctx.restore()
+}
+const slot = col => win.cells[col][win.counts[col]]
+function showDrop(now) {
+  const {box,x,y}=drag
+  const target=targetAt(x,y)
+  if(target!==drag.over) {
+    drag.over=target
+    drag.entered=now
+    frame.dataset.over=String(target)
+    say(target<0?'拖入对应货架 · 松手取消':'指向'+win.labels[target]+' · 松手试放')
+  }
+  const pose=poseAt(drag,now)
+  const entry=smooth((now-drag.entered)/70)
+  // A six-column slot can disappear under the entire box. Wider slots
+  // can frame it from behind, keeping the large region lettering clear.
+  if(win.level===56) drawHeld(box,pose)
+  if(target>=0) rim(slot(target),reduced.matches?1:.35+.65*entry)
+  if(win.level!==56) drawHeld(box,pose)
+  return !reduced.matches&&(now-drag.start<160||now-drag.last<95||target>=0&&entry<1)
+}
+function stamp(kind,col,age) {
+  const cell=slot(col), [l,t,w,h]=cell
+  const cx=l+w/2, cy=t+h/2
+  ctx.save()
+  ctx.globalAlpha=1-smooth((age-620)/110)
+  if(kind==='teach') {
+    rim(cell,1)
+    const width=Math.min(98,h*1.6-16)
+    ctx.fillStyle='#125b4b'
+    ctx.beginPath()
+    ctx.roundRect(cx-width/2,cy-14,width,28,13)
+    ctx.fill()
+    ctx.fillStyle='#f3fff8'
+    ctx.font='bold 15px "Microsoft YaHei",sans-serif'
+    ctx.textAlign='center'
+    ctx.textBaseline='middle'
+    ctx.fillText('拖到'+win.labels[col],cx,cy,width-6)
+  } else {
+    const correct=kind==='correct'
+    const d=Math.min(16,Math.min(w,h)*.375)
+    const scale=reduced.matches?1:1+.1*Math.sin(Math.PI*clamp(age/140,0,1))
+    ctx.translate(cx,cy)
+    ctx.scale(scale,scale)
+    ctx.lineCap='round'
+    ctx.lineJoin='round'
+    ctx.strokeStyle='#fff8dd'
+    ctx.lineWidth=1.7
+    ctx.beginPath()
+    ctx.arc(0,0,d,0,Math.PI*2)
+    ctx.fillStyle=correct?'#086446':'#a52924'
+    ctx.fill()
+    ctx.stroke()
+    ctx.lineWidth=d*.23
+    ctx.beginPath()
+    if(correct) {
+      ctx.moveTo(-d*.5,-d*.03)
+      ctx.lineTo(-d*.13,d*.37)
+      ctx.lineTo(d*.52,-d*.38)
+    } else for(const side of [-1,1]) {
+      ctx.moveTo(-d*.4,side*d*.4)
+      ctx.lineTo(d*.4,-side*d*.4)
+    }
+    ctx.stroke()
+  }
+  ctx.restore()
+}
+function returnToLane(f,age) {
+  const {box,from,duration}=f, {lane}=box
+  const t=clamp(age/duration,0,1)
+  if(reduced.matches) {
+    ctx.save()
+    ctx.globalAlpha=t*box.alpha
+    parcel(box,box.x,lane.cy,lane.boxW)
+    ctx.restore()
+  } else {
+    const q=1-(1-t)**3
+    const lerp=(a,b)=>a+(b-a)*q
+    ctx.save()
+    ctx.globalAlpha=lerp(1,box.alpha)
+    drawHeld(box,{
+      cx:lerp(from.cx,box.x),cy:lerp(from.cy,lane.cy),
+      w:lerp(from.w,lane.boxW),angle:lerp(from.angle,0),compress:lerp(from.compress||0,0)
+    })
+    ctx.restore()
+  }
+}
+function render(now) {
+  animation=0
+  if (!active() || document.hidden) return
+  const age=feedback?Math.max(0,now-feedback.start):0
+  if(feedback&&age>=(feedback.kind==='cancel'?feedback.duration:730)) feedback=null
+  const returning=feedback&&age<feedback.duration
+  // Hold the source lane through the return. A box near the outlet must not
+  // jump to the opposite end mid-flight when a loop wraps around.
+  const moving=view==='run'&&!drag&&!returning
+  if(moving && last!==null) elapsed+=Math.max(0,now-last)/1000
+  last=moving?now:null
+  ctx.drawImage(view==='still'?still:plate,0,0,win.W,win.H)
+  if(view!=='still'){
+    // Clip to the baked button's opaque interior. Keep all score and clock
+    // pixels from the original art plate and replace only its playback key.
+    const [x,y,w,h]=win.hits.find(item=>item.id==='pause').rect
+    ctx.save();ctx.beginPath();ctx.roundRect(x+4,y+2,w-8,h-5,16);ctx.clip()
+    MeterFX.draw(ctx,belt,{...win.hud,reduced:reduced.matches,
+      playback:{paused:view==='drag',press:ButtonFX.value(pulse,now)}})
+    ctx.restore()
+  }
+  if(view!=='still')BeltFX.draw(ctx,belt,{o:win,stopped:!moving,reduced:reduced.matches,
+    travel:elapsed*win.W*940/1080/win.lanes[0].seconds})
+  for(const box of boxes) {
+    position(box)
+    if(view==='still') continue
+    const {x,lane}=box
+    ctx.save()
+    ctx.globalAlpha=box.alpha
+    const lifted=drag?.box===box?1:returning&&feedback.box===box?1-age/feedback.duration:0
+    ctx.save()
+    ctx.globalAlpha*=1-lifted*.48
+    shadow(x,lane.foot,lane.boxW*(1+lifted*.16))
+    ctx.restore()
+    if (drag?.box!==box&&!(returning&&feedback.box===box)) parcel(box,x,lane.cy,lane.boxW)
+    ctx.restore()
+  }
+  if(returning) returnToLane(feedback,age)
+  if(feedback&&feedback.kind!=='cancel') stamp(feedback.kind,feedback.col,age)
+  const adjusting=drag&&showDrop(now)
+  if($('targets').checked) {
+    ctx.save()
+    for(const {x,lane,alpha} of boxes) {
+      ctx.globalAlpha=alpha
+      ctx.beginPath()
+      ctx.arc(x,lane.cy,radius(),0,Math.PI*2)
+      ctx.strokeStyle='#0a4475'
+      ctx.lineWidth=2
+      ctx.stroke()
+      ctx.strokeStyle='#defbff'
+      ctx.lineWidth=.9
+      ctx.setLineDash([3,3])
+      ctx.stroke()
+      ctx.setLineDash([])
+    }
+    ctx.restore()
+  }
+  if(moving||adjusting||feedback||ButtonFX.running(pulse,now)) animation=requestAnimationFrame(render)
+}
+function redraw() {
+  cancelAnimationFrame(animation)
+  render(performance.now())
+}
+function point(e) {
+  const rect=frame.getBoundingClientRect()
+  return {x:(e.clientX-rect.left)*win.W/rect.width,y:(e.clientY-rect.top)*win.H/rect.height}
+}
+pickup.onpointerdown=e=>{
+  if(!active()||view==='still'||drag||press||!e.isPrimary||e.button!==0) return
+  const {x,y}=point(e)
+  let nearest=radius(), box
+  for(const item of boxes) {
+    const dist=Math.hypot(x-item.x,y-item.lane.cy)
+    if(dist<=nearest && item.alpha>.08) {
+      nearest=dist
+      box=item
+    }
+  }
+  if(!box) return
+  pickup.setPointerCapture(e.pointerId)
+  feedback=null
+  const now=performance.now()
+  drag={box,x,y,sx:x,sy:y,start:now,distance:0,id:e.pointerId,last:now,vertical:now,angle:0}
+  frame.dataset.dragging='true'
+  redraw()
+}
+function follow(e) {
+  if(e.pointerId!==drag?.id) return
+  const {x,y}=point(e), now=performance.now()
+  if(x!==drag.x||y!==drag.y) {
+    const vx=(x-drag.x)/Math.max(8,now-drag.last)
+    drag.angle=reduced.matches?0:clamp(vx*1.6,-1,1)*Math.PI/45
+    drag.last=now
+    if(Math.abs(y-drag.y)>.5)drag.vertical=now
+    drag.distance=Math.max(drag.distance,Math.hypot(x-drag.sx,y-drag.sy))
+  }
+  Object.assign(drag,{x,y})
+}
+pickup.onpointermove=e=>{if(e.pointerId===drag?.id){follow(e);redraw()}}
+function release(target=-1) {
+  if(!drag) return
+  const {id,box}=drag, start=performance.now()
+  const kind=target<0?'cancel':target===box.col?'correct':win.level===1?'teach':'wrong'
+  const duration=kind==='correct'?0:reduced.matches?125:kind==='cancel'?130:kind==='teach'?145:190
+  const col=kind==='teach'?box.col:target
+  feedback={box,col,kind,from:poseAt(drag,start),start,duration}
+  drag=null
+  if (pickup.hasPointerCapture(id)) pickup.releasePointerCapture(id)
+  frame.dataset.dragging='false'
+  frame.dataset.over=''
+  const text=kind==='cancel'?'已取消 · 包裹回位':
+    kind==='teach'?'再试一次 · 拖到'+win.labels[col]:
+    kind==='correct'?'位置正确 · '+win.labels[col]:'请放'+win.labels[box.col]
+  say(text,kind)
+  redraw()
+}
+function cancel() { release() }
+function clearTrial() {
+  cancel()
+  feedback=null
+}
+pickup.onpointerup=e=>{
+  if(e.pointerId!==drag?.id) return
+  follow(e)
+  release(targetAt(drag.x,drag.y))
+}
+pickup.onpointercancel=pickup.onlostpointercapture=e=>{if(e.pointerId===drag?.id) cancel()}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return
+  if(drag||press){clearPress();cancel()}
+  else if(immersed)immersive(false)
+})
+function interrupt() {clearPress();cancel();last=null}
+window.addEventListener('blur',interrupt)
+window.addEventListener('resize',()=>{interrupt();resize()})
+window.addEventListener('pagehide',interrupt)
+reduced.onchange=()=>{interrupt();pulse={from:0,to:0,t:0};redraw()}
+document.addEventListener('visibilitychange',()=>{
+  interrupt()
+  clearTrial()
+  redraw()
+})
+function select(group,id) {
+  for(const b of $(group).children) b.setAttribute('aria-pressed',b.id===id)
+}
+function setView(id) {
+  clearTrial()
+  view=id
+  frame.dataset.view=id
+  pickup.hidden=view==='still'
+  $('pause').hidden=pickup.hidden
+  $('pause').setAttribute('aria-label',id==='drag'?'运行传送带':'暂停传送带')
+  if(view==='still') elapsed=0
+  select('views','view-'+view)
+  hint()
+  redraw()
+}
+async function show(level,size) {
+  clearTrial()
+  const request=++version
+  frame.dataset.ready='false'
+  cancelAnimationFrame(animation)
+  win=screens.find(o=>o.id===size&&o.level===level)
+  const {W,H,lanes}=win
+  pulse={from:0,to:0,t:0}
+  const [px,py,pw,ph]=win.hits.find(item=>item.id==='pause').rect
+  Object.assign($('pause').style,{left:px/W*100+'%',top:py/H*100+'%',width:pw/W*100+'%',height:ph/H*100+'%'})
+  Object.assign(frame.dataset,{size,level,dragging:'false',over:''})
+  select('levels','level-'+level)
+  select('sizes','size-'+size)
+  for(const layer of [$('scene'),$('mask')]) {
+    layer.width=W*2
+    layer.height=H*2
+    layer.getContext('2d').scale(2,2)
+  }
+  elapsed=0
+  last=null
+  boxes=lanes.flatMap(lane=>lane.order.map((col,index)=>({lane,col,index})))
+  const top=lanes[0].cy-radius(), bottom=lanes[lanes.length-1].cy+radius()
+  pickup.style.top=top/H*100+'%'
+  pickup.style.height=(bottom-top)/H*100+'%'
+  viewport.scrollTop=viewport.scrollLeft=0
+  if(compact.matches) window.scrollTo(0,0)
+  guides()
+  resize()
+  hint()
+  try {
+    const images=await Promise.all([decode(win.still),decode(win.plate),iconsReady,beltReady])
+    if(request!==version) return
+    ;[still,plate,icons,belt]=images
+    frame.dataset.ready='true'
+    redraw()
+  } catch(error) {
+    if(request!==version) return
+    frame.dataset.ready='false'
+    say('图片载入失败，请重新打开预览')
+    console.error(error)
+  }
+}
+function tab(id) {
+  select('tabs',id)
+  for(const b of $('tabs').children) $(b.getAttribute('aria-controls')).classList.toggle('open',b.id===id)
+  if(compact.matches) window.scrollTo(0,0)
+}
+const names={'360x640':'短屏','390x845':'基准屏','430x932':'宽屏','360x840':'长屏'}
+for(const [id,name] of Object.entries(names)) {
+  const b=document.createElement('button'), span=document.createElement('span')
+  b.id='size-'+id
+  span.textContent=id.replace('x',' × ')
+  b.append(name,span)
+  b.onclick=()=>show(win.level,id)
+  $('sizes').append(b)
+}
+for(const b of $('levels').children) b.onclick=()=>show(Number(b.id.split('-')[1]),win.id)
+for(const b of $('tabs').children) b.onclick=()=>tab(b.id)
+for(const b of $('views').children) b.onclick=()=>setView(b.id.split('-')[1])
+$('platform').onchange=()=>{
+  $('safe').checked=Boolean($('platform').value)
+  guides()
+}
+$('safe').onchange=guides
+$('targets').onchange=()=>{guides();redraw()}
+$('gray').onchange=()=>$('scene').classList.toggle('gray',$('gray').checked)
+$('actual').onchange=()=>{
+  clearTrial()
+  viewport.scrollTop=viewport.scrollLeft=0
+  resize()
+  redraw()
+}
+async function defaults(first=false) {
+  for(const key of ['safe','targets','gray','actual']) $(key).checked=false
+  $('platform').value=''
+  $('scene').classList.remove('gray')
+  tab('tab-levels')
+  setView('still')
+  const match=screens.find(o=>o.W===innerWidth&&o.H===innerHeight)
+  await show(2,match?.id||'390x845')
+  if(first&&match&&active()&&win.id===match.id)immersive(true)
+}
+function immersive(on) {
+  if(on&&(!fits()||!active()||drag))return
+  interrupt()
+  if(on)returnView=view
+  immersed=on
+  document.body.classList.toggle('immersive',on)
+  viewport.scrollTop=viewport.scrollLeft=0
+  if(on&&view==='still')setView('drag')
+  if(!on&&returnView!==view)setView(returnView)
+  resize()
+  redraw()
+}
+function clearPress(confirmed=false){
+  if(!press)return
+  const {node,id}=press
+  press=null
+  node.dataset.down='false'
+  if(node.hasPointerCapture(id))node.releasePointerCapture(id)
+  if(node===$('pause')){
+    pulse=ButtonFX.retarget(pulse,false,performance.now(),confirmed)
+    redraw()
+  }
+}
+function trialButton(node,command){
+  const inside=e=>{const r=node.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom}
+  node.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0||drag||press)return
+    node.setPointerCapture(e.pointerId)
+    press={node,id:e.pointerId}
+    node.dataset.down='true'
+    if(node===$('pause')){
+      pulse=ButtonFX.retarget(pulse,true,performance.now())
+      redraw()
+    }
+  }
+  node.onpointermove=e=>{if(e.pointerId===press?.id&&!inside(e))clearPress()}
+  node.onpointercancel=node.onlostpointercapture=e=>{if(e.pointerId===press?.id)clearPress()}
+  node.onpointerup=e=>{
+    if(e.pointerId!==press?.id)return
+    const confirm=inside(e)
+    clearPress(confirm)
+    if(confirm)command()
+  }
+  node.onclick=e=>{if(!e.detail&&!press&&!drag)command()}
+}
+trialButton($('focus'),()=>immersive(true))
+trialButton($('leave'),()=>immersive(false))
+trialButton($('pause'),()=>setView(view==='drag'?'run':'drag'))
+$('reset').onclick=()=>defaults()
+new ResizeObserver(resize).observe(viewport)
+defaults(true)
+</script>
+</body>
+</html>

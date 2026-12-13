@@ -1,0 +1,274 @@
+{
+  "runtime": "v24.18.0",
+  "core": "assets/scripts/core/game.ts",
+  "level": 2,
+  "scope": "Normal package scoring against Game.place, real PackEvent and refusal behavior in fixed snapshots. Cancellation and tutorial use GameView conventions. No Cocos or host input.",
+  "windows": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "reduced": [
+    false,
+    true
+  ],
+  "runs": 56,
+  "actions": 96,
+  "results": {
+    "dispatch": {
+      "steps": [
+        {
+          "at": 1200,
+          "zone": 0,
+          "auto": false,
+          "action": "pack",
+          "placement": 19,
+          "pack": 150,
+          "chain": 1,
+          "chainMultiplier": 1,
+          "combo": 9,
+          "comboBroken": false,
+          "score": 1729
+        },
+        {
+          "at": 2180,
+          "zone": 1,
+          "auto": false,
+          "action": "land",
+          "placement": 20,
+          "pack": 0,
+          "chain": 1,
+          "chainMultiplier": null,
+          "combo": 10,
+          "comboBroken": false,
+          "score": 1749
+        },
+        {
+          "at": 3410,
+          "zone": 2,
+          "auto": false,
+          "action": "pack",
+          "placement": 20,
+          "pack": 300,
+          "chain": 2,
+          "chainMultiplier": 1.5,
+          "combo": 11,
+          "comboBroken": false,
+          "score": 2069
+        }
+      ],
+      "final": {
+        "score": 2069,
+        "combo": 11,
+        "packs": 3,
+        "counts": [
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    "refill": {
+      "steps": [
+        {
+          "at": 1050,
+          "zone": 0,
+          "auto": false,
+          "action": "pack",
+          "placement": 19,
+          "pack": 150,
+          "chain": 1,
+          "chainMultiplier": 1,
+          "combo": 9,
+          "comboBroken": false,
+          "score": 1729
+        },
+        {
+          "at": 1500,
+          "zone": 0,
+          "auto": false,
+          "action": "land",
+          "placement": 20,
+          "pack": 0,
+          "chain": 1,
+          "chainMultiplier": null,
+          "combo": 10,
+          "comboBroken": false,
+          "score": 1749
+        }
+      ],
+      "final": {
+        "score": 1749,
+        "combo": 10,
+        "packs": 2,
+        "counts": [
+          1,
+          1,
+          2
+        ]
+      }
+    },
+    "many": {
+      "steps": [
+        {
+          "at": 840,
+          "zone": 0,
+          "auto": false,
+          "action": "pack",
+          "placement": 15,
+          "pack": 150,
+          "chain": 1,
+          "chainMultiplier": 1,
+          "combo": 9,
+          "comboBroken": false,
+          "score": 1725
+        },
+        {
+          "at": 940,
+          "zone": 1,
+          "auto": true,
+          "action": "pack",
+          "placement": 20,
+          "pack": 300,
+          "chain": 2,
+          "chainMultiplier": 1.5,
+          "combo": 10,
+          "comboBroken": false,
+          "score": 2045
+        },
+        {
+          "at": 1040,
+          "zone": 2,
+          "auto": true,
+          "action": "pack",
+          "placement": 20,
+          "pack": 400,
+          "chain": 3,
+          "chainMultiplier": 2,
+          "combo": 11,
+          "comboBroken": false,
+          "score": 2465
+        }
+      ],
+      "final": {
+        "score": 2465,
+        "combo": 11,
+        "packs": 4,
+        "counts": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "wrong": {
+      "steps": [
+        {
+          "at": 1130,
+          "zone": 1,
+          "auto": false,
+          "action": "wrong",
+          "placement": 0,
+          "pack": 0,
+          "chain": 0,
+          "chainMultiplier": null,
+          "combo": 0,
+          "comboBroken": true,
+          "score": 1560
+        }
+      ],
+      "final": {
+        "score": 1560,
+        "combo": 0,
+        "packs": 1,
+        "counts": [
+          2,
+          1,
+          2
+        ]
+      }
+    },
+    "lock": {
+      "steps": [
+        {
+          "at": 1130,
+          "zone": 0,
+          "auto": false,
+          "action": "lock",
+          "placement": 0,
+          "pack": 0,
+          "chain": 0,
+          "chainMultiplier": null,
+          "combo": 8,
+          "comboBroken": false,
+          "score": 1560
+        }
+      ],
+      "final": {
+        "score": 1560,
+        "combo": 8,
+        "packs": 1,
+        "counts": [
+          2,
+          1,
+          2
+        ]
+      }
+    },
+    "cancel": {
+      "steps": [
+        {
+          "at": 1130,
+          "zone": 0,
+          "auto": false,
+          "action": "cancel",
+          "placement": 0,
+          "pack": 0,
+          "chain": 0,
+          "chainMultiplier": null,
+          "combo": 8,
+          "comboBroken": false,
+          "score": 1560
+        }
+      ],
+      "final": {
+        "score": 1560,
+        "combo": 8,
+        "packs": 1,
+        "counts": [
+          2,
+          1,
+          2
+        ]
+      }
+    },
+    "teach": {
+      "steps": [
+        {
+          "at": 1130,
+          "zone": 1,
+          "auto": false,
+          "action": "teach",
+          "placement": 0,
+          "pack": 0,
+          "chain": 0,
+          "chainMultiplier": null,
+          "combo": 8,
+          "comboBroken": false,
+          "score": 1560
+        }
+      ],
+      "final": {
+        "score": 1560,
+        "combo": 8,
+        "packs": 1,
+        "counts": [
+          2,
+          1,
+          2
+        ]
+      }
+    }
+  }
+}

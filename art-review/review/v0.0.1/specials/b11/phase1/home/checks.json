@@ -1,0 +1,500 @@
+{
+  "screens": 4,
+  "contacts": 64,
+  "results": [
+    {
+      "window": "360x640",
+      "initial": "challenge",
+      "afterCancel": "daily",
+      "afterRapid": "relax",
+      "afterStart": "开始分拣 · 直接进入解压",
+      "confirmations": 5,
+      "cancels": 1,
+      "files": 27,
+      "restMatchesB13": true
+    },
+    {
+      "window": "390x845",
+      "initial": "challenge",
+      "afterCancel": "daily",
+      "afterRapid": "relax",
+      "afterStart": "开始分拣 · 直接进入解压",
+      "confirmations": 5,
+      "cancels": 1,
+      "files": 30,
+      "restMatchesB13": true
+    },
+    {
+      "window": "430x932",
+      "initial": "challenge",
+      "afterCancel": "daily",
+      "afterRapid": "relax",
+      "afterStart": "开始分拣 · 直接进入解压",
+      "confirmations": 5,
+      "cancels": 1,
+      "files": 30,
+      "restMatchesB13": true
+    },
+    {
+      "window": "360x840",
+      "initial": "challenge",
+      "afterCancel": "daily",
+      "afterRapid": "relax",
+      "afterStart": "开始分拣 · 直接进入解压",
+      "confirmations": 5,
+      "cancels": 1,
+      "files": 29,
+      "restMatchesB13": true
+    }
+  ],
+  "rows": [
+    {
+      "window": "360x640",
+      "id": "challenge",
+      "low": false,
+      "changed": 33189,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "daily",
+      "low": false,
+      "changed": 33037,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "relax",
+      "low": false,
+      "changed": 32990,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "start",
+      "low": false,
+      "changed": 62311,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "upgrade",
+      "low": false,
+      "changed": 11323,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "book",
+      "low": false,
+      "changed": 12822,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "task",
+      "low": false,
+      "changed": 10368,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "checkin",
+      "low": false,
+      "changed": 10834,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "challenge",
+      "low": true,
+      "changed": 3827,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "daily",
+      "low": true,
+      "changed": 3827,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "relax",
+      "low": true,
+      "changed": 3827,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "start",
+      "low": true,
+      "changed": 7000,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "upgrade",
+      "low": true,
+      "changed": 2595,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "book",
+      "low": true,
+      "changed": 2601,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "task",
+      "low": true,
+      "changed": 2524,
+      "outside": 0
+    },
+    {
+      "window": "360x640",
+      "id": "checkin",
+      "low": true,
+      "changed": 2517,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "challenge",
+      "low": false,
+      "changed": 44270,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "daily",
+      "low": false,
+      "changed": 43958,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "relax",
+      "low": false,
+      "changed": 44038,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "start",
+      "low": false,
+      "changed": 83012,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "upgrade",
+      "low": false,
+      "changed": 17708,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "book",
+      "low": false,
+      "changed": 16017,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "task",
+      "low": false,
+      "changed": 15555,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "checkin",
+      "low": false,
+      "changed": 16397,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "challenge",
+      "low": true,
+      "changed": 4678,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "daily",
+      "low": true,
+      "changed": 4562,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "relax",
+      "low": true,
+      "changed": 4678,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "start",
+      "low": true,
+      "changed": 7909,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "upgrade",
+      "low": true,
+      "changed": 3119,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "book",
+      "low": true,
+      "changed": 3198,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "task",
+      "low": true,
+      "changed": 3141,
+      "outside": 0
+    },
+    {
+      "window": "390x845",
+      "id": "checkin",
+      "low": true,
+      "changed": 3064,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "challenge",
+      "low": false,
+      "changed": 53632,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "daily",
+      "low": false,
+      "changed": 53267,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "relax",
+      "low": false,
+      "changed": 53219,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "start",
+      "low": false,
+      "changed": 102475,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "upgrade",
+      "low": false,
+      "changed": 21369,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "book",
+      "low": false,
+      "changed": 19140,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "task",
+      "low": false,
+      "changed": 18677,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "checkin",
+      "low": false,
+      "changed": 19642,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "challenge",
+      "low": true,
+      "changed": 5580,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "daily",
+      "low": true,
+      "changed": 5577,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "relax",
+      "low": true,
+      "changed": 5580,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "start",
+      "low": true,
+      "changed": 9431,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "upgrade",
+      "low": true,
+      "changed": 3679,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "book",
+      "low": true,
+      "changed": 3691,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "task",
+      "low": true,
+      "changed": 3640,
+      "outside": 0
+    },
+    {
+      "window": "430x932",
+      "id": "checkin",
+      "low": true,
+      "changed": 3622,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "challenge",
+      "low": false,
+      "changed": 43859,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "daily",
+      "low": false,
+      "changed": 43566,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "relax",
+      "low": false,
+      "changed": 43639,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "start",
+      "low": false,
+      "changed": 75882,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "upgrade",
+      "low": false,
+      "changed": 15810,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "book",
+      "low": false,
+      "changed": 14007,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "task",
+      "low": false,
+      "changed": 14991,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "checkin",
+      "low": false,
+      "changed": 15733,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "challenge",
+      "low": true,
+      "changed": 4327,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "daily",
+      "low": true,
+      "changed": 4327,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "relax",
+      "low": true,
+      "changed": 4326,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "start",
+      "low": true,
+      "changed": 6391,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "upgrade",
+      "low": true,
+      "changed": 2959,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "book",
+      "low": true,
+      "changed": 2965,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "task",
+      "low": true,
+      "changed": 2901,
+      "outside": 0
+    },
+    {
+      "window": "360x840",
+      "id": "checkin",
+      "low": true,
+      "changed": 2909,
+      "outside": 0
+    }
+  ]
+}

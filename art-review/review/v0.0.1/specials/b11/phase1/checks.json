@@ -1,0 +1,120 @@
+{
+  "pairs": 12,
+  "comparisons": 2592,
+  "fps": 60,
+  "framesPerScene": 216,
+  "rows": [
+    {
+      "name": "home",
+      "win": "360x640",
+      "frames": 216,
+      "phase": "relax",
+      "confirmed": 5,
+      "cancelled": 1,
+      "caption": "按住后松开，查看去向"
+    },
+    {
+      "name": "home",
+      "win": "390x845",
+      "frames": 216,
+      "phase": "relax",
+      "confirmed": 5,
+      "cancelled": 1,
+      "caption": "按住后松开，查看去向"
+    },
+    {
+      "name": "home",
+      "win": "430x932",
+      "frames": 216,
+      "phase": "relax",
+      "confirmed": 5,
+      "cancelled": 1,
+      "caption": "按住后松开，查看去向"
+    },
+    {
+      "name": "home",
+      "win": "360x840",
+      "frames": 216,
+      "phase": "relax",
+      "confirmed": 5,
+      "cancelled": 1,
+      "caption": "按住后松开，查看去向"
+    },
+    {
+      "name": "dialog",
+      "win": "360x640",
+      "frames": 216,
+      "phase": "cancelled",
+      "confirmed": 5,
+      "cancelled": 0,
+      "caption": "中断等待，次数不变"
+    },
+    {
+      "name": "dialog",
+      "win": "390x845",
+      "frames": 216,
+      "phase": "cancelled",
+      "confirmed": 5,
+      "cancelled": 0,
+      "caption": "中断等待，次数不变"
+    },
+    {
+      "name": "dialog",
+      "win": "430x932",
+      "frames": 216,
+      "phase": "cancelled",
+      "confirmed": 5,
+      "cancelled": 0,
+      "caption": "中断等待，次数不变"
+    },
+    {
+      "name": "dialog",
+      "win": "360x840",
+      "frames": 216,
+      "phase": "cancelled",
+      "confirmed": 5,
+      "cancelled": 0,
+      "caption": "中断等待，次数不变"
+    },
+    {
+      "name": "reward",
+      "win": "360x640",
+      "frames": 216,
+      "phase": "claimed",
+      "confirmed": 1,
+      "cancelled": 1,
+      "cash": 2000,
+      "caption": "已领取，保持原数值"
+    },
+    {
+      "name": "reward",
+      "win": "390x845",
+      "frames": 216,
+      "phase": "claimed",
+      "confirmed": 1,
+      "cancelled": 1,
+      "cash": 2000,
+      "caption": "已领取，保持原数值"
+    },
+    {
+      "name": "reward",
+      "win": "430x932",
+      "frames": 216,
+      "phase": "claimed",
+      "confirmed": 1,
+      "cancelled": 1,
+      "cash": 2000,
+      "caption": "已领取，保持原数值"
+    },
+    {
+      "name": "reward",
+      "win": "360x840",
+      "frames": 216,
+      "phase": "claimed",
+      "confirmed": 1,
+      "cancelled": 1,
+      "cash": 2000,
+      "caption": "已领取，保持原数值"
+    }
+  ]
+}

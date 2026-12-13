@@ -1,0 +1,3897 @@
+{
+  "version": "v0.0.1",
+  "scale": 2,
+  "defaultKeys": [
+    "back",
+    "leaf",
+    "front",
+    "normal",
+    "challenge",
+    "alerts",
+    "start"
+  ],
+  "actors": [
+    {
+      "key": "torso",
+      "file": "art-review/B02/v0.0.1/mobile/actor/torso.webp",
+      "width": 689,
+      "height": 390,
+      "beforeBytes": 210172,
+      "bytes": 209262,
+      "rgba8": 1074840,
+      "sha256": "a5cf2142e4504d0abd804869922df2d49245bc10bb0f2c8ffeca905ba56e2218"
+    },
+    {
+      "key": "ear",
+      "file": "art-review/B02/v0.0.1/mobile/actor/ear.webp",
+      "width": 235,
+      "height": 285,
+      "beforeBytes": 48462,
+      "bytes": 48416,
+      "rgba8": 267900,
+      "sha256": "742faab6977184b973447b48672042601d84b4f8eabd9a2007f882c2c2f18757"
+    },
+    {
+      "key": "head",
+      "file": "art-review/B02/v0.0.1/mobile/actor/head.webp",
+      "width": 699,
+      "height": 629,
+      "beforeBytes": 399292,
+      "bytes": 391416,
+      "rgba8": 1758684,
+      "sha256": "3c12f4583f21e6f9b931a56bda0d1c6a307415bcd89dd63b375ce3056de2cf5d"
+    },
+    {
+      "key": "eye_l",
+      "file": "art-review/B02/v0.0.1/mobile/actor/eye_l.webp",
+      "width": 98,
+      "height": 90,
+      "beforeBytes": 5574,
+      "bytes": 5912,
+      "rgba8": 35280,
+      "sha256": "f3e51eb3e06bd750c0653a561329d9135f3d96ec9a429174b90f09d032a110fa"
+    },
+    {
+      "key": "eye_r",
+      "file": "art-review/B02/v0.0.1/mobile/actor/eye_r.webp",
+      "width": 98,
+      "height": 90,
+      "beforeBytes": 4964,
+      "bytes": 5288,
+      "rgba8": 35280,
+      "sha256": "eb20b8656fa68d83136e7f586d19fa4a3e5736eb64691c75356abb00881e1810"
+    },
+    {
+      "key": "parcel",
+      "file": "art-review/B02/v0.0.1/mobile/actor/parcel.webp",
+      "width": 610,
+      "height": 610,
+      "beforeBytes": 232900,
+      "bytes": 229824,
+      "rgba8": 1488400,
+      "sha256": "dfff8e49d691645bf8b292a665143b8a8c1cd52ed9cebe1f229b8353c2bbe643"
+    },
+    {
+      "key": "shadow",
+      "file": "art-review/B02/v0.0.1/mobile/actor/shadow.webp",
+      "width": 518,
+      "height": 55,
+      "beforeBytes": 4234,
+      "bytes": 4234,
+      "rgba8": 113960,
+      "sha256": "bab7ca2a08f26c89996674cb239fa158cb1c96e23d2f6179ef63ac58b6677259"
+    },
+    {
+      "key": "paw_l",
+      "file": "art-review/B02/v0.0.1/mobile/actor/paw_l.webp",
+      "width": 156,
+      "height": 243,
+      "beforeBytes": 36908,
+      "bytes": 40180,
+      "rgba8": 151632,
+      "sha256": "00b6d90976d5430206a56578e0c438693f5f47e3b7dffa1df7db21af07b97e49"
+    },
+    {
+      "key": "paw_r",
+      "file": "art-review/B02/v0.0.1/mobile/actor/paw_r.webp",
+      "width": 149,
+      "height": 233,
+      "beforeBytes": 32898,
+      "bytes": 35314,
+      "rgba8": 138868,
+      "sha256": "23e4e667515f2c8fc1d548cd835ac9c2cd9e47a0c1b8d79cc0250af761057465"
+    }
+  ],
+  "entries": [
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/back.png",
+      "window": "360x640",
+      "key": "back",
+      "rect": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "width": 720,
+      "height": 1280,
+      "beforeBytes": 118004,
+      "beforeRGBA8": 3686400,
+      "afterBytes": 118584,
+      "afterRGBA8": 3709440,
+      "parts": [
+        {
+          "key": "shop",
+          "file": "parts/360x640/back_shop.webp",
+          "width": 720,
+          "height": 642,
+          "src": [
+            0,
+            0,
+            720,
+            640
+          ],
+          "dest": [
+            0,
+            0,
+            720,
+            640
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "bytes": 93984,
+          "rgba8": 1848960,
+          "sha256": "191643a60d2bc8096cfa7fcaae25bd3c94666d2ebdd25cd167d9df066a2293bc"
+        },
+        {
+          "key": "counter",
+          "file": "parts/360x640/back_counter.webp",
+          "width": 720,
+          "height": 500,
+          "src": [
+            0,
+            2,
+            720,
+            496
+          ],
+          "dest": [
+            0,
+            640,
+            720,
+            496
+          ],
+          "offset": [
+            0,
+            640
+          ],
+          "bytes": 11120,
+          "rgba8": 1440000,
+          "sha256": "3f0150f55b4b38b5370ddb7e3a4fffbb9d2a35531df0915df89463b712b45545"
+        },
+        {
+          "key": "base",
+          "file": "parts/360x640/back_base.webp",
+          "width": 720,
+          "height": 146,
+          "src": [
+            0,
+            2,
+            720,
+            144
+          ],
+          "dest": [
+            0,
+            1136,
+            720,
+            144
+          ],
+          "offset": [
+            0,
+            1136
+          ],
+          "bytes": 13480,
+          "rgba8": 420480,
+          "sha256": "ee5afea67fec1c85e44ccceab51a90b39ec9255d25343c72e473b5934f723156"
+        }
+      ],
+      "savedRGBA8": -23040
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/leaf.png",
+      "window": "360x640",
+      "key": "leaf",
+      "rect": [
+        0,
+        0,
+        124,
+        124
+      ],
+      "width": 248,
+      "height": 248,
+      "beforeBytes": 29312,
+      "beforeRGBA8": 246016,
+      "afterBytes": 29312,
+      "afterRGBA8": 246016,
+      "parts": [
+        {
+          "key": "leaf",
+          "file": "parts/360x640/leaf_leaf.webp",
+          "width": 248,
+          "height": 248,
+          "src": [
+            0,
+            0,
+            248,
+            248
+          ],
+          "dest": [
+            0,
+            0,
+            248,
+            248
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "bytes": 29312,
+          "rgba8": 246016,
+          "sha256": "06d57b410cdc6a3283af1cdce00305447840d9b66058724a30fb0132ffe75bc8"
+        }
+      ],
+      "savedRGBA8": 0
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/front.png",
+      "window": "360x640",
+      "key": "front",
+      "rect": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "width": 720,
+      "height": 1280,
+      "beforeBytes": 110198,
+      "beforeRGBA8": 3686400,
+      "afterBytes": 105102,
+      "afterRGBA8": 1095688,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/360x640/front_wallet.webp",
+          "width": 666,
+          "height": 70,
+          "src": [
+            2,
+            2,
+            662,
+            66
+          ],
+          "dest": [
+            24,
+            146,
+            662,
+            66
+          ],
+          "offset": [
+            24,
+            146
+          ],
+          "bytes": 11558,
+          "rgba8": 186480,
+          "sha256": "492e7578f1f6c250f2c86ea7b499b2a89fec3884baebfce05ec05b454bb5159a"
+        },
+        {
+          "key": "flowers",
+          "file": "parts/360x640/front_flowers.webp",
+          "width": 126,
+          "height": 153,
+          "src": [
+            2,
+            2,
+            122,
+            149
+          ],
+          "dest": [
+            24,
+            536,
+            122,
+            149
+          ],
+          "offset": [
+            24,
+            536
+          ],
+          "bytes": 12422,
+          "rgba8": 77112,
+          "sha256": "6423ea856f8417e23741e7fc7ce6ea986235134fd9ecec4c88f5fdb4b547688b"
+        },
+        {
+          "key": "tape",
+          "file": "parts/360x640/front_tape.webp",
+          "width": 127,
+          "height": 115,
+          "src": [
+            2,
+            2,
+            123,
+            111
+          ],
+          "dest": [
+            524,
+            566,
+            123,
+            111
+          ],
+          "offset": [
+            524,
+            566
+          ],
+          "bytes": 7282,
+          "rgba8": 58420,
+          "sha256": "6b3f59f5f3644f68e80f13cde6eb48cbd4d9bba0f1d79fc545771da55f8f0ce9"
+        },
+        {
+          "key": "modes",
+          "file": "parts/360x640/front_modes.webp",
+          "width": 683,
+          "height": 165,
+          "src": [
+            2,
+            2,
+            679,
+            161
+          ],
+          "dest": [
+            20,
+            716,
+            679,
+            161
+          ],
+          "offset": [
+            20,
+            716
+          ],
+          "bytes": 37132,
+          "rgba8": 450780,
+          "sha256": "516bf8d58a9d713765d18db01297c074e19707275c654abe260382dd94980225"
+        },
+        {
+          "key": "navigation",
+          "file": "parts/360x640/front_navigation.webp",
+          "width": 651,
+          "height": 124,
+          "src": [
+            2,
+            2,
+            647,
+            120
+          ],
+          "dest": [
+            36,
+            1078,
+            647,
+            120
+          ],
+          "offset": [
+            36,
+            1078
+          ],
+          "bytes": 36708,
+          "rgba8": 322896,
+          "sha256": "3fc366f92692167e683394ebde2882eb79ae82bd967ca7039d0c1449c13c6a7c"
+        }
+      ],
+      "savedRGBA8": 2590712
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/normal.png",
+      "window": "360x640",
+      "key": "normal",
+      "rect": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "width": 720,
+      "height": 1280,
+      "beforeBytes": 13266,
+      "beforeRGBA8": 3686400,
+      "afterBytes": 12926,
+      "afterRGBA8": 133228,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/360x640/normal_wallet.webp",
+          "width": 513,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            509,
+            35
+          ],
+          "dest": [
+            125,
+            156,
+            509,
+            35
+          ],
+          "offset": [
+            125,
+            156
+          ],
+          "bytes": 5284,
+          "rgba8": 80028,
+          "sha256": "33986198ef0cf448f13bd0f8c56a1b6614c4bd14d041a7df77a1533ec9efb75d"
+        },
+        {
+          "key": "footer",
+          "file": "parts/360x640/normal_footer.webp",
+          "width": 380,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            376,
+            31
+          ],
+          "dest": [
+            172,
+            1208,
+            376,
+            31
+          ],
+          "offset": [
+            172,
+            1208
+          ],
+          "bytes": 7642,
+          "rgba8": 53200,
+          "sha256": "1efe993db7c8ee0618185aa8c6ff06c0158fdf3b3fa09e69e09daeae0f60dd35"
+        }
+      ],
+      "savedRGBA8": 3553172
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/large.png",
+      "window": "360x640",
+      "key": "large",
+      "rect": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "width": 720,
+      "height": 1280,
+      "beforeBytes": 15290,
+      "beforeRGBA8": 3686400,
+      "afterBytes": 15022,
+      "afterRGBA8": 141204,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/360x640/large_wallet.webp",
+          "width": 539,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            535,
+            35
+          ],
+          "dest": [
+            110,
+            156,
+            535,
+            35
+          ],
+          "offset": [
+            110,
+            156
+          ],
+          "bytes": 7330,
+          "rgba8": 84084,
+          "sha256": "9d7f67b582e51f10f0f282a5b8d799ff8b96fa23a00839f7e4ac4a085c269675"
+        },
+        {
+          "key": "footer",
+          "file": "parts/360x640/large_footer.webp",
+          "width": 408,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            404,
+            31
+          ],
+          "dest": [
+            158,
+            1208,
+            404,
+            31
+          ],
+          "offset": [
+            158,
+            1208
+          ],
+          "bytes": 7692,
+          "rgba8": 57120,
+          "sha256": "8ade2974bcf827e86b82569bc0f052a623a69760f776ff51469fa193f0449d92"
+        }
+      ],
+      "savedRGBA8": 3545196
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/zero.png",
+      "window": "360x640",
+      "key": "zero",
+      "rect": [
+        0,
+        0,
+        360,
+        640
+      ],
+      "width": 720,
+      "height": 1280,
+      "beforeBytes": 8684,
+      "beforeRGBA8": 3686400,
+      "afterBytes": 8242,
+      "afterRGBA8": 123968,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/360x640/zero_wallet.webp",
+          "width": 468,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            464,
+            35
+          ],
+          "dest": [
+            158,
+            156,
+            464,
+            35
+          ],
+          "offset": [
+            158,
+            156
+          ],
+          "bytes": 1188,
+          "rgba8": 73008,
+          "sha256": "c2927aa3564461afd37085537d7940bba5ec8ad953dc5bb30646e2b68f7f7fde"
+        },
+        {
+          "key": "footer",
+          "file": "parts/360x640/zero_footer.webp",
+          "width": 364,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            360,
+            31
+          ],
+          "dest": [
+            181,
+            1208,
+            360,
+            31
+          ],
+          "offset": [
+            181,
+            1208
+          ],
+          "bytes": 7054,
+          "rgba8": 50960,
+          "sha256": "c094b8b75264b7b5afdf18a856c292d02482c69962a4b08af6b048bd4de52ff0"
+        }
+      ],
+      "savedRGBA8": 3562432
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/challenge.png",
+      "window": "360x640",
+      "key": "challenge",
+      "rect": [
+        0,
+        355,
+        360,
+        109
+      ],
+      "width": 720,
+      "height": 218,
+      "beforeBytes": 17236,
+      "beforeRGBA8": 627840,
+      "afterBytes": 15748,
+      "afterRGBA8": 87876,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/360x640/challenge_mark.webp",
+          "width": 64,
+          "height": 66,
+          "src": [
+            2,
+            2,
+            60,
+            62
+          ],
+          "dest": [
+            161,
+            765,
+            60,
+            62
+          ],
+          "offset": [
+            161,
+            55
+          ],
+          "bytes": 5032,
+          "rgba8": 16896,
+          "sha256": "606bd8baed4db6bd4fb62acfbd3a154c7b888e5ef5b403502b9a9778c9b4ee74"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x640/challenge_caption.webp",
+          "width": 507,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            503,
+            31
+          ],
+          "dest": [
+            109,
+            890,
+            503,
+            31
+          ],
+          "offset": [
+            109,
+            180
+          ],
+          "bytes": 10716,
+          "rgba8": 70980,
+          "sha256": "7ee59d19059387f268b3a838de7da3c34dbf5cdbd1d7e08364fa31fa2a2c4180"
+        }
+      ],
+      "savedRGBA8": 539964
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/dailyRank.png",
+      "window": "360x640",
+      "key": "dailyRank",
+      "rect": [
+        0,
+        355,
+        360,
+        109
+      ],
+      "width": 720,
+      "height": 218,
+      "beforeBytes": 19016,
+      "beforeRGBA8": 627840,
+      "afterBytes": 17672,
+      "afterRGBA8": 95368,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/360x640/challenge_mark.webp",
+          "width": 64,
+          "height": 66,
+          "src": [
+            2,
+            2,
+            60,
+            62
+          ],
+          "dest": [
+            391,
+            765,
+            60,
+            62
+          ],
+          "offset": [
+            391,
+            55
+          ],
+          "bytes": 5032,
+          "rgba8": 16896,
+          "sha256": "606bd8baed4db6bd4fb62acfbd3a154c7b888e5ef5b403502b9a9778c9b4ee74"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x640/dailyRank_caption.webp",
+          "width": 577,
+          "height": 34,
+          "src": [
+            2,
+            2,
+            573,
+            30
+          ],
+          "dest": [
+            72,
+            891,
+            573,
+            30
+          ],
+          "offset": [
+            72,
+            181
+          ],
+          "bytes": 12640,
+          "rgba8": 78472,
+          "sha256": "3696f7b172244cedfc939783a82486cf341d929dea9f4d6fb73188ce39a150e0"
+        }
+      ],
+      "savedRGBA8": 532472
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/dailySeed.png",
+      "window": "360x640",
+      "key": "dailySeed",
+      "rect": [
+        0,
+        355,
+        360,
+        109
+      ],
+      "width": 720,
+      "height": 218,
+      "beforeBytes": 19254,
+      "beforeRGBA8": 627840,
+      "afterBytes": 17872,
+      "afterRGBA8": 94008,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/360x640/challenge_mark.webp",
+          "width": 64,
+          "height": 66,
+          "src": [
+            2,
+            2,
+            60,
+            62
+          ],
+          "dest": [
+            391,
+            765,
+            60,
+            62
+          ],
+          "offset": [
+            391,
+            55
+          ],
+          "bytes": 5032,
+          "rgba8": 16896,
+          "sha256": "606bd8baed4db6bd4fb62acfbd3a154c7b888e5ef5b403502b9a9778c9b4ee74"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x640/dailySeed_caption.webp",
+          "width": 567,
+          "height": 34,
+          "src": [
+            2,
+            2,
+            563,
+            30
+          ],
+          "dest": [
+            79,
+            891,
+            563,
+            30
+          ],
+          "offset": [
+            79,
+            181
+          ],
+          "bytes": 12840,
+          "rgba8": 77112,
+          "sha256": "922d7f93ad3bfec38b0049a23e3ee97aa6d5c0a0f1c6526063ee2e86b5572b48"
+        }
+      ],
+      "savedRGBA8": 533832
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/relax.png",
+      "window": "360x640",
+      "key": "relax",
+      "rect": [
+        0,
+        355,
+        360,
+        109
+      ],
+      "width": 720,
+      "height": 218,
+      "beforeBytes": 15836,
+      "beforeRGBA8": 627840,
+      "afterBytes": 14624,
+      "afterRGBA8": 83688,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/360x640/challenge_mark.webp",
+          "width": 64,
+          "height": 66,
+          "src": [
+            2,
+            2,
+            60,
+            62
+          ],
+          "dest": [
+            621,
+            765,
+            60,
+            62
+          ],
+          "offset": [
+            621,
+            55
+          ],
+          "bytes": 5032,
+          "rgba8": 16896,
+          "sha256": "606bd8baed4db6bd4fb62acfbd3a154c7b888e5ef5b403502b9a9778c9b4ee74"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x640/relax_caption.webp",
+          "width": 506,
+          "height": 33,
+          "src": [
+            2,
+            2,
+            502,
+            29
+          ],
+          "dest": [
+            109,
+            890,
+            502,
+            29
+          ],
+          "offset": [
+            109,
+            180
+          ],
+          "bytes": 9592,
+          "rgba8": 66792,
+          "sha256": "4f556111466c57c513aca5aa166d2f2ea26068748046a0c54bf519d93bec171f"
+        }
+      ],
+      "savedRGBA8": 544152
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/alerts.png",
+      "window": "360x640",
+      "key": "alerts",
+      "rect": [
+        0,
+        530,
+        360,
+        35
+      ],
+      "width": 720,
+      "height": 70,
+      "beforeBytes": 2186,
+      "beforeRGBA8": 201600,
+      "afterBytes": 1720,
+      "afterRGBA8": 5624,
+      "parts": [
+        {
+          "key": "task",
+          "file": "parts/360x640/alerts_task.webp",
+          "width": 37,
+          "height": 38,
+          "src": [
+            2,
+            2,
+            33,
+            34
+          ],
+          "dest": [
+            471,
+            1071,
+            33,
+            34
+          ],
+          "offset": [
+            471,
+            11
+          ],
+          "bytes": 1720,
+          "rgba8": 5624,
+          "sha256": "39f7d88449a973d7b45d17b77b501e7601fd8ffdd045293858dd74bc5c08cc66"
+        },
+        {
+          "key": "checkin",
+          "file": "parts/360x640/alerts_task.webp",
+          "width": 37,
+          "height": 38,
+          "src": [
+            2,
+            2,
+            33,
+            34
+          ],
+          "dest": [
+            647,
+            1071,
+            33,
+            34
+          ],
+          "offset": [
+            647,
+            11
+          ],
+          "bytes": 1720,
+          "rgba8": 5624,
+          "sha256": "39f7d88449a973d7b45d17b77b501e7601fd8ffdd045293858dd74bc5c08cc66"
+        }
+      ],
+      "savedRGBA8": 195976
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/quiet.png",
+      "window": "360x640",
+      "key": "quiet",
+      "rect": [
+        0,
+        530,
+        360,
+        35
+      ],
+      "width": 720,
+      "height": 70,
+      "beforeBytes": 42,
+      "beforeRGBA8": 201600,
+      "afterBytes": 0,
+      "afterRGBA8": 0,
+      "parts": [],
+      "savedRGBA8": 201600
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x640/start.png",
+      "window": "360x640",
+      "key": "start",
+      "rect": [
+        0,
+        457,
+        360,
+        80
+      ],
+      "width": 720,
+      "height": 160,
+      "beforeBytes": 18260,
+      "beforeRGBA8": 460800,
+      "afterBytes": 23392,
+      "afterRGBA8": 379264,
+      "parts": [
+        {
+          "key": "start",
+          "file": "parts/360x640/start_start.webp",
+          "width": 556,
+          "height": 130,
+          "src": [
+            2,
+            2,
+            552,
+            126
+          ],
+          "dest": [
+            84,
+            934,
+            552,
+            126
+          ],
+          "offset": [
+            84,
+            20
+          ],
+          "bytes": 12314,
+          "rgba8": 289120,
+          "sha256": "f73ff64758df94f354db5ed7b348a8d42287e74aced0df1790b4784d7f98ddbe"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x640/start_caption.webp",
+          "width": 313,
+          "height": 72,
+          "src": [
+            2,
+            2,
+            309,
+            68
+          ],
+          "dest": [
+            206,
+            960,
+            309,
+            68
+          ],
+          "offset": [
+            206,
+            46
+          ],
+          "bytes": 11078,
+          "rgba8": 90144,
+          "sha256": "068fe3dc3b7f672907859a8bc0d164ce664b0ef69b01d7dd599b09309e934b9a"
+        }
+      ],
+      "savedRGBA8": 81536
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/back.png",
+      "window": "390x845",
+      "key": "back",
+      "rect": [
+        0,
+        0,
+        390,
+        845
+      ],
+      "width": 780,
+      "height": 1690,
+      "beforeBytes": 156690,
+      "beforeRGBA8": 5272800,
+      "afterBytes": 145378,
+      "afterRGBA8": 5297760,
+      "parts": [
+        {
+          "key": "shop",
+          "file": "parts/390x845/back_shop.webp",
+          "width": 780,
+          "height": 882,
+          "src": [
+            0,
+            0,
+            780,
+            880
+          ],
+          "dest": [
+            0,
+            0,
+            780,
+            880
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "bytes": 118110,
+          "rgba8": 2751840,
+          "sha256": "ac13da91214fc4388610899f03413b06d914d780a8b91428a6a8ebbaff06537b"
+        },
+        {
+          "key": "counter",
+          "file": "parts/390x845/back_counter.webp",
+          "width": 780,
+          "height": 612,
+          "src": [
+            0,
+            2,
+            780,
+            608
+          ],
+          "dest": [
+            0,
+            880,
+            780,
+            608
+          ],
+          "offset": [
+            0,
+            880
+          ],
+          "bytes": 12758,
+          "rgba8": 1909440,
+          "sha256": "f6384a65ac94f12a2378fcfc21dbcc5521fbf32aca1c28f5c85f8ca4c513407d"
+        },
+        {
+          "key": "base",
+          "file": "parts/390x845/back_base.webp",
+          "width": 780,
+          "height": 204,
+          "src": [
+            0,
+            2,
+            780,
+            202
+          ],
+          "dest": [
+            0,
+            1488,
+            780,
+            202
+          ],
+          "offset": [
+            0,
+            1488
+          ],
+          "bytes": 14510,
+          "rgba8": 636480,
+          "sha256": "8a6eeab296d22026e8800e1d99bbba225b6dc47cc0c499996525c7538177f027"
+        }
+      ],
+      "savedRGBA8": -24960
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/leaf.png",
+      "window": "390x845",
+      "key": "leaf",
+      "rect": [
+        0,
+        0,
+        134,
+        134
+      ],
+      "width": 268,
+      "height": 268,
+      "beforeBytes": 32662,
+      "beforeRGBA8": 287296,
+      "afterBytes": 32662,
+      "afterRGBA8": 287296,
+      "parts": [
+        {
+          "key": "leaf",
+          "file": "parts/390x845/leaf_leaf.webp",
+          "width": 268,
+          "height": 268,
+          "src": [
+            0,
+            0,
+            268,
+            268
+          ],
+          "dest": [
+            0,
+            0,
+            268,
+            268
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "bytes": 32662,
+          "rgba8": 287296,
+          "sha256": "0a9a32738f6c2efa961df662dfa3290e60e7beec0e708b17a39e1ed62d763d1d"
+        }
+      ],
+      "savedRGBA8": 0
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/front.png",
+      "window": "390x845",
+      "key": "front",
+      "rect": [
+        0,
+        0,
+        390,
+        845
+      ],
+      "width": 780,
+      "height": 1690,
+      "beforeBytes": 140628,
+      "beforeRGBA8": 5272800,
+      "afterBytes": 129974,
+      "afterRGBA8": 1475492,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/390x845/front_wallet.webp",
+          "width": 722,
+          "height": 93,
+          "src": [
+            2,
+            2,
+            718,
+            89
+          ],
+          "dest": [
+            26,
+            184,
+            718,
+            89
+          ],
+          "offset": [
+            26,
+            184
+          ],
+          "bytes": 16746,
+          "rgba8": 268584,
+          "sha256": "d11aa2425c336ffd07eca65440223c1528666d2256d512c3a2e2d14d7e1b5ec2"
+        },
+        {
+          "key": "flowers",
+          "file": "parts/390x845/front_flowers.webp",
+          "width": 137,
+          "height": 165,
+          "src": [
+            2,
+            2,
+            133,
+            161
+          ],
+          "dest": [
+            26,
+            768,
+            133,
+            161
+          ],
+          "offset": [
+            26,
+            768
+          ],
+          "bytes": 13780,
+          "rgba8": 90420,
+          "sha256": "e5137da051119f29ebbe34d152ccd2c0f1036827dd8c4ba562553efd89cd1511"
+        },
+        {
+          "key": "tape",
+          "file": "parts/390x845/front_tape.webp",
+          "width": 137,
+          "height": 123,
+          "src": [
+            2,
+            2,
+            133,
+            119
+          ],
+          "dest": [
+            568,
+            802,
+            133,
+            119
+          ],
+          "offset": [
+            568,
+            802
+          ],
+          "bytes": 8240,
+          "rgba8": 67404,
+          "sha256": "985742eb68c732e2eee40ae5c45198060a57645258357648d1c486fd02c03ba6"
+        },
+        {
+          "key": "modes",
+          "file": "parts/390x845/front_modes.webp",
+          "width": 739,
+          "height": 203,
+          "src": [
+            2,
+            2,
+            735,
+            199
+          ],
+          "dest": [
+            22,
+            964,
+            735,
+            199
+          ],
+          "offset": [
+            22,
+            964
+          ],
+          "bytes": 44022,
+          "rgba8": 600068,
+          "sha256": "b00ceddbd579848a747b4b6b9642246814ad5330fbbed9be783586520e891d0a"
+        },
+        {
+          "key": "navigation",
+          "file": "parts/390x845/front_navigation.webp",
+          "width": 706,
+          "height": 159,
+          "src": [
+            2,
+            2,
+            702,
+            155
+          ],
+          "dest": [
+            38,
+            1414,
+            702,
+            155
+          ],
+          "offset": [
+            38,
+            1414
+          ],
+          "bytes": 47186,
+          "rgba8": 449016,
+          "sha256": "8163aab5be54f4905936bef4e534038a0d40fed73e2f091cdaec7c64e9539180"
+        }
+      ],
+      "savedRGBA8": 3797308
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/normal.png",
+      "window": "390x845",
+      "key": "normal",
+      "rect": [
+        0,
+        0,
+        390,
+        845
+      ],
+      "width": 780,
+      "height": 1690,
+      "beforeBytes": 15066,
+      "beforeRGBA8": 5272800,
+      "afterBytes": 14510,
+      "afterRGBA8": 153920,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/390x845/normal_wallet.webp",
+          "width": 555,
+          "height": 42,
+          "src": [
+            2,
+            2,
+            551,
+            38
+          ],
+          "dest": [
+            135,
+            202,
+            551,
+            38
+          ],
+          "offset": [
+            135,
+            202
+          ],
+          "bytes": 5830,
+          "rgba8": 93240,
+          "sha256": "b28dc9fb6a28c5885fdfb26cead6f3dbfc1a23b456fde7ba5c2bcf9ad7a7054a"
+        },
+        {
+          "key": "footer",
+          "file": "parts/390x845/normal_footer.webp",
+          "width": 410,
+          "height": 37,
+          "src": [
+            2,
+            2,
+            406,
+            33
+          ],
+          "dest": [
+            187,
+            1586,
+            406,
+            33
+          ],
+          "offset": [
+            187,
+            1586
+          ],
+          "bytes": 8680,
+          "rgba8": 60680,
+          "sha256": "1f1fb7388495c5dcf08f63fccfa84d6d5e4a6639c3b2166e5e57a2e51f2287bb"
+        }
+      ],
+      "savedRGBA8": 5118880
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/large.png",
+      "window": "390x845",
+      "key": "large",
+      "rect": [
+        0,
+        0,
+        390,
+        845
+      ],
+      "width": 780,
+      "height": 1690,
+      "beforeBytes": 19676,
+      "beforeRGBA8": 5272800,
+      "afterBytes": 18762,
+      "afterRGBA8": 163232,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/390x845/large_wallet.webp",
+          "width": 584,
+          "height": 42,
+          "src": [
+            2,
+            2,
+            580,
+            38
+          ],
+          "dest": [
+            119,
+            202,
+            580,
+            38
+          ],
+          "offset": [
+            119,
+            202
+          ],
+          "bytes": 9722,
+          "rgba8": 98112,
+          "sha256": "7edf9f1b78a5235561639236aaf61a821740de193de536cc90b6f3d50c5d5040"
+        },
+        {
+          "key": "footer",
+          "file": "parts/390x845/large_footer.webp",
+          "width": 440,
+          "height": 37,
+          "src": [
+            2,
+            2,
+            436,
+            33
+          ],
+          "dest": [
+            172,
+            1586,
+            436,
+            33
+          ],
+          "offset": [
+            172,
+            1586
+          ],
+          "bytes": 9040,
+          "rgba8": 65120,
+          "sha256": "a7b6dfc245074e0cb8cfc59adbac311077e1edfebf7d2a2f5756a62225134490"
+        }
+      ],
+      "savedRGBA8": 5109568
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/zero.png",
+      "window": "390x845",
+      "key": "zero",
+      "rect": [
+        0,
+        0,
+        390,
+        845
+      ],
+      "width": 780,
+      "height": 1690,
+      "beforeBytes": 11768,
+      "beforeRGBA8": 5272800,
+      "afterBytes": 11196,
+      "afterRGBA8": 143636,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/390x845/zero_wallet.webp",
+          "width": 507,
+          "height": 42,
+          "src": [
+            2,
+            2,
+            503,
+            38
+          ],
+          "dest": [
+            171,
+            202,
+            503,
+            38
+          ],
+          "offset": [
+            171,
+            202
+          ],
+          "bytes": 2830,
+          "rgba8": 85176,
+          "sha256": "6b672eefd1140100bb1bb8e6760205837de1f56e0e9ea376cc9aa796e70dcb38"
+        },
+        {
+          "key": "footer",
+          "file": "parts/390x845/zero_footer.webp",
+          "width": 395,
+          "height": 37,
+          "src": [
+            2,
+            2,
+            391,
+            33
+          ],
+          "dest": [
+            195,
+            1586,
+            391,
+            33
+          ],
+          "offset": [
+            195,
+            1586
+          ],
+          "bytes": 8366,
+          "rgba8": 58460,
+          "sha256": "30d2f73124f1d4358d0125fa8c3d11e3bb0851cac2dd2f42418a41bfa51b3d1b"
+        }
+      ],
+      "savedRGBA8": 5129164
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/challenge.png",
+      "window": "390x845",
+      "key": "challenge",
+      "rect": [
+        0,
+        478,
+        390,
+        132
+      ],
+      "width": 780,
+      "height": 264,
+      "beforeBytes": 18638,
+      "beforeRGBA8": 823680,
+      "afterBytes": 17084,
+      "afterRGBA8": 98080,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/390x845/challenge_mark.webp",
+          "width": 68,
+          "height": 71,
+          "src": [
+            2,
+            2,
+            64,
+            67
+          ],
+          "dest": [
+            174,
+            1028,
+            64,
+            67
+          ],
+          "offset": [
+            174,
+            72
+          ],
+          "bytes": 5528,
+          "rgba8": 19312,
+          "sha256": "7ee7c3ad6cbfe7fe1eacf3b3f78769be4fb4f490fcf3ea5822d3af5847dcd5e8"
+        },
+        {
+          "key": "caption",
+          "file": "parts/390x845/challenge_caption.webp",
+          "width": 547,
+          "height": 36,
+          "src": [
+            2,
+            2,
+            543,
+            32
+          ],
+          "dest": [
+            119,
+            1178,
+            543,
+            32
+          ],
+          "offset": [
+            119,
+            222
+          ],
+          "bytes": 11556,
+          "rgba8": 78768,
+          "sha256": "431c2ee7492d7f832add46c2b11e9e7540876e0c3e68b3693086ee77e140dc77"
+        }
+      ],
+      "savedRGBA8": 725600
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/dailyRank.png",
+      "window": "390x845",
+      "key": "dailyRank",
+      "rect": [
+        0,
+        478,
+        390,
+        132
+      ],
+      "width": 780,
+      "height": 264,
+      "beforeBytes": 20954,
+      "beforeRGBA8": 823680,
+      "afterBytes": 19896,
+      "afterRGBA8": 109312,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/390x845/dailyRank_mark.webp",
+          "width": 68,
+          "height": 71,
+          "src": [
+            2,
+            2,
+            64,
+            67
+          ],
+          "dest": [
+            423,
+            1028,
+            64,
+            67
+          ],
+          "offset": [
+            423,
+            72
+          ],
+          "bytes": 5568,
+          "rgba8": 19312,
+          "sha256": "03da93332d36f984cae2e20489088192356da5bdc6d186bc573f87e50ac74bfa"
+        },
+        {
+          "key": "caption",
+          "file": "parts/390x845/dailyRank_caption.webp",
+          "width": 625,
+          "height": 36,
+          "src": [
+            2,
+            2,
+            621,
+            32
+          ],
+          "dest": [
+            78,
+            1178,
+            621,
+            32
+          ],
+          "offset": [
+            78,
+            222
+          ],
+          "bytes": 14328,
+          "rgba8": 90000,
+          "sha256": "789a6730cc4047dbf544334aa546e822dd194907e8e10b33a0735ccc508f5e55"
+        }
+      ],
+      "savedRGBA8": 714368
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/dailySeed.png",
+      "window": "390x845",
+      "key": "dailySeed",
+      "rect": [
+        0,
+        478,
+        390,
+        132
+      ],
+      "width": 780,
+      "height": 264,
+      "beforeBytes": 20808,
+      "beforeRGBA8": 823680,
+      "afterBytes": 19714,
+      "afterRGBA8": 105272,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/390x845/dailyRank_mark.webp",
+          "width": 68,
+          "height": 71,
+          "src": [
+            2,
+            2,
+            64,
+            67
+          ],
+          "dest": [
+            423,
+            1028,
+            64,
+            67
+          ],
+          "offset": [
+            423,
+            72
+          ],
+          "bytes": 5568,
+          "rgba8": 19312,
+          "sha256": "03da93332d36f984cae2e20489088192356da5bdc6d186bc573f87e50ac74bfa"
+        },
+        {
+          "key": "caption",
+          "file": "parts/390x845/dailySeed_caption.webp",
+          "width": 614,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            610,
+            31
+          ],
+          "dest": [
+            85,
+            1178,
+            610,
+            31
+          ],
+          "offset": [
+            85,
+            222
+          ],
+          "bytes": 14146,
+          "rgba8": 85960,
+          "sha256": "72ff858bd9c384543bd6b5f3e31174e7a5403c3b57e51423422421fa8f7b0959"
+        }
+      ],
+      "savedRGBA8": 718408
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/relax.png",
+      "window": "390x845",
+      "key": "relax",
+      "rect": [
+        0,
+        478,
+        390,
+        132
+      ],
+      "width": 780,
+      "height": 264,
+      "beforeBytes": 17628,
+      "beforeRGBA8": 823680,
+      "afterBytes": 16056,
+      "afterRGBA8": 98080,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/390x845/relax_mark.webp",
+          "width": 68,
+          "height": 71,
+          "src": [
+            2,
+            2,
+            64,
+            67
+          ],
+          "dest": [
+            673,
+            1028,
+            64,
+            67
+          ],
+          "offset": [
+            673,
+            72
+          ],
+          "bytes": 5436,
+          "rgba8": 19312,
+          "sha256": "a3645e5581fc3b861dc9f8a8244969cd8ccb7a5ac9666ea9a0b1f245bc965c06"
+        },
+        {
+          "key": "caption",
+          "file": "parts/390x845/relax_caption.webp",
+          "width": 547,
+          "height": 36,
+          "src": [
+            2,
+            2,
+            543,
+            32
+          ],
+          "dest": [
+            119,
+            1177,
+            543,
+            32
+          ],
+          "offset": [
+            119,
+            221
+          ],
+          "bytes": 10620,
+          "rgba8": 78768,
+          "sha256": "5422970015808d5bb129d4ef48d12fa34a05a7794a49c92f573077d1c7cbd190"
+        }
+      ],
+      "savedRGBA8": 725600
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/alerts.png",
+      "window": "390x845",
+      "key": "alerts",
+      "rect": [
+        0,
+        696,
+        390,
+        38
+      ],
+      "width": 780,
+      "height": 76,
+      "beforeBytes": 4308,
+      "beforeRGBA8": 237120,
+      "afterBytes": 3728,
+      "afterRGBA8": 12324,
+      "parts": [
+        {
+          "key": "task",
+          "file": "parts/390x845/alerts_task.webp",
+          "width": 39,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            35,
+            35
+          ],
+          "dest": [
+            511,
+            1409,
+            35,
+            35
+          ],
+          "offset": [
+            511,
+            17
+          ],
+          "bytes": 1858,
+          "rgba8": 6084,
+          "sha256": "be14c105c7cf7f080f2f012504a69c5cf7f6814d7ac2f760a358869f53437b90"
+        },
+        {
+          "key": "checkin",
+          "file": "parts/390x845/alerts_checkin.webp",
+          "width": 40,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            36,
+            35
+          ],
+          "dest": [
+            701,
+            1409,
+            36,
+            35
+          ],
+          "offset": [
+            701,
+            17
+          ],
+          "bytes": 1870,
+          "rgba8": 6240,
+          "sha256": "130384f0ba0ea1506e83770bd64287010975e968bbce4722485a9c667a003738"
+        }
+      ],
+      "savedRGBA8": 224796
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/quiet.png",
+      "window": "390x845",
+      "key": "quiet",
+      "rect": [
+        0,
+        696,
+        390,
+        38
+      ],
+      "width": 780,
+      "height": 76,
+      "beforeBytes": 42,
+      "beforeRGBA8": 237120,
+      "afterBytes": 0,
+      "afterRGBA8": 0,
+      "parts": [],
+      "savedRGBA8": 237120
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/390x845/start.png",
+      "window": "390x845",
+      "key": "start",
+      "rect": [
+        0,
+        600,
+        390,
+        103
+      ],
+      "width": 780,
+      "height": 206,
+      "beforeBytes": 23670,
+      "beforeRGBA8": 642720,
+      "afterBytes": 29928,
+      "afterRGBA8": 519108,
+      "parts": [
+        {
+          "key": "start",
+          "file": "parts/390x845/start_start.webp",
+          "width": 598,
+          "height": 164,
+          "src": [
+            2,
+            2,
+            594,
+            160
+          ],
+          "dest": [
+            93,
+            1226,
+            594,
+            160
+          ],
+          "offset": [
+            93,
+            26
+          ],
+          "bytes": 16672,
+          "rgba8": 392288,
+          "sha256": "3ba2d7e1ac71416db4a3c15195c3d12a8f47f9ff32c15da80e5a9b820c2cc613"
+        },
+        {
+          "key": "caption",
+          "file": "parts/390x845/start_caption.webp",
+          "width": 373,
+          "height": 85,
+          "src": [
+            2,
+            2,
+            369,
+            81
+          ],
+          "dest": [
+            206,
+            1262,
+            369,
+            81
+          ],
+          "offset": [
+            206,
+            62
+          ],
+          "bytes": 13256,
+          "rgba8": 126820,
+          "sha256": "5572b53b345abbe7bbd3db2f9fa780d7ee49e98148fd3f72e48f855bba33a4be"
+        }
+      ],
+      "savedRGBA8": 123612
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/back.png",
+      "window": "430x932",
+      "key": "back",
+      "rect": [
+        0,
+        0,
+        430,
+        932
+      ],
+      "width": 860,
+      "height": 1864,
+      "beforeBytes": 177804,
+      "beforeRGBA8": 6412160,
+      "afterBytes": 171638,
+      "afterRGBA8": 6439680,
+      "parts": [
+        {
+          "key": "shop",
+          "file": "parts/430x932/back_shop.webp",
+          "width": 860,
+          "height": 978,
+          "src": [
+            0,
+            0,
+            860,
+            976
+          ],
+          "dest": [
+            0,
+            0,
+            860,
+            976
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "bytes": 140360,
+          "rgba8": 3364320,
+          "sha256": "1d4f673557ea30fc5a5614ab5fe581b9c35f301a464cf790bdb8247bb8d3b382"
+        },
+        {
+          "key": "counter",
+          "file": "parts/430x932/back_counter.webp",
+          "width": 860,
+          "height": 676,
+          "src": [
+            0,
+            2,
+            860,
+            672
+          ],
+          "dest": [
+            0,
+            976,
+            860,
+            672
+          ],
+          "offset": [
+            0,
+            976
+          ],
+          "bytes": 15424,
+          "rgba8": 2325440,
+          "sha256": "f155ccf9ec09a0a45b828fa72599bc7f26dc124fa0d4223728350c0fcda06b91"
+        },
+        {
+          "key": "base",
+          "file": "parts/430x932/back_base.webp",
+          "width": 860,
+          "height": 218,
+          "src": [
+            0,
+            2,
+            860,
+            216
+          ],
+          "dest": [
+            0,
+            1648,
+            860,
+            216
+          ],
+          "offset": [
+            0,
+            1648
+          ],
+          "bytes": 15854,
+          "rgba8": 749920,
+          "sha256": "bc5cf74717b88a946928f199c237e3d0c8f55f208f879f6e69d1dfe23b8ccbae"
+        }
+      ],
+      "savedRGBA8": -27520
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/leaf.png",
+      "window": "430x932",
+      "key": "leaf",
+      "rect": [
+        0,
+        0,
+        148,
+        148
+      ],
+      "width": 296,
+      "height": 296,
+      "beforeBytes": 37660,
+      "beforeRGBA8": 350464,
+      "afterBytes": 37660,
+      "afterRGBA8": 350464,
+      "parts": [
+        {
+          "key": "leaf",
+          "file": "parts/430x932/leaf_leaf.webp",
+          "width": 296,
+          "height": 296,
+          "src": [
+            0,
+            0,
+            296,
+            296
+          ],
+          "dest": [
+            0,
+            0,
+            296,
+            296
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "bytes": 37660,
+          "rgba8": 350464,
+          "sha256": "593671feec5e59c2c7f9cdfc5a37449e12bbe0a72531dda013718be10798688a"
+        }
+      ],
+      "savedRGBA8": 0
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/front.png",
+      "window": "430x932",
+      "key": "front",
+      "rect": [
+        0,
+        0,
+        430,
+        932
+      ],
+      "width": 860,
+      "height": 1864,
+      "beforeBytes": 161860,
+      "beforeRGBA8": 6412160,
+      "afterBytes": 149040,
+      "afterRGBA8": 1779916,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/430x932/front_wallet.webp",
+          "width": 796,
+          "height": 101,
+          "src": [
+            2,
+            2,
+            792,
+            97
+          ],
+          "dest": [
+            28,
+            196,
+            792,
+            97
+          ],
+          "offset": [
+            28,
+            196
+          ],
+          "bytes": 19066,
+          "rgba8": 321584,
+          "sha256": "73f67b54b5f4e557a0f9cc15b9c45ba40c830057b8e0b5ae2f4e14165a69666b"
+        },
+        {
+          "key": "flowers",
+          "file": "parts/430x932/front_flowers.webp",
+          "width": 151,
+          "height": 182,
+          "src": [
+            2,
+            2,
+            147,
+            178
+          ],
+          "dest": [
+            28,
+            854,
+            147,
+            178
+          ],
+          "offset": [
+            28,
+            854
+          ],
+          "bytes": 15644,
+          "rgba8": 109928,
+          "sha256": "f75be31d3fa2c3fa4f6af68a4df56a8007beda67ad287740e9338a2900ef2b73"
+        },
+        {
+          "key": "tape",
+          "file": "parts/430x932/front_tape.webp",
+          "width": 151,
+          "height": 137,
+          "src": [
+            2,
+            2,
+            147,
+            133
+          ],
+          "dest": [
+            626,
+            890,
+            147,
+            133
+          ],
+          "offset": [
+            626,
+            890
+          ],
+          "bytes": 9416,
+          "rgba8": 82748,
+          "sha256": "eef7d8a10382ba32a9825579680d789831cc9b28c80339b7776348859938b9a3"
+        },
+        {
+          "key": "modes",
+          "file": "parts/430x932/front_modes.webp",
+          "width": 812,
+          "height": 222,
+          "src": [
+            2,
+            2,
+            808,
+            218
+          ],
+          "dest": [
+            26,
+            1072,
+            808,
+            218
+          ],
+          "offset": [
+            26,
+            1072
+          ],
+          "bytes": 51388,
+          "rgba8": 721056,
+          "sha256": "b52c5a2f62dcbb91445e8b1ffaaabd8f2b2e9732966f3b106a9e75099ad719a0"
+        },
+        {
+          "key": "navigation",
+          "file": "parts/430x932/front_navigation.webp",
+          "width": 778,
+          "height": 175,
+          "src": [
+            2,
+            2,
+            774,
+            171
+          ],
+          "dest": [
+            42,
+            1566,
+            774,
+            171
+          ],
+          "offset": [
+            42,
+            1566
+          ],
+          "bytes": 53526,
+          "rgba8": 544600,
+          "sha256": "b1b1b225b7de8c7644f728202a3e6b5e7ecf7aaf33651246db2754909631bd7b"
+        }
+      ],
+      "savedRGBA8": 4632244
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/normal.png",
+      "window": "430x932",
+      "key": "normal",
+      "rect": [
+        0,
+        0,
+        430,
+        932
+      ],
+      "width": 860,
+      "height": 1864,
+      "beforeBytes": 16518,
+      "beforeRGBA8": 6412160,
+      "afterBytes": 15848,
+      "afterRGBA8": 179360,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/430x932/normal_wallet.webp",
+          "width": 610,
+          "height": 44,
+          "src": [
+            2,
+            2,
+            606,
+            40
+          ],
+          "dest": [
+            150,
+            218,
+            606,
+            40
+          ],
+          "offset": [
+            150,
+            218
+          ],
+          "bytes": 6348,
+          "rgba8": 107360,
+          "sha256": "9e976d2b3694cf5a369885e52d8810ea1f2c5a9e17667cfaab5e8b69b1e368ae"
+        },
+        {
+          "key": "footer",
+          "file": "parts/430x932/normal_footer.webp",
+          "width": 450,
+          "height": 40,
+          "src": [
+            2,
+            2,
+            446,
+            36
+          ],
+          "dest": [
+            208,
+            1755,
+            446,
+            36
+          ],
+          "offset": [
+            208,
+            1755
+          ],
+          "bytes": 9500,
+          "rgba8": 72000,
+          "sha256": "eefe667ece9b447d91c0473d5b6e66aeb7291e0bdd01008feaa9b6836840b1c8"
+        }
+      ],
+      "savedRGBA8": 6232800
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/large.png",
+      "window": "430x932",
+      "key": "large",
+      "rect": [
+        0,
+        0,
+        430,
+        932
+      ],
+      "width": 860,
+      "height": 1864,
+      "beforeBytes": 18926,
+      "beforeRGBA8": 6412160,
+      "afterBytes": 18242,
+      "afterRGBA8": 190608,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/430x932/large_wallet.webp",
+          "width": 643,
+          "height": 44,
+          "src": [
+            2,
+            2,
+            639,
+            40
+          ],
+          "dest": [
+            131,
+            218,
+            639,
+            40
+          ],
+          "offset": [
+            131,
+            218
+          ],
+          "bytes": 8232,
+          "rgba8": 113168,
+          "sha256": "c6b37224f66eee44d8b70e0a184b2dab9abf12bfba1d18322e4c7ed6fbbcd147"
+        },
+        {
+          "key": "footer",
+          "file": "parts/430x932/large_footer.webp",
+          "width": 484,
+          "height": 40,
+          "src": [
+            2,
+            2,
+            480,
+            36
+          ],
+          "dest": [
+            190,
+            1755,
+            480,
+            36
+          ],
+          "offset": [
+            190,
+            1755
+          ],
+          "bytes": 10010,
+          "rgba8": 77440,
+          "sha256": "5406a58fbea54f1200d2863c12f815b53a8e61902e6e6bda5afaa8c819b1c0c1"
+        }
+      ],
+      "savedRGBA8": 6221552
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/zero.png",
+      "window": "430x932",
+      "key": "zero",
+      "rect": [
+        0,
+        0,
+        430,
+        932
+      ],
+      "width": 860,
+      "height": 1864,
+      "beforeBytes": 13148,
+      "beforeRGBA8": 6412160,
+      "afterBytes": 12388,
+      "afterRGBA8": 167648,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/430x932/zero_wallet.webp",
+          "width": 558,
+          "height": 44,
+          "src": [
+            2,
+            2,
+            554,
+            40
+          ],
+          "dest": [
+            189,
+            218,
+            554,
+            40
+          ],
+          "offset": [
+            189,
+            218
+          ],
+          "bytes": 3094,
+          "rgba8": 98208,
+          "sha256": "e317a03159b8e2332b45de72dd91e858eec16253d95eb6a4c7e606ecc42b10b2"
+        },
+        {
+          "key": "footer",
+          "file": "parts/430x932/zero_footer.webp",
+          "width": 434,
+          "height": 40,
+          "src": [
+            2,
+            2,
+            430,
+            36
+          ],
+          "dest": [
+            215,
+            1755,
+            430,
+            36
+          ],
+          "offset": [
+            215,
+            1755
+          ],
+          "bytes": 9294,
+          "rgba8": 69440,
+          "sha256": "ee171660258bea81f4e6415b8c3dbdaa1712fa9aadc55d128d0f50f98c9c5646"
+        }
+      ],
+      "savedRGBA8": 6244512
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/challenge.png",
+      "window": "430x932",
+      "key": "challenge",
+      "rect": [
+        0,
+        531,
+        430,
+        145
+      ],
+      "width": 860,
+      "height": 290,
+      "beforeBytes": 20404,
+      "beforeRGBA8": 997600,
+      "afterBytes": 18526,
+      "afterRGBA8": 113848,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/430x932/challenge_mark.webp",
+          "width": 73,
+          "height": 76,
+          "src": [
+            2,
+            2,
+            69,
+            72
+          ],
+          "dest": [
+            193,
+            1142,
+            69,
+            72
+          ],
+          "offset": [
+            193,
+            80
+          ],
+          "bytes": 6112,
+          "rgba8": 22192,
+          "sha256": "6052c8965cc71c82b8422ef49d49b40dcb7292be902040fe1a71ad76181a19f1"
+        },
+        {
+          "key": "caption",
+          "file": "parts/430x932/challenge_caption.webp",
+          "width": 603,
+          "height": 38,
+          "src": [
+            2,
+            2,
+            599,
+            34
+          ],
+          "dest": [
+            131,
+            1308,
+            599,
+            34
+          ],
+          "offset": [
+            131,
+            246
+          ],
+          "bytes": 12414,
+          "rgba8": 91656,
+          "sha256": "b2109589d7a5b99ee070d80ab9fc1aae3598b8ad9ffdcfae30a93127215b9fec"
+        }
+      ],
+      "savedRGBA8": 883752
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/dailyRank.png",
+      "window": "430x932",
+      "key": "dailyRank",
+      "rect": [
+        0,
+        531,
+        430,
+        145
+      ],
+      "width": 860,
+      "height": 290,
+      "beforeBytes": 22982,
+      "beforeRGBA8": 997600,
+      "afterBytes": 21210,
+      "afterRGBA8": 129824,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/430x932/dailyRank_mark.webp",
+          "width": 74,
+          "height": 76,
+          "src": [
+            2,
+            2,
+            70,
+            72
+          ],
+          "dest": [
+            467,
+            1142,
+            70,
+            72
+          ],
+          "offset": [
+            467,
+            80
+          ],
+          "bytes": 6094,
+          "rgba8": 22496,
+          "sha256": "13adf112ddb5d6823945e8510fff7f7d8082fa5fa3b3521d8501f639b98bf0fb"
+        },
+        {
+          "key": "caption",
+          "file": "parts/430x932/dailyRank_caption.webp",
+          "width": 688,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            684,
+            35
+          ],
+          "dest": [
+            86,
+            1308,
+            684,
+            35
+          ],
+          "offset": [
+            86,
+            246
+          ],
+          "bytes": 15116,
+          "rgba8": 107328,
+          "sha256": "cf93ef6687e3d0d929ebbb1f407917a5b5f13c29a9eb11e3aba0aa4216920a56"
+        }
+      ],
+      "savedRGBA8": 867776
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/dailySeed.png",
+      "window": "430x932",
+      "key": "dailySeed",
+      "rect": [
+        0,
+        531,
+        430,
+        145
+      ],
+      "width": 860,
+      "height": 290,
+      "beforeBytes": 23248,
+      "beforeRGBA8": 997600,
+      "afterBytes": 21498,
+      "afterRGBA8": 125248,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/430x932/dailyRank_mark.webp",
+          "width": 74,
+          "height": 76,
+          "src": [
+            2,
+            2,
+            70,
+            72
+          ],
+          "dest": [
+            467,
+            1142,
+            70,
+            72
+          ],
+          "offset": [
+            467,
+            80
+          ],
+          "bytes": 6094,
+          "rgba8": 22496,
+          "sha256": "13adf112ddb5d6823945e8510fff7f7d8082fa5fa3b3521d8501f639b98bf0fb"
+        },
+        {
+          "key": "caption",
+          "file": "parts/430x932/dailySeed_caption.webp",
+          "width": 676,
+          "height": 38,
+          "src": [
+            2,
+            2,
+            672,
+            34
+          ],
+          "dest": [
+            94,
+            1308,
+            672,
+            34
+          ],
+          "offset": [
+            94,
+            246
+          ],
+          "bytes": 15404,
+          "rgba8": 102752,
+          "sha256": "e7f095fe5361c0ebaafccb7d5c0faa7803b161cf11f6accdbd94e310f5ad34bf"
+        }
+      ],
+      "savedRGBA8": 872352
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/relax.png",
+      "window": "430x932",
+      "key": "relax",
+      "rect": [
+        0,
+        531,
+        430,
+        145
+      ],
+      "width": 860,
+      "height": 290,
+      "beforeBytes": 24480,
+      "beforeRGBA8": 997600,
+      "afterBytes": 17372,
+      "afterRGBA8": 113696,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/430x932/relax_mark.webp",
+          "width": 73,
+          "height": 76,
+          "src": [
+            2,
+            2,
+            69,
+            72
+          ],
+          "dest": [
+            742,
+            1142,
+            69,
+            72
+          ],
+          "offset": [
+            742,
+            80
+          ],
+          "bytes": 6206,
+          "rgba8": 22192,
+          "sha256": "a172b8d9e4b8495a5b33e17486713396a2647d342b766e8793a84e2f6f7a6159"
+        },
+        {
+          "key": "caption",
+          "file": "parts/430x932/relax_caption.webp",
+          "width": 602,
+          "height": 38,
+          "src": [
+            2,
+            2,
+            598,
+            34
+          ],
+          "dest": [
+            131,
+            1308,
+            598,
+            34
+          ],
+          "offset": [
+            131,
+            246
+          ],
+          "bytes": 11166,
+          "rgba8": 91504,
+          "sha256": "1d4e6bfad6f8414389d83699c6a6d25e16045cadb4b3e691d9972e02ef8e32a0"
+        }
+      ],
+      "savedRGBA8": 883904
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/alerts.png",
+      "window": "430x932",
+      "key": "alerts",
+      "rect": [
+        0,
+        771,
+        430,
+        42
+      ],
+      "width": 860,
+      "height": 84,
+      "beforeBytes": 5074,
+      "beforeRGBA8": 288960,
+      "afterBytes": 4298,
+      "afterRGBA8": 14620,
+      "parts": [
+        {
+          "key": "task",
+          "file": "parts/430x932/alerts_task.webp",
+          "width": 43,
+          "height": 43,
+          "src": [
+            2,
+            2,
+            39,
+            39
+          ],
+          "dest": [
+            563,
+            1561,
+            39,
+            39
+          ],
+          "offset": [
+            563,
+            19
+          ],
+          "bytes": 2148,
+          "rgba8": 7396,
+          "sha256": "d6cdbd6de357f69c0a4a0229ead6649953efa1aa9344f28927d7d151cdc8bb5a"
+        },
+        {
+          "key": "checkin",
+          "file": "parts/430x932/alerts_checkin.webp",
+          "width": 42,
+          "height": 43,
+          "src": [
+            2,
+            2,
+            38,
+            39
+          ],
+          "dest": [
+            774,
+            1561,
+            38,
+            39
+          ],
+          "offset": [
+            774,
+            19
+          ],
+          "bytes": 2150,
+          "rgba8": 7224,
+          "sha256": "e3a6f8f7f2faf0c04ce521d5ea32698fa0ad126503b0fa44c35a4aca75120a98"
+        }
+      ],
+      "savedRGBA8": 274340
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/quiet.png",
+      "window": "430x932",
+      "key": "quiet",
+      "rect": [
+        0,
+        771,
+        430,
+        42
+      ],
+      "width": 860,
+      "height": 84,
+      "beforeBytes": 46,
+      "beforeRGBA8": 288960,
+      "afterBytes": 0,
+      "afterRGBA8": 0,
+      "parts": [],
+      "savedRGBA8": 288960
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/430x932/start.png",
+      "window": "430x932",
+      "key": "start",
+      "rect": [
+        0,
+        665,
+        430,
+        113
+      ],
+      "width": 860,
+      "height": 226,
+      "beforeBytes": 28432,
+      "beforeRGBA8": 777440,
+      "afterBytes": 34416,
+      "afterRGBA8": 624440,
+      "parts": [
+        {
+          "key": "start",
+          "file": "parts/430x932/start_start.webp",
+          "width": 660,
+          "height": 180,
+          "src": [
+            2,
+            2,
+            656,
+            176
+          ],
+          "dest": [
+            102,
+            1360,
+            656,
+            176
+          ],
+          "offset": [
+            102,
+            30
+          ],
+          "bytes": 19996,
+          "rgba8": 475200,
+          "sha256": "dc0eb2370e3929a1a1e5b68f3e5f21cf18c7300a42d2b2d97098e9a4a160a152"
+        },
+        {
+          "key": "caption",
+          "file": "parts/430x932/start_caption.webp",
+          "width": 410,
+          "height": 91,
+          "src": [
+            2,
+            2,
+            406,
+            87
+          ],
+          "dest": [
+            228,
+            1400,
+            406,
+            87
+          ],
+          "offset": [
+            228,
+            70
+          ],
+          "bytes": 14420,
+          "rgba8": 149240,
+          "sha256": "c800c8111b72a660ca4f93474872facd24dbd484b1f1a3de343a31643eb5ab83"
+        }
+      ],
+      "savedRGBA8": 153000
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/back.png",
+      "window": "360x840",
+      "key": "back",
+      "rect": [
+        0,
+        0,
+        360,
+        840
+      ],
+      "width": 720,
+      "height": 1680,
+      "beforeBytes": 134374,
+      "beforeRGBA8": 4838400,
+      "afterBytes": 130868,
+      "afterRGBA8": 4861440,
+      "parts": [
+        {
+          "key": "shop",
+          "file": "parts/360x840/back_shop.webp",
+          "width": 720,
+          "height": 866,
+          "src": [
+            0,
+            0,
+            720,
+            864
+          ],
+          "dest": [
+            0,
+            0,
+            720,
+            864
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "bytes": 106608,
+          "rgba8": 2494080,
+          "sha256": "af90594c5553bb736527da5f756079466806936f55197d5fd4773ba130d6ca17"
+        },
+        {
+          "key": "counter",
+          "file": "parts/360x840/back_counter.webp",
+          "width": 720,
+          "height": 628,
+          "src": [
+            0,
+            2,
+            720,
+            624
+          ],
+          "dest": [
+            0,
+            864,
+            720,
+            624
+          ],
+          "offset": [
+            0,
+            864
+          ],
+          "bytes": 10700,
+          "rgba8": 1808640,
+          "sha256": "215b6514cda883244111bb77ae61a7445ece5d2acea968da12a8f31c1ac3eccf"
+        },
+        {
+          "key": "base",
+          "file": "parts/360x840/back_base.webp",
+          "width": 720,
+          "height": 194,
+          "src": [
+            0,
+            2,
+            720,
+            192
+          ],
+          "dest": [
+            0,
+            1488,
+            720,
+            192
+          ],
+          "offset": [
+            0,
+            1488
+          ],
+          "bytes": 13560,
+          "rgba8": 558720,
+          "sha256": "cdabf905dc8202e8b32bcceab0f950ef728b1a17234a7b8887866e297e0655c8"
+        }
+      ],
+      "savedRGBA8": -23040
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/leaf.png",
+      "window": "360x840",
+      "key": "leaf",
+      "rect": [
+        0,
+        0,
+        124,
+        124
+      ],
+      "width": 248,
+      "height": 248,
+      "beforeBytes": 29312,
+      "beforeRGBA8": 246016,
+      "afterBytes": 29312,
+      "afterRGBA8": 246016,
+      "parts": [
+        {
+          "key": "leaf",
+          "file": "parts/360x640/leaf_leaf.webp",
+          "width": 248,
+          "height": 248,
+          "src": [
+            0,
+            0,
+            248,
+            248
+          ],
+          "dest": [
+            0,
+            0,
+            248,
+            248
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "bytes": 29312,
+          "rgba8": 246016,
+          "sha256": "06d57b410cdc6a3283af1cdce00305447840d9b66058724a30fb0132ffe75bc8"
+        }
+      ],
+      "savedRGBA8": 0
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/front.png",
+      "window": "360x840",
+      "key": "front",
+      "rect": [
+        0,
+        0,
+        360,
+        840
+      ],
+      "width": 720,
+      "height": 1680,
+      "beforeBytes": 130830,
+      "beforeRGBA8": 4838400,
+      "afterBytes": 121558,
+      "afterRGBA8": 1363268,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/360x840/front_wallet.webp",
+          "width": 666,
+          "height": 84,
+          "src": [
+            2,
+            2,
+            662,
+            80
+          ],
+          "dest": [
+            24,
+            176,
+            662,
+            80
+          ],
+          "offset": [
+            24,
+            176
+          ],
+          "bytes": 13744,
+          "rgba8": 223776,
+          "sha256": "9cbf0fb88f7e49fda7376024ab10649a3de14a66f041bff0167af2c7a7ecc267"
+        },
+        {
+          "key": "flowers",
+          "file": "parts/360x840/front_flowers.webp",
+          "width": 126,
+          "height": 153,
+          "src": [
+            2,
+            2,
+            122,
+            149
+          ],
+          "dest": [
+            24,
+            754,
+            122,
+            149
+          ],
+          "offset": [
+            24,
+            754
+          ],
+          "bytes": 12436,
+          "rgba8": 77112,
+          "sha256": "f93e657cbd83dd840731247a1e156ac2a19f137f385d470e10e3eef6c889ecc7"
+        },
+        {
+          "key": "tape",
+          "file": "parts/360x840/front_tape.webp",
+          "width": 127,
+          "height": 115,
+          "src": [
+            2,
+            2,
+            123,
+            111
+          ],
+          "dest": [
+            524,
+            784,
+            123,
+            111
+          ],
+          "offset": [
+            524,
+            784
+          ],
+          "bytes": 7272,
+          "rgba8": 58420,
+          "sha256": "90bfe2d456cf71d34c7334ce6f1b451eef40eec5f206c88ac795b912a661c014"
+        },
+        {
+          "key": "modes",
+          "file": "parts/360x840/front_modes.webp",
+          "width": 683,
+          "height": 215,
+          "src": [
+            2,
+            2,
+            679,
+            211
+          ],
+          "dest": [
+            20,
+            936,
+            679,
+            211
+          ],
+          "offset": [
+            20,
+            936
+          ],
+          "bytes": 43776,
+          "rgba8": 587380,
+          "sha256": "6f22a255e52be4a58403ffb07bc8abcaeac1b4972854b22b87019e0820812670"
+        },
+        {
+          "key": "navigation",
+          "file": "parts/360x840/front_navigation.webp",
+          "width": 655,
+          "height": 159,
+          "src": [
+            2,
+            2,
+            651,
+            155
+          ],
+          "dest": [
+            36,
+            1418,
+            651,
+            155
+          ],
+          "offset": [
+            36,
+            1418
+          ],
+          "bytes": 44330,
+          "rgba8": 416580,
+          "sha256": "4e3478d1c71267067885748cb07453240ee5c66f333b208b3939caefdef49ab1"
+        }
+      ],
+      "savedRGBA8": 3475132
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/normal.png",
+      "window": "360x840",
+      "key": "normal",
+      "rect": [
+        0,
+        0,
+        360,
+        840
+      ],
+      "width": 720,
+      "height": 1680,
+      "beforeBytes": 13352,
+      "beforeRGBA8": 4838400,
+      "afterBytes": 12846,
+      "afterRGBA8": 133228,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/360x840/normal_wallet.webp",
+          "width": 513,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            509,
+            35
+          ],
+          "dest": [
+            125,
+            193,
+            509,
+            35
+          ],
+          "offset": [
+            125,
+            193
+          ],
+          "bytes": 5204,
+          "rgba8": 80028,
+          "sha256": "8efa913d3c09d68b3ddd09c0f733999f49c89de1fedf6ab9d7eb5b6feaa681d2"
+        },
+        {
+          "key": "footer",
+          "file": "parts/360x640/normal_footer.webp",
+          "width": 380,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            376,
+            31
+          ],
+          "dest": [
+            172,
+            1588,
+            376,
+            31
+          ],
+          "offset": [
+            172,
+            1588
+          ],
+          "bytes": 7642,
+          "rgba8": 53200,
+          "sha256": "1efe993db7c8ee0618185aa8c6ff06c0158fdf3b3fa09e69e09daeae0f60dd35"
+        }
+      ],
+      "savedRGBA8": 4705172
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/large.png",
+      "window": "360x840",
+      "key": "large",
+      "rect": [
+        0,
+        0,
+        360,
+        840
+      ],
+      "width": 720,
+      "height": 1680,
+      "beforeBytes": 15388,
+      "beforeRGBA8": 4838400,
+      "afterBytes": 15028,
+      "afterRGBA8": 141204,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/360x840/large_wallet.webp",
+          "width": 539,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            535,
+            35
+          ],
+          "dest": [
+            110,
+            193,
+            535,
+            35
+          ],
+          "offset": [
+            110,
+            193
+          ],
+          "bytes": 7336,
+          "rgba8": 84084,
+          "sha256": "72e322629379b38b0659e8074997400a4362d19e8c4fe3e9e96be98e90448e1a"
+        },
+        {
+          "key": "footer",
+          "file": "parts/360x640/large_footer.webp",
+          "width": 408,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            404,
+            31
+          ],
+          "dest": [
+            158,
+            1588,
+            404,
+            31
+          ],
+          "offset": [
+            158,
+            1588
+          ],
+          "bytes": 7692,
+          "rgba8": 57120,
+          "sha256": "8ade2974bcf827e86b82569bc0f052a623a69760f776ff51469fa193f0449d92"
+        }
+      ],
+      "savedRGBA8": 4697196
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/zero.png",
+      "window": "360x840",
+      "key": "zero",
+      "rect": [
+        0,
+        0,
+        360,
+        840
+      ],
+      "width": 720,
+      "height": 1680,
+      "beforeBytes": 8826,
+      "beforeRGBA8": 4838400,
+      "afterBytes": 8266,
+      "afterRGBA8": 123968,
+      "parts": [
+        {
+          "key": "wallet",
+          "file": "parts/360x840/zero_wallet.webp",
+          "width": 468,
+          "height": 39,
+          "src": [
+            2,
+            2,
+            464,
+            35
+          ],
+          "dest": [
+            158,
+            193,
+            464,
+            35
+          ],
+          "offset": [
+            158,
+            193
+          ],
+          "bytes": 1212,
+          "rgba8": 73008,
+          "sha256": "8d6cac928b7d8caeaaa3cce1d1cce31019cf8f2e117d95abf571bb9738f86280"
+        },
+        {
+          "key": "footer",
+          "file": "parts/360x640/zero_footer.webp",
+          "width": 364,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            360,
+            31
+          ],
+          "dest": [
+            181,
+            1588,
+            360,
+            31
+          ],
+          "offset": [
+            181,
+            1588
+          ],
+          "bytes": 7054,
+          "rgba8": 50960,
+          "sha256": "c094b8b75264b7b5afdf18a856c292d02482c69962a4b08af6b048bd4de52ff0"
+        }
+      ],
+      "savedRGBA8": 4714432
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/challenge.png",
+      "window": "360x840",
+      "key": "challenge",
+      "rect": [
+        0,
+        464,
+        360,
+        140
+      ],
+      "width": 720,
+      "height": 280,
+      "beforeBytes": 17066,
+      "beforeRGBA8": 806400,
+      "afterBytes": 15712,
+      "afterRGBA8": 87876,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/360x840/challenge_mark.webp",
+          "width": 64,
+          "height": 66,
+          "src": [
+            2,
+            2,
+            60,
+            62
+          ],
+          "dest": [
+            161,
+            1007,
+            60,
+            62
+          ],
+          "offset": [
+            161,
+            79
+          ],
+          "bytes": 4996,
+          "rgba8": 16896,
+          "sha256": "ada35ae1c621e049252b6235b00b33764bcbd4caf2e9b148463da17b10413f22"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x640/challenge_caption.webp",
+          "width": 507,
+          "height": 35,
+          "src": [
+            2,
+            2,
+            503,
+            31
+          ],
+          "dest": [
+            109,
+            1168,
+            503,
+            31
+          ],
+          "offset": [
+            109,
+            240
+          ],
+          "bytes": 10716,
+          "rgba8": 70980,
+          "sha256": "7ee59d19059387f268b3a838de7da3c34dbf5cdbd1d7e08364fa31fa2a2c4180"
+        }
+      ],
+      "savedRGBA8": 718524
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/dailyRank.png",
+      "window": "360x840",
+      "key": "dailyRank",
+      "rect": [
+        0,
+        464,
+        360,
+        140
+      ],
+      "width": 720,
+      "height": 280,
+      "beforeBytes": 18954,
+      "beforeRGBA8": 806400,
+      "afterBytes": 17672,
+      "afterRGBA8": 95368,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/360x840/dailyRank_mark.webp",
+          "width": 64,
+          "height": 66,
+          "src": [
+            2,
+            2,
+            60,
+            62
+          ],
+          "dest": [
+            391,
+            1007,
+            60,
+            62
+          ],
+          "offset": [
+            391,
+            79
+          ],
+          "bytes": 5032,
+          "rgba8": 16896,
+          "sha256": "72d90489e1a4c4285f0616fcef83c592c0f4c8db9244e7f2443c2b178b3194cc"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x640/dailyRank_caption.webp",
+          "width": 577,
+          "height": 34,
+          "src": [
+            2,
+            2,
+            573,
+            30
+          ],
+          "dest": [
+            72,
+            1169,
+            573,
+            30
+          ],
+          "offset": [
+            72,
+            241
+          ],
+          "bytes": 12640,
+          "rgba8": 78472,
+          "sha256": "3696f7b172244cedfc939783a82486cf341d929dea9f4d6fb73188ce39a150e0"
+        }
+      ],
+      "savedRGBA8": 711032
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/dailySeed.png",
+      "window": "360x840",
+      "key": "dailySeed",
+      "rect": [
+        0,
+        464,
+        360,
+        140
+      ],
+      "width": 720,
+      "height": 280,
+      "beforeBytes": 19130,
+      "beforeRGBA8": 806400,
+      "afterBytes": 17872,
+      "afterRGBA8": 94008,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/360x840/dailyRank_mark.webp",
+          "width": 64,
+          "height": 66,
+          "src": [
+            2,
+            2,
+            60,
+            62
+          ],
+          "dest": [
+            391,
+            1007,
+            60,
+            62
+          ],
+          "offset": [
+            391,
+            79
+          ],
+          "bytes": 5032,
+          "rgba8": 16896,
+          "sha256": "72d90489e1a4c4285f0616fcef83c592c0f4c8db9244e7f2443c2b178b3194cc"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x640/dailySeed_caption.webp",
+          "width": 567,
+          "height": 34,
+          "src": [
+            2,
+            2,
+            563,
+            30
+          ],
+          "dest": [
+            79,
+            1169,
+            563,
+            30
+          ],
+          "offset": [
+            79,
+            241
+          ],
+          "bytes": 12840,
+          "rgba8": 77112,
+          "sha256": "922d7f93ad3bfec38b0049a23e3ee97aa6d5c0a0f1c6526063ee2e86b5572b48"
+        }
+      ],
+      "savedRGBA8": 712392
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/relax.png",
+      "window": "360x840",
+      "key": "relax",
+      "rect": [
+        0,
+        464,
+        360,
+        140
+      ],
+      "width": 720,
+      "height": 280,
+      "beforeBytes": 16072,
+      "beforeRGBA8": 806400,
+      "afterBytes": 14724,
+      "afterRGBA8": 85712,
+      "parts": [
+        {
+          "key": "mark",
+          "file": "parts/360x840/relax_mark.webp",
+          "width": 64,
+          "height": 66,
+          "src": [
+            2,
+            2,
+            60,
+            62
+          ],
+          "dest": [
+            621,
+            1007,
+            60,
+            62
+          ],
+          "offset": [
+            621,
+            79
+          ],
+          "bytes": 5000,
+          "rgba8": 16896,
+          "sha256": "0b8f80068c2f6055a79086b8799f09fc06337cbe4941118b2f541961a9a251e0"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x840/relax_caption.webp",
+          "width": 506,
+          "height": 34,
+          "src": [
+            2,
+            2,
+            502,
+            30
+          ],
+          "dest": [
+            109,
+            1168,
+            502,
+            30
+          ],
+          "offset": [
+            109,
+            240
+          ],
+          "bytes": 9724,
+          "rgba8": 68816,
+          "sha256": "142387d539cec7229bffe4444feeb2a74ebb588e98d07d9fbb86408ff71ec9fd"
+        }
+      ],
+      "savedRGBA8": 720688
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/alerts.png",
+      "window": "360x840",
+      "key": "alerts",
+      "rect": [
+        0,
+        699,
+        360,
+        35
+      ],
+      "width": 720,
+      "height": 70,
+      "beforeBytes": 2168,
+      "beforeRGBA8": 201600,
+      "afterBytes": 1700,
+      "afterRGBA8": 5476,
+      "parts": [
+        {
+          "key": "task",
+          "file": "parts/360x840/alerts_task.webp",
+          "width": 37,
+          "height": 37,
+          "src": [
+            2,
+            2,
+            33,
+            33
+          ],
+          "dest": [
+            471,
+            1416,
+            33,
+            33
+          ],
+          "offset": [
+            471,
+            18
+          ],
+          "bytes": 1700,
+          "rgba8": 5476,
+          "sha256": "27d772c48401b48b75577c65f063204566422a0a2811c9229387831f70bde190"
+        },
+        {
+          "key": "checkin",
+          "file": "parts/360x840/alerts_task.webp",
+          "width": 37,
+          "height": 37,
+          "src": [
+            2,
+            2,
+            33,
+            33
+          ],
+          "dest": [
+            647,
+            1416,
+            33,
+            33
+          ],
+          "offset": [
+            647,
+            18
+          ],
+          "bytes": 1700,
+          "rgba8": 5476,
+          "sha256": "27d772c48401b48b75577c65f063204566422a0a2811c9229387831f70bde190"
+        }
+      ],
+      "savedRGBA8": 196124
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/quiet.png",
+      "window": "360x840",
+      "key": "quiet",
+      "rect": [
+        0,
+        699,
+        360,
+        35
+      ],
+      "width": 720,
+      "height": 70,
+      "beforeBytes": 42,
+      "beforeRGBA8": 201600,
+      "afterBytes": 0,
+      "afterRGBA8": 0,
+      "parts": [],
+      "savedRGBA8": 201600
+    },
+    {
+      "source": "art-review/B02/v0.0.1/layers/360x840/start.png",
+      "window": "360x840",
+      "key": "start",
+      "rect": [
+        0,
+        597,
+        360,
+        102
+      ],
+      "width": 720,
+      "height": 204,
+      "beforeBytes": 22960,
+      "beforeRGBA8": 587520,
+      "afterBytes": 28732,
+      "afterRGBA8": 463956,
+      "parts": [
+        {
+          "key": "start",
+          "file": "parts/360x840/start_start.webp",
+          "width": 552,
+          "height": 162,
+          "src": [
+            2,
+            2,
+            548,
+            158
+          ],
+          "dest": [
+            86,
+            1221,
+            548,
+            158
+          ],
+          "offset": [
+            86,
+            27
+          ],
+          "bytes": 16642,
+          "rgba8": 357696,
+          "sha256": "c151a4a968ba954d4a5f7eaea39497ae4210efcf29a47fca11d7983155955e9c"
+        },
+        {
+          "key": "caption",
+          "file": "parts/360x840/start_caption.webp",
+          "width": 345,
+          "height": 77,
+          "src": [
+            2,
+            2,
+            341,
+            73
+          ],
+          "dest": [
+            190,
+            1260,
+            341,
+            73
+          ],
+          "offset": [
+            190,
+            66
+          ],
+          "bytes": 12090,
+          "rgba8": 106260,
+          "sha256": "8314e415caa6fc2b2f6fdd74a566ad0e14ae7cc5866b7e653d59505d09b17821"
+        }
+      ],
+      "savedRGBA8": 123564
+    }
+  ],
+  "windows": [
+    {
+      "window": "360x640",
+      "beforeBytes": 1283866,
+      "afterBytes": 1276630,
+      "beforeTextureRGBA8": 17660300,
+      "beforeCacheRGBA8": 3686400,
+      "beforeRGBA8": 21346700,
+      "afterCacheRGBA8": 0,
+      "afterRGBA8": 10721980,
+      "savedRGBA8": 10624720,
+      "normalSavedRGBA8": 3553172,
+      "defaultParts": 25
+    },
+    {
+      "window": "390x845",
+      "beforeBytes": 1367066,
+      "afterBytes": 1343110,
+      "beforeTextureRGBA8": 22874060,
+      "beforeCacheRGBA8": 5272800,
+      "beforeRGBA8": 28146860,
+      "afterCacheRGBA8": 0,
+      "afterRGBA8": 12908824,
+      "savedRGBA8": 15238036,
+      "normalSavedRGBA8": 5118880,
+      "defaultParts": 26
+    },
+    {
+      "window": "430x932",
+      "beforeBytes": 1423156,
+      "afterBytes": 1401272,
+      "beforeTextureRGBA8": 26715788,
+      "beforeCacheRGBA8": 6412160,
+      "beforeRGBA8": 33127948,
+      "afterCacheRGBA8": 0,
+      "afterRGBA8": 14567172,
+      "savedRGBA8": 18560776,
+      "normalSavedRGBA8": 6232800,
+      "defaultParts": 26
+    },
+    {
+      "window": "360x840",
+      "beforeBytes": 1325466,
+      "afterBytes": 1310574,
+      "beforeTextureRGBA8": 21421580,
+      "beforeCacheRGBA8": 4838400,
+      "beforeRGBA8": 26259980,
+      "afterCacheRGBA8": 0,
+      "afterRGBA8": 12226104,
+      "savedRGBA8": 14033876,
+      "normalSavedRGBA8": 4705172,
+      "defaultParts": 25
+    }
+  ]
+}

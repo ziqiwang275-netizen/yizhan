@@ -1,0 +1,5606 @@
+{
+  "min": 4.685,
+  "tests": 560,
+  "rows": [
+    {
+      "scene": "dialogs/double",
+      "id": "430x932",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 9126,
+      "ratio": 4.685
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "430x932",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 9126,
+      "ratio": 4.685
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "430x932",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 9126,
+      "ratio": 4.685
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "390x845",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6206,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "360x640",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5032,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "360x640",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5385,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "360x640",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5521,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "360x840",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5032,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "360x840",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5385,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "360x840",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5521,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "390x845",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6206,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "390x845",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6206,
+      "ratio": 4.714
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "430x932",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7854,
+      "ratio": 4.719
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "360x640",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "360x840",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "360x640",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "360x840",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "360x640",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "360x840",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "360x640",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "360x840",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "360x640",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "360x840",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "360x640",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "360x840",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 3086,
+      "ratio": 4.735
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "390x845",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7184,
+      "ratio": 4.738
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "390x845",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7184,
+      "ratio": 4.738
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "390x845",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7184,
+      "ratio": 4.738
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "390x845",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7184,
+      "ratio": 4.738
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "390x845",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7184,
+      "ratio": 4.738
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "390x845",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7184,
+      "ratio": 4.738
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "390x845",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5892,
+      "ratio": 4.739
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "390x845",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6175,
+      "ratio": 4.739
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "390x845",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6551,
+      "ratio": 4.739
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "390x845",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5973,
+      "ratio": 4.739
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "390x845",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6804,
+      "ratio": 4.739
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "390x845",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6804,
+      "ratio": 4.739
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "390x845",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6940,
+      "ratio": 4.741
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5987,
+      "ratio": 4.741
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5987,
+      "ratio": 4.741
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5987,
+      "ratio": 4.741
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "390x845",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6940,
+      "ratio": 4.741
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "390x845",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6940,
+      "ratio": 4.741
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "360x640",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5955,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "390x845",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7455,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "360x840",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5955,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "360x640",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5955,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "390x845",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7455,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "360x840",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5955,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "360x640",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5955,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "390x845",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7455,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "360x840",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5955,
+      "ratio": 4.742
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "430x932",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 8746,
+      "ratio": 4.747
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "430x932",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 8746,
+      "ratio": 4.747
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "430x932",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 8746,
+      "ratio": 4.747
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "430x932",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 8746,
+      "ratio": 4.747
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "430x932",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 8746,
+      "ratio": 4.747
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "430x932",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 8746,
+      "ratio": 4.747
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "430x932",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7171,
+      "ratio": 4.748
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "430x932",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7460,
+      "ratio": 4.749
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "430x932",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7460,
+      "ratio": 4.749
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "390x845",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6299,
+      "ratio": 4.749
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "430x932",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7460,
+      "ratio": 4.749
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "430x932",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7058,
+      "ratio": 4.763
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "430x932",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7424,
+      "ratio": 4.763
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "430x932",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7612,
+      "ratio": 4.763
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7688,
+      "ratio": 4.766
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4727,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4727,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4727,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4727,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4727,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4727,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4727,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4727,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4119,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4420,
+      "ratio": 4.767
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "360x640",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5654,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "360x640",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5360,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "360x640",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5467,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "360x640",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "360x640",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "360x640",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6495,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "360x840",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5654,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "360x840",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5360,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "360x840",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5467,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "360x840",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "360x840",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "360x840",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6495,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "360x640",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5654,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "360x640",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5360,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "360x640",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5467,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "360x640",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "360x640",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "360x640",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6495,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "360x840",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5654,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "360x840",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5360,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "360x840",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5467,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "360x840",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "360x840",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "360x840",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6495,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "390x845",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5043,
+      "ratio": 4.769
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6170,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "360x640",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5654,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "360x640",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5360,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "360x640",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5467,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "360x640",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "360x640",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "360x640",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6495,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "360x840",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5654,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "360x840",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5360,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "360x840",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5467,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "360x840",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "360x840",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6271,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "360x840",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6495,
+      "ratio": 4.769
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "430x932",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 8355,
+      "ratio": 4.771
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "430x932",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 8355,
+      "ratio": 4.771
+    },
+    {
+      "scene": "dialogs/clear",
+      "id": "430x932",
+      "label": "去选货架 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 8355,
+      "ratio": 4.771
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "360x640",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5419,
+      "ratio": 4.772
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "360x840",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5419,
+      "ratio": 4.772
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "360x640",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5419,
+      "ratio": 4.772
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "360x840",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5419,
+      "ratio": 4.772
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "360x640",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5419,
+      "ratio": 4.772
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "360x840",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5419,
+      "ratio": 4.772
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "390x845",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6516,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "390x845",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6644,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "390x845",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6335,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "390x845",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6990,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "390x845",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6516,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "390x845",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6644,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "390x845",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6335,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "390x845",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6516,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "390x845",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6644,
+      "ratio": 4.774
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "390x845",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6335,
+      "ratio": 4.774
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6680,
+      "ratio": 4.789
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4789,
+      "ratio": 4.79
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4789,
+      "ratio": 4.79
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4789,
+      "ratio": 4.79
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4789,
+      "ratio": 4.79
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4789,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5504,
+      "ratio": 4.79
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "360x640",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5645,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "430x932",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7487,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "430x932",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7867,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "430x932",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7954,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "360x840",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5645,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "430x932",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "430x932",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "360x640",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5645,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "430x932",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7487,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "430x932",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7867,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "430x932",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7954,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "360x840",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5645,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "360x640",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5645,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "430x932",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7487,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/free",
+      "id": "430x932",
+      "label": "领取今日免费 1 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7867,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "430x932",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7954,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "360x840",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5645,
+      "ratio": 4.791
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "430x932",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 7597,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6266,
+      "ratio": 4.793
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6266,
+      "ratio": 4.793
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6266,
+      "ratio": 4.793
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6266,
+      "ratio": 4.793
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6266,
+      "ratio": 4.793
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6266,
+      "ratio": 4.793
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6266,
+      "ratio": 4.793
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6266,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "430x932",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 7597,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "430x932",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 7597,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4308,
+      "ratio": 4.793
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6107,
+      "ratio": 4.794
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5821,
+      "ratio": 4.796
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5821,
+      "ratio": 4.796
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5821,
+      "ratio": 4.796
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5821,
+      "ratio": 4.796
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "430x932",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5821,
+      "ratio": 4.796
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "430x932",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "430x932",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "430x932",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "430x932",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "430x932",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "430x932",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "360x640",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "360x840",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4263,
+      "ratio": 4.797
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 4666,
+      "ratio": 4.797
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "430x932",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 8217,
+      "ratio": 4.798
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "430x932",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 8217,
+      "ratio": 4.798
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "390x845",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 6205,
+      "ratio": 4.799
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5194,
+      "ratio": 4.799
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5194,
+      "ratio": 4.799
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5194,
+      "ratio": 4.799
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5194,
+      "ratio": 4.799
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5194,
+      "ratio": 4.799
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5194,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "360x640",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5091,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "360x640",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5341,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "360x640",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5167,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "360x640",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5891,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "360x640",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5891,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "360x640",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6088,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "390x845",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5859,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "390x845",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6282,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "360x840",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5091,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/spent",
+      "id": "360x840",
+      "label": "兑换 · 消耗 50 好评",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5341,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/helper",
+      "id": "360x840",
+      "label": "看视频 · 模拟 2/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5167,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/revive",
+      "id": "360x840",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5891,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/dailyRevive",
+      "id": "360x840",
+      "label": "看视频复活 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5891,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "360x840",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 6088,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "390x845",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 6205,
+      "ratio": 4.799
+    },
+    {
+      "scene": "dialogs/stock",
+      "id": "390x845",
+      "label": "使用库存 · 剩 2 次",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 6205,
+      "ratio": 4.799
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7230,
+      "ratio": 4.801
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7230,
+      "ratio": 4.801
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "430x932",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7230,
+      "ratio": 4.801
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "390x845",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 3525,
+      "ratio": 4.82
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "390x845",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 3525,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "390x845",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 3525,
+      "ratio": 4.82
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "390x845",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 3525,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "390x845",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 3525,
+      "ratio": 4.82
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "390x845",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 3525,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/easy/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/mild/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "360x640",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "modes/brisk/end",
+      "id": "360x840",
+      "label": "再整理一轮",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5417,
+      "ratio": 4.82
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": false,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": true,
+      "held": true,
+      "count": 5081,
+      "ratio": 4.821
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "360x640",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 3086,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "360x840",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 3086,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "360x640",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 3086,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "360x840",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 3086,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "360x640",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/challenge",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/daily",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/easy",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/mild",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dialogs/brisk",
+      "id": "360x840",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 4109,
+      "ratio": 4.823
+    },
+    {
+      "scene": "dispatch/rescue",
+      "id": "390x845",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 3525,
+      "ratio": 4.825
+    },
+    {
+      "scene": "dispatch/daily",
+      "id": "390x845",
+      "label": "模拟复活",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 3525,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/night_rush/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5197,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/scan_mystery/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5197,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/heavy_express/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5197,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/return_storm/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5197,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/dual_turbo/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5197,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/easy/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5197,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/mild/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5197,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/brisk/pause",
+      "id": "390x845",
+      "label": "继续分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5197,
+      "ratio": 4.825
+    },
+    {
+      "scene": "dialogs/double",
+      "id": "430x932",
+      "label": "看视频翻倍 · 模拟",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 8514,
+      "ratio": 4.825
+    },
+    {
+      "scene": "modes/night_rush/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5788,
+      "ratio": 4.826
+    },
+    {
+      "scene": "modes/scan_mystery/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5788,
+      "ratio": 4.826
+    },
+    {
+      "scene": "modes/heavy_express/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5788,
+      "ratio": 4.826
+    },
+    {
+      "scene": "modes/return_storm/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5788,
+      "ratio": 4.826
+    },
+    {
+      "scene": "modes/dual_turbo/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5788,
+      "ratio": 4.826
+    },
+    {
+      "scene": "modes/easy/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5788,
+      "ratio": 4.826
+    },
+    {
+      "scene": "modes/mild/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5788,
+      "ratio": 4.826
+    },
+    {
+      "scene": "modes/brisk/entry",
+      "id": "430x932",
+      "label": "开始分拣",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 5788,
+      "ratio": 4.826
+    },
+    {
+      "scene": "dialogs/poor",
+      "id": "430x932",
+      "label": "看视频 · 模拟 1/2",
+      "fg": "#35251f",
+      "low": false,
+      "held": true,
+      "count": 7051,
+      "ratio": 4.83
+    }
+  ]
+}

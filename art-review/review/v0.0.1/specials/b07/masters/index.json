@@ -1,0 +1,448 @@
+[
+  {
+    "file": "masters/levels.ora",
+    "case": 9,
+    "window": "390x845",
+    "title": "第 10 章 · 驿站之巅",
+    "width": 780,
+    "height": 1690,
+    "bytes": 2280733,
+    "sha256": "5ba8895bd58cea9f9005d3ea10b38c164f28cc8009aee1850bee8df7bdea4473",
+    "layers": [
+      {
+        "key": "wood",
+        "title": "上下木台",
+        "src": "data/wood.png",
+        "x": 0,
+        "y": 152,
+        "width": 780,
+        "height": 1538,
+        "sha256": "8b3a9bc986be198a3f70bca5fe15741e71cf5d699c61ed3643a3f03682b83e4a"
+      },
+      {
+        "key": "window",
+        "title": "主题高窗",
+        "src": "data/window.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 1690,
+        "sha256": "b923cc0cba8c3604baadb7531c35f1db7968efea6a626a5fd824361e399cad0d"
+      },
+      {
+        "key": "transom",
+        "title": "窗框与薄荷篷",
+        "src": "data/transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 1690,
+        "sha256": "7b06a919d86f5f216a63a910d9d2e5be22fc4499ba7cc7e3615b74daa680e4c4"
+      },
+      {
+        "key": "rim",
+        "title": "木框四边",
+        "src": "data/rim.png",
+        "x": 0,
+        "y": 361,
+        "width": 780,
+        "height": 1096,
+        "sha256": "fc02054c8182d20ad40fab0211bbef94e8534a4997635447cbd0e552fd4c3ccb"
+      },
+      {
+        "key": "felt",
+        "title": "青绿毡垫",
+        "src": "data/felt.png",
+        "x": 14,
+        "y": 374,
+        "width": 752,
+        "height": 1054,
+        "sha256": "fa6183461337bc9c47b35cf2bcb83f4636938b99dc403056ea41486a5ebd97ce"
+      },
+      {
+        "key": "helper",
+        "title": "探头阿柴",
+        "src": "data/helper.png",
+        "x": 45,
+        "y": 60,
+        "width": 142,
+        "height": 118,
+        "sha256": "dc41b8b00fb8b821bf1c512dc43a8122ebeec78ba1a2fbd6bc3b2c36f27ec669"
+      },
+      {
+        "key": "title",
+        "title": "章节站牌",
+        "src": "data/title.png",
+        "x": 141,
+        "y": 196,
+        "width": 501,
+        "height": 177,
+        "sha256": "86b4fcb248d0ab5e7a1a6533fc2c6af7c66b89e33cadf69a3684086763faa464"
+      },
+      {
+        "key": "controls",
+        "title": "上下章与返回",
+        "src": "data/controls.png",
+        "x": 27,
+        "y": 226,
+        "width": 723,
+        "height": 1367,
+        "sha256": "b0cf4882408911bcf9fffd2c70f7a67a43a9248951797bc8a2c31a748e6b052d"
+      },
+      {
+        "key": "status",
+        "title": "进度与提示",
+        "src": "data/status.png",
+        "x": 307,
+        "y": 1477,
+        "width": 449,
+        "height": 115,
+        "sha256": "a1285a8b7cc0be18cbb974482704e78111ea229164679e5e4dfcd385fdfbce46"
+      },
+      {
+        "key": "cards",
+        "title": "卡片与星章",
+        "src": "data/cards.png",
+        "x": 27,
+        "y": 382,
+        "width": 729,
+        "height": 1053,
+        "sha256": "3016b3d6b737ad08be0032f7d0959daff96673c88bece4b51cab9b48762fa872"
+      }
+    ],
+    "delta": {
+      "mae": 0.0199,
+      "max": 2,
+      "changed": 58307,
+      "alpha": 0,
+      "peak": [
+        178,
+        152
+      ]
+    }
+  },
+  {
+    "file": "masters/dialogs.ora",
+    "case": 18,
+    "window": "390x845",
+    "title": "喘息 · 有库存",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4485694,
+    "sha256": "92821291e71d37680da37fb55f45c508ca86b2c00c00c667762431471c18a711",
+    "layers": [
+      {
+        "key": "window",
+        "title": "午后窗景",
+        "src": "data/window.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 1690,
+        "sha256": "1b02035f50ac0c334e3d5080aea49d76ca19e6ab7cd5354804766e60a6b14835"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "track",
+        "title": "轨道与滚轮",
+        "src": "data/track.png",
+        "x": 8,
+        "y": 396,
+        "width": 772,
+        "height": 218,
+        "sha256": "e545053ef188bccf24b7cc631268c3d9bf19d4eacc9f6a17c4f417b6ecf61ddc"
+      },
+      {
+        "key": "headers",
+        "title": "列头底托",
+        "src": "data/headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 96,
+        "sha256": "3018d5dd598e785128b6319108d920f0bff9634680fcacc890a08ab8ceab5bc1"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/shelves.png",
+        "x": 0,
+        "y": 730,
+        "width": 780,
+        "height": 530,
+        "sha256": "b2ab2695cc48cd12b09346d7e5cc2b95ba89821bcf797a65369e2286fa49b730"
+      },
+      {
+        "key": "tools",
+        "title": "胶带和印章",
+        "src": "data/tools.png",
+        "x": 532,
+        "y": 1288,
+        "width": 212,
+        "height": 126,
+        "sha256": "b084d0030db8350dad10cf17bfa6cb1d0b8df616979291b10155b3c59f24cb35"
+      },
+      {
+        "key": "dock",
+        "title": "道具栏底板",
+        "src": "data/dock.png",
+        "x": 6,
+        "y": 1424,
+        "width": 768,
+        "height": 196,
+        "sha256": "66ad6f0ab3b473e59805441d61b0bfe093a1044c09b9f93c705f4012dcb2673a"
+      },
+      {
+        "key": "labels",
+        "title": "次数与名称",
+        "src": "data/labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "计分与计时",
+        "src": "data/meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "f8f1a8d30b952799a495cb5cd17e7c5f3a1e2078371cff7ed0c0208778f9c471"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/actor.png",
+        "x": 21,
+        "y": 1249,
+        "width": 183,
+        "height": 162,
+        "sha256": "0a3f2a0f3f72ac456b3cf0256d55743cc59f29bb71e633ae9c4b0f1b38ccf317"
+      },
+      {
+        "key": "signs",
+        "title": "分类牌",
+        "src": "data/signs.png",
+        "x": 34,
+        "y": 653,
+        "width": 712,
+        "height": 71,
+        "sha256": "f2d77a7c5e669b0b7b5692ea5579e6689f39946b2b49a3ef202cc1c0d916a93f"
+      },
+      {
+        "key": "parcels",
+        "title": "货架包裹及接触影",
+        "src": "data/parcels.png",
+        "x": 48,
+        "y": 869,
+        "width": 686,
+        "height": 371,
+        "sha256": "100654d2e240b0802d6d023f1f3e981a1588bdfcbe6ade789b25980330032029"
+      },
+      {
+        "key": "queue",
+        "title": "带上包裹及接触影",
+        "src": "data/queue.png",
+        "x": 72,
+        "y": 462,
+        "width": 637,
+        "height": 96,
+        "sha256": "9c292c046c6cd81d4ba7d734373f195fe3d97f7bfcdbc3fd88d8ffc3c6a11458"
+      },
+      {
+        "key": "scrim",
+        "title": "遮罩",
+        "src": "data/scrim.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 1690,
+        "sha256": "0fdf9584fb91994ba5953b684a83869cd5de11782f377490d7289922e394dca2"
+      },
+      {
+        "key": "paper",
+        "title": "弹窗纸张",
+        "src": "data/paper.png",
+        "x": 44,
+        "y": 432,
+        "width": 692,
+        "height": 944,
+        "sha256": "728af056ee35d52c0045cca4a81cf6879fe3065e4f90f24c5c7cab124698f6eb"
+      },
+      {
+        "key": "header",
+        "title": "沙漏与说明",
+        "src": "data/header.png",
+        "x": 169,
+        "y": 341,
+        "width": 440,
+        "height": 409,
+        "sha256": "ab8eb1715bd8b1f68163b14ea7ba9936be743835274e7c78808e9c692a76d7f9"
+      },
+      {
+        "key": "controls",
+        "title": "选项与取消",
+        "src": "data/controls.png",
+        "x": 100,
+        "y": 797,
+        "width": 580,
+        "height": 487,
+        "sha256": "9e54b4ef696a5a75af59c821c483f25c8059216658864d4d5c9c32e39220f995"
+      }
+    ],
+    "delta": {
+      "mae": 0.00982,
+      "max": 2,
+      "changed": 27688,
+      "alpha": 0,
+      "peak": [
+        8,
+        228
+      ]
+    }
+  },
+  {
+    "file": "masters/results.ora",
+    "case": 45,
+    "window": "390x845",
+    "title": "首次 · 顺利通关",
+    "width": 780,
+    "height": 1690,
+    "bytes": 2851902,
+    "sha256": "607d2e8ea800c80228886ab86137e312444a1ecfd7cafe7ffb4a07a3c846e7b1",
+    "layers": [
+      {
+        "key": "wood",
+        "title": "上下木台",
+        "src": "data/wood.png",
+        "x": 0,
+        "y": 152,
+        "width": 780,
+        "height": 1538,
+        "sha256": "bc344eb739980463ef25344ee55c267665c953a8a8694d461bbeb2ab666415de"
+      },
+      {
+        "key": "window",
+        "title": "主题高窗",
+        "src": "data/window.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 1690,
+        "sha256": "620955c1c250e4cb284625a7ecc501624d01f2f65a8a8bb571f74abd8c5d31db"
+      },
+      {
+        "key": "transom",
+        "title": "窗框与薄荷篷",
+        "src": "data/transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 1690,
+        "sha256": "7b06a919d86f5f216a63a910d9d2e5be22fc4499ba7cc7e3615b74daa680e4c4"
+      },
+      {
+        "key": "rim",
+        "title": "木框四边",
+        "src": "data/rim.png",
+        "x": 0,
+        "y": 173,
+        "width": 780,
+        "height": 1210,
+        "sha256": "afe3b87d87eced7ecfd8da78e13fed84c77dce33caa220f06b3de626a8d9f546"
+      },
+      {
+        "key": "felt",
+        "title": "青绿毡垫",
+        "src": "data/felt.png",
+        "x": 14,
+        "y": 186,
+        "width": 752,
+        "height": 1168,
+        "sha256": "c162a4d7367dd3e1a08a88df27fea738379339a6bd00cd9997829330562961b7"
+      },
+      {
+        "key": "paper",
+        "title": "结算单纸张",
+        "src": "data/paper.png",
+        "x": 25,
+        "y": 195,
+        "width": 730,
+        "height": 1164,
+        "sha256": "eb5c0b83be30e3ae3d661cc119cf8bf2763c0c57818bca3491c5bc2a63ea5870"
+      },
+      {
+        "key": "header",
+        "title": "评级与通关提示",
+        "src": "data/header.png",
+        "x": 62,
+        "y": 227,
+        "width": 653,
+        "height": 334,
+        "sha256": "0108e96c11a37e457423a2507222a8f23eb90710da4facd01f67c5d07b43856b"
+      },
+      {
+        "key": "actor",
+        "title": "阿柴举单",
+        "src": "data/actor.png",
+        "x": 506,
+        "y": 262,
+        "width": 217,
+        "height": 185,
+        "sha256": "1b3e89ce8df7a7854a9527ceacdfda28b4198c6c1db7f4fa4cd83df1f18402dc"
+      },
+      {
+        "key": "stats",
+        "title": "成绩明细",
+        "src": "data/stats.png",
+        "x": 60,
+        "y": 568,
+        "width": 660,
+        "height": 545,
+        "sha256": "13851b8c14c70729e213b0cea5c7cb4603564501cad4226ec5388049d4080b9e"
+      },
+      {
+        "key": "reward",
+        "title": "奖励与双倍入口",
+        "src": "data/reward.png",
+        "x": 60,
+        "y": 1129,
+        "width": 660,
+        "height": 192,
+        "sha256": "3c1fd4566ec80baba8703199f07524285c32cd5911254824f813411a0c406f54"
+      },
+      {
+        "key": "controls",
+        "title": "继续与返回",
+        "src": "data/controls.png",
+        "x": 41,
+        "y": 1373,
+        "width": 698,
+        "height": 239,
+        "sha256": "9967dead5c0b866d00e19cf018188f35fbc7f7226519743b0d38e14260dec4dd"
+      }
+    ],
+    "delta": {
+      "mae": 0.0273,
+      "max": 4,
+      "changed": 70021,
+      "alpha": 0,
+      "peak": [
+        715,
+        467
+      ]
+    }
+  }
+]

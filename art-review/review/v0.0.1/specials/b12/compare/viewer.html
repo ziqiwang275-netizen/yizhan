@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驿站不慌 · 五景同屏校对</title>
+<style>
+:root{font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color-scheme:dark;background:#102e29;color:#f5fbf7;--mint:#a1ebcc;--gold:#ffda8b;--dim:#bad7cd;--line:#426c60;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+main{max-width:1980px;padding:20px 2.3vw 30px;margin:auto}
+header,.bar,nav,footer,.rail,figcaption,.marks,.group,.read{display:flex;align-items:center;gap:10px}
+header,.bar,footer,figcaption{justify-content:space-between}
+header{padding-bottom:12px;border-bottom:1px solid var(--line)}
+header span{color:var(--mint);font-weight:600;font-size:14px;letter-spacing:.06em}
+h1{font-size:clamp(21px,2vw,31px);letter-spacing:.04em;line-height:1.4}
+button,select,label,a{font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation;color:inherit}
+a,label{display:inline-flex;align-items:center;gap:5px;font-size:14px}
+a{color:var(--mint);text-underline-offset:4px}
+button,select{background:#20483e;border:1px solid var(--line);border-radius:10px;padding:0 13px;font-size:15px}
+button[aria-pressed=true],#play{background:var(--mint);border-color:var(--mint);color:#0e382c;font-weight:700}
+button:disabled{opacity:.56;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav,.group,.marks{gap:6px;flex-wrap:wrap}
+.bar{margin:13px 0 10px;flex-wrap:wrap}
+.rail,.read{gap:16px}
+.rail{border-bottom:1px solid var(--line);padding-bottom:10px}
+#play{min-width:88px}
+#seek{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--mint)}
+[type=checkbox]{margin:0;width:19px;height:19px;accent-color:var(--mint)}
+#time{min-width:116px;color:var(--gold);font-size:15px}
+#steps button{border-color:transparent;background:transparent;color:var(--dim);padding:0 8px;font-size:14px}
+#steps button[aria-current=true]{color:var(--gold);background:#284d40}
+.help{margin:10px 0 3px;color:var(--dim);font-size:14px;min-height:1.6em}
+#strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;overflow:auto;overscroll-behavior-x:contain;padding:0 0 12px}
+#strip.full{grid-template-columns:repeat(5,var(--w));scroll-snap-type:x proximity}
+figure{min-width:0;scroll-snap-align:start}
+figcaption{gap:5px}
+strong{font-size:clamp(15px,1.25vw,20px);color:var(--gold)}
+small{display:block;color:var(--dim);font-size:14px;margin:7px 0 0}
+.crop{overflow:hidden;aspect-ratio:var(--ratio)}
+canvas{width:100%;height:auto;display:block}
+.windows .crop{aspect-ratio:var(--window)}
+footer{border-top:1px solid var(--line);margin-top:6px;padding-top:5px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+footer a{margin-left:12px}
+@media(max-width:1180px){.rail{flex-wrap:wrap;gap:6px 12px}.marks{flex-basis:100%}.bar{gap:7px}.group{gap:6px}#strip{gap:9px}button,select{padding:0 9px}figcaption a{font-size:13px}figcaption strong{font-size:15px}}
+@media(max-width:850px){
+ main{padding:12px 0 max(14px,env(safe-area-inset-bottom))}header,.bar,.rail,.help,footer{margin-left:12px;margin-right:12px}
+ .help{min-height:3em}#strip:not(.full){grid-template-columns:repeat(5,min(88vw,370px));scroll-snap-type:x mandatory;padding-inline:12px;scroll-padding:12px}
+ #strip.windows:not(.full){grid-template-columns:minmax(0,1fr);gap:7px;max-width:470px;margin:auto;padding:0 0 14px}
+ #strip.windows figcaption{margin:0 12px}#strip.windows small{display:none}
+ .bar{margin-top:8px}nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .group{width:100%}.group button{flex:1;padding-inline:5px}select{font-size:16px}
+ .read{gap:13px}#steps button{padding:0 5px;flex:auto}
+ #time{min-width:102px;font-size:13px}.marks{gap:0}#play{min-width:62px}
+ h1{font-size:21px}header span{font-size:12px}footer a{margin:0 12px 0 0}
+}
+</style>
+<main>
+<header><h1>五景同屏校对</h1><span>驿站不慌　/　B12</span></header>
+<div class="bar">
+<nav aria-label="场景状态"></nav>
+<div class="group">
+<select id="size" aria-label="手机逻辑尺寸"></select>
+<button id="crop" aria-pressed="false">只看上窗</button><button id="full" aria-pressed="false">原大</button>
+</div>
+<div class="read"><label><input type="checkbox" id="still">静景对照</label><label><input type="checkbox" id="low">低动效</label></div>
+</div>
+<div class="rail">
+<button id="play">播放</button><input type="range" id="seek" min="0" max="10800" step="1" value="0" aria-label="五景共用时间">
+<output id="time" for="seek">0.00 / 10.80 s</output>
+<div id="steps" class="marks" role="group" aria-label="关键帧"></div>
+</div>
+<p id="note" class="help" role="status">正在读取校样…</p>
+<section id="strip" aria-label="五种驿站画面"></section>
+<footer><span>独立美术评审　·　v0.0.1　·　原大可横向滑动</span><div><a href="five.mp4">五景短片</a><a href="proof/change.png">修订对照</a><a href="proof/priority.png">反馈层级</a></div></footer>
+</main>
+<script id="data" type="application/json">__FIXTURES__</script>
+<script>__PLAYERS__</script>
+</html>

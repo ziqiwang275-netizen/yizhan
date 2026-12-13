@@ -1,0 +1,87 @@
+{
+  "browser": "159.0.8154.59",
+  "dpr": 2,
+  "checks": [
+    {
+      "win": "360x640",
+      "batch": "b04",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "win": "360x640",
+      "batch": "b05",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "win": "360x640",
+      "batch": "b06",
+      "width": 360,
+      "height": 640,
+      "deferred": 12,
+      "retry": "pause to play"
+    },
+    {
+      "win": "390x845",
+      "batch": "b04",
+      "width": 390,
+      "height": 845
+    },
+    {
+      "win": "390x845",
+      "batch": "b05",
+      "width": 390,
+      "height": 845
+    },
+    {
+      "win": "390x845",
+      "batch": "b06",
+      "width": 390,
+      "height": 845,
+      "deferred": 12,
+      "retry": "pause to play"
+    },
+    {
+      "win": "430x932",
+      "batch": "b04",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "win": "430x932",
+      "batch": "b05",
+      "width": 430,
+      "height": 932
+    },
+    {
+      "win": "430x932",
+      "batch": "b06",
+      "width": 430,
+      "height": 932,
+      "deferred": 12,
+      "retry": "pause to play"
+    },
+    {
+      "win": "360x840",
+      "batch": "b04",
+      "width": 360,
+      "height": 840
+    },
+    {
+      "win": "360x840",
+      "batch": "b05",
+      "width": 360,
+      "height": 840
+    },
+    {
+      "win": "360x840",
+      "batch": "b06",
+      "width": 360,
+      "height": 840,
+      "deferred": 12,
+      "retry": "pause to play"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,35 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 1280,
+      "r_frame_rate": "30/1",
+      "nb_read_frames": "615"
+    }
+  ],
+  "format": {
+    "duration": "20.500000"
+  },
+  "cuts": [
+    {
+      "id": "dispatch",
+      "firstFrame": 0
+    },
+    {
+      "id": "flow",
+      "firstFrame": 144
+    },
+    {
+      "id": "wave",
+      "firstFrame": 403
+    },
+    {
+      "id": "rush",
+      "firstFrame": 509
+    }
+  ],
+  "sha256": "f74f35d3d76aa96ef4a78febd058f3664968e5f4d7af4baf0d9e6cbb40e2d12d"
+}

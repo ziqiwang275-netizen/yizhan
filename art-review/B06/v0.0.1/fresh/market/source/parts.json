@@ -1,0 +1,290 @@
+{
+  "w": 360,
+  "h": 321,
+  "paper": [
+    48,
+    89,
+    264,
+    220
+  ],
+  "symbol": [
+    88,
+    104,
+    184,
+    184
+  ],
+  "aspect": 0.8916666666666667,
+  "beltPivot": [
+    0.5,
+    0.5
+  ],
+  "rackPivot": [
+    0.5,
+    1
+  ],
+  "plaque": [
+    432,
+    180
+  ],
+  "protected": [
+    43,
+    40,
+    43,
+    43
+  ],
+  "plaqueLayers": [
+    "base",
+    "symbol",
+    "name"
+  ],
+  "sources": [
+    {
+      "id": "CAT-07",
+      "key": "chilled",
+      "label": "生鲜",
+      "icon": "signs/png/chilled.png",
+      "base": "../../parts/plaque_beauty.png",
+      "paper": "../../parts/paper_beauty.png",
+      "tag": "tags/chilled.png"
+    },
+    {
+      "id": "CAT-08",
+      "key": "sip",
+      "label": "饮品",
+      "icon": "signs/png/sip.png",
+      "base": "../../parts/plaque_food.png",
+      "paper": "../../parts/paper_food.png",
+      "tag": "tags/sip.png"
+    },
+    {
+      "id": "CAT-09",
+      "key": "kit",
+      "label": "医药",
+      "icon": "signs/png/kit.png",
+      "base": "../../parts/plaque_digital.png",
+      "paper": "../../parts/paper_digital.png",
+      "tag": "tags/kit.png"
+    },
+    {
+      "id": "CAT-10",
+      "key": "floral",
+      "label": "鲜花",
+      "icon": "signs/png/floral.png",
+      "base": "../../parts/plaque_clothing.png",
+      "paper": "../../parts/paper_clothing.png",
+      "tag": "tags/floral.png"
+    },
+    {
+      "id": "CAT-11",
+      "key": "oven",
+      "label": "烘焙",
+      "icon": "signs/png/oven.png",
+      "base": "../../parts/plaque_gift.png",
+      "paper": "../../parts/paper_gift.png",
+      "tag": "tags/oven.png"
+    },
+    {
+      "id": "CAT-12",
+      "key": "hot",
+      "label": "热食",
+      "icon": "signs/png/hot.png",
+      "base": "parts/plaque_apricot.png",
+      "paper": "parts/paper_apricot.png",
+      "tag": "tags/hot.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "ITEM-01",
+      "key": "lobster",
+      "name": "龙虾",
+      "zone": 0,
+      "label": "生鲜",
+      "dir": "pantry"
+    },
+    {
+      "id": "ITEM-02",
+      "key": "fish",
+      "name": "鲜鱼",
+      "zone": 0,
+      "label": "生鲜",
+      "dir": "../goods"
+    },
+    {
+      "id": "ITEM-03",
+      "key": "steak",
+      "name": "牛排",
+      "zone": 0,
+      "label": "生鲜",
+      "dir": "pantry"
+    },
+    {
+      "id": "ITEM-04",
+      "key": "strawberry",
+      "name": "草莓",
+      "zone": 0,
+      "label": "生鲜",
+      "dir": "pantry"
+    },
+    {
+      "id": "ITEM-05",
+      "key": "milk_tea",
+      "name": "奶茶",
+      "zone": 1,
+      "label": "饮品",
+      "dir": "../goods"
+    },
+    {
+      "id": "ITEM-06",
+      "key": "coffee",
+      "name": "咖啡",
+      "zone": 1,
+      "label": "饮品",
+      "dir": "pantry"
+    },
+    {
+      "id": "ITEM-07",
+      "key": "juice",
+      "name": "果汁",
+      "zone": 1,
+      "label": "饮品",
+      "dir": "pantry"
+    },
+    {
+      "id": "ITEM-08",
+      "key": "tea",
+      "name": "茗茶",
+      "zone": 1,
+      "label": "饮品",
+      "dir": "pantry"
+    },
+    {
+      "id": "ITEM-09",
+      "key": "capsule",
+      "name": "胶囊",
+      "zone": 2,
+      "label": "医药",
+      "dir": "../goods"
+    },
+    {
+      "id": "ITEM-10",
+      "key": "bandage",
+      "name": "创可贴",
+      "zone": 2,
+      "label": "医药",
+      "dir": "care"
+    },
+    {
+      "id": "ITEM-11",
+      "key": "thermometer",
+      "name": "体温计",
+      "zone": 2,
+      "label": "医药",
+      "dir": "care"
+    },
+    {
+      "id": "ITEM-12",
+      "key": "potion",
+      "name": "药剂",
+      "zone": 2,
+      "label": "医药",
+      "dir": "care"
+    },
+    {
+      "id": "ITEM-13",
+      "key": "rose",
+      "name": "玫瑰",
+      "zone": 3,
+      "label": "鲜花",
+      "dir": "care"
+    },
+    {
+      "id": "ITEM-14",
+      "key": "sunflower",
+      "name": "向日葵",
+      "zone": 3,
+      "label": "鲜花",
+      "dir": "care"
+    },
+    {
+      "id": "ITEM-15",
+      "key": "tulip",
+      "name": "郁金香",
+      "zone": 3,
+      "label": "鲜花",
+      "dir": "care"
+    },
+    {
+      "id": "ITEM-16",
+      "key": "bouquet",
+      "name": "花束",
+      "zone": 3,
+      "label": "鲜花",
+      "dir": "../goods"
+    },
+    {
+      "id": "ITEM-17",
+      "key": "cake",
+      "name": "蛋糕",
+      "zone": 4,
+      "label": "烘焙",
+      "dir": "kitchen"
+    },
+    {
+      "id": "ITEM-18",
+      "key": "croissant",
+      "name": "牛角包",
+      "zone": 4,
+      "label": "烘焙",
+      "dir": "kitchen"
+    },
+    {
+      "id": "ITEM-19",
+      "key": "donut",
+      "name": "甜甜圈",
+      "zone": 4,
+      "label": "烘焙",
+      "dir": "kitchen"
+    },
+    {
+      "id": "ITEM-20",
+      "key": "cupcake",
+      "name": "杯糕",
+      "zone": 4,
+      "label": "烘焙",
+      "dir": "kitchen"
+    },
+    {
+      "id": "ITEM-21",
+      "key": "ramen",
+      "name": "拉面",
+      "zone": 5,
+      "label": "热食",
+      "dir": "kitchen"
+    },
+    {
+      "id": "ITEM-22",
+      "key": "dumpling",
+      "name": "饺子",
+      "zone": 5,
+      "label": "热食",
+      "dir": "kitchen"
+    },
+    {
+      "id": "ITEM-23",
+      "key": "pizza",
+      "name": "披萨",
+      "zone": 5,
+      "label": "热食",
+      "dir": "kitchen"
+    },
+    {
+      "id": "ITEM-24",
+      "key": "bento",
+      "name": "便当",
+      "zone": 5,
+      "label": "热食",
+      "dir": "kitchen"
+    }
+  ]
+}

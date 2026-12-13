@@ -1,0 +1,4882 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B08 BOOK-01 through BOOK-30, offline collection art",
+  "counts": {
+    "normal": 8,
+    "special": 12,
+    "weird": 10
+  },
+  "bytes": {
+    "png": 7016276,
+    "card": 718720,
+    "detail": 2949034,
+    "lock": 99905
+  },
+  "layers": 352,
+  "maxMeanError": 3.261,
+  "minOuterPadding": 3,
+  "allLayerStacksMatch": true,
+  "lockRGB": "#536774",
+  "allLockAlphaMatchCard": true,
+  "edgeOrder": "left, top, right, bottom",
+  "comparisonBackings": [
+    "#fff3de",
+    "#29394a"
+  ],
+  "comparisons32": {
+    "small": {
+      "count": 435,
+      "closest": {
+        "ids": [
+          "n_book",
+          "s_pet"
+        ],
+        "mae": 33.558
+      }
+    },
+    "gray": {
+      "count": 435,
+      "closest": {
+        "ids": [
+          "n_misc",
+          "s_pet"
+        ],
+        "mae": 26.799
+      }
+    },
+    "silhouette": {
+      "count": 435,
+      "closest": {
+        "ids": [
+          "n_cloth",
+          "s_med"
+        ],
+        "mae": 10.145
+      }
+    }
+  },
+  "records": [
+    {
+      "index": "BOOK-01",
+      "id": "n_box",
+      "name": "标准纸箱",
+      "category": "normal",
+      "kind": "normal",
+      "layers": [
+        "侧折边",
+        "上盖",
+        "纸箱正面",
+        "封口胶",
+        "侧面搬运孔",
+        "压痕",
+        "奶白面单",
+        "条形纹"
+      ],
+      "files": {
+        "png": {
+          "file": "png/n_box.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 252876,
+          "edge": {
+            "padding": [
+              20,
+              52,
+              20,
+              52
+            ],
+            "count": 181272,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              53,
+              22,
+              53
+            ],
+            "count": 178768,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/n_box.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 22223,
+          "edge": {
+            "padding": [
+              4,
+              12,
+              4,
+              12
+            ],
+            "count": 14859,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "count": 14156,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/n_box.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 101407,
+          "edge": {
+            "padding": [
+              11,
+              30,
+              11,
+              31
+            ],
+            "count": 71539,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              33,
+              14,
+              33
+            ],
+            "count": 69800,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/n_box.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 1802,
+          "edge": {
+            "padding": [
+              4,
+              12,
+              4,
+              12
+            ],
+            "count": 14859,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "count": 14156,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 722,
+          "meanAbsoluteRGBError": [
+            3.11,
+            2.854
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1574,
+          "meanAbsoluteRGBError": [
+            2.049,
+            1.972
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2748,
+          "meanAbsoluteRGBError": [
+            2.814,
+            2.838
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 4428,
+          "meanAbsoluteRGBError": [
+            3.001,
+            2.946
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-02",
+      "id": "n_doc",
+      "name": "文件袋",
+      "category": "normal",
+      "kind": "normal",
+      "layers": [
+        "牛皮纸背",
+        "文书露角",
+        "页边色签",
+        "文件袋",
+        "圆角折盖",
+        "双纸扣",
+        "绕线",
+        "黄铜铆钉",
+        "归档贴",
+        "分栏"
+      ],
+      "files": {
+        "png": {
+          "file": "png/n_doc.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 219177,
+          "edge": {
+            "padding": [
+              72,
+              20,
+              71,
+              20
+            ],
+            "count": 141252,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              74,
+              22,
+              73,
+              22
+            ],
+            "count": 138537,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/n_doc.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 21819,
+          "edge": {
+            "padding": [
+              18,
+              3,
+              18,
+              4
+            ],
+            "count": 11643,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              21,
+              6,
+              21,
+              6
+            ],
+            "count": 10954,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/n_doc.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 91977,
+          "edge": {
+            "padding": [
+              43,
+              11,
+              43,
+              11
+            ],
+            "count": 55747,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              46,
+              13,
+              46,
+              14
+            ],
+            "count": 54129,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/n_doc.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2946,
+          "edge": {
+            "padding": [
+              18,
+              3,
+              18,
+              4
+            ],
+            "count": 11643,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              21,
+              6,
+              21,
+              6
+            ],
+            "count": 10954,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 539,
+          "meanAbsoluteRGBError": [
+            1.787,
+            1.807
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1217,
+          "meanAbsoluteRGBError": [
+            1.831,
+            1.797
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2166,
+          "meanAbsoluteRGBError": [
+            1.907,
+            1.903
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3381,
+          "meanAbsoluteRGBError": [
+            2.029,
+            2.033
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-03",
+      "id": "n_soft",
+      "name": "快递软包",
+      "category": "normal",
+      "kind": "normal",
+      "layers": [
+        "热压封边",
+        "软包充棉",
+        "鼓包折角",
+        "自粘封边",
+        "易撕耳",
+        "奶白面单",
+        "条形纹"
+      ],
+      "files": {
+        "png": {
+          "file": "png/n_soft.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 226902,
+          "edge": {
+            "padding": [
+              20,
+              46,
+              21,
+              45
+            ],
+            "count": 150061,
+            "extentPercent": 91.99
+          },
+          "signal": {
+            "padding": [
+              22,
+              48,
+              23,
+              47
+            ],
+            "count": 147175,
+            "extentPercent": 91.21
+          }
+        },
+        "card": {
+          "file": "card/n_soft.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23180,
+          "edge": {
+            "padding": [
+              3,
+              11,
+              4,
+              11
+            ],
+            "count": 12347,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              14,
+              6,
+              13
+            ],
+            "count": 11640,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/n_soft.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 94701,
+          "edge": {
+            "padding": [
+              11,
+              27,
+              11,
+              27
+            ],
+            "count": 59217,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              30,
+              14,
+              29
+            ],
+            "count": 57490,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/n_soft.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3044,
+          "edge": {
+            "padding": [
+              3,
+              11,
+              4,
+              11
+            ],
+            "count": 12347,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              14,
+              6,
+              13
+            ],
+            "count": 11640,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 574,
+          "meanAbsoluteRGBError": [
+            3.007,
+            2.34
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1297,
+          "meanAbsoluteRGBError": [
+            2.599,
+            2.194
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2299,
+          "meanAbsoluteRGBError": [
+            2.71,
+            2.231
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3590,
+          "meanAbsoluteRGBError": [
+            2.942,
+            2.469
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-04",
+      "id": "n_shoe",
+      "name": "限量鞋盒",
+      "category": "normal",
+      "kind": "normal",
+      "layers": [
+        "长鞋盒底",
+        "盒内衬",
+        "浅色鞋帮",
+        "拼色鞋尖",
+        "鞋带",
+        "鞋底",
+        "正面盒边",
+        "鞋号签",
+        "尺码色条",
+        "提拉孔",
+        "斜掀盒盖",
+        "沿口银边"
+      ],
+      "files": {
+        "png": {
+          "file": "png/n_shoe.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 247098,
+          "edge": {
+            "padding": [
+              20,
+              35,
+              20,
+              35
+            ],
+            "count": 166205,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              21,
+              37,
+              22,
+              37
+            ],
+            "count": 162680,
+            "extentPercent": 91.6
+          }
+        },
+        "card": {
+          "file": "card/n_shoe.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23567,
+          "edge": {
+            "padding": [
+              3,
+              8,
+              4,
+              8
+            ],
+            "count": 13694,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              11,
+              6,
+              10
+            ],
+            "count": 12896,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/n_shoe.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 102412,
+          "edge": {
+            "padding": [
+              11,
+              21,
+              11,
+              20
+            ],
+            "count": 65718,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              13,
+              23,
+              14,
+              23
+            ],
+            "count": 63529,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/n_shoe.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3057,
+          "edge": {
+            "padding": [
+              3,
+              8,
+              4,
+              8
+            ],
+            "count": 13694,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              11,
+              6,
+              10
+            ],
+            "count": 12896,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 640,
+          "meanAbsoluteRGBError": [
+            3.219,
+            2.435
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1436,
+          "meanAbsoluteRGBError": [
+            2.553,
+            2.178
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2519,
+          "meanAbsoluteRGBError": [
+            3.016,
+            2.309
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3944,
+          "meanAbsoluteRGBError": [
+            2.844,
+            2.287
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-05",
+      "id": "n_gift",
+      "name": "精美礼盒",
+      "category": "normal",
+      "kind": "normal",
+      "layers": [
+        "紫绒盒身",
+        "环身金缎",
+        "丝绒盖",
+        "通长缎带",
+        "双侧绸结",
+        "藏褶",
+        "燕尾缎带",
+        "花结"
+      ],
+      "files": {
+        "png": {
+          "file": "png/n_gift.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 257061,
+          "edge": {
+            "padding": [
+              35,
+              20,
+              35,
+              20
+            ],
+            "count": 172284,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              37,
+              21,
+              37,
+              22
+            ],
+            "count": 168805,
+            "extentPercent": 91.6
+          }
+        },
+        "card": {
+          "file": "card/n_gift.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 24127,
+          "edge": {
+            "padding": [
+              8,
+              3,
+              8,
+              4
+            ],
+            "count": 14178,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              10,
+              6,
+              10,
+              6
+            ],
+            "count": 13384,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/n_gift.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 104921,
+          "edge": {
+            "padding": [
+              20,
+              11,
+              20,
+              11
+            ],
+            "count": 67954,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              23,
+              13,
+              23,
+              14
+            ],
+            "count": 65892,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/n_gift.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3097,
+          "edge": {
+            "padding": [
+              8,
+              3,
+              8,
+              4
+            ],
+            "count": 14178,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              10,
+              6,
+              10,
+              6
+            ],
+            "count": 13384,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 655,
+          "meanAbsoluteRGBError": [
+            1.892,
+            1.645
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1495,
+          "meanAbsoluteRGBError": [
+            1.616,
+            1.648
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2609,
+          "meanAbsoluteRGBError": [
+            2.247,
+            2.193
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 4105,
+          "meanAbsoluteRGBError": [
+            2.34,
+            2.14
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-06",
+      "id": "n_book",
+      "name": "一箱书",
+      "category": "normal",
+      "kind": "normal",
+      "layers": [
+        "后衬和折耳",
+        "书脊 1",
+        "烫印书线 1",
+        "书脊 2",
+        "烫印书线 2",
+        "书脊 3",
+        "烫印书线 3",
+        "书脊 4",
+        "烫印书线 4",
+        "瓦楞纸箱",
+        "前折板",
+        "封箱胶",
+        "左右提手"
+      ],
+      "files": {
+        "png": {
+          "file": "png/n_book.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 230241,
+          "edge": {
+            "padding": [
+              19,
+              48,
+              21,
+              49
+            ],
+            "count": 153899,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              21,
+              50,
+              23,
+              51
+            ],
+            "count": 150541,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/n_book.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 21967,
+          "edge": {
+            "padding": [
+              3,
+              11,
+              4,
+              12
+            ],
+            "count": 12696,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              14,
+              6,
+              14
+            ],
+            "count": 11937,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/n_book.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 94505,
+          "edge": {
+            "padding": [
+              11,
+              29,
+              11,
+              29
+            ],
+            "count": 60797,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              13,
+              31,
+              14,
+              32
+            ],
+            "count": 58776,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/n_book.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2874,
+          "edge": {
+            "padding": [
+              3,
+              11,
+              4,
+              12
+            ],
+            "count": 12696,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              14,
+              6,
+              14
+            ],
+            "count": 11937,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 600,
+          "meanAbsoluteRGBError": [
+            2.246,
+            1.988
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1310,
+          "meanAbsoluteRGBError": [
+            2.071,
+            1.896
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2363,
+          "meanAbsoluteRGBError": [
+            2.798,
+            2.387
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3672,
+          "meanAbsoluteRGBError": [
+            2.694,
+            2.369
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-07",
+      "id": "n_cloth",
+      "name": "换季衣物袋",
+      "category": "normal",
+      "kind": "normal",
+      "layers": [
+        "双提带",
+        "衣物收纳包",
+        "棉服绗缝",
+        "织带",
+        "肩侧缝",
+        "齿槽",
+        "拉链头",
+        "拉孔",
+        "拉链扣"
+      ],
+      "files": {
+        "png": {
+          "file": "png/n_cloth.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 238943,
+          "edge": {
+            "padding": [
+              20,
+              24,
+              20,
+              25
+            ],
+            "count": 166858,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              26,
+              22,
+              27
+            ],
+            "count": 163112,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/n_cloth.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 24040,
+          "edge": {
+            "padding": [
+              4,
+              5,
+              3,
+              5
+            ],
+            "count": 13805,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              7,
+              6,
+              7
+            ],
+            "count": 12891,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/n_cloth.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 100027,
+          "edge": {
+            "padding": [
+              11,
+              13,
+              11,
+              14
+            ],
+            "count": 65821,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              16,
+              14,
+              17
+            ],
+            "count": 63648,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/n_cloth.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3514,
+          "edge": {
+            "padding": [
+              4,
+              5,
+              3,
+              5
+            ],
+            "count": 13805,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              7,
+              6,
+              7
+            ],
+            "count": 12891,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 636,
+          "meanAbsoluteRGBError": [
+            2.553,
+            2.46
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1417,
+          "meanAbsoluteRGBError": [
+            2.461,
+            2.351
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2526,
+          "meanAbsoluteRGBError": [
+            2.259,
+            2.188
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 4004,
+          "meanAbsoluteRGBError": [
+            2.762,
+            2.524
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-08",
+      "id": "n_misc",
+      "name": "日用杂物箱",
+      "category": "normal",
+      "kind": "normal",
+      "layers": [
+        "箱内衬",
+        "洗衣液壶",
+        "壶嘴",
+        "旋盖",
+        "手柄内凹",
+        "标签",
+        "水滴",
+        "纸巾折边",
+        "抽纸",
+        "纸巾折痕",
+        "纸巾盒",
+        "出纸口",
+        "杂物箱",
+        "两侧外折耳",
+        "箱口",
+        "奶白面单",
+        "条形纹"
+      ],
+      "files": {
+        "png": {
+          "file": "png/n_misc.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 235373,
+          "edge": {
+            "padding": [
+              20,
+              46,
+              20,
+              46
+            ],
+            "count": 154893,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              47,
+              22,
+              47
+            ],
+            "count": 152049,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/n_misc.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23277,
+          "edge": {
+            "padding": [
+              3,
+              11,
+              4,
+              11
+            ],
+            "count": 12738,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              13,
+              6,
+              13
+            ],
+            "count": 12050,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/n_misc.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 98188,
+          "edge": {
+            "padding": [
+              11,
+              27,
+              11,
+              27
+            ],
+            "count": 61225,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              13,
+              30,
+              14,
+              30
+            ],
+            "count": 59260,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/n_misc.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2955,
+          "edge": {
+            "padding": [
+              3,
+              11,
+              4,
+              11
+            ],
+            "count": 12738,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              13,
+              6,
+              13
+            ],
+            "count": 12050,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 593,
+          "meanAbsoluteRGBError": [
+            2.287,
+            2.203
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1353,
+          "meanAbsoluteRGBError": [
+            2.562,
+            2.41
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2365,
+          "meanAbsoluteRGBError": [
+            2.347,
+            2.306
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3733,
+          "meanAbsoluteRGBError": [
+            2.563,
+            2.475
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-09",
+      "id": "s_furniture",
+      "name": "大件家具",
+      "category": "special",
+      "kind": "large",
+      "layers": [
+        "木腿",
+        "沙发靠背",
+        "成对靠垫",
+        "包扣",
+        "护角纸",
+        "下围",
+        "双人坐垫",
+        "扶手",
+        "下部护角",
+        "护角扎带"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_furniture.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 203012,
+          "edge": {
+            "padding": [
+              20,
+              79,
+              20,
+              79
+            ],
+            "count": 141107,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              80,
+              22,
+              80
+            ],
+            "count": 138160,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/s_furniture.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 18889,
+          "edge": {
+            "padding": [
+              4,
+              20,
+              4,
+              20
+            ],
+            "count": 11646,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              23,
+              6,
+              23
+            ],
+            "count": 10899,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_furniture.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 82764,
+          "edge": {
+            "padding": [
+              11,
+              47,
+              11,
+              47
+            ],
+            "count": 55774,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              50,
+              14,
+              50
+            ],
+            "count": 53980,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_furniture.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2158,
+          "edge": {
+            "padding": [
+              4,
+              20,
+              4,
+              20
+            ],
+            "count": 11646,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              23,
+              6,
+              23
+            ],
+            "count": 10899,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 521,
+          "meanAbsoluteRGBError": [
+            1.7,
+            1.464
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1219,
+          "meanAbsoluteRGBError": [
+            1.751,
+            1.476
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2159,
+          "meanAbsoluteRGBError": [
+            1.496,
+            1.309
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3350,
+          "meanAbsoluteRGBError": [
+            1.876,
+            1.451
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-10",
+      "id": "s_fresh",
+      "name": "生鲜冷链",
+      "category": "special",
+      "kind": "urgent",
+      "layers": [
+        "保温箱",
+        "隔热内壁",
+        "冰袋 1",
+        "盖帽 1",
+        "凹槽 1",
+        "蓝冰 1",
+        "冰袋 2",
+        "盖帽 2",
+        "凹槽 2",
+        "蓝冰 2",
+        "侧挂搭扣",
+        "天蓝保温外壳",
+        "白色封边",
+        "蓝底圆贴",
+        "雪花",
+        "隔热压褶"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_fresh.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 271753,
+          "edge": {
+            "padding": [
+              20,
+              30,
+              20,
+              31
+            ],
+            "count": 179706,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              32,
+              22,
+              32
+            ],
+            "count": 176683,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/s_fresh.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 27158,
+          "edge": {
+            "padding": [
+              4,
+              6,
+              4,
+              6
+            ],
+            "count": 14785,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              9,
+              6,
+              9
+            ],
+            "count": 13991,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_fresh.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 113694,
+          "edge": {
+            "padding": [
+              11,
+              17,
+              11,
+              17
+            ],
+            "count": 70975,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              20,
+              14,
+              20
+            ],
+            "count": 68922,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_fresh.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2934,
+          "edge": {
+            "padding": [
+              4,
+              6,
+              4,
+              6
+            ],
+            "count": 14785,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              9,
+              6,
+              9
+            ],
+            "count": 13991,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 701,
+          "meanAbsoluteRGBError": [
+            2.735,
+            2.563
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1557,
+          "meanAbsoluteRGBError": [
+            2.336,
+            2.235
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2760,
+          "meanAbsoluteRGBError": [
+            2.196,
+            2.032
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 4317,
+          "meanAbsoluteRGBError": [
+            2.598,
+            2.358
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-11",
+      "id": "s_china",
+      "name": "易碎瓷器",
+      "category": "special",
+      "kind": "fragile",
+      "layers": [
+        "钴蓝圈足",
+        "瓷胎",
+        "青花抱肩",
+        "瓷瓶口沿",
+        "白釉沿",
+        "窄口",
+        "气泡护套",
+        "护套大泡",
+        "中层泡泡",
+        "易碎封签",
+        "杯形印记"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_china.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 221010,
+          "edge": {
+            "padding": [
+              47,
+              20,
+              47,
+              20
+            ],
+            "count": 137829,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              48,
+              22,
+              48,
+              22
+            ],
+            "count": 134956,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/s_china.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23483,
+          "edge": {
+            "padding": [
+              11,
+              4,
+              11,
+              4
+            ],
+            "count": 11338,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              14,
+              6,
+              14,
+              6
+            ],
+            "count": 10683,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_china.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 93941,
+          "edge": {
+            "padding": [
+              27,
+              11,
+              27,
+              11
+            ],
+            "count": 54417,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              30,
+              14,
+              30,
+              14
+            ],
+            "count": 52671,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_china.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3501,
+          "edge": {
+            "padding": [
+              11,
+              4,
+              11,
+              4
+            ],
+            "count": 11338,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              14,
+              6,
+              14,
+              6
+            ],
+            "count": 10683,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 537,
+          "meanAbsoluteRGBError": [
+            2.413,
+            2.354
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1184,
+          "meanAbsoluteRGBError": [
+            1.867,
+            1.882
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2103,
+          "meanAbsoluteRGBError": [
+            2.034,
+            2.002
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3309,
+          "meanAbsoluteRGBError": [
+            2.168,
+            2.023
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-12",
+      "id": "s_pet",
+      "name": "会动的盲盒箱",
+      "category": "special",
+      "kind": "fragile",
+      "layers": [
+        "背板",
+        "摇摆线",
+        "拱起龟壳",
+        "甲片",
+        "小龟颈部",
+        "探头",
+        "亮眼",
+        "眼神光",
+        "亮眼",
+        "眼神光",
+        "笑脸",
+        "脸颊",
+        "纸箱前板",
+        "双侧外折盖",
+        "上沿",
+        "前鳍",
+        "换气孔"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_pet.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 218255,
+          "edge": {
+            "padding": [
+              20,
+              58,
+              20,
+              59
+            ],
+            "count": 140156,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              60,
+              22,
+              60
+            ],
+            "count": 136829,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/s_pet.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23898,
+          "edge": {
+            "padding": [
+              3,
+              14,
+              3,
+              14
+            ],
+            "count": 11740,
+            "extentPercent": 95.83
+          },
+          "signal": {
+            "padding": [
+              6,
+              17,
+              6,
+              17
+            ],
+            "count": 10823,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_pet.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 94145,
+          "edge": {
+            "padding": [
+              11,
+              35,
+              11,
+              35
+            ],
+            "count": 55433,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              13,
+              38,
+              14,
+              38
+            ],
+            "count": 53362,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/s_pet.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3633,
+          "edge": {
+            "padding": [
+              3,
+              14,
+              3,
+              14
+            ],
+            "count": 11740,
+            "extentPercent": 95.83
+          },
+          "signal": {
+            "padding": [
+              6,
+              17,
+              6,
+              17
+            ],
+            "count": 10823,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 526,
+          "meanAbsoluteRGBError": [
+            1.648,
+            1.485
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1183,
+          "meanAbsoluteRGBError": [
+            1.752,
+            1.533
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2113,
+          "meanAbsoluteRGBError": [
+            2.164,
+            1.824
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3348,
+          "meanAbsoluteRGBError": [
+            2.059,
+            1.835
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-13",
+      "id": "s_cod",
+      "name": "污损面单件",
+      "category": "special",
+      "kind": "obscured",
+      "layers": [
+        "压扁的雨包",
+        "侧面防水封边",
+        "雨包正面",
+        "受潮折边",
+        "洇湿面单",
+        "面单条纹",
+        "洇墨",
+        "水渍反光",
+        "残留雨滴",
+        "雨珠高光"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_cod.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 251244,
+          "edge": {
+            "padding": [
+              20,
+              31,
+              21,
+              32
+            ],
+            "count": 170670,
+            "extentPercent": 91.99
+          },
+          "signal": {
+            "padding": [
+              22,
+              33,
+              23,
+              34
+            ],
+            "count": 167866,
+            "extentPercent": 91.21
+          }
+        },
+        "card": {
+          "file": "card/s_cod.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 25265,
+          "edge": {
+            "padding": [
+              4,
+              7,
+              4,
+              7
+            ],
+            "count": 14041,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              10,
+              6,
+              10
+            ],
+            "count": 13295,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_cod.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 105762,
+          "edge": {
+            "padding": [
+              11,
+              18,
+              11,
+              18
+            ],
+            "count": 67408,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              21,
+              14,
+              21
+            ],
+            "count": 65491,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_cod.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2355,
+          "edge": {
+            "padding": [
+              4,
+              7,
+              4,
+              7
+            ],
+            "count": 14041,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              10,
+              6,
+              10
+            ],
+            "count": 13295,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 661,
+          "meanAbsoluteRGBError": [
+            3.056,
+            2.855
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1485,
+          "meanAbsoluteRGBError": [
+            2.682,
+            2.221
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2636,
+          "meanAbsoluteRGBError": [
+            2.818,
+            2.372
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 4104,
+          "meanAbsoluteRGBError": [
+            2.835,
+            2.545
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-14",
+      "id": "s_express",
+      "name": "同城急件",
+      "category": "special",
+      "kind": "urgent",
+      "layers": [
+        "急件封套",
+        "急件封边",
+        "封签带",
+        "左翼包边",
+        "左翼",
+        "左翼羽纹",
+        "右翼包边",
+        "右翼",
+        "右翼羽纹",
+        "闪电章外框",
+        "红珐琅",
+        "闪电"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_express.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 190220,
+          "edge": {
+            "padding": [
+              20,
+              95,
+              20,
+              95
+            ],
+            "count": 109523,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              97,
+              22,
+              97
+            ],
+            "count": 106768,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/s_express.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 21248,
+          "edge": {
+            "padding": [
+              4,
+              25,
+              4,
+              25
+            ],
+            "count": 9118,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              27,
+              6,
+              27
+            ],
+            "count": 8449,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_express.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 81889,
+          "edge": {
+            "padding": [
+              11,
+              58,
+              11,
+              58
+            ],
+            "count": 43335,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              60,
+              14,
+              60
+            ],
+            "count": 41707,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_express.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3373,
+          "edge": {
+            "padding": [
+              4,
+              25,
+              4,
+              25
+            ],
+            "count": 9118,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              27,
+              6,
+              27
+            ],
+            "count": 8449,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 418,
+          "meanAbsoluteRGBError": [
+            1.71,
+            1.741
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 945,
+          "meanAbsoluteRGBError": [
+            1.664,
+            1.543
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 1673,
+          "meanAbsoluteRGBError": [
+            1.83,
+            1.71
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 2611,
+          "meanAbsoluteRGBError": [
+            1.918,
+            1.794
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-15",
+      "id": "s_return",
+      "name": "七天退货件",
+      "category": "special",
+      "kind": "return",
+      "layers": [
+        "反折袋口",
+        "邮袋",
+        "收口折痕",
+        "扎绳",
+        "标签绳",
+        "退件签",
+        "签孔",
+        "回转章",
+        "回转箭头"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_return.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 232632,
+          "edge": {
+            "padding": [
+              38,
+              21,
+              38,
+              20
+            ],
+            "count": 155344,
+            "extentPercent": 91.99
+          },
+          "signal": {
+            "padding": [
+              40,
+              23,
+              40,
+              22
+            ],
+            "count": 152192,
+            "extentPercent": 91.21
+          }
+        },
+        "card": {
+          "file": "card/s_return.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 25108,
+          "edge": {
+            "padding": [
+              9,
+              4,
+              8,
+              4
+            ],
+            "count": 12799,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              11,
+              6,
+              11,
+              6
+            ],
+            "count": 12043,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_return.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 99493,
+          "edge": {
+            "padding": [
+              22,
+              11,
+              22,
+              11
+            ],
+            "count": 61338,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              25,
+              14,
+              25,
+              14
+            ],
+            "count": 59459,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_return.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 4079,
+          "edge": {
+            "padding": [
+              9,
+              4,
+              8,
+              4
+            ],
+            "count": 12799,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              11,
+              6,
+              11,
+              6
+            ],
+            "count": 12043,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 596,
+          "meanAbsoluteRGBError": [
+            2.298,
+            1.931
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1340,
+          "meanAbsoluteRGBError": [
+            1.73,
+            1.612
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2373,
+          "meanAbsoluteRGBError": [
+            1.949,
+            1.8
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3720,
+          "meanAbsoluteRGBError": [
+            2.132,
+            1.98
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-16",
+      "id": "s_heavy",
+      "name": "超重工业件",
+      "category": "special",
+      "kind": "overweight",
+      "layers": [
+        "铁质提手",
+        "防滑握把",
+        "铸铁箱身",
+        "银色箱盖",
+        "厚底板",
+        "立筋",
+        "铆钉",
+        "黄黑警示带",
+        "斜条",
+        "钢锭吊环",
+        "吊环孔",
+        "砝码"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_heavy.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 219786,
+          "edge": {
+            "padding": [
+              20,
+              51,
+              20,
+              51
+            ],
+            "count": 158380,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              53,
+              22,
+              53
+            ],
+            "count": 154841,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/s_heavy.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 20772,
+          "edge": {
+            "padding": [
+              4,
+              12,
+              4,
+              12
+            ],
+            "count": 13158,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "count": 12236,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_heavy.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 90041,
+          "edge": {
+            "padding": [
+              11,
+              30,
+              11,
+              30
+            ],
+            "count": 62784,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              33,
+              14,
+              33
+            ],
+            "count": 60427,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_heavy.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 1854,
+          "edge": {
+            "padding": [
+              4,
+              12,
+              4,
+              12
+            ],
+            "count": 13158,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "count": 12236,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 620,
+          "meanAbsoluteRGBError": [
+            2.003,
+            1.972
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1350,
+          "meanAbsoluteRGBError": [
+            2.43,
+            1.855
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2412,
+          "meanAbsoluteRGBError": [
+            2.554,
+            2.141
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3812,
+          "meanAbsoluteRGBError": [
+            2.9,
+            2.444
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-17",
+      "id": "s_blind",
+      "name": "潮玩盲盒",
+      "category": "special",
+      "kind": "obscured",
+      "layers": [
+        "天蓝侧面",
+        "菱形盒盖",
+        "盒身",
+        "盲盒封边",
+        "撕口",
+        "撕下半段的拉条",
+        "拉条端孔",
+        "绒熊剪影",
+        "针织领结"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_blind.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 236705,
+          "edge": {
+            "padding": [
+              44,
+              20,
+              44,
+              21
+            ],
+            "count": 155491,
+            "extentPercent": 91.99
+          },
+          "signal": {
+            "padding": [
+              46,
+              22,
+              46,
+              23
+            ],
+            "count": 152671,
+            "extentPercent": 91.21
+          }
+        },
+        "card": {
+          "file": "card/s_blind.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 24187,
+          "edge": {
+            "padding": [
+              10,
+              4,
+              10,
+              4
+            ],
+            "count": 12804,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              13,
+              6,
+              13,
+              6
+            ],
+            "count": 12080,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_blind.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 99279,
+          "edge": {
+            "padding": [
+              26,
+              11,
+              26,
+              12
+            ],
+            "count": 61357,
+            "extentPercent": 92.81
+          },
+          "signal": {
+            "padding": [
+              29,
+              14,
+              29,
+              14
+            ],
+            "count": 59649,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_blind.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3046,
+          "edge": {
+            "padding": [
+              10,
+              4,
+              10,
+              4
+            ],
+            "count": 12804,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              13,
+              6,
+              13,
+              6
+            ],
+            "count": 12080,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 596,
+          "meanAbsoluteRGBError": [
+            2.172,
+            1.978
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1343,
+          "meanAbsoluteRGBError": [
+            2.001,
+            1.92
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2383,
+          "meanAbsoluteRGBError": [
+            2.244,
+            2.118
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3729,
+          "meanAbsoluteRGBError": [
+            2.33,
+            2.231
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-18",
+      "id": "s_med",
+      "name": "同城急药",
+      "category": "special",
+      "kind": "urgent",
+      "layers": [
+        "药房提手",
+        "侧面风琴褶",
+        "外袋",
+        "折口",
+        "白色圆牌",
+        "胶囊",
+        "半壳",
+        "压边",
+        "急件红签",
+        "闪电"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_med.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 245844,
+          "edge": {
+            "padding": [
+              27,
+              19,
+              27,
+              20
+            ],
+            "count": 161762,
+            "extentPercent": 92.38
+          },
+          "signal": {
+            "padding": [
+              29,
+              21,
+              29,
+              22
+            ],
+            "count": 158156,
+            "extentPercent": 91.6
+          }
+        },
+        "card": {
+          "file": "card/s_med.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 25640,
+          "edge": {
+            "padding": [
+              5,
+              3,
+              6,
+              4
+            ],
+            "count": 13404,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              8,
+              6,
+              8,
+              6
+            ],
+            "count": 12513,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_med.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 104557,
+          "edge": {
+            "padding": [
+              15,
+              10,
+              16,
+              11
+            ],
+            "count": 63989,
+            "extentPercent": 93.44
+          },
+          "signal": {
+            "padding": [
+              18,
+              13,
+              18,
+              14
+            ],
+            "count": 61683,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/s_med.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3442,
+          "edge": {
+            "padding": [
+              5,
+              3,
+              6,
+              4
+            ],
+            "count": 13404,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              8,
+              6,
+              8,
+              6
+            ],
+            "count": 12513,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 632,
+          "meanAbsoluteRGBError": [
+            2.61,
+            1.942
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1379,
+          "meanAbsoluteRGBError": [
+            2.052,
+            1.625
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2451,
+          "meanAbsoluteRGBError": [
+            2.337,
+            1.828
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3886,
+          "meanAbsoluteRGBError": [
+            2.508,
+            1.889
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-19",
+      "id": "s_cake",
+      "name": "生日蛋糕",
+      "category": "special",
+      "kind": "fragile",
+      "layers": [
+        "蛋糕盒背板",
+        "透明盒窗",
+        "翻开的盒盖",
+        "底托",
+        "侧面包边",
+        "透明窗沿",
+        "烤制蛋糕胚",
+        "夹心奶油",
+        "草莓淋面",
+        "奶油裱花",
+        "两侧樱桃",
+        "蜡烛",
+        "斜纹",
+        "烛火",
+        "焰芯",
+        "底座压花"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_cake.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 244524,
+          "edge": {
+            "padding": [
+              20,
+              35,
+              20,
+              34
+            ],
+            "count": 156494,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              36,
+              22,
+              36
+            ],
+            "count": 152840,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/s_cake.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23731,
+          "edge": {
+            "padding": [
+              4,
+              8,
+              4,
+              8
+            ],
+            "count": 12764,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              10,
+              6,
+              10
+            ],
+            "count": 12147,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_cake.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 100957,
+          "edge": {
+            "padding": [
+              11,
+              20,
+              11,
+              20
+            ],
+            "count": 61583,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              23,
+              14,
+              23
+            ],
+            "count": 59652,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_cake.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2839,
+          "edge": {
+            "padding": [
+              4,
+              8,
+              4,
+              8
+            ],
+            "count": 12764,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              10,
+              6,
+              10
+            ],
+            "count": 12147,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 599,
+          "meanAbsoluteRGBError": [
+            2.632,
+            2.54
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1377,
+          "meanAbsoluteRGBError": [
+            2.547,
+            2.359
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2373,
+          "meanAbsoluteRGBError": [
+            2.433,
+            2.353
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3710,
+          "meanAbsoluteRGBError": [
+            2.784,
+            2.674
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-20",
+      "id": "s_luggage",
+      "name": "大号行李箱",
+      "category": "special",
+      "kind": "large",
+      "layers": [
+        "双拉杆",
+        "握把",
+        "双轮",
+        "包胶滚轴",
+        "侧提手",
+        "箱体周沿",
+        "珊瑚箱面",
+        "三道竖棱",
+        "防撞软包",
+        "行李牌绳",
+        "蓝色行李牌",
+        "铆孔",
+        "登记栏"
+      ],
+      "files": {
+        "png": {
+          "file": "png/s_luggage.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 205677,
+          "edge": {
+            "padding": [
+              68,
+              20,
+              68,
+              20
+            ],
+            "count": 134778,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              70,
+              22,
+              70,
+              22
+            ],
+            "count": 131120,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/s_luggage.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 19907,
+          "edge": {
+            "padding": [
+              17,
+              4,
+              17,
+              4
+            ],
+            "count": 11226,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              20,
+              6,
+              20,
+              6
+            ],
+            "count": 10343,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/s_luggage.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 84415,
+          "edge": {
+            "padding": [
+              41,
+              11,
+              41,
+              11
+            ],
+            "count": 53384,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              44,
+              14,
+              44,
+              14
+            ],
+            "count": 51166,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/s_luggage.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2717,
+          "edge": {
+            "padding": [
+              17,
+              4,
+              17,
+              4
+            ],
+            "count": 11226,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              20,
+              6,
+              20,
+              6
+            ],
+            "count": 10343,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 519,
+          "meanAbsoluteRGBError": [
+            2.52,
+            1.605
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1139,
+          "meanAbsoluteRGBError": [
+            2.412,
+            1.692
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2041,
+          "meanAbsoluteRGBError": [
+            2.529,
+            1.706
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3218,
+          "meanAbsoluteRGBError": [
+            2.342,
+            1.597
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-21",
+      "id": "w_litter",
+      "name": "巨重猫砂",
+      "category": "weird",
+      "kind": "overweight",
+      "layers": [
+        "厚底砂袋",
+        "折叠封边",
+        "握孔",
+        "垫底",
+        "猫咪头像",
+        "亮眼",
+        "眼神光",
+        "亮眼",
+        "眼神光",
+        "粉鼻",
+        "嘴巴",
+        "猫砂颗粒",
+        "铲柄",
+        "铲面",
+        "漏砂孔",
+        "铲沿"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_litter.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 270415,
+          "edge": {
+            "padding": [
+              20,
+              30,
+              20,
+              30
+            ],
+            "count": 178757,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              32,
+              22,
+              32
+            ],
+            "count": 174941,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/w_litter.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 26748,
+          "edge": {
+            "padding": [
+              4,
+              6,
+              3,
+              6
+            ],
+            "count": 14782,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              9,
+              6,
+              9
+            ],
+            "count": 13808,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_litter.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 112458,
+          "edge": {
+            "padding": [
+              11,
+              17,
+              11,
+              17
+            ],
+            "count": 70587,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              20,
+              14,
+              20
+            ],
+            "count": 68347,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/w_litter.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3434,
+          "edge": {
+            "padding": [
+              4,
+              6,
+              3,
+              6
+            ],
+            "count": 14782,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              9,
+              6,
+              9
+            ],
+            "count": 13808,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 684,
+          "meanAbsoluteRGBError": [
+            2.288,
+            2.061
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1539,
+          "meanAbsoluteRGBError": [
+            2.151,
+            1.898
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2743,
+          "meanAbsoluteRGBError": [
+            2.669,
+            2.171
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 4282,
+          "meanAbsoluteRGBError": [
+            2.671,
+            2.211
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-22",
+      "id": "w_bacon",
+      "name": "渗油腊肉",
+      "category": "weird",
+      "kind": "obscured",
+      "layers": [
+        "油纸反折包角",
+        "腊味肉皮 1",
+        "切片 1",
+        "肥瘦纹 1",
+        "腊味肉皮 2",
+        "切片 2",
+        "肥瘦纹 2",
+        "腊味肉皮 3",
+        "切片 3",
+        "肥瘦纹 3",
+        "油纸包",
+        "交叠油纸",
+        "奶白面单",
+        "条形纹",
+        "油印",
+        "油光"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_bacon.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 266801,
+          "edge": {
+            "padding": [
+              20,
+              23,
+              21,
+              21
+            ],
+            "count": 158756,
+            "extentPercent": 91.99
+          },
+          "signal": {
+            "padding": [
+              21,
+              25,
+              23,
+              23
+            ],
+            "count": 155464,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/w_bacon.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 30014,
+          "edge": {
+            "padding": [
+              3,
+              4,
+              4,
+              4
+            ],
+            "count": 13074,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              7,
+              6,
+              6
+            ],
+            "count": 12302,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_bacon.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 114760,
+          "edge": {
+            "padding": [
+              11,
+              13,
+              12,
+              12
+            ],
+            "count": 62651,
+            "extentPercent": 92.81
+          },
+          "signal": {
+            "padding": [
+              13,
+              15,
+              14,
+              14
+            ],
+            "count": 60721,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/w_bacon.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 4318,
+          "edge": {
+            "padding": [
+              3,
+              4,
+              4,
+              4
+            ],
+            "count": 13074,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              7,
+              6,
+              6
+            ],
+            "count": 12302,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 603,
+          "meanAbsoluteRGBError": [
+            2.998,
+            2.444
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1370,
+          "meanAbsoluteRGBError": [
+            2.641,
+            2.284
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2431,
+          "meanAbsoluteRGBError": [
+            3.09,
+            2.598
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3798,
+          "meanAbsoluteRGBError": [
+            3.261,
+            2.736
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-23",
+      "id": "w_fish",
+      "name": "活蹦乱跳鱼",
+      "category": "weird",
+      "kind": "urgent",
+      "layers": [
+        "扎口袋",
+        "波浪水面",
+        "鱼尾",
+        "尾鳍纹路",
+        "胖鱼身",
+        "奶白鱼腹",
+        "胸鳍",
+        "亮眼",
+        "眼神光",
+        "水珠",
+        "气泡",
+        "封袋扎带"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_fish.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 230279,
+          "edge": {
+            "padding": [
+              52,
+              19,
+              51,
+              20
+            ],
+            "count": 140104,
+            "extentPercent": 92.38
+          },
+          "signal": {
+            "padding": [
+              54,
+              21,
+              53,
+              22
+            ],
+            "count": 136163,
+            "extentPercent": 91.6
+          }
+        },
+        "card": {
+          "file": "card/w_fish.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 24999,
+          "edge": {
+            "padding": [
+              12,
+              3,
+              12,
+              4
+            ],
+            "count": 11682,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              15,
+              6,
+              15,
+              6
+            ],
+            "count": 10789,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_fish.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 98107,
+          "edge": {
+            "padding": [
+              31,
+              10,
+              31,
+              11
+            ],
+            "count": 55454,
+            "extentPercent": 93.44
+          },
+          "signal": {
+            "padding": [
+              34,
+              13,
+              33,
+              14
+            ],
+            "count": 53138,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/w_fish.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 4473,
+          "edge": {
+            "padding": [
+              12,
+              3,
+              12,
+              4
+            ],
+            "count": 11682,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              15,
+              6,
+              15,
+              6
+            ],
+            "count": 10789,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 538,
+          "meanAbsoluteRGBError": [
+            2.326,
+            2.682
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1204,
+          "meanAbsoluteRGBError": [
+            1.942,
+            2.036
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2112,
+          "meanAbsoluteRGBError": [
+            2.023,
+            2.243
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3346,
+          "meanAbsoluteRGBError": [
+            2.082,
+            2.337
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-24",
+      "id": "w_dumbbell",
+      "name": "一对哑铃",
+      "category": "weird",
+      "kind": "overweight",
+      "layers": [
+        "金属握柄 1",
+        "握槽 1",
+        "主配重 1",
+        "外配重 1",
+        "锁紧螺帽 1",
+        "金属握柄 2",
+        "握槽 2",
+        "主配重 2",
+        "外配重 2",
+        "锁紧螺帽 2"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_dumbbell.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 191863,
+          "edge": {
+            "padding": [
+              21,
+              27,
+              21,
+              26
+            ],
+            "count": 113351,
+            "extentPercent": 91.8
+          },
+          "signal": {
+            "padding": [
+              22,
+              29,
+              23,
+              28
+            ],
+            "count": 108974,
+            "extentPercent": 91.21
+          }
+        },
+        "card": {
+          "file": "card/w_dumbbell.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23513,
+          "edge": {
+            "padding": [
+              4,
+              5,
+              4,
+              5
+            ],
+            "count": 9726,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              8,
+              6,
+              8
+            ],
+            "count": 8618,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_dumbbell.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 85865,
+          "edge": {
+            "padding": [
+              11,
+              15,
+              11,
+              14
+            ],
+            "count": 45192,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              18,
+              14,
+              17
+            ],
+            "count": 42582,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/w_dumbbell.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 5870,
+          "edge": {
+            "padding": [
+              4,
+              5,
+              4,
+              5
+            ],
+            "count": 9726,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              8,
+              6,
+              8
+            ],
+            "count": 8618,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 424,
+          "meanAbsoluteRGBError": [
+            2.165,
+            1.537
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 960,
+          "meanAbsoluteRGBError": [
+            1.774,
+            1.371
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 1701,
+          "meanAbsoluteRGBError": [
+            1.895,
+            1.483
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 2659,
+          "meanAbsoluteRGBError": [
+            1.983,
+            1.544
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-25",
+      "id": "w_keyboard",
+      "name": "客制化键盘",
+      "category": "weird",
+      "kind": "fragile",
+      "layers": [
+        "长纸箱底",
+        "内衬",
+        "键盘外壳",
+        "键盘内侧",
+        "浅色键帽",
+        "跳色键帽",
+        "光标键",
+        "空格键",
+        "纸箱前沿",
+        "封箱胶"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_keyboard.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 214118,
+          "edge": {
+            "padding": [
+              21,
+              78,
+              20,
+              78
+            ],
+            "count": 123011,
+            "extentPercent": 91.99
+          },
+          "signal": {
+            "padding": [
+              22,
+              80,
+              22,
+              80
+            ],
+            "count": 120508,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/w_keyboard.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 24169,
+          "edge": {
+            "padding": [
+              4,
+              20,
+              3,
+              20
+            ],
+            "count": 10166,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              23,
+              6,
+              22
+            ],
+            "count": 9531,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_keyboard.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 93150,
+          "edge": {
+            "padding": [
+              11,
+              47,
+              11,
+              47
+            ],
+            "count": 48596,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              50,
+              14,
+              50
+            ],
+            "count": 47074,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/w_keyboard.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2883,
+          "edge": {
+            "padding": [
+              4,
+              20,
+              3,
+              20
+            ],
+            "count": 10166,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              6,
+              23,
+              6,
+              22
+            ],
+            "count": 9531,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 469,
+          "meanAbsoluteRGBError": [
+            2.854,
+            2.587
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1059,
+          "meanAbsoluteRGBError": [
+            2.541,
+            2.301
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 1883,
+          "meanAbsoluteRGBError": [
+            2.938,
+            2.673
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 2945,
+          "meanAbsoluteRGBError": [
+            3.003,
+            2.723
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-26",
+      "id": "w_durian",
+      "name": "开口金枕榴莲",
+      "category": "weird",
+      "kind": "urgent",
+      "layers": [
+        "外缘果刺",
+        "绿壳",
+        "果梗",
+        "嫩叶",
+        "裂开的壳",
+        "内腔",
+        "金色果肉",
+        "厚果皮",
+        "近侧果刺",
+        "金肉高光"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_durian.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 233177,
+          "edge": {
+            "padding": [
+              36,
+              19,
+              36,
+              20
+            ],
+            "count": 132785,
+            "extentPercent": 92.38
+          },
+          "signal": {
+            "padding": [
+              38,
+              21,
+              38,
+              22
+            ],
+            "count": 129092,
+            "extentPercent": 91.6
+          }
+        },
+        "card": {
+          "file": "card/w_durian.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 27657,
+          "edge": {
+            "padding": [
+              8,
+              3,
+              8,
+              3
+            ],
+            "count": 11108,
+            "extentPercent": 95.83
+          },
+          "signal": {
+            "padding": [
+              11,
+              6,
+              11,
+              6
+            ],
+            "count": 10210,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_durian.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 102302,
+          "edge": {
+            "padding": [
+              21,
+              10,
+              21,
+              11
+            ],
+            "count": 52566,
+            "extentPercent": 93.44
+          },
+          "signal": {
+            "padding": [
+              24,
+              13,
+              24,
+              14
+            ],
+            "count": 50416,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/w_durian.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 5197,
+          "edge": {
+            "padding": [
+              8,
+              3,
+              8,
+              3
+            ],
+            "count": 11108,
+            "extentPercent": 95.83
+          },
+          "signal": {
+            "padding": [
+              11,
+              6,
+              11,
+              6
+            ],
+            "count": 10210,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 501,
+          "meanAbsoluteRGBError": [
+            2.316,
+            1.637
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1131,
+          "meanAbsoluteRGBError": [
+            2.001,
+            1.433
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2012,
+          "meanAbsoluteRGBError": [
+            2.327,
+            1.617
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3151,
+          "meanAbsoluteRGBError": [
+            2.411,
+            1.672
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-27",
+      "id": "w_icecream",
+      "name": "一箱雪糕",
+      "category": "weird",
+      "kind": "urgent",
+      "layers": [
+        "保温内衬",
+        "木棍 1",
+        "冰棒 1",
+        "侧条 1",
+        "木棍 2",
+        "冰棒 2",
+        "侧条 2",
+        "木棍 3",
+        "冰棒 3",
+        "奶油脆皮",
+        "糖针",
+        "保温外箱",
+        "保温白边",
+        "箱扣",
+        "皮质提带",
+        "提带铆钉"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_icecream.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 266920,
+          "edge": {
+            "padding": [
+              20,
+              30,
+              20,
+              29
+            ],
+            "count": 179700,
+            "extentPercent": 92.19
+          },
+          "signal": {
+            "padding": [
+              22,
+              32,
+              22,
+              31
+            ],
+            "count": 176126,
+            "extentPercent": 91.41
+          }
+        },
+        "card": {
+          "file": "card/w_icecream.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 26369,
+          "edge": {
+            "padding": [
+              4,
+              6,
+              4,
+              6
+            ],
+            "count": 14747,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              9,
+              6,
+              9
+            ],
+            "count": 13932,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_icecream.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 111204,
+          "edge": {
+            "padding": [
+              11,
+              17,
+              11,
+              17
+            ],
+            "count": 70809,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              14,
+              20,
+              14,
+              20
+            ],
+            "count": 68645,
+            "extentPercent": 91.25
+          }
+        },
+        "lock": {
+          "file": "lock/w_icecream.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3407,
+          "edge": {
+            "padding": [
+              4,
+              6,
+              4,
+              6
+            ],
+            "count": 14747,
+            "extentPercent": 94.44
+          },
+          "signal": {
+            "padding": [
+              6,
+              9,
+              6,
+              9
+            ],
+            "count": 13932,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 685,
+          "meanAbsoluteRGBError": [
+            1.956,
+            2.078
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1541,
+          "meanAbsoluteRGBError": [
+            1.751,
+            1.712
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2747,
+          "meanAbsoluteRGBError": [
+            2.09,
+            2.095
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 4303,
+          "meanAbsoluteRGBError": [
+            2.463,
+            2.433
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-28",
+      "id": "w_letter",
+      "name": "手写情书",
+      "category": "weird",
+      "kind": "normal",
+      "layers": [
+        "信封",
+        "两侧折角",
+        "下折页",
+        "信封盖",
+        "火漆封口",
+        "火漆高光",
+        "左侧小心形",
+        "右侧小心形"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_letter.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 223224,
+          "edge": {
+            "padding": [
+              29,
+              20,
+              30,
+              21
+            ],
+            "count": 145032,
+            "extentPercent": 91.99
+          },
+          "signal": {
+            "padding": [
+              31,
+              22,
+              32,
+              23
+            ],
+            "count": 141321,
+            "extentPercent": 91.21
+          }
+        },
+        "card": {
+          "file": "card/w_letter.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23052,
+          "edge": {
+            "padding": [
+              6,
+              3,
+              6,
+              4
+            ],
+            "count": 12122,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              9,
+              6,
+              9,
+              6
+            ],
+            "count": 11179,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_letter.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 93393,
+          "edge": {
+            "padding": [
+              16,
+              11,
+              17,
+              11
+            ],
+            "count": 57471,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              19,
+              13,
+              20,
+              14
+            ],
+            "count": 55220,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/w_letter.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 3825,
+          "edge": {
+            "padding": [
+              6,
+              3,
+              6,
+              4
+            ],
+            "count": 12122,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              9,
+              6,
+              9,
+              6
+            ],
+            "count": 11179,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 554,
+          "meanAbsoluteRGBError": [
+            1.496,
+            1.601
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1248,
+          "meanAbsoluteRGBError": [
+            1.479,
+            1.504
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2209,
+          "meanAbsoluteRGBError": [
+            1.551,
+            1.639
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3447,
+          "meanAbsoluteRGBError": [
+            1.625,
+            1.737
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-29",
+      "id": "w_boss",
+      "name": "老板的快递",
+      "category": "weird",
+      "kind": "fragile",
+      "layers": [
+        "正装箱",
+        "西装翻领",
+        "白衬衫领",
+        "红领带",
+        "斜纹",
+        "领结",
+        "双排扣",
+        "封条",
+        "王冠",
+        "皇冠底框",
+        "镶嵌"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_boss.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 256988,
+          "edge": {
+            "padding": [
+              24,
+              19,
+              24,
+              20
+            ],
+            "count": 177773,
+            "extentPercent": 92.38
+          },
+          "signal": {
+            "padding": [
+              26,
+              21,
+              26,
+              22
+            ],
+            "count": 174140,
+            "extentPercent": 91.6
+          }
+        },
+        "card": {
+          "file": "card/w_boss.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 24833,
+          "edge": {
+            "padding": [
+              5,
+              3,
+              5,
+              4
+            ],
+            "count": 14673,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              7,
+              6,
+              7,
+              6
+            ],
+            "count": 13803,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_boss.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 105829,
+          "edge": {
+            "padding": [
+              14,
+              11,
+              14,
+              11
+            ],
+            "count": 70123,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              16,
+              13,
+              16,
+              14
+            ],
+            "count": 67926,
+            "extentPercent": 91.56
+          }
+        },
+        "lock": {
+          "file": "lock/w_boss.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 2627,
+          "edge": {
+            "padding": [
+              5,
+              3,
+              5,
+              4
+            ],
+            "count": 14673,
+            "extentPercent": 95.14
+          },
+          "signal": {
+            "padding": [
+              7,
+              6,
+              7,
+              6
+            ],
+            "count": 13803,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 680,
+          "meanAbsoluteRGBError": [
+            2.764,
+            1.908
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1539,
+          "meanAbsoluteRGBError": [
+            1.62,
+            1.554
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 2744,
+          "meanAbsoluteRGBError": [
+            2.594,
+            2.024
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 4269,
+          "meanAbsoluteRGBError": [
+            2.377,
+            1.749
+          ]
+        }
+      ]
+    },
+    {
+      "index": "BOOK-30",
+      "id": "w_mystery",
+      "name": "神秘退回古董",
+      "category": "weird",
+      "kind": "return",
+      "layers": [
+        "青铜底座",
+        "铜鼎足",
+        "鎏金环耳",
+        "铜鼎",
+        "云雷纹",
+        "金饰衔环",
+        "碧玉扣",
+        "器盖",
+        "盖钮",
+        "金边",
+        "退回吊绳",
+        "回转吊牌",
+        "挂牌孔",
+        "回转箭头"
+      ],
+      "files": {
+        "png": {
+          "file": "png/w_mystery.png",
+          "width": 512,
+          "height": 512,
+          "bytes": 214158,
+          "edge": {
+            "padding": [
+              19,
+              50,
+              19,
+              50
+            ],
+            "count": 128424,
+            "extentPercent": 92.58
+          },
+          "signal": {
+            "padding": [
+              21,
+              52,
+              21,
+              52
+            ],
+            "count": 124221,
+            "extentPercent": 91.8
+          }
+        },
+        "card": {
+          "file": "card/w_mystery.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 23880,
+          "edge": {
+            "padding": [
+              3,
+              12,
+              3,
+              12
+            ],
+            "count": 10829,
+            "extentPercent": 95.83
+          },
+          "signal": {
+            "padding": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "count": 9807,
+            "extentPercent": 91.67
+          }
+        },
+        "detail": {
+          "file": "detail/w_mystery.png",
+          "width": 320,
+          "height": 320,
+          "bytes": 92891,
+          "edge": {
+            "padding": [
+              11,
+              30,
+              11,
+              30
+            ],
+            "count": 50924,
+            "extentPercent": 93.13
+          },
+          "signal": {
+            "padding": [
+              13,
+              33,
+              13,
+              33
+            ],
+            "count": 48443,
+            "extentPercent": 91.88
+          }
+        },
+        "lock": {
+          "file": "lock/w_mystery.png",
+          "width": 144,
+          "height": 144,
+          "bytes": 4651,
+          "edge": {
+            "padding": [
+              3,
+              12,
+              3,
+              12
+            ],
+            "count": 10829,
+            "extentPercent": 95.83
+          },
+          "signal": {
+            "padding": [
+              6,
+              15,
+              6,
+              15
+            ],
+            "count": 9807,
+            "extentPercent": 91.67
+          }
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 497,
+          "meanAbsoluteRGBError": [
+            2.053,
+            1.762
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1091,
+          "meanAbsoluteRGBError": [
+            1.697,
+            1.506
+          ]
+        },
+        {
+          "size": 64,
+          "opaquePixels": 1928,
+          "meanAbsoluteRGBError": [
+            2.393,
+            2.058
+          ]
+        },
+        {
+          "size": 80,
+          "opaquePixels": 3047,
+          "meanAbsoluteRGBError": [
+            2.45,
+            2.012
+          ]
+        }
+      ]
+    }
+  ]
+}

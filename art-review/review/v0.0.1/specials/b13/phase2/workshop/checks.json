@@ -1,0 +1,732 @@
+{
+  "summary": {
+    "views": 40,
+    "worstMAE": 2.6288,
+    "worstShelf": 3.1659,
+    "worstDock": 2.3284,
+    "worstOver24": 0.00578,
+    "maxAlphaChanges": 0
+  },
+  "checks": [
+    {
+      "key": "night_rush",
+      "window": "360x640",
+      "scale": 1,
+      "mae": 2.1307,
+      "over24": 0.00309,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.1887,
+        "over24": 0.00018,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.2559,
+        "over24": 0.01748,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "night_rush",
+      "window": "360x640",
+      "scale": 2,
+      "mae": 2.3374,
+      "over24": 0.00182,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.4878,
+        "over24": 0.00183,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.0288,
+        "over24": 0.00686,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "night_rush",
+      "window": "390x845",
+      "scale": 1,
+      "mae": 1.863,
+      "over24": 0.00204,
+      "alpha": 0,
+      "shelf": {
+        "mae": 1.9733,
+        "over24": 0.00184,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7388,
+        "over24": 0.00864,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "night_rush",
+      "window": "390x845",
+      "scale": 2,
+      "mae": 2.0859,
+      "over24": 0.00141,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.2772,
+        "over24": 0.00138,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7717,
+        "over24": 0.00515,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "night_rush",
+      "window": "430x932",
+      "scale": 1,
+      "mae": 1.8417,
+      "over24": 0.00168,
+      "alpha": 0,
+      "shelf": {
+        "mae": 1.858,
+        "over24": 0,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8621,
+        "over24": 0.01094,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "night_rush",
+      "window": "430x932",
+      "scale": 2,
+      "mae": 2.0112,
+      "over24": 0.00104,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.146,
+        "over24": 0.00086,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7099,
+        "over24": 0.00427,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "night_rush",
+      "window": "360x840",
+      "scale": 1,
+      "mae": 1.9457,
+      "over24": 0.00187,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.0456,
+        "over24": 0.00007,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.9129,
+        "over24": 0.01228,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "night_rush",
+      "window": "360x840",
+      "scale": 2,
+      "mae": 2.1454,
+      "over24": 0.00078,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.3116,
+        "over24": 0.00003,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8457,
+        "over24": 0.00506,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "scan_mystery",
+      "window": "360x640",
+      "scale": 1,
+      "mae": 2.0722,
+      "over24": 0.00269,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.1889,
+        "over24": 0.0002,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.2479,
+        "over24": 0.01733,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "scan_mystery",
+      "window": "360x640",
+      "scale": 2,
+      "mae": 2.3099,
+      "over24": 0.00207,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.4879,
+        "over24": 0.00183,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.0114,
+        "over24": 0.00687,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "scan_mystery",
+      "window": "390x845",
+      "scale": 1,
+      "mae": 1.8199,
+      "over24": 0.00196,
+      "alpha": 0,
+      "shelf": {
+        "mae": 1.9755,
+        "over24": 0.00165,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7218,
+        "over24": 0.00856,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "scan_mystery",
+      "window": "390x845",
+      "scale": 2,
+      "mae": 2.0356,
+      "over24": 0.00201,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.2833,
+        "over24": 0.00139,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7496,
+        "over24": 0.00508,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "scan_mystery",
+      "window": "430x932",
+      "scale": 1,
+      "mae": 1.7614,
+      "over24": 0.0017,
+      "alpha": 0,
+      "shelf": {
+        "mae": 1.8512,
+        "over24": 0,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8493,
+        "over24": 0.01104,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "scan_mystery",
+      "window": "430x932",
+      "scale": 2,
+      "mae": 1.951,
+      "over24": 0.00108,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.1404,
+        "over24": 0.00081,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.6995,
+        "over24": 0.00418,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "scan_mystery",
+      "window": "360x840",
+      "scale": 1,
+      "mae": 1.8556,
+      "over24": 0.00179,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.0276,
+        "over24": 0.00006,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8855,
+        "over24": 0.01244,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "scan_mystery",
+      "window": "360x840",
+      "scale": 2,
+      "mae": 2.0567,
+      "over24": 0.00125,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.2957,
+        "over24": 0.00003,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8142,
+        "over24": 0.00516,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "heavy_express",
+      "window": "360x640",
+      "scale": 1,
+      "mae": 2.346,
+      "over24": 0.00578,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.5128,
+        "over24": 0.00827,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.2505,
+        "over24": 0.01736,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "heavy_express",
+      "window": "360x640",
+      "scale": 2,
+      "mae": 2.5927,
+      "over24": 0.00427,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.9241,
+        "over24": 0.00843,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.0212,
+        "over24": 0.00685,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "heavy_express",
+      "window": "390x845",
+      "scale": 1,
+      "mae": 1.9686,
+      "over24": 0.00137,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.1661,
+        "over24": 0.00001,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7368,
+        "over24": 0.00868,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "heavy_express",
+      "window": "390x845",
+      "scale": 2,
+      "mae": 2.1623,
+      "over24": 0.00154,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.4547,
+        "over24": 0.00199,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7788,
+        "over24": 0.00506,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "heavy_express",
+      "window": "430x932",
+      "scale": 1,
+      "mae": 1.9836,
+      "over24": 0.00352,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.1588,
+        "over24": 0.00485,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8661,
+        "over24": 0.01103,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "heavy_express",
+      "window": "430x932",
+      "scale": 2,
+      "mae": 2.1213,
+      "over24": 0.0017,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.4075,
+        "over24": 0.00279,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7072,
+        "over24": 0.0042,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "heavy_express",
+      "window": "360x840",
+      "scale": 1,
+      "mae": 2.1853,
+      "over24": 0.00399,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.5646,
+        "over24": 0.00597,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.9109,
+        "over24": 0.01225,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "heavy_express",
+      "window": "360x840",
+      "scale": 2,
+      "mae": 2.3971,
+      "over24": 0.00341,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.8712,
+        "over24": 0.00711,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.845,
+        "over24": 0.00513,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "return_storm",
+      "window": "360x640",
+      "scale": 1,
+      "mae": 2.0558,
+      "over24": 0.00268,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.1882,
+        "over24": 0.00021,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.2548,
+        "over24": 0.0173,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "return_storm",
+      "window": "360x640",
+      "scale": 2,
+      "mae": 2.2317,
+      "over24": 0.00173,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.4871,
+        "over24": 0.00183,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.0254,
+        "over24": 0.00684,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "return_storm",
+      "window": "390x845",
+      "scale": 1,
+      "mae": 1.8138,
+      "over24": 0.00199,
+      "alpha": 0,
+      "shelf": {
+        "mae": 1.9658,
+        "over24": 0.00174,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7333,
+        "over24": 0.00854,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "return_storm",
+      "window": "390x845",
+      "scale": 2,
+      "mae": 2.0059,
+      "over24": 0.00133,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.272,
+        "over24": 0.00139,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7657,
+        "over24": 0.00513,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "return_storm",
+      "window": "430x932",
+      "scale": 1,
+      "mae": 1.7843,
+      "over24": 0.00169,
+      "alpha": 0,
+      "shelf": {
+        "mae": 1.862,
+        "over24": 0,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8606,
+        "over24": 0.01101,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "return_storm",
+      "window": "430x932",
+      "scale": 2,
+      "mae": 1.9346,
+      "over24": 0.00097,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.1493,
+        "over24": 0.00081,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7077,
+        "over24": 0.00421,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "return_storm",
+      "window": "360x840",
+      "scale": 1,
+      "mae": 1.8925,
+      "over24": 0.0018,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.0403,
+        "over24": 0.00007,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.9052,
+        "over24": 0.01242,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "return_storm",
+      "window": "360x840",
+      "scale": 2,
+      "mae": 2.0674,
+      "over24": 0.00074,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.3079,
+        "over24": 0.00003,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8408,
+        "over24": 0.00508,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "dual_turbo",
+      "window": "360x640",
+      "scale": 1,
+      "mae": 2.397,
+      "over24": 0.00399,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.8063,
+        "over24": 0.00464,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.3284,
+        "over24": 0.01763,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "dual_turbo",
+      "window": "360x640",
+      "scale": 2,
+      "mae": 2.6288,
+      "over24": 0.00392,
+      "alpha": 0,
+      "shelf": {
+        "mae": 3.1659,
+        "over24": 0.00758,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.0054,
+        "over24": 0.0071,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "dual_turbo",
+      "window": "390x845",
+      "scale": 1,
+      "mae": 2.1225,
+      "over24": 0.00494,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.6435,
+        "over24": 0.00927,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.895,
+        "over24": 0.01123,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "dual_turbo",
+      "window": "390x845",
+      "scale": 2,
+      "mae": 2.2956,
+      "over24": 0.00258,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.9023,
+        "over24": 0.00479,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.7876,
+        "over24": 0.00573,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "dual_turbo",
+      "window": "430x932",
+      "scale": 1,
+      "mae": 1.9627,
+      "over24": 0.00279,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.1865,
+        "over24": 0.00237,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.043,
+        "over24": 0.01341,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "dual_turbo",
+      "window": "430x932",
+      "scale": 2,
+      "mae": 2.1173,
+      "over24": 0.00219,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.472,
+        "over24": 0.00322,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.8155,
+        "over24": 0.00633,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "dual_turbo",
+      "window": "360x840",
+      "scale": 1,
+      "mae": 2.0886,
+      "over24": 0.00352,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.313,
+        "over24": 0.0043,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 2.0035,
+        "over24": 0.01324,
+        "alpha": 0
+      }
+    },
+    {
+      "key": "dual_turbo",
+      "window": "360x840",
+      "scale": 2,
+      "mae": 2.2908,
+      "over24": 0.00257,
+      "alpha": 0,
+      "shelf": {
+        "mae": 2.6456,
+        "over24": 0.00449,
+        "alpha": 0
+      },
+      "dock": {
+        "mae": 1.826,
+        "over24": 0.00506,
+        "alpha": 0
+      }
+    }
+  ]
+}

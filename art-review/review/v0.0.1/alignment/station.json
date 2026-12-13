@@ -1,0 +1,67 @@
+{
+  "META-01": [
+    "四档低对比店内背景与共用资源栏。",
+    "经营与图鉴使用同一页头，首次进入按手机窗口选档。",
+    "art-review/B08/v0.0.1/station/proofs/overview.png"
+  ],
+  "META-02": [
+    "六设施当前效果、下一级、花费与刻度。",
+    "分开可升、已满、余额不足，扣款后只更新对应一项。",
+    "art-review/B08/v0.0.1/station/proofs/upgrades.png"
+  ],
+  "META-03": [
+    "货架扩容 · 加层板与刻度，0–3 级。",
+    "不暗示超过 6 格。与等级和价格分层。",
+    "art-review/B08/v0.0.1/station/proofs/pieces.png"
+  ],
+  "META-04": [
+    "传送带改造 · 轨道、调速轮，0–5 级。",
+    "改善节奏，避免用加速冲刺图示。与等级和价格分层。",
+    "art-review/B08/v0.0.1/station/proofs/pieces.png"
+  ],
+  "META-05": [
+    "扫码枪升级 · 取景框、扫描光条，0–5 级。",
+    "和局内揭面单共用标识。与等级和价格分层。",
+    "art-review/B08/v0.0.1/station/proofs/pieces.png"
+  ],
+  "META-06": [
+    "打包台 · 压合臂和双带箱，0–3 级。",
+    "缩格次数单独显示。与等级和价格分层。",
+    "art-review/B08/v0.0.1/station/proofs/pieces.png"
+  ],
+  "META-07": [
+    "雇佣店员 · 围裙和工牌，0–3 级。",
+    "对应普通件自动处理。与等级和价格分层。",
+    "art-review/B08/v0.0.1/station/proofs/pieces.png"
+  ],
+  "META-08": [
+    "容错篮 · 软衬篮与溢出圆格，0–2 级。",
+    "表现容错增加，与退货箱区分。与等级和价格分层。",
+    "art-review/B08/v0.0.1/station/proofs/pieces.png"
+  ],
+  "META-09": [
+    "三任务进度、领取和签到入口。",
+    "可领、已领和未完成三种状态互斥，角标跟随结果。",
+    "art-review/B08/v0.0.1/station/proofs/tasks.png"
+  ],
+  "META-10": [
+    "七日日签、首日、第三日和第七日。",
+    "钞票和好评分开，第七日标明新一轮。",
+    "art-review/B08/v0.0.1/station/proofs/checkin.png"
+  ],
+  "META-13": [
+    "真实配置生成固定日期的每日榜样例。",
+    "题目、徽章和窗景同步读取当日主题。榜外本人、未挑战、登顶分开，前三奖牌区别于段位盾。",
+    "art-review/B08/v0.0.1/station/proofs/board-states.png"
+  ],
+  "META-14": [
+    "五种每日段位软陶盾。",
+    "轮廓与颜色共同递进，结算和每日榜复用同组。",
+    "art-review/B08/v0.0.1/station/proofs/pieces.png"
+  ],
+  "META-15": [
+    "升级、任务、签到、图鉴揭开和翻页。",
+    "同次领取只加一次。图鉴揭开和翻页另见 catalog/proofs/catalog.mp4。",
+    "art-review/B08/v0.0.1/station/proofs/feedback.mp4"
+  ]
+}

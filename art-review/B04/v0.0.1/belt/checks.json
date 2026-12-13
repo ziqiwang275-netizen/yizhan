@@ -1,0 +1,113 @@
+{
+  "density": 3,
+  "tests": [
+    {
+      "layout": "360x640",
+      "level": 2,
+      "lanes": [
+        {
+          "shiftResidual": 1,
+          "unshifted": 172293,
+          "oppositeShift": 183689
+        }
+      ]
+    },
+    {
+      "layout": "360x640",
+      "level": 56,
+      "lanes": [
+        {
+          "shiftResidual": 3,
+          "unshifted": 122248,
+          "oppositeShift": 77449
+        },
+        {
+          "shiftResidual": 3,
+          "unshifted": 122250,
+          "oppositeShift": 77450
+        }
+      ]
+    },
+    {
+      "layout": "390x845",
+      "level": 2,
+      "lanes": [
+        {
+          "shiftResidual": 6,
+          "unshifted": 213859,
+          "oppositeShift": 274543
+        }
+      ]
+    },
+    {
+      "layout": "390x845",
+      "level": 56,
+      "lanes": [
+        {
+          "shiftResidual": 1,
+          "unshifted": 194061,
+          "oppositeShift": 215680
+        },
+        {
+          "shiftResidual": 8,
+          "unshifted": 193870,
+          "oppositeShift": 215624
+        }
+      ]
+    },
+    {
+      "layout": "430x932",
+      "level": 2,
+      "lanes": [
+        {
+          "shiftResidual": 6,
+          "unshifted": 280359,
+          "oppositeShift": 365764
+        }
+      ]
+    },
+    {
+      "layout": "430x932",
+      "level": 56,
+      "lanes": [
+        {
+          "shiftResidual": 5,
+          "unshifted": 230404,
+          "oppositeShift": 279663
+        },
+        {
+          "shiftResidual": 3,
+          "unshifted": 231346,
+          "oppositeShift": 280680
+        }
+      ]
+    },
+    {
+      "layout": "360x840",
+      "level": 2,
+      "lanes": [
+        {
+          "shiftResidual": 2,
+          "unshifted": 171893,
+          "oppositeShift": 216792
+        }
+      ]
+    },
+    {
+      "layout": "360x840",
+      "level": 56,
+      "lanes": [
+        {
+          "shiftResidual": 6,
+          "unshifted": 158933,
+          "oppositeShift": 158246
+        },
+        {
+          "shiftResidual": 6,
+          "unshifted": 158931,
+          "oppositeShift": 158244
+        }
+      ]
+    }
+  ]
+}

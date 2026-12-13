@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "scope": "Canvas local art only",
+  "samples": {
+    "parcel": 336,
+    "bell": 160,
+    "van": 96,
+    "seal": 128
+  },
+  "parcelWidths": [
+    35.67,
+    41.76,
+    37.549,
+    46.153,
+    45.24,
+    49.009,
+    60.153,
+    49.88,
+    55.052,
+    67.809,
+    41.76,
+    50.286,
+    60.329,
+    68
+  ],
+  "images": {
+    "crVIP": {
+      "width": 360,
+      "height": 321,
+      "bytes": 193037
+    },
+    "crRim": {
+      "width": 360,
+      "height": 321,
+      "bytes": 7872
+    },
+    "crBell": {
+      "width": 240,
+      "height": 240,
+      "bytes": 55025
+    },
+    "crArrows": {
+      "width": 144,
+      "height": 120,
+      "bytes": 21510
+    },
+    "crVan": {
+      "width": 483,
+      "height": 438,
+      "bytes": 256374
+    },
+    "crService": {
+      "width": 164,
+      "height": 164,
+      "bytes": 33611
+    },
+    "crWheels": {
+      "width": 483,
+      "height": 438,
+      "bytes": 54051
+    },
+    "crSeal": {
+      "width": 300,
+      "height": 120,
+      "bytes": 48821
+    }
+  }
+}

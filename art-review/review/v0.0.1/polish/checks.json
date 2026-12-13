@@ -1,0 +1,162 @@
+{
+  "contactMs": [
+    300,
+    32
+  ],
+  "windows": [
+    {
+      "id": "360x640",
+      "hit": {
+        "size": 22.236,
+        "handles": 1,
+        "particles": 8
+      },
+      "late": {
+        "size": 20.4,
+        "handles": 0,
+        "particles": 8
+      },
+      "low": {
+        "size": 20.4,
+        "handles": 0,
+        "particles": 0
+      },
+      "visible": [
+        "+42"
+      ],
+      "rush": {
+        "main": 1,
+        "tickets": 1,
+        "particles": 6,
+        "ticketSum": 8160
+      },
+      "counts": [
+        8,
+        8,
+        14,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "390x845",
+      "hit": {
+        "size": 26.8685,
+        "handles": 1,
+        "particles": 8
+      },
+      "late": {
+        "size": 24.65,
+        "handles": 0,
+        "particles": 8
+      },
+      "low": {
+        "size": 24.65,
+        "handles": 0,
+        "particles": 0
+      },
+      "visible": [
+        "+42"
+      ],
+      "rush": {
+        "main": 1,
+        "tickets": 1,
+        "particles": 6,
+        "ticketSum": 8160
+      },
+      "counts": [
+        8,
+        8,
+        14,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "430x932",
+      "hit": {
+        "size": 27.250000000000004,
+        "handles": 1,
+        "particles": 8
+      },
+      "late": {
+        "size": 25,
+        "handles": 0,
+        "particles": 8
+      },
+      "low": {
+        "size": 25,
+        "handles": 0,
+        "particles": 0
+      },
+      "visible": [
+        "+42"
+      ],
+      "rush": {
+        "main": 1,
+        "tickets": 1,
+        "particles": 6,
+        "ticketSum": 8160
+      },
+      "counts": [
+        8,
+        8,
+        14,
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "360x840",
+      "hit": {
+        "size": 25.0155,
+        "handles": 1,
+        "particles": 8
+      },
+      "late": {
+        "size": 22.95,
+        "handles": 0,
+        "particles": 8
+      },
+      "low": {
+        "size": 22.95,
+        "handles": 0,
+        "particles": 0
+      },
+      "visible": [
+        "+42"
+      ],
+      "rush": {
+        "main": 1,
+        "tickets": 1,
+        "particles": 6,
+        "ticketSum": 8160
+      },
+      "counts": [
+        8,
+        8,
+        14,
+        6,
+        0,
+        0
+      ]
+    }
+  ],
+  "embeddedScripts": {
+    "B04": 3,
+    "B04/pressure": 3,
+    "B05": 3,
+    "B05/special": 3,
+    "B05/stations": 1,
+    "B05/lessons": 3,
+    "B05/dispatch": 3,
+    "B06": 3,
+    "B06/fresh/market": 2,
+    "B06/night": 2,
+    "B06/mega": 2,
+    "B06/modes": 2
+  }
+}

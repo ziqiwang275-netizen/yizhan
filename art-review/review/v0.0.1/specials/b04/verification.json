@@ -1,0 +1,2926 @@
+{
+  "summary": {
+    "routes": 52,
+    "frames": 31584,
+    "checks": 208,
+    "maxMAE": 1.95725,
+    "textures": 203,
+    "bytes": 4502716,
+    "rgba8": 60558592,
+    "peak": 12705852
+  },
+  "results": [
+    {
+      "name": "dispatch_0",
+      "times": 618,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.65535,
+          "max": 164,
+          "changed": 189821,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.81962,
+          "max": 129,
+          "changed": 745980,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.71109,
+          "max": 164,
+          "changed": 195607,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.88491,
+          "max": 129,
+          "changed": 768635,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dispatch_1",
+      "times": 618,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.43711,
+          "max": 123,
+          "changed": 266455,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.62151,
+          "max": 163,
+          "changed": 1047456,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.49863,
+          "max": 123,
+          "changed": 275422,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.69224,
+          "max": 163,
+          "changed": 1083091,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dispatch_2",
+      "times": 618,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.44606,
+          "max": 161,
+          "changed": 320512,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.58188,
+          "max": 149,
+          "changed": 1258153,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.5044,
+          "max": 161,
+          "changed": 331523,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.65049,
+          "max": 149,
+          "changed": 1302646,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dispatch_3",
+      "times": 618,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.52289,
+          "max": 167,
+          "changed": 243254,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.67609,
+          "max": 142,
+          "changed": 958821,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.58527,
+          "max": 167,
+          "changed": 251514,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.74731,
+          "max": 142,
+          "changed": 992108,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        }
+      ]
+    },
+    {
+      "name": "refill_0",
+      "times": 364,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.72675,
+          "max": 164,
+          "changed": 198277,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.90316,
+          "max": 129,
+          "changed": 779520,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.72739,
+          "max": 164,
+          "changed": 198300,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.90404,
+          "max": 129,
+          "changed": 779500,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        }
+      ]
+    },
+    {
+      "name": "refill_1",
+      "times": 364,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.51285,
+          "max": 123,
+          "changed": 278499,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.70614,
+          "max": 163,
+          "changed": 1094842,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.5135,
+          "max": 123,
+          "changed": 278547,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.70681,
+          "max": 163,
+          "changed": 1095012,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        }
+      ]
+    },
+    {
+      "name": "refill_2",
+      "times": 364,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.51738,
+          "max": 161,
+          "changed": 334728,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.66295,
+          "max": 149,
+          "changed": 1314861,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.51809,
+          "max": 161,
+          "changed": 334720,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.66352,
+          "max": 149,
+          "changed": 1314854,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        }
+      ]
+    },
+    {
+      "name": "refill_3",
+      "times": 364,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.59465,
+          "max": 167,
+          "changed": 253284,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.756,
+          "max": 142,
+          "changed": 999297,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.59586,
+          "max": 167,
+          "changed": 253308,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.75718,
+          "max": 142,
+          "changed": 999519,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        }
+      ]
+    },
+    {
+      "name": "many_0",
+      "times": 310,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.68711,
+          "max": 164,
+          "changed": 193270,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.85278,
+          "max": 129,
+          "changed": 759564,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.7727,
+          "max": 164,
+          "changed": 204922,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.95725,
+          "max": 129,
+          "changed": 805970,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        }
+      ]
+    },
+    {
+      "name": "many_1",
+      "times": 310,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.46861,
+          "max": 123,
+          "changed": 271736,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.65201,
+          "max": 163,
+          "changed": 1068780,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.56546,
+          "max": 123,
+          "changed": 290440,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.7674,
+          "max": 163,
+          "changed": 1143424,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        }
+      ]
+    },
+    {
+      "name": "many_2",
+      "times": 310,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.48056,
+          "max": 161,
+          "changed": 326589,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.61444,
+          "max": 149,
+          "changed": 1282857,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.5733,
+          "max": 161,
+          "changed": 350036,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.72786,
+          "max": 149,
+          "changed": 1376994,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        }
+      ]
+    },
+    {
+      "name": "many_3",
+      "times": 310,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.55249,
+          "max": 167,
+          "changed": 247476,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.70553,
+          "max": 142,
+          "changed": 975740,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.65501,
+          "max": 167,
+          "changed": 265989,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.82875,
+          "max": 142,
+          "changed": 1049903,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong_0",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.66767,
+          "max": 164,
+          "changed": 189503,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.83403,
+          "max": 129,
+          "changed": 744225,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.66767,
+          "max": 164,
+          "changed": 189503,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.83403,
+          "max": 129,
+          "changed": 744225,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong_1",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.44965,
+          "max": 123,
+          "changed": 265811,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.63496,
+          "max": 163,
+          "changed": 1043570,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.44965,
+          "max": 123,
+          "changed": 265811,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.63496,
+          "max": 163,
+          "changed": 1043570,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong_2",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.45791,
+          "max": 161,
+          "changed": 319207,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.59497,
+          "max": 149,
+          "changed": 1252312,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.45791,
+          "max": 161,
+          "changed": 319207,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.59497,
+          "max": 149,
+          "changed": 1252312,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong_3",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.53224,
+          "max": 167,
+          "changed": 241394,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.68487,
+          "max": 142,
+          "changed": 951503,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.53224,
+          "max": 167,
+          "changed": 241394,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.68487,
+          "max": 142,
+          "changed": 951503,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lock_0",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.66398,
+          "max": 164,
+          "changed": 188411,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.8302,
+          "max": 129,
+          "changed": 739932,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.66398,
+          "max": 164,
+          "changed": 188411,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.8302,
+          "max": 129,
+          "changed": 739932,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lock_1",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.44465,
+          "max": 123,
+          "changed": 263878,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.62984,
+          "max": 163,
+          "changed": 1036520,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.44465,
+          "max": 123,
+          "changed": 263878,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.62984,
+          "max": 163,
+          "changed": 1036520,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lock_2",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.45355,
+          "max": 161,
+          "changed": 317317,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.59065,
+          "max": 149,
+          "changed": 1245587,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.45355,
+          "max": 161,
+          "changed": 317317,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.59065,
+          "max": 149,
+          "changed": 1245587,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lock_3",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.52883,
+          "max": 167,
+          "changed": 240146,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.68159,
+          "max": 142,
+          "changed": 947081,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.52883,
+          "max": 167,
+          "changed": 240146,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.68159,
+          "max": 142,
+          "changed": 947081,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cancel_0",
+      "times": 306,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.67532,
+          "max": 164,
+          "changed": 191431,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.84364,
+          "max": 129,
+          "changed": 752031,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.67741,
+          "max": 164,
+          "changed": 191982,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.84597,
+          "max": 129,
+          "changed": 754579,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cancel_1",
+      "times": 306,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.45357,
+          "max": 123,
+          "changed": 267039,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.63965,
+          "max": 163,
+          "changed": 1049422,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.45567,
+          "max": 123,
+          "changed": 267825,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.64216,
+          "max": 163,
+          "changed": 1053052,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cancel_2",
+      "times": 306,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.45991,
+          "max": 161,
+          "changed": 320526,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.59757,
+          "max": 149,
+          "changed": 1258386,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.46195,
+          "max": 161,
+          "changed": 321516,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.59986,
+          "max": 149,
+          "changed": 1262902,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cancel_3",
+      "times": 306,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.53756,
+          "max": 167,
+          "changed": 243066,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.69099,
+          "max": 142,
+          "changed": 958701,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.53958,
+          "max": 167,
+          "changed": 243764,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.6935,
+          "max": 142,
+          "changed": 961842,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        }
+      ]
+    },
+    {
+      "name": "teach_0",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.66128,
+          "max": 164,
+          "changed": 188151,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.82655,
+          "max": 129,
+          "changed": 738789,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.66128,
+          "max": 164,
+          "changed": 188151,
+          "alpha": 0,
+          "peak": [
+            76,
+            605
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.82655,
+          "max": 129,
+          "changed": 738789,
+          "alpha": 0,
+          "peak": [
+            557,
+            1185
+          ]
+        }
+      ]
+    },
+    {
+      "name": "teach_1",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.44208,
+          "max": 123,
+          "changed": 263555,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.62699,
+          "max": 163,
+          "changed": 1035298,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.44208,
+          "max": 123,
+          "changed": 263555,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.62699,
+          "max": 163,
+          "changed": 1035298,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        }
+      ]
+    },
+    {
+      "name": "teach_2",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.45132,
+          "max": 161,
+          "changed": 316933,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.58811,
+          "max": 149,
+          "changed": 1244018,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.45132,
+          "max": 161,
+          "changed": 316933,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.58811,
+          "max": 149,
+          "changed": 1244018,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        }
+      ]
+    },
+    {
+      "name": "teach_3",
+      "times": 336,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.52531,
+          "max": 167,
+          "changed": 239695,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.67741,
+          "max": 142,
+          "changed": 945043,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.52531,
+          "max": 167,
+          "changed": 239695,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.67741,
+          "max": 142,
+          "changed": 945043,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flow_0",
+      "times": 1094,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.63493,
+          "max": 160,
+          "changed": 179768,
+          "alpha": 0,
+          "peak": [
+            74,
+            605
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.76817,
+          "max": 128,
+          "changed": 709866,
+          "alpha": 0,
+          "peak": [
+            558,
+            1185
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.63481,
+          "max": 160,
+          "changed": 179768,
+          "alpha": 0,
+          "peak": [
+            74,
+            605
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.76829,
+          "max": 128,
+          "changed": 709805,
+          "alpha": 0,
+          "peak": [
+            558,
+            1185
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flow_1",
+      "times": 1094,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.42357,
+          "max": 124,
+          "changed": 252749,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.57587,
+          "max": 165,
+          "changed": 998809,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.42361,
+          "max": 124,
+          "changed": 252764,
+          "alpha": 0,
+          "peak": [
+            207,
+            788
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.57587,
+          "max": 165,
+          "changed": 998780,
+          "alpha": 0,
+          "peak": [
+            404,
+            1585
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flow_2",
+      "times": 1094,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.45041,
+          "max": 162,
+          "changed": 306876,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.56582,
+          "max": 157,
+          "changed": 1212867,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.45025,
+          "max": 162,
+          "changed": 306854,
+          "alpha": 0,
+          "peak": [
+            209,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.56564,
+          "max": 157,
+          "changed": 1212794,
+          "alpha": 0,
+          "peak": [
+            451,
+            1721
+          ]
+        }
+      ]
+    },
+    {
+      "name": "flow_3",
+      "times": 1094,
+      "tickets": 1,
+      "particles": 8,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.52085,
+          "max": 167,
+          "changed": 232828,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.64541,
+          "max": 145,
+          "changed": 921348,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.52092,
+          "max": 167,
+          "changed": 232819,
+          "alpha": 0,
+          "peak": [
+            50,
+            779
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.64544,
+          "max": 145,
+          "changed": 921359,
+          "alpha": 0,
+          "peak": [
+            342,
+            1567
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wave_0",
+      "times": 454,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.51669,
+          "max": 171,
+          "changed": 173735,
+          "alpha": 0,
+          "peak": [
+            172,
+            597
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.71594,
+          "max": 188,
+          "changed": 684293,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.51597,
+          "max": 171,
+          "changed": 173638,
+          "alpha": 0,
+          "peak": [
+            172,
+            597
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.71499,
+          "max": 188,
+          "changed": 683742,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wave_1",
+      "times": 454,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.4941,
+          "max": 177,
+          "changed": 247447,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.65067,
+          "max": 157,
+          "changed": 974119,
+          "alpha": 0,
+          "peak": [
+            416,
+            1581
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.49055,
+          "max": 177,
+          "changed": 246824,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.64682,
+          "max": 157,
+          "changed": 971665,
+          "alpha": 0,
+          "peak": [
+            416,
+            1581
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wave_2",
+      "times": 454,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.41485,
+          "max": 148,
+          "changed": 298765,
+          "alpha": 0,
+          "peak": [
+            87,
+            863
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.52959,
+          "max": 135,
+          "changed": 1174208,
+          "alpha": 0,
+          "peak": [
+            252,
+            1617
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.41084,
+          "max": 148,
+          "changed": 297976,
+          "alpha": 0,
+          "peak": [
+            87,
+            863
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.52558,
+          "max": 135,
+          "changed": 1171322,
+          "alpha": 0,
+          "peak": [
+            252,
+            1617
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wave_3",
+      "times": 454,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.40592,
+          "max": 170,
+          "changed": 221184,
+          "alpha": 0,
+          "peak": [
+            51,
+            781
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.53346,
+          "max": 123,
+          "changed": 869949,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.40301,
+          "max": 170,
+          "changed": 220666,
+          "alpha": 0,
+          "peak": [
+            51,
+            781
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.5307,
+          "max": 123,
+          "changed": 867818,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rush_0",
+      "times": 456,
+      "tickets": 1,
+      "particles": 6,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.28266,
+          "max": 167,
+          "changed": 171889,
+          "alpha": 0,
+          "peak": [
+            171,
+            597
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.41151,
+          "max": 188,
+          "changed": 669494,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.30641,
+          "max": 167,
+          "changed": 175695,
+          "alpha": 0,
+          "peak": [
+            171,
+            597
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.43789,
+          "max": 188,
+          "changed": 684123,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rush_1",
+      "times": 456,
+      "tickets": 1,
+      "particles": 6,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.47654,
+          "max": 174,
+          "changed": 250557,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.57604,
+          "max": 156,
+          "changed": 977228,
+          "alpha": 0,
+          "peak": [
+            423,
+            1580
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.49445,
+          "max": 174,
+          "changed": 255421,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.59559,
+          "max": 156,
+          "changed": 995635,
+          "alpha": 0,
+          "peak": [
+            423,
+            1580
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rush_2",
+      "times": 456,
+      "tickets": 1,
+      "particles": 6,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.41239,
+          "max": 151,
+          "changed": 304395,
+          "alpha": 0,
+          "peak": [
+            92,
+            863
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.50141,
+          "max": 134,
+          "changed": 1184629,
+          "alpha": 0,
+          "peak": [
+            252,
+            1617
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.43568,
+          "max": 151,
+          "changed": 310455,
+          "alpha": 0,
+          "peak": [
+            92,
+            863
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.52703,
+          "max": 134,
+          "changed": 1208421,
+          "alpha": 0,
+          "peak": [
+            252,
+            1617
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rush_3",
+      "times": 456,
+      "tickets": 1,
+      "particles": 6,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.44905,
+          "max": 170,
+          "changed": 232527,
+          "alpha": 0,
+          "peak": [
+            51,
+            781
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.57872,
+          "max": 123,
+          "changed": 905922,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.47129,
+          "max": 170,
+          "changed": 236915,
+          "alpha": 0,
+          "peak": [
+            51,
+            781
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.60388,
+          "max": 123,
+          "changed": 923260,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        }
+      ]
+    },
+    {
+      "name": "peak_0",
+      "times": 472,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.2809,
+          "max": 167,
+          "changed": 170815,
+          "alpha": 0,
+          "peak": [
+            171,
+            597
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.40925,
+          "max": 188,
+          "changed": 666105,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.28092,
+          "max": 167,
+          "changed": 170825,
+          "alpha": 0,
+          "peak": [
+            171,
+            597
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.4093,
+          "max": 188,
+          "changed": 666164,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "name": "peak_1",
+      "times": 472,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.44975,
+          "max": 174,
+          "changed": 249307,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.54908,
+          "max": 156,
+          "changed": 971406,
+          "alpha": 0,
+          "peak": [
+            423,
+            1580
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.44948,
+          "max": 174,
+          "changed": 249314,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.54879,
+          "max": 156,
+          "changed": 971450,
+          "alpha": 0,
+          "peak": [
+            423,
+            1580
+          ]
+        }
+      ]
+    },
+    {
+      "name": "peak_2",
+      "times": 472,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.38024,
+          "max": 151,
+          "changed": 300230,
+          "alpha": 0,
+          "peak": [
+            92,
+            863
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.4656,
+          "max": 134,
+          "changed": 1167902,
+          "alpha": 0,
+          "peak": [
+            252,
+            1617
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.38014,
+          "max": 151,
+          "changed": 300291,
+          "alpha": 0,
+          "peak": [
+            92,
+            863
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.46522,
+          "max": 134,
+          "changed": 1167787,
+          "alpha": 0,
+          "peak": [
+            252,
+            1617
+          ]
+        }
+      ]
+    },
+    {
+      "name": "peak_3",
+      "times": 472,
+      "tickets": 1,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.41744,
+          "max": 170,
+          "changed": 230214,
+          "alpha": 0,
+          "peak": [
+            51,
+            781
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.5413,
+          "max": 123,
+          "changed": 897267,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.41731,
+          "max": 170,
+          "changed": 230240,
+          "alpha": 0,
+          "peak": [
+            51,
+            781
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.54091,
+          "max": 123,
+          "changed": 897259,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stop_0",
+      "times": 1528,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.20753,
+          "max": 167,
+          "changed": 165049,
+          "alpha": 0,
+          "peak": [
+            171,
+            597
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.35383,
+          "max": 188,
+          "changed": 643047,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.20753,
+          "max": 167,
+          "changed": 165049,
+          "alpha": 0,
+          "peak": [
+            171,
+            597
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.35383,
+          "max": 188,
+          "changed": 643047,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stop_1",
+      "times": 1528,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.38855,
+          "max": 174,
+          "changed": 240673,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.49103,
+          "max": 156,
+          "changed": 937471,
+          "alpha": 0,
+          "peak": [
+            423,
+            1580
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.38855,
+          "max": 174,
+          "changed": 240673,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.49103,
+          "max": 156,
+          "changed": 937471,
+          "alpha": 0,
+          "peak": [
+            423,
+            1580
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stop_2",
+      "times": 1528,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.30418,
+          "max": 149,
+          "changed": 290559,
+          "alpha": 0,
+          "peak": [
+            359,
+            877
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.41151,
+          "max": 134,
+          "changed": 1129521,
+          "alpha": 0,
+          "peak": [
+            797,
+            1617
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.30418,
+          "max": 149,
+          "changed": 290559,
+          "alpha": 0,
+          "peak": [
+            359,
+            877
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.41151,
+          "max": 134,
+          "changed": 1129521,
+          "alpha": 0,
+          "peak": [
+            797,
+            1617
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stop_3",
+      "times": 1528,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.35035,
+          "max": 137,
+          "changed": 222927,
+          "alpha": 0,
+          "peak": [
+            166,
+            780
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.4915,
+          "max": 123,
+          "changed": 867992,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.35035,
+          "max": 137,
+          "changed": 222927,
+          "alpha": 0,
+          "peak": [
+            166,
+            780
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.4915,
+          "max": 123,
+          "changed": 867992,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loss_0",
+      "times": 1286,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.28044,
+          "max": 167,
+          "changed": 171361,
+          "alpha": 0,
+          "peak": [
+            171,
+            597
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.40922,
+          "max": 188,
+          "changed": 668125,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.27836,
+          "max": 167,
+          "changed": 170651,
+          "alpha": 0,
+          "peak": [
+            171,
+            597
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.407,
+          "max": 188,
+          "changed": 665166,
+          "alpha": 0,
+          "peak": [
+            374,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loss_1",
+      "times": 1286,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.43675,
+          "max": 174,
+          "changed": 249960,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.53735,
+          "max": 156,
+          "changed": 974081,
+          "alpha": 0,
+          "peak": [
+            423,
+            1580
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.43528,
+          "max": 174,
+          "changed": 249204,
+          "alpha": 0,
+          "peak": [
+            208,
+            790
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.53575,
+          "max": 156,
+          "changed": 970945,
+          "alpha": 0,
+          "peak": [
+            423,
+            1580
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loss_2",
+      "times": 1286,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.36994,
+          "max": 151,
+          "changed": 302655,
+          "alpha": 0,
+          "peak": [
+            92,
+            863
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.45628,
+          "max": 134,
+          "changed": 1176991,
+          "alpha": 0,
+          "peak": [
+            252,
+            1617
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.3684,
+          "max": 151,
+          "changed": 301736,
+          "alpha": 0,
+          "peak": [
+            92,
+            863
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.45463,
+          "max": 134,
+          "changed": 1173209,
+          "alpha": 0,
+          "peak": [
+            252,
+            1617
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loss_3",
+      "times": 1286,
+      "tickets": 0,
+      "particles": 0,
+      "checks": [
+        {
+          "low": false,
+          "scale": 1,
+          "mae": 1.4026,
+          "max": 170,
+          "changed": 230803,
+          "alpha": 0,
+          "peak": [
+            51,
+            781
+          ]
+        },
+        {
+          "low": false,
+          "scale": 2,
+          "mae": 1.52472,
+          "max": 123,
+          "changed": 899019,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        },
+        {
+          "low": true,
+          "scale": 1,
+          "mae": 1.4011,
+          "max": 170,
+          "changed": 230149,
+          "alpha": 0,
+          "peak": [
+            51,
+            781
+          ]
+        },
+        {
+          "low": true,
+          "scale": 2,
+          "mae": 1.52312,
+          "max": 123,
+          "changed": 896322,
+          "alpha": 0,
+          "peak": [
+            433,
+            1479
+          ]
+        }
+      ]
+    }
+  ]
+}

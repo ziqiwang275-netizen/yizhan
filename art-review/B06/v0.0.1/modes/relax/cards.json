@@ -1,0 +1,206 @@
+[
+  {
+    "id": "easy",
+    "w": 280,
+    "height": 162,
+    "pictures": [
+      "badge_region",
+      "pace_easy"
+    ],
+    "words": [
+      "悠闲",
+      "一件一件，慢慢来",
+      "2 列，每列 3 格",
+      "社区片区"
+    ],
+    "minTextPx": 14.36,
+    "minContrast": 7.2
+  },
+  {
+    "id": "easy",
+    "w": 312,
+    "height": 180,
+    "pictures": [
+      "badge_region",
+      "pace_easy"
+    ],
+    "words": [
+      "悠闲",
+      "一件一件，慢慢来",
+      "2 列，每列 3 格",
+      "社区片区"
+    ],
+    "minTextPx": 16,
+    "minContrast": 7.14
+  },
+  {
+    "id": "easy",
+    "w": 338,
+    "height": 195,
+    "pictures": [
+      "badge_region",
+      "pace_easy"
+    ],
+    "words": [
+      "悠闲",
+      "一件一件，慢慢来",
+      "2 列，每列 3 格",
+      "社区片区"
+    ],
+    "minTextPx": 17.33,
+    "minContrast": 7.2
+  },
+  {
+    "id": "easy",
+    "w": 372,
+    "height": 215,
+    "pictures": [
+      "badge_region",
+      "pace_easy"
+    ],
+    "words": [
+      "悠闲",
+      "一件一件，慢慢来",
+      "2 列，每列 3 格",
+      "社区片区"
+    ],
+    "minTextPx": 19.08,
+    "minContrast": 7.14
+  },
+  {
+    "id": "mild",
+    "w": 280,
+    "height": 162,
+    "pictures": [
+      "badge_promo",
+      "pace_mild"
+    ],
+    "words": [
+      "舒缓",
+      "节奏适中，偶尔有大件",
+      "3 列，每列 4 格",
+      "电商大促"
+    ],
+    "minTextPx": 14.36,
+    "minContrast": 7.2
+  },
+  {
+    "id": "mild",
+    "w": 312,
+    "height": 180,
+    "pictures": [
+      "badge_promo",
+      "pace_mild"
+    ],
+    "words": [
+      "舒缓",
+      "节奏适中，偶尔有大件",
+      "3 列，每列 4 格",
+      "电商大促"
+    ],
+    "minTextPx": 16,
+    "minContrast": 7.14
+  },
+  {
+    "id": "mild",
+    "w": 338,
+    "height": 195,
+    "pictures": [
+      "badge_promo",
+      "pace_mild"
+    ],
+    "words": [
+      "舒缓",
+      "节奏适中，偶尔有大件",
+      "3 列，每列 4 格",
+      "电商大促"
+    ],
+    "minTextPx": 17.33,
+    "minContrast": 7.2
+  },
+  {
+    "id": "mild",
+    "w": 372,
+    "height": 215,
+    "pictures": [
+      "badge_promo",
+      "pace_mild"
+    ],
+    "words": [
+      "舒缓",
+      "节奏适中，偶尔有大件",
+      "3 列，每列 4 格",
+      "电商大促"
+    ],
+    "minTextPx": 19.08,
+    "minContrast": 7.14
+  },
+  {
+    "id": "brisk",
+    "w": 280,
+    "height": 162,
+    "pictures": [
+      "badge_mega",
+      "pace_brisk"
+    ],
+    "words": [
+      "轻快",
+      "来件快些，轻拿轻放",
+      "3 列，每列 4 格",
+      "超级云仓"
+    ],
+    "minTextPx": 14.36,
+    "minContrast": 7.2
+  },
+  {
+    "id": "brisk",
+    "w": 312,
+    "height": 180,
+    "pictures": [
+      "badge_mega",
+      "pace_brisk"
+    ],
+    "words": [
+      "轻快",
+      "来件快些，轻拿轻放",
+      "3 列，每列 4 格",
+      "超级云仓"
+    ],
+    "minTextPx": 16,
+    "minContrast": 7.14
+  },
+  {
+    "id": "brisk",
+    "w": 338,
+    "height": 195,
+    "pictures": [
+      "badge_mega",
+      "pace_brisk"
+    ],
+    "words": [
+      "轻快",
+      "来件快些，轻拿轻放",
+      "3 列，每列 4 格",
+      "超级云仓"
+    ],
+    "minTextPx": 17.33,
+    "minContrast": 7.2
+  },
+  {
+    "id": "brisk",
+    "w": 372,
+    "height": 215,
+    "pictures": [
+      "badge_mega",
+      "pace_brisk"
+    ],
+    "words": [
+      "轻快",
+      "来件快些，轻拿轻放",
+      "3 列，每列 4 格",
+      "超级云仓"
+    ],
+    "minTextPx": 19.08,
+    "minContrast": 7.14
+  }
+]

@@ -1,0 +1,1586 @@
+[
+  {
+    "id": "levels/region/360x640",
+    "mae": 1.67883,
+    "max": 81,
+    "changed": 645178,
+    "alpha": 0,
+    "peak": [
+      0,
+      351
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/promo/360x640",
+    "mae": 1.59133,
+    "max": 79,
+    "changed": 637014,
+    "alpha": 0,
+    "peak": [
+      0,
+      351
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/fresh/360x640",
+    "mae": 1.67322,
+    "max": 81,
+    "changed": 644480,
+    "alpha": 0,
+    "peak": [
+      0,
+      351
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/night/360x640",
+    "mae": 1.64475,
+    "max": 81,
+    "changed": 644206,
+    "alpha": 0,
+    "peak": [
+      0,
+      351
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/mega/360x640",
+    "mae": 1.62735,
+    "max": 81,
+    "changed": 643781,
+    "alpha": 0,
+    "peak": [
+      0,
+      351
+    ],
+    "live": null
+  },
+  {
+    "id": "dialogs/challenge/360x640",
+    "mae": 2.35751,
+    "max": 128,
+    "changed": 884931,
+    "alpha": 0,
+    "peak": [
+      556,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/daily/360x640",
+    "mae": 2.64857,
+    "max": 128,
+    "changed": 886008,
+    "alpha": 0,
+    "peak": [
+      461,
+      903
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/easy/360x640",
+    "mae": 2.1834,
+    "max": 92,
+    "changed": 877832,
+    "alpha": 0,
+    "peak": [
+      495,
+      935
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/mild/360x640",
+    "mae": 2.27871,
+    "max": 92,
+    "changed": 884394,
+    "alpha": 0,
+    "peak": [
+      89,
+      527
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/brisk/360x640",
+    "mae": 2.39743,
+    "max": 99,
+    "changed": 886397,
+    "alpha": 0,
+    "peak": [
+      354,
+      920
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/limit/360x640",
+    "mae": 2.33993,
+    "max": 129,
+    "changed": 883162,
+    "alpha": 0,
+    "peak": [
+      556,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/emptyShelf/360x640",
+    "mae": 2.27843,
+    "max": 130,
+    "changed": 882263,
+    "alpha": 0,
+    "peak": [
+      557,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/burst/360x640",
+    "mae": 2.68128,
+    "max": 231,
+    "changed": 885486,
+    "alpha": 0,
+    "peak": [
+      623,
+      270
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/dailyBurst/360x640",
+    "mae": 2.96667,
+    "max": 232,
+    "changed": 888617,
+    "alpha": 0,
+    "peak": [
+      623,
+      270
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed0/360x640",
+    "mae": 2.32181,
+    "max": 129,
+    "changed": 882406,
+    "alpha": 0,
+    "peak": [
+      556,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed2/360x640",
+    "mae": 2.32965,
+    "max": 129,
+    "changed": 882774,
+    "alpha": 0,
+    "peak": [
+      556,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed3/360x640",
+    "mae": 2.33899,
+    "max": 129,
+    "changed": 882912,
+    "alpha": 0,
+    "peak": [
+      556,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/breathUsed/360x640",
+    "mae": 2.35875,
+    "max": 128,
+    "changed": 885008,
+    "alpha": 0,
+    "peak": [
+      556,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/helperUsed/360x640",
+    "mae": 2.35857,
+    "max": 128,
+    "changed": 884897,
+    "alpha": 0,
+    "peak": [
+      556,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/saved/360x640",
+    "mae": 2.27628,
+    "max": 129,
+    "changed": 883095,
+    "alpha": 0,
+    "peak": [
+      556,
+      1185
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/dailySaved/360x640",
+    "mae": 2.53645,
+    "max": 127,
+    "changed": 881816,
+    "alpha": 0,
+    "peak": [
+      461,
+      903
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "results/promo/360x640",
+    "mae": 1.70455,
+    "max": 82,
+    "changed": 591810,
+    "alpha": 0,
+    "peak": [
+      719,
+      205
+    ],
+    "live": null
+  },
+  {
+    "id": "results/region/360x640",
+    "mae": 1.80676,
+    "max": 90,
+    "changed": 588852,
+    "alpha": 0,
+    "peak": [
+      224,
+      70
+    ],
+    "live": null
+  },
+  {
+    "id": "results/mega/360x640",
+    "mae": 1.73918,
+    "max": 81,
+    "changed": 599001,
+    "alpha": 0,
+    "peak": [
+      719,
+      205
+    ],
+    "live": null
+  },
+  {
+    "id": "results/night/360x640",
+    "mae": 1.72472,
+    "max": 84,
+    "changed": 585630,
+    "alpha": 0,
+    "peak": [
+      719,
+      205
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/region/390x845",
+    "mae": 1.48285,
+    "max": 82,
+    "changed": 841886,
+    "alpha": 0,
+    "peak": [
+      0,
+      437
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/promo/390x845",
+    "mae": 1.41047,
+    "max": 84,
+    "changed": 828222,
+    "alpha": 0,
+    "peak": [
+      0,
+      437
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/fresh/390x845",
+    "mae": 1.48275,
+    "max": 82,
+    "changed": 839201,
+    "alpha": 0,
+    "peak": [
+      0,
+      437
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/night/390x845",
+    "mae": 1.44858,
+    "max": 82,
+    "changed": 839267,
+    "alpha": 0,
+    "peak": [
+      0,
+      437
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/mega/390x845",
+    "mae": 1.43125,
+    "max": 85,
+    "changed": 836078,
+    "alpha": 0,
+    "peak": [
+      1,
+      437
+    ],
+    "live": null
+  },
+  {
+    "id": "dialogs/challenge/390x845",
+    "mae": 2.10417,
+    "max": 161,
+    "changed": 1249014,
+    "alpha": 0,
+    "peak": [
+      404,
+      1585
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/daily/390x845",
+    "mae": 2.34761,
+    "max": 159,
+    "changed": 1246964,
+    "alpha": 0,
+    "peak": [
+      404,
+      1585
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/easy/390x845",
+    "mae": 2.01834,
+    "max": 88,
+    "changed": 1236091,
+    "alpha": 0,
+    "peak": [
+      620,
+      538
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/mild/390x845",
+    "mae": 2.03504,
+    "max": 99,
+    "changed": 1242423,
+    "alpha": 0,
+    "peak": [
+      86,
+      691
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/brisk/390x845",
+    "mae": 2.10257,
+    "max": 105,
+    "changed": 1249166,
+    "alpha": 0,
+    "peak": [
+      400,
+      1192
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/limit/390x845",
+    "mae": 2.15727,
+    "max": 172,
+    "changed": 1248341,
+    "alpha": 0,
+    "peak": [
+      154,
+      1563
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/emptyShelf/390x845",
+    "mae": 2.06882,
+    "max": 161,
+    "changed": 1247069,
+    "alpha": 0,
+    "peak": [
+      421,
+      1584
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/burst/390x845",
+    "mae": 2.35701,
+    "max": 230,
+    "changed": 1248615,
+    "alpha": 0,
+    "peak": [
+      613,
+      329
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/dailyBurst/390x845",
+    "mae": 2.62157,
+    "max": 230,
+    "changed": 1252997,
+    "alpha": 0,
+    "peak": [
+      614,
+      329
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed0/390x845",
+    "mae": 2.12157,
+    "max": 156,
+    "changed": 1247030,
+    "alpha": 0,
+    "peak": [
+      327,
+      1548
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed2/390x845",
+    "mae": 2.12896,
+    "max": 156,
+    "changed": 1247476,
+    "alpha": 0,
+    "peak": [
+      327,
+      1548
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed3/390x845",
+    "mae": 2.13105,
+    "max": 158,
+    "changed": 1247822,
+    "alpha": 0,
+    "peak": [
+      327,
+      1548
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/breathUsed/390x845",
+    "mae": 2.10486,
+    "max": 161,
+    "changed": 1249036,
+    "alpha": 0,
+    "peak": [
+      421,
+      1584
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/helperUsed/390x845",
+    "mae": 2.10493,
+    "max": 161,
+    "changed": 1248968,
+    "alpha": 0,
+    "peak": [
+      404,
+      1585
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/saved/390x845",
+    "mae": 2.04233,
+    "max": 161,
+    "changed": 1247012,
+    "alpha": 0,
+    "peak": [
+      421,
+      1584
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/dailySaved/390x845",
+    "mae": 2.26499,
+    "max": 159,
+    "changed": 1241186,
+    "alpha": 0,
+    "peak": [
+      404,
+      1585
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "results/promo/390x845",
+    "mae": 1.3243,
+    "max": 80,
+    "changed": 750451,
+    "alpha": 0,
+    "peak": [
+      1,
+      249
+    ],
+    "live": null
+  },
+  {
+    "id": "results/region/390x845",
+    "mae": 1.43707,
+    "max": 78,
+    "changed": 770416,
+    "alpha": 0,
+    "peak": [
+      95,
+      155
+    ],
+    "live": null
+  },
+  {
+    "id": "results/mega/390x845",
+    "mae": 1.35925,
+    "max": 78,
+    "changed": 760446,
+    "alpha": 0,
+    "peak": [
+      1,
+      249
+    ],
+    "live": null
+  },
+  {
+    "id": "results/night/390x845",
+    "mae": 1.36876,
+    "max": 78,
+    "changed": 762920,
+    "alpha": 0,
+    "peak": [
+      0,
+      249
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/region/430x932",
+    "mae": 1.41161,
+    "max": 85,
+    "changed": 988589,
+    "alpha": 0,
+    "peak": [
+      2,
+      475
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/promo/430x932",
+    "mae": 1.34441,
+    "max": 87,
+    "changed": 973251,
+    "alpha": 0,
+    "peak": [
+      2,
+      475
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/fresh/430x932",
+    "mae": 1.40447,
+    "max": 89,
+    "changed": 984601,
+    "alpha": 0,
+    "peak": [
+      2,
+      475
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/night/430x932",
+    "mae": 1.36634,
+    "max": 87,
+    "changed": 981081,
+    "alpha": 0,
+    "peak": [
+      2,
+      475
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/mega/430x932",
+    "mae": 1.36656,
+    "max": 87,
+    "changed": 980232,
+    "alpha": 0,
+    "peak": [
+      2,
+      475
+    ],
+    "live": null
+  },
+  {
+    "id": "dialogs/challenge/430x932",
+    "mae": 2.00352,
+    "max": 153,
+    "changed": 1510291,
+    "alpha": 0,
+    "peak": [
+      451,
+      1721
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/daily/430x932",
+    "mae": 2.23377,
+    "max": 151,
+    "changed": 1508717,
+    "alpha": 0,
+    "peak": [
+      451,
+      1721
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/easy/430x932",
+    "mae": 1.97728,
+    "max": 92,
+    "changed": 1497665,
+    "alpha": 0,
+    "peak": [
+      679,
+      1240
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/mild/430x932",
+    "mae": 1.98598,
+    "max": 91,
+    "changed": 1506534,
+    "alpha": 0,
+    "peak": [
+      91,
+      758
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/brisk/430x932",
+    "mae": 2.07075,
+    "max": 92,
+    "changed": 1516451,
+    "alpha": 0,
+    "peak": [
+      175,
+      1310
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/limit/430x932",
+    "mae": 2.024,
+    "max": 153,
+    "changed": 1509490,
+    "alpha": 0,
+    "peak": [
+      451,
+      1721
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/emptyShelf/430x932",
+    "mae": 1.97284,
+    "max": 153,
+    "changed": 1508752,
+    "alpha": 0,
+    "peak": [
+      451,
+      1721
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/burst/430x932",
+    "mae": 2.21247,
+    "max": 232,
+    "changed": 1510315,
+    "alpha": 0,
+    "peak": [
+      680,
+      357
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/dailyBurst/430x932",
+    "mae": 2.45927,
+    "max": 234,
+    "changed": 1513735,
+    "alpha": 0,
+    "peak": [
+      680,
+      358
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed0/430x932",
+    "mae": 2.00097,
+    "max": 136,
+    "changed": 1508390,
+    "alpha": 0,
+    "peak": [
+      252,
+      1597
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed2/430x932",
+    "mae": 2.00541,
+    "max": 136,
+    "changed": 1508416,
+    "alpha": 0,
+    "peak": [
+      252,
+      1597
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed3/430x932",
+    "mae": 2.00894,
+    "max": 136,
+    "changed": 1509369,
+    "alpha": 0,
+    "peak": [
+      252,
+      1597
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/breathUsed/430x932",
+    "mae": 2.001,
+    "max": 153,
+    "changed": 1510294,
+    "alpha": 0,
+    "peak": [
+      451,
+      1721
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/helperUsed/430x932",
+    "mae": 2.00071,
+    "max": 153,
+    "changed": 1510200,
+    "alpha": 0,
+    "peak": [
+      451,
+      1721
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/saved/430x932",
+    "mae": 1.95683,
+    "max": 153,
+    "changed": 1507692,
+    "alpha": 0,
+    "peak": [
+      451,
+      1721
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/dailySaved/430x932",
+    "mae": 2.15569,
+    "max": 151,
+    "changed": 1501226,
+    "alpha": 0,
+    "peak": [
+      451,
+      1721
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "results/promo/430x932",
+    "mae": 1.21696,
+    "max": 85,
+    "changed": 883602,
+    "alpha": 0,
+    "peak": [
+      0,
+      267
+    ],
+    "live": null
+  },
+  {
+    "id": "results/region/430x932",
+    "mae": 1.30849,
+    "max": 85,
+    "changed": 905913,
+    "alpha": 0,
+    "peak": [
+      0,
+      267
+    ],
+    "live": null
+  },
+  {
+    "id": "results/mega/430x932",
+    "mae": 1.23865,
+    "max": 85,
+    "changed": 894691,
+    "alpha": 0,
+    "peak": [
+      0,
+      267
+    ],
+    "live": null
+  },
+  {
+    "id": "results/night/430x932",
+    "mae": 1.23734,
+    "max": 85,
+    "changed": 893723,
+    "alpha": 0,
+    "peak": [
+      0,
+      267
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/region/360x840",
+    "mae": 1.56208,
+    "max": 81,
+    "changed": 813096,
+    "alpha": 0,
+    "peak": [
+      0,
+      431
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/promo/360x840",
+    "mae": 1.50034,
+    "max": 81,
+    "changed": 805456,
+    "alpha": 0,
+    "peak": [
+      0,
+      431
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/fresh/360x840",
+    "mae": 1.56628,
+    "max": 82,
+    "changed": 812641,
+    "alpha": 0,
+    "peak": [
+      718,
+      431
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/night/360x840",
+    "mae": 1.53915,
+    "max": 81,
+    "changed": 811860,
+    "alpha": 0,
+    "peak": [
+      718,
+      431
+    ],
+    "live": null
+  },
+  {
+    "id": "levels/mega/360x840",
+    "mae": 1.52469,
+    "max": 79,
+    "changed": 812552,
+    "alpha": 0,
+    "peak": [
+      0,
+      431
+    ],
+    "live": null
+  },
+  {
+    "id": "dialogs/challenge/360x840",
+    "mae": 2.14408,
+    "max": 142,
+    "changed": 1153704,
+    "alpha": 0,
+    "peak": [
+      342,
+      1567
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/daily/360x840",
+    "mae": 2.39776,
+    "max": 146,
+    "changed": 1138628,
+    "alpha": 0,
+    "peak": [
+      342,
+      1567
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/easy/360x840",
+    "mae": 2.1173,
+    "max": 92,
+    "changed": 1141232,
+    "alpha": 0,
+    "peak": [
+      572,
+      528
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/mild/360x840",
+    "mae": 2.10651,
+    "max": 98,
+    "changed": 1150221,
+    "alpha": 0,
+    "peak": [
+      75,
+      688
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/brisk/360x840",
+    "mae": 2.2031,
+    "max": 103,
+    "changed": 1148635,
+    "alpha": 0,
+    "peak": [
+      147,
+      1184
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/limit/360x840",
+    "mae": 2.1698,
+    "max": 142,
+    "changed": 1153079,
+    "alpha": 0,
+    "peak": [
+      342,
+      1567
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/emptyShelf/360x840",
+    "mae": 2.10519,
+    "max": 142,
+    "changed": 1152233,
+    "alpha": 0,
+    "peak": [
+      342,
+      1567
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/burst/360x840",
+    "mae": 2.40579,
+    "max": 231,
+    "changed": 1155376,
+    "alpha": 0,
+    "peak": [
+      623,
+      304
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/dailyBurst/360x840",
+    "mae": 2.65917,
+    "max": 228,
+    "changed": 1146224,
+    "alpha": 0,
+    "peak": [
+      623,
+      304
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed0/360x840",
+    "mae": 2.12681,
+    "max": 119,
+    "changed": 1151729,
+    "alpha": 0,
+    "peak": [
+      434,
+      1481
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed2/360x840",
+    "mae": 2.13436,
+    "max": 117,
+    "changed": 1152137,
+    "alpha": 0,
+    "peak": [
+      437,
+      1482
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/clearUsed3/360x840",
+    "mae": 2.13806,
+    "max": 119,
+    "changed": 1152369,
+    "alpha": 0,
+    "peak": [
+      434,
+      1481
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/breathUsed/360x840",
+    "mae": 2.14449,
+    "max": 142,
+    "changed": 1153715,
+    "alpha": 0,
+    "peak": [
+      342,
+      1567
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/helperUsed/360x840",
+    "mae": 2.14451,
+    "max": 142,
+    "changed": 1153652,
+    "alpha": 0,
+    "peak": [
+      342,
+      1567
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/saved/360x840",
+    "mae": 2.09586,
+    "max": 143,
+    "changed": 1152868,
+    "alpha": 0,
+    "peak": [
+      342,
+      1567
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "dialogs/dailySaved/360x840",
+    "mae": 2.29966,
+    "max": 144,
+    "changed": 1131791,
+    "alpha": 0,
+    "peak": [
+      342,
+      1567
+    ],
+    "live": {
+      "mae": 0,
+      "max": 0,
+      "changed": 0,
+      "alpha": 0,
+      "peak": null
+    }
+  },
+  {
+    "id": "results/promo/360x840",
+    "mae": 1.45834,
+    "max": 83,
+    "changed": 660209,
+    "alpha": 0,
+    "peak": [
+      719,
+      223
+    ],
+    "live": null
+  },
+  {
+    "id": "results/region/360x840",
+    "mae": 1.54552,
+    "max": 86,
+    "changed": 667475,
+    "alpha": 0,
+    "peak": [
+      224,
+      88
+    ],
+    "live": null
+  },
+  {
+    "id": "results/mega/360x840",
+    "mae": 1.48723,
+    "max": 82,
+    "changed": 667238,
+    "alpha": 0,
+    "peak": [
+      719,
+      223
+    ],
+    "live": null
+  },
+  {
+    "id": "results/night/360x840",
+    "mae": 1.4793,
+    "max": 83,
+    "changed": 663450,
+    "alpha": 0,
+    "peak": [
+      0,
+      223
+    ],
+    "live": null
+  }
+]

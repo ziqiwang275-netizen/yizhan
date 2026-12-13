@@ -1,0 +1,442 @@
+{
+  "items": [
+    {
+      "id": "ITEM-02",
+      "word": "鲜鱼",
+      "label": "生鲜",
+      "key": "fish",
+      "zone": 0,
+      "source": "goods/png/fish.png",
+      "mobile": "goods/mobile/fish.png",
+      "carton": "../parts/carton.png",
+      "paper": "../parts/paper_beauty.png",
+      "file": "packages/fish.png",
+      "width": 360,
+      "height": 321,
+      "icon": 512,
+      "mobileWidth": 144,
+      "mobileBytes": 19209,
+      "markAt18": {
+        "rect": [
+          1,
+          3,
+          16,
+          12
+        ],
+        "pixels": 123
+      },
+      "bytes": 145056
+    },
+    {
+      "id": "ITEM-05",
+      "word": "奶茶",
+      "label": "饮品",
+      "key": "milk_tea",
+      "zone": 1,
+      "source": "goods/png/milk_tea.png",
+      "mobile": "goods/mobile/milk_tea.png",
+      "carton": "../parts/carton.png",
+      "paper": "../parts/paper_food.png",
+      "file": "packages/milk_tea.png",
+      "width": 360,
+      "height": 321,
+      "icon": 512,
+      "mobileWidth": 144,
+      "mobileBytes": 19547,
+      "markAt18": {
+        "rect": [
+          2,
+          1,
+          14,
+          16
+        ],
+        "pixels": 150
+      },
+      "bytes": 147891
+    },
+    {
+      "id": "ITEM-09",
+      "word": "胶囊",
+      "label": "医药",
+      "key": "capsule",
+      "zone": 2,
+      "source": "goods/png/capsule.png",
+      "mobile": "goods/mobile/capsule.png",
+      "carton": "../parts/carton.png",
+      "paper": "../parts/paper_digital.png",
+      "file": "packages/capsule.png",
+      "width": 360,
+      "height": 321,
+      "icon": 512,
+      "mobileWidth": 144,
+      "mobileBytes": 18729,
+      "markAt18": {
+        "rect": [
+          2,
+          1,
+          14,
+          16
+        ],
+        "pixels": 143
+      },
+      "bytes": 146567
+    },
+    {
+      "id": "ITEM-16",
+      "word": "花束",
+      "label": "鲜花",
+      "key": "bouquet",
+      "zone": 3,
+      "source": "goods/png/bouquet.png",
+      "mobile": "goods/mobile/bouquet.png",
+      "carton": "../parts/carton.png",
+      "paper": "../parts/paper_clothing.png",
+      "file": "packages/bouquet.png",
+      "width": 360,
+      "height": 321,
+      "icon": 512,
+      "mobileWidth": 144,
+      "mobileBytes": 23695,
+      "markAt18": {
+        "rect": [
+          1,
+          1,
+          16,
+          16
+        ],
+        "pixels": 152
+      },
+      "bytes": 152426
+    }
+  ],
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "beltW": 40,
+      "cabinetW": 35.671,
+      "nominalCabinetW": 107.014,
+      "markBelt": 20.444,
+      "markCabinet": 18.232,
+      "labels": [
+        "生鲜",
+        "饮品",
+        "医药",
+        "鲜花",
+        "烘焙",
+        "热食"
+      ],
+      "initialStock": [
+        5,
+        2,
+        1,
+        3,
+        1,
+        2
+      ],
+      "lowestCell": [
+        [
+          17.658,
+          471.475,
+          35.671,
+          31.807
+        ],
+        [
+          73.164,
+          471.475,
+          35.671,
+          31.807
+        ],
+        [
+          132.498,
+          471.475,
+          35.671,
+          31.807
+        ],
+        [
+          191.831,
+          471.475,
+          35.671,
+          31.807
+        ],
+        [
+          251.164,
+          471.475,
+          35.671,
+          31.807
+        ],
+        [
+          306.671,
+          471.475,
+          35.671,
+          31.807
+        ]
+      ]
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "beltW": 43.333,
+      "cabinetW": 40.411,
+      "nominalCabinetW": 111.906,
+      "markBelt": 22.148,
+      "markCabinet": 20.654,
+      "labels": [
+        "生鲜",
+        "饮品",
+        "医药",
+        "鲜花",
+        "烘焙",
+        "热食"
+      ],
+      "initialStock": [
+        5,
+        2,
+        1,
+        3,
+        1,
+        2
+      ],
+      "lowestCell": [
+        [
+          18.19,
+          604.497,
+          40.411,
+          36.033
+        ],
+        [
+          78.295,
+          604.497,
+          40.411,
+          36.033
+        ],
+        [
+          142.628,
+          604.497,
+          40.411,
+          36.033
+        ],
+        [
+          206.961,
+          604.497,
+          40.411,
+          36.033
+        ],
+        [
+          271.295,
+          604.497,
+          40.411,
+          36.033
+        ],
+        [
+          331.399,
+          604.497,
+          40.411,
+          36.033
+        ]
+      ]
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "beltW": 47.778,
+      "cabinetW": 46.143,
+      "nominalCabinetW": 115.895,
+      "markBelt": 24.42,
+      "markCabinet": 23.584,
+      "labels": [
+        "生鲜",
+        "饮品",
+        "医药",
+        "鲜花",
+        "烘焙",
+        "热食"
+      ],
+      "initialStock": [
+        5,
+        2,
+        1,
+        3,
+        1,
+        2
+      ],
+      "lowestCell": [
+        [
+          19.36,
+          669.308,
+          46.143,
+          41.144
+        ],
+        [
+          85.595,
+          669.308,
+          46.143,
+          41.144
+        ],
+        [
+          156.428,
+          669.308,
+          46.143,
+          41.144
+        ],
+        [
+          227.428,
+          669.308,
+          46.143,
+          41.144
+        ],
+        [
+          298.262,
+          669.308,
+          46.143,
+          41.144
+        ],
+        [
+          364.497,
+          669.308,
+          46.143,
+          41.144
+        ]
+      ]
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "beltW": 40,
+      "cabinetW": 39.657,
+      "nominalCabinetW": 118.97,
+      "markBelt": 20.444,
+      "markCabinet": 20.269,
+      "labels": [
+        "生鲜",
+        "饮品",
+        "医药",
+        "鲜花",
+        "烘焙",
+        "热食"
+      ],
+      "initialStock": [
+        5,
+        2,
+        1,
+        3,
+        1,
+        2
+      ],
+      "lowestCell": [
+        [
+          15.665,
+          617.744,
+          39.657,
+          35.361
+        ],
+        [
+          71.172,
+          617.744,
+          39.657,
+          35.361
+        ],
+        [
+          130.505,
+          617.744,
+          39.657,
+          35.361
+        ],
+        [
+          189.838,
+          617.744,
+          39.657,
+          35.361
+        ],
+        [
+          249.172,
+          617.744,
+          39.657,
+          35.361
+        ],
+        [
+          304.678,
+          617.744,
+          39.657,
+          35.361
+        ]
+      ]
+    }
+  ],
+  "paper": [
+    48,
+    89,
+    264,
+    220
+  ],
+  "symbol": [
+    88,
+    104,
+    184,
+    184
+  ],
+  "pairwiseMaskDifferenceAt18": [
+    [
+      "fish",
+      "milk_tea",
+      87
+    ],
+    [
+      "fish",
+      "capsule",
+      88
+    ],
+    [
+      "fish",
+      "bouquet",
+      81
+    ],
+    [
+      "milk_tea",
+      "capsule",
+      61
+    ],
+    [
+      "milk_tea",
+      "bouquet",
+      56
+    ],
+    [
+      "capsule",
+      "bouquet",
+      69
+    ]
+  ],
+  "stills": {
+    "width": 1640,
+    "height": 1094,
+    "phonePixels": [
+      [
+        360,
+        640
+      ],
+      [
+        390,
+        845
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        360,
+        840
+      ]
+    ],
+    "grayValidated": 4,
+    "receipt": "1x, no scaling of phone panels"
+  },
+  "motion": {
+    "frames": 1940,
+    "itemsSeen": 15520,
+    "minGap": 30.333,
+    "minClearance": 2.127,
+    "period": 4.04,
+    "mode": "two passes, each lane shows all four item types"
+  }
+}

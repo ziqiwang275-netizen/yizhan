@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "id": "360x640",
+      "w": 360,
+      "h": 77,
+      "renders": 38,
+      "pauseOriginal": [
+        307,
+        71,
+        48,
+        48
+      ]
+    },
+    {
+      "id": "390x845",
+      "w": 390,
+      "h": 95,
+      "renders": 38,
+      "pauseOriginal": [
+        337,
+        96,
+        48,
+        48
+      ]
+    },
+    {
+      "id": "430x932",
+      "w": 430,
+      "h": 105,
+      "renders": 38,
+      "pauseOriginal": [
+        377,
+        105,
+        48,
+        48
+      ]
+    },
+    {
+      "id": "360x840",
+      "w": 360,
+      "h": 88,
+      "renders": 38,
+      "pauseOriginal": [
+        307,
+        83,
+        48,
+        48
+      ]
+    }
+  ],
+  "states": 12,
+  "calls": 152,
+  "localOnly": true
+}

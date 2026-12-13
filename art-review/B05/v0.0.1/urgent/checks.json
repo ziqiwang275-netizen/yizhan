@@ -1,0 +1,57 @@
+{
+  "total": 4.552,
+  "threshold": 1.5932,
+  "deadlinePairs": 80,
+  "poses": 3112,
+  "expiryFrames": 56,
+  "windows": [
+    {
+      "screen": "360x640",
+      "boxWidth": 41.76,
+      "centerSpacing": 44.76,
+      "badge": [
+        270.2,
+        149.2,
+        32,
+        22.25
+      ],
+      "hudClearance": 1.2
+    },
+    {
+      "screen": "390x845",
+      "boxWidth": 45.24,
+      "centerSpacing": 48.49,
+      "badge": [
+        294.05,
+        209.48,
+        32,
+        22.25
+      ],
+      "hudClearance": 23.48
+    },
+    {
+      "screen": "430x932",
+      "boxWidth": 49.88,
+      "centerSpacing": 53.47,
+      "badge": [
+        325.85,
+        230.74,
+        32,
+        22.25
+      ],
+      "hudClearance": 28.74
+    },
+    {
+      "screen": "360x840",
+      "boxWidth": 41.76,
+      "centerSpacing": 44.76,
+      "badge": [
+        270.2,
+        214.04,
+        32,
+        22.25
+      ],
+      "hudClearance": 46.04
+    }
+  ]
+}

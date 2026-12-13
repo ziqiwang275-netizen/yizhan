@@ -1,0 +1,1925 @@
+{
+  "catches": 192,
+  "rows": [
+    {
+      "win": "360x640",
+      "id": "five",
+      "low": false,
+      "wrong": true,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "five",
+      "low": true,
+      "wrong": true,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "five",
+      "low": false,
+      "wrong": false,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "five",
+      "low": true,
+      "wrong": false,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "dense",
+      "low": false,
+      "wrong": true,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "dense",
+      "low": true,
+      "wrong": true,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "dense",
+      "low": false,
+      "wrong": false,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "dense",
+      "low": true,
+      "wrong": false,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "four",
+      "low": false,
+      "wrong": true,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "four",
+      "low": true,
+      "wrong": true,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "four",
+      "low": false,
+      "wrong": false,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "four",
+      "low": true,
+      "wrong": false,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "twin",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "twin",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "twin",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "twin",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "single",
+      "low": false,
+      "wrong": true,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "single",
+      "low": true,
+      "wrong": true,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "single",
+      "low": false,
+      "wrong": false,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "single",
+      "low": true,
+      "wrong": false,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "lower",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "lower",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "lower",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "lower",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "open",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "open",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "open",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "open",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "scan",
+      "low": false,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "scan",
+      "low": true,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "scan",
+      "low": false,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "scan",
+      "low": true,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "rush",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "rush",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "rush",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "rush",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "arrival",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "arrival",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "arrival",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "arrival",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "finale",
+      "low": false,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "finale",
+      "low": true,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "finale",
+      "low": false,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "finale",
+      "low": true,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "brisk",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "brisk",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x640",
+      "id": "brisk",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x640",
+      "id": "brisk",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "five",
+      "low": false,
+      "wrong": true,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "five",
+      "low": true,
+      "wrong": true,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "five",
+      "low": false,
+      "wrong": false,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "five",
+      "low": true,
+      "wrong": false,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "dense",
+      "low": false,
+      "wrong": true,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "dense",
+      "low": true,
+      "wrong": true,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "dense",
+      "low": false,
+      "wrong": false,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "dense",
+      "low": true,
+      "wrong": false,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "four",
+      "low": false,
+      "wrong": true,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "four",
+      "low": true,
+      "wrong": true,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "four",
+      "low": false,
+      "wrong": false,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "four",
+      "low": true,
+      "wrong": false,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "twin",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "twin",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "twin",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "twin",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "single",
+      "low": false,
+      "wrong": true,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "single",
+      "low": true,
+      "wrong": true,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "single",
+      "low": false,
+      "wrong": false,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "single",
+      "low": true,
+      "wrong": false,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "lower",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "lower",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "lower",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "lower",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "open",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "open",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "open",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "open",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "scan",
+      "low": false,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "scan",
+      "low": true,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "scan",
+      "low": false,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "scan",
+      "low": true,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "rush",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "rush",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "rush",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "rush",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "arrival",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "arrival",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "arrival",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "arrival",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "finale",
+      "low": false,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "finale",
+      "low": true,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "finale",
+      "low": false,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "finale",
+      "low": true,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "brisk",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "brisk",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "390x845",
+      "id": "brisk",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "390x845",
+      "id": "brisk",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "five",
+      "low": false,
+      "wrong": true,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "five",
+      "low": true,
+      "wrong": true,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "five",
+      "low": false,
+      "wrong": false,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "five",
+      "low": true,
+      "wrong": false,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "dense",
+      "low": false,
+      "wrong": true,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "dense",
+      "low": true,
+      "wrong": true,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "dense",
+      "low": false,
+      "wrong": false,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "dense",
+      "low": true,
+      "wrong": false,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "four",
+      "low": false,
+      "wrong": true,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "four",
+      "low": true,
+      "wrong": true,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "four",
+      "low": false,
+      "wrong": false,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "four",
+      "low": true,
+      "wrong": false,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "twin",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "twin",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "twin",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "twin",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "single",
+      "low": false,
+      "wrong": true,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "single",
+      "low": true,
+      "wrong": true,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "single",
+      "low": false,
+      "wrong": false,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "single",
+      "low": true,
+      "wrong": false,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "lower",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "lower",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "lower",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "lower",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "open",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "open",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "open",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "open",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "scan",
+      "low": false,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "scan",
+      "low": true,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "scan",
+      "low": false,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "scan",
+      "low": true,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "rush",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "rush",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "rush",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "rush",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "arrival",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "arrival",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "arrival",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "arrival",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "finale",
+      "low": false,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "finale",
+      "low": true,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "finale",
+      "low": false,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "finale",
+      "low": true,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "brisk",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "brisk",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "430x932",
+      "id": "brisk",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "430x932",
+      "id": "brisk",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "five",
+      "low": false,
+      "wrong": true,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "five",
+      "low": true,
+      "wrong": true,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "five",
+      "low": false,
+      "wrong": false,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "five",
+      "low": true,
+      "wrong": false,
+      "score": 1270,
+      "points": 10,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "dense",
+      "low": false,
+      "wrong": true,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "dense",
+      "low": true,
+      "wrong": true,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "dense",
+      "low": false,
+      "wrong": false,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "dense",
+      "low": true,
+      "wrong": false,
+      "score": 1279,
+      "points": 19,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "four",
+      "low": false,
+      "wrong": true,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "four",
+      "low": true,
+      "wrong": true,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "four",
+      "low": false,
+      "wrong": false,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "four",
+      "low": true,
+      "wrong": false,
+      "score": 1406,
+      "points": 146,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "twin",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "twin",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "twin",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "twin",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "single",
+      "low": false,
+      "wrong": true,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "single",
+      "low": true,
+      "wrong": true,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "single",
+      "low": false,
+      "wrong": false,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "single",
+      "low": true,
+      "wrong": false,
+      "score": 1440,
+      "points": 180,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "lower",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "lower",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "lower",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "lower",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "open",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "open",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "open",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "open",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "scan",
+      "low": false,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "scan",
+      "low": true,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "scan",
+      "low": false,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "scan",
+      "low": true,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "rush",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "rush",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "rush",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "rush",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "arrival",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "arrival",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "arrival",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "arrival",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "finale",
+      "low": false,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "finale",
+      "low": true,
+      "wrong": true,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "finale",
+      "low": false,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "finale",
+      "low": true,
+      "wrong": false,
+      "score": 1473,
+      "points": 213,
+      "packed": true,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "brisk",
+      "low": false,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "brisk",
+      "low": true,
+      "wrong": true,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 1
+    },
+    {
+      "win": "360x840",
+      "id": "brisk",
+      "low": false,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    },
+    {
+      "win": "360x840",
+      "id": "brisk",
+      "low": true,
+      "wrong": false,
+      "score": 1273,
+      "points": 13,
+      "packed": false,
+      "combo": 4
+    }
+  ]
+}

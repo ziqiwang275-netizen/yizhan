@@ -1,0 +1,332 @@
+{
+  "period": 10800,
+  "drop": 180,
+  "restore": 760,
+  "alarm": "isolated suppression input only",
+  "rows": [
+    {
+      "win": "360x640",
+      "loops": [
+        "home",
+        "play"
+      ],
+      "dispatch": [
+        {
+          "t": 0,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 1
+        },
+        {
+          "t": 360,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 1
+        },
+        {
+          "t": 460,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0.413
+        },
+        {
+          "t": 540,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 890,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 1200,
+          "points": 1729,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 1500,
+          "points": 1729,
+          "stamps": 1,
+          "amount": 0
+        },
+        {
+          "t": 2180,
+          "points": 1749,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 3410,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 3710,
+          "points": 2069,
+          "stamps": 1,
+          "amount": 0
+        },
+        {
+          "t": 4030,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 4800,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "win": "390x845",
+      "loops": [
+        "home",
+        "play"
+      ],
+      "dispatch": [
+        {
+          "t": 0,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 1
+        },
+        {
+          "t": 360,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 1
+        },
+        {
+          "t": 460,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0.413
+        },
+        {
+          "t": 540,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 890,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 1200,
+          "points": 1729,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 1500,
+          "points": 1729,
+          "stamps": 1,
+          "amount": 0
+        },
+        {
+          "t": 2180,
+          "points": 1749,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 3410,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 3710,
+          "points": 2069,
+          "stamps": 1,
+          "amount": 0
+        },
+        {
+          "t": 4030,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 4800,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "win": "430x932",
+      "loops": [
+        "home",
+        "play"
+      ],
+      "dispatch": [
+        {
+          "t": 0,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 1
+        },
+        {
+          "t": 360,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 1
+        },
+        {
+          "t": 460,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0.413
+        },
+        {
+          "t": 540,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 890,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 1200,
+          "points": 1729,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 1500,
+          "points": 1729,
+          "stamps": 1,
+          "amount": 0
+        },
+        {
+          "t": 2180,
+          "points": 1749,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 3410,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 3710,
+          "points": 2069,
+          "stamps": 1,
+          "amount": 0
+        },
+        {
+          "t": 4030,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 4800,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "win": "360x840",
+      "loops": [
+        "home",
+        "play"
+      ],
+      "dispatch": [
+        {
+          "t": 0,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 1
+        },
+        {
+          "t": 360,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 1
+        },
+        {
+          "t": 460,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0.413
+        },
+        {
+          "t": 540,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 890,
+          "points": 1560,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 1200,
+          "points": 1729,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 1500,
+          "points": 1729,
+          "stamps": 1,
+          "amount": 0
+        },
+        {
+          "t": 2180,
+          "points": 1749,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 3410,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 3710,
+          "points": 2069,
+          "stamps": 1,
+          "amount": 0
+        },
+        {
+          "t": 4030,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 0
+        },
+        {
+          "t": 4800,
+          "points": 2069,
+          "stamps": 0,
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "source": "144 px mobile",
+  "threshold": 128,
+  "comparisons": [
+    {
+      "pair": [
+        "capsule",
+        "bandage"
+      ],
+      "at16": {
+        "unique": 53,
+        "union": 136,
+        "distinctFraction": 0.39,
+        "grayMAE": 47.384
+      },
+      "at18": {
+        "unique": 62,
+        "union": 171,
+        "distinctFraction": 0.363,
+        "grayMAE": 46.96
+      }
+    },
+    {
+      "pair": [
+        "capsule",
+        "thermometer"
+      ],
+      "at16": {
+        "unique": 106,
+        "union": 157,
+        "distinctFraction": 0.675,
+        "grayMAE": 58.489
+      },
+      "at18": {
+        "unique": 139,
+        "union": 202,
+        "distinctFraction": 0.688,
+        "grayMAE": 58.696
+      }
+    },
+    {
+      "pair": [
+        "bandage",
+        "thermometer"
+      ],
+      "at16": {
+        "unique": 97,
+        "union": 149,
+        "distinctFraction": 0.651,
+        "grayMAE": 47.12
+      },
+      "at18": {
+        "unique": 125,
+        "union": 192,
+        "distinctFraction": 0.651,
+        "grayMAE": 45.786
+      }
+    },
+    {
+      "pair": [
+        "capsule",
+        "potion"
+      ],
+      "at16": {
+        "unique": 91,
+        "union": 172,
+        "distinctFraction": 0.529,
+        "grayMAE": 55.409
+      },
+      "at18": {
+        "unique": 108,
+        "union": 217,
+        "distinctFraction": 0.498,
+        "grayMAE": 53.933
+      }
+    },
+    {
+      "pair": [
+        "bandage",
+        "potion"
+      ],
+      "at16": {
+        "unique": 90,
+        "union": 168,
+        "distinctFraction": 0.536,
+        "grayMAE": 56.115
+      },
+      "at18": {
+        "unique": 112,
+        "union": 216,
+        "distinctFraction": 0.519,
+        "grayMAE": 58.422
+      }
+    },
+    {
+      "pair": [
+        "thermometer",
+        "potion"
+      ],
+      "at16": {
+        "unique": 61,
+        "union": 148,
+        "distinctFraction": 0.412,
+        "grayMAE": 47.263
+      },
+      "at18": {
+        "unique": 87,
+        "union": 196,
+        "distinctFraction": 0.444,
+        "grayMAE": 47.742
+      }
+    },
+    {
+      "pair": [
+        "rose",
+        "sunflower"
+      ],
+      "at16": {
+        "unique": 25,
+        "union": 156,
+        "distinctFraction": 0.16,
+        "grayMAE": 35.017
+      },
+      "at18": {
+        "unique": 34,
+        "union": 197,
+        "distinctFraction": 0.173,
+        "grayMAE": 35.363
+      }
+    },
+    {
+      "pair": [
+        "rose",
+        "tulip"
+      ],
+      "at16": {
+        "unique": 38,
+        "union": 153,
+        "distinctFraction": 0.248,
+        "grayMAE": 40.688
+      },
+      "at18": {
+        "unique": 47,
+        "union": 190,
+        "distinctFraction": 0.247,
+        "grayMAE": 39.48
+      }
+    },
+    {
+      "pair": [
+        "sunflower",
+        "tulip"
+      ],
+      "at16": {
+        "unique": 25,
+        "union": 147,
+        "distinctFraction": 0.17,
+        "grayMAE": 29.637
+      },
+      "at18": {
+        "unique": 39,
+        "union": 186,
+        "distinctFraction": 0.21,
+        "grayMAE": 31.143
+      }
+    },
+    {
+      "pair": [
+        "rose",
+        "bouquet"
+      ],
+      "at16": {
+        "unique": 45,
+        "union": 153,
+        "distinctFraction": 0.294,
+        "grayMAE": 46.623
+      },
+      "at18": {
+        "unique": 50,
+        "union": 191,
+        "distinctFraction": 0.262,
+        "grayMAE": 45.943
+      }
+    },
+    {
+      "pair": [
+        "sunflower",
+        "bouquet"
+      ],
+      "at16": {
+        "unique": 40,
+        "union": 151,
+        "distinctFraction": 0.265,
+        "grayMAE": 40.873
+      },
+      "at18": {
+        "unique": 48,
+        "union": 190,
+        "distinctFraction": 0.253,
+        "grayMAE": 40.975
+      }
+    },
+    {
+      "pair": [
+        "tulip",
+        "bouquet"
+      ],
+      "at16": {
+        "unique": 43,
+        "union": 143,
+        "distinctFraction": 0.301,
+        "grayMAE": 32.26
+      },
+      "at18": {
+        "unique": 53,
+        "union": 179,
+        "distinctFraction": 0.296,
+        "grayMAE": 32.411
+      }
+    }
+  ]
+}

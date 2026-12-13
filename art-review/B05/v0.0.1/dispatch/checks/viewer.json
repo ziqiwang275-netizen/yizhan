@@ -1,0 +1,289 @@
+{
+  "environment": "Chrome 159.0.8154.59, offline, CDP emulated touch",
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "reduced": false,
+      "gestures": 29,
+      "jumps": 53,
+      "boundaries": 48,
+      "steps": {
+        "vip": "land",
+        "gold": "pack",
+        "breath": "resume",
+        "clear": "pack",
+        "helper": "leave",
+        "clerk": "land",
+        "urge": "done",
+        "stall": "resume",
+        "group": "pack",
+        "skip": "skip",
+        "rescue": "resume",
+        "daily": "resume"
+      },
+      "vipCancel": true,
+      "breath": {
+        "visiblePress": true,
+        "dragOut": true,
+        "touchCancel": true,
+        "lowMotionInterrupt": true,
+        "restored": true,
+        "start": true
+      },
+      "clear": {
+        "emptyCancel": true,
+        "buttonCancel": true,
+        "lockedSend": true
+      },
+      "helper": {
+        "visiblePress": true,
+        "dragOut": true,
+        "touchCancel": true,
+        "lowMotionInterrupt": true,
+        "restored": true,
+        "start": true
+      },
+      "manualReleaseAt": 1307,
+      "rescue": {
+        "slip": true,
+        "abandon": true,
+        "wait": true,
+        "revive": true
+      },
+      "daily": {
+        "slip": true,
+        "abandon": true,
+        "wait": true,
+        "revive": true
+      },
+      "controlsSize": {
+        "width": 360,
+        "minWidth": 78.59375,
+        "minHeight": 44
+      },
+      "controls": {
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "reduced": true,
+        "platform": true,
+        "grayscale": true
+      }
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "reduced": true,
+      "gestures": 29,
+      "jumps": 53,
+      "boundaries": 48,
+      "steps": {
+        "vip": "land",
+        "gold": "pack",
+        "breath": "resume",
+        "clear": "pack",
+        "helper": "leave",
+        "clerk": "land",
+        "urge": "done",
+        "stall": "resume",
+        "group": "pack",
+        "skip": "skip",
+        "rescue": "resume",
+        "daily": "resume"
+      },
+      "vipCancel": true,
+      "breath": {
+        "visiblePress": true,
+        "dragOut": true,
+        "touchCancel": true,
+        "lowMotionInterrupt": true,
+        "restored": true,
+        "start": true
+      },
+      "clear": {
+        "emptyCancel": true,
+        "buttonCancel": true,
+        "lockedSend": true
+      },
+      "helper": {
+        "visiblePress": true,
+        "dragOut": true,
+        "touchCancel": true,
+        "lowMotionInterrupt": true,
+        "restored": true,
+        "start": true
+      },
+      "manualReleaseAt": 1415,
+      "rescue": {
+        "slip": true,
+        "abandon": true,
+        "wait": true,
+        "revive": true
+      },
+      "daily": {
+        "slip": true,
+        "abandon": true,
+        "wait": true,
+        "revive": true
+      },
+      "controlsSize": {
+        "width": 390,
+        "minWidth": 85.640625,
+        "minHeight": 44
+      },
+      "controls": {
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "reduced": true,
+        "platform": true,
+        "grayscale": true
+      }
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "reduced": false,
+      "gestures": 29,
+      "jumps": 53,
+      "boundaries": 48,
+      "steps": {
+        "vip": "land",
+        "gold": "pack",
+        "breath": "resume",
+        "clear": "pack",
+        "helper": "leave",
+        "clerk": "land",
+        "urge": "done",
+        "stall": "resume",
+        "group": "pack",
+        "skip": "skip",
+        "rescue": "resume",
+        "daily": "resume"
+      },
+      "vipCancel": true,
+      "breath": {
+        "visiblePress": true,
+        "dragOut": true,
+        "touchCancel": true,
+        "lowMotionInterrupt": true,
+        "restored": true,
+        "start": true
+      },
+      "clear": {
+        "emptyCancel": true,
+        "buttonCancel": true,
+        "lockedSend": true
+      },
+      "helper": {
+        "visiblePress": true,
+        "dragOut": true,
+        "touchCancel": true,
+        "lowMotionInterrupt": true,
+        "restored": true,
+        "start": true
+      },
+      "manualReleaseAt": 1377,
+      "rescue": {
+        "slip": true,
+        "abandon": true,
+        "wait": true,
+        "revive": true
+      },
+      "daily": {
+        "slip": true,
+        "abandon": true,
+        "wait": true,
+        "revive": true
+      },
+      "controlsSize": {
+        "width": 430,
+        "minWidth": 95.046875,
+        "minHeight": 44
+      },
+      "controls": {
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "reduced": true,
+        "platform": true,
+        "grayscale": true
+      }
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "reduced": true,
+      "gestures": 29,
+      "jumps": 53,
+      "boundaries": 48,
+      "steps": {
+        "vip": "land",
+        "gold": "pack",
+        "breath": "resume",
+        "clear": "pack",
+        "helper": "leave",
+        "clerk": "land",
+        "urge": "done",
+        "stall": "resume",
+        "group": "pack",
+        "skip": "skip",
+        "rescue": "resume",
+        "daily": "resume"
+      },
+      "vipCancel": true,
+      "breath": {
+        "visiblePress": true,
+        "dragOut": true,
+        "touchCancel": true,
+        "lowMotionInterrupt": true,
+        "restored": true,
+        "start": true
+      },
+      "clear": {
+        "emptyCancel": true,
+        "buttonCancel": true,
+        "lockedSend": true
+      },
+      "helper": {
+        "visiblePress": true,
+        "dragOut": true,
+        "touchCancel": true,
+        "lowMotionInterrupt": true,
+        "restored": true,
+        "start": true
+      },
+      "manualReleaseAt": 1387,
+      "rescue": {
+        "slip": true,
+        "abandon": true,
+        "wait": true,
+        "revive": true
+      },
+      "daily": {
+        "slip": true,
+        "abandon": true,
+        "wait": true,
+        "revive": true
+      },
+      "controlsSize": {
+        "width": 360,
+        "minWidth": 78.59375,
+        "minHeight": 44
+      },
+      "controls": {
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "reduced": true,
+        "platform": true,
+        "grayscale": true
+      }
+    }
+  ],
+  "gestures": 116,
+  "jumps": 212,
+  "boundaries": 192,
+  "errors": []
+}

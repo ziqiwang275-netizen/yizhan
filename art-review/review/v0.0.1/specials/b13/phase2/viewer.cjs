@@ -1,0 +1,26 @@
+'use strict'
+// Retain the B06e review controls and press timing. No embedded textures or game code.
+const {fs,path,local,assert}=require('../inventory.cjs')
+const manifest=require('./daily/manifest.json'),plates=require('./workshop/manifest.json')
+const modes=local('art-review/B06/v0.0.1/modes/source')
+const input=f=>fs.readFileSync(f,'utf8')
+const cases=manifest.scenes.map(s=>{
+ const o=require(local(manifest.layout))[s.key].find(o=>o.id===s.window)
+ const plate=plates.entries.find(e=>e.id===s.id&&e.window===s.window)
+ assert(o&&plate)
+ return {entry:s,o,plate}
+})
+const scripts=manifest.modules.concat(['motion','playback'].map(n=>'art-review/B04/v0.0.1/buttons/source/'+n+'.js'))
+const code=scripts.map(f=>input(local(f))).concat(['daily/adapter.js','workshop/draw.js','player.js'].map(f=>input(path.join(__dirname,f)))).map(source=>'(function(){\n'+source+'\n})();').join('\n')
+const data=JSON.stringify(cases).replaceAll('<','\\u003c')
+const page=input(path.join(modes,'page.html'))
+ .replace('每日与解压 · B06e','每日按题加载 · B13')
+ .replace('B06e　/　主题与节奏','B13　/　每日分层校样')
+ .replace('每日与解压','每日挑战')
+ .replace('<hr>','<div id="usage" role="status"></div><hr>')
+ .replace('</style>','#usage{font-size:14px;line-height:1.7;color:var(--mint);font-variant-numeric:tabular-nums}#usage b{color:var(--ink)}#usage small{display:block;color:var(--muted);font-size:13px}#loading[hidden]{display:none}</style>')
+ .replace(/<footer>.*?<\/footer>/,'<footer>按当前题目和屏幕尺寸取图。暂停卡首次打开时单独加载。数字按文件与单层 RGBA8 估算。仅供美术评审，不读写游戏存档。</footer>')
+ .replace('__DATA__',()=>data).replace('__CODE__',()=>code)
+assert(!page.includes('base64,')&&!page.includes('__DATA__')&&!page.includes('__CODE__'))
+fs.writeFileSync(path.join(__dirname,'index.html'),page)
+console.log('Daily preview, bytes without images',Buffer.byteLength(page))

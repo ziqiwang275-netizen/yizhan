@@ -1,0 +1,1407 @@
+{
+  "version": "0.0.1",
+  "files": [
+    {
+      "id": "plaque_peach.png",
+      "size": [
+        408,
+        150
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        44,
+        195
+      ],
+      "slice": [
+        42,
+        40,
+        42,
+        54
+      ],
+      "column": 0,
+      "base": "#FFD4C5",
+      "bytes": 86080,
+      "rgba8": 244800
+    },
+    {
+      "id": "plaque_blue.png",
+      "size": [
+        408,
+        150
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        44,
+        195
+      ],
+      "slice": [
+        42,
+        40,
+        42,
+        54
+      ],
+      "column": 1,
+      "base": "#CBE7FB",
+      "bytes": 94477,
+      "rgba8": 244800
+    },
+    {
+      "id": "plaque_wheat.png",
+      "size": [
+        408,
+        150
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        44,
+        195
+      ],
+      "slice": [
+        42,
+        40,
+        42,
+        54
+      ],
+      "column": 2,
+      "base": "#FBE5A8",
+      "bytes": 90584,
+      "rgba8": 244800
+    },
+    {
+      "id": "plaque_lavender.png",
+      "size": [
+        408,
+        150
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        44,
+        195
+      ],
+      "slice": [
+        42,
+        40,
+        42,
+        54
+      ],
+      "column": 3,
+      "base": "#E4D6F5",
+      "bytes": 89713,
+      "rgba8": 244800
+    },
+    {
+      "id": "plaque_pea.png",
+      "size": [
+        408,
+        150
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        44,
+        195
+      ],
+      "slice": [
+        42,
+        40,
+        42,
+        54
+      ],
+      "column": 4,
+      "base": "#CDEEDC",
+      "bytes": 91676,
+      "rgba8": 244800
+    },
+    {
+      "id": "plaque_almond.png",
+      "size": [
+        408,
+        150
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        44,
+        195
+      ],
+      "slice": [
+        42,
+        40,
+        42,
+        54
+      ],
+      "column": 5,
+      "base": "#F6D6B2",
+      "bytes": 86723,
+      "rgba8": 244800
+    },
+    {
+      "id": "label_peach.png",
+      "size": [
+        152,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        24,
+        60
+      ],
+      "slice": null,
+      "column": 0,
+      "base": "#FFD4C5",
+      "bytes": 19378,
+      "rgba8": 72960
+    },
+    {
+      "id": "label_blue.png",
+      "size": [
+        152,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        24,
+        60
+      ],
+      "slice": null,
+      "column": 1,
+      "base": "#CBE7FB",
+      "bytes": 19853,
+      "rgba8": 72960
+    },
+    {
+      "id": "label_wheat.png",
+      "size": [
+        152,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        24,
+        60
+      ],
+      "slice": null,
+      "column": 2,
+      "base": "#FBE5A8",
+      "bytes": 19980,
+      "rgba8": 72960
+    },
+    {
+      "id": "label_lavender.png",
+      "size": [
+        152,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        24,
+        60
+      ],
+      "slice": null,
+      "column": 3,
+      "base": "#E4D6F5",
+      "bytes": 19610,
+      "rgba8": 72960
+    },
+    {
+      "id": "label_pea.png",
+      "size": [
+        152,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        24,
+        60
+      ],
+      "slice": null,
+      "column": 4,
+      "base": "#CDEEDC",
+      "bytes": 19932,
+      "rgba8": 72960
+    },
+    {
+      "id": "label_almond.png",
+      "size": [
+        152,
+        120
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        24,
+        60
+      ],
+      "slice": null,
+      "column": 5,
+      "base": "#F6D6B2",
+      "bytes": 19711,
+      "rgba8": 72960
+    },
+    {
+      "id": "label_small_peach.png",
+      "size": [
+        120,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        22,
+        36
+      ],
+      "slice": null,
+      "column": 0,
+      "base": "#FFD4C5",
+      "bytes": 12937,
+      "rgba8": 46080
+    },
+    {
+      "id": "label_small_blue.png",
+      "size": [
+        120,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        22,
+        36
+      ],
+      "slice": null,
+      "column": 1,
+      "base": "#CBE7FB",
+      "bytes": 13328,
+      "rgba8": 46080
+    },
+    {
+      "id": "label_small_wheat.png",
+      "size": [
+        120,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        22,
+        36
+      ],
+      "slice": null,
+      "column": 2,
+      "base": "#FBE5A8",
+      "bytes": 13511,
+      "rgba8": 46080
+    },
+    {
+      "id": "label_small_lavender.png",
+      "size": [
+        120,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        22,
+        36
+      ],
+      "slice": null,
+      "column": 3,
+      "base": "#E4D6F5",
+      "bytes": 13218,
+      "rgba8": 46080
+    },
+    {
+      "id": "label_small_pea.png",
+      "size": [
+        120,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        22,
+        36
+      ],
+      "slice": null,
+      "column": 4,
+      "base": "#CDEEDC",
+      "bytes": 13381,
+      "rgba8": 46080
+    },
+    {
+      "id": "label_small_almond.png",
+      "size": [
+        120,
+        96
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "visibleInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "displayWidth": [
+        22,
+        36
+      ],
+      "slice": null,
+      "column": 5,
+      "base": "#F6D6B2",
+      "bytes": 13254,
+      "rgba8": 46080
+    }
+  ],
+  "pngBytes": 737346,
+  "rgba8": 2183040,
+  "fits": [
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 2,
+      "rows": 3,
+      "boxWidth": 60.79,
+      "targetWidth": 173.97,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 2,
+      "rows": 4,
+      "boxWidth": 47.09,
+      "targetWidth": 173.97,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 2,
+      "rows": 5,
+      "boxWidth": 38.51,
+      "targetWidth": 173.97,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 2,
+      "rows": 6,
+      "boxWidth": 34.35,
+      "targetWidth": 173.97,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 3,
+      "rows": 3,
+      "boxWidth": 60.79,
+      "targetWidth": 114.63,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 3,
+      "rows": 4,
+      "boxWidth": 47.09,
+      "targetWidth": 114.63,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 3,
+      "rows": 5,
+      "boxWidth": 38.51,
+      "targetWidth": 114.63,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 3,
+      "rows": 6,
+      "boxWidth": 34.35,
+      "targetWidth": 114.63,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 4,
+      "rows": 3,
+      "boxWidth": 60.33,
+      "targetWidth": 84.95,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 4,
+      "rows": 4,
+      "boxWidth": 47.42,
+      "targetWidth": 84.95,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 4,
+      "rows": 5,
+      "boxWidth": 38.84,
+      "targetWidth": 84.95,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 4,
+      "rows": 6,
+      "boxWidth": 34.33,
+      "targetWidth": 84.95,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 5,
+      "rows": 3,
+      "boxWidth": 44,
+      "targetWidth": 67.15,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 5,
+      "rows": 4,
+      "boxWidth": 44,
+      "targetWidth": 67.15,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 5,
+      "rows": 5,
+      "boxWidth": 39.77,
+      "targetWidth": 67.15,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 5,
+      "rows": 6,
+      "boxWidth": 35.31,
+      "targetWidth": 67.15,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 6,
+      "rows": 3,
+      "boxWidth": 39.66,
+      "targetWidth": 55.28,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 6,
+      "rows": 4,
+      "boxWidth": 39.66,
+      "targetWidth": 55.28,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 6,
+      "rows": 5,
+      "boxWidth": 39.66,
+      "targetWidth": 55.28,
+      "drawer": 0
+    },
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 35.67,
+      "targetWidth": 55.28,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 2,
+      "rows": 3,
+      "boxWidth": 56.68,
+      "targetWidth": 172.98,
+      "drawer": 37
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 2,
+      "rows": 4,
+      "boxWidth": 52.83,
+      "targetWidth": 172.98,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 2,
+      "rows": 5,
+      "boxWidth": 42.95,
+      "targetWidth": 172.98,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 2,
+      "rows": 6,
+      "boxWidth": 36.27,
+      "targetWidth": 172.98,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 3,
+      "rows": 3,
+      "boxWidth": 68.46,
+      "targetWidth": 113.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 3,
+      "rows": 4,
+      "boxWidth": 52.83,
+      "targetWidth": 113.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 3,
+      "rows": 5,
+      "boxWidth": 42.95,
+      "targetWidth": 113.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 3,
+      "rows": 6,
+      "boxWidth": 36.27,
+      "targetWidth": 113.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 4,
+      "rows": 3,
+      "boxWidth": 59.78,
+      "targetWidth": 84.47,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 4,
+      "rows": 4,
+      "boxWidth": 54.11,
+      "targetWidth": 84.47,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 4,
+      "rows": 5,
+      "boxWidth": 43.9,
+      "targetWidth": 84.47,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 4,
+      "rows": 6,
+      "boxWidth": 37.24,
+      "targetWidth": 84.47,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 5,
+      "rows": 3,
+      "boxWidth": 43.75,
+      "targetWidth": 66.77,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 5,
+      "rows": 4,
+      "boxWidth": 43.75,
+      "targetWidth": 66.77,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 5,
+      "rows": 5,
+      "boxWidth": 43.75,
+      "targetWidth": 66.77,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 5,
+      "rows": 6,
+      "boxWidth": 38.19,
+      "targetWidth": 66.77,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 6,
+      "rows": 3,
+      "boxWidth": 39.39,
+      "targetWidth": 54.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 6,
+      "rows": 4,
+      "boxWidth": 39.39,
+      "targetWidth": 54.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 6,
+      "rows": 5,
+      "boxWidth": 39.39,
+      "targetWidth": 54.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 38.19,
+      "targetWidth": 54.97,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 2,
+      "rows": 3,
+      "boxWidth": 75.46,
+      "targetWidth": 185.83,
+      "drawer": 37
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 2,
+      "rows": 4,
+      "boxWidth": 58.9,
+      "targetWidth": 185.83,
+      "drawer": 37
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 2,
+      "rows": 5,
+      "boxWidth": 55.06,
+      "targetWidth": 185.83,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 2,
+      "rows": 6,
+      "boxWidth": 46.47,
+      "targetWidth": 185.83,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 3,
+      "rows": 3,
+      "boxWidth": 81.22,
+      "targetWidth": 122.44,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 3,
+      "rows": 4,
+      "boxWidth": 67.79,
+      "targetWidth": 122.44,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 3,
+      "rows": 5,
+      "boxWidth": 55.39,
+      "targetWidth": 122.44,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 3,
+      "rows": 6,
+      "boxWidth": 46.79,
+      "targetWidth": 122.44,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 4,
+      "rows": 3,
+      "boxWidth": 64.35,
+      "targetWidth": 90.75,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 4,
+      "rows": 4,
+      "boxWidth": 64.35,
+      "targetWidth": 90.75,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 4,
+      "rows": 5,
+      "boxWidth": 57.61,
+      "targetWidth": 90.75,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 4,
+      "rows": 6,
+      "boxWidth": 48.71,
+      "targetWidth": 90.75,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 5,
+      "rows": 3,
+      "boxWidth": 47,
+      "targetWidth": 71.73,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 5,
+      "rows": 4,
+      "boxWidth": 47,
+      "targetWidth": 71.73,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 5,
+      "rows": 5,
+      "boxWidth": 47,
+      "targetWidth": 71.73,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 5,
+      "rows": 6,
+      "boxWidth": 47,
+      "targetWidth": 71.73,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 6,
+      "rows": 3,
+      "boxWidth": 42.34,
+      "targetWidth": 59.05,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 6,
+      "rows": 4,
+      "boxWidth": 42.34,
+      "targetWidth": 59.05,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 6,
+      "rows": 5,
+      "boxWidth": 42.34,
+      "targetWidth": 59.05,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 42.34,
+      "targetWidth": 59.05,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 2,
+      "rows": 3,
+      "boxWidth": 87.55,
+      "targetWidth": 204.61,
+      "drawer": 37
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 2,
+      "rows": 4,
+      "boxWidth": 66.83,
+      "targetWidth": 204.61,
+      "drawer": 37
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 2,
+      "rows": 5,
+      "boxWidth": 54.74,
+      "targetWidth": 204.61,
+      "drawer": 37
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 2,
+      "rows": 6,
+      "boxWidth": 52.2,
+      "targetWidth": 204.61,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 3,
+      "rows": 3,
+      "boxWidth": 89.42,
+      "targetWidth": 134.82,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 3,
+      "rows": 4,
+      "boxWidth": 76.39,
+      "targetWidth": 134.82,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 3,
+      "rows": 5,
+      "boxWidth": 62.39,
+      "targetWidth": 134.82,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 3,
+      "rows": 6,
+      "boxWidth": 52.51,
+      "targetWidth": 134.82,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 4,
+      "rows": 3,
+      "boxWidth": 70.78,
+      "targetWidth": 99.92,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 4,
+      "rows": 4,
+      "boxWidth": 70.78,
+      "targetWidth": 99.92,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 4,
+      "rows": 5,
+      "boxWidth": 64.95,
+      "targetWidth": 99.92,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 4,
+      "rows": 6,
+      "boxWidth": 54.76,
+      "targetWidth": 99.92,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 5,
+      "rows": 3,
+      "boxWidth": 51.75,
+      "targetWidth": 78.98,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 5,
+      "rows": 4,
+      "boxWidth": 51.75,
+      "targetWidth": 78.98,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 5,
+      "rows": 5,
+      "boxWidth": 51.75,
+      "targetWidth": 78.98,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 5,
+      "rows": 6,
+      "boxWidth": 51.75,
+      "targetWidth": 78.98,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 6,
+      "rows": 3,
+      "boxWidth": 46.62,
+      "targetWidth": 65.02,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 6,
+      "rows": 4,
+      "boxWidth": 46.62,
+      "targetWidth": 65.02,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 6,
+      "rows": 5,
+      "boxWidth": 46.62,
+      "targetWidth": 65.02,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 46.62,
+      "targetWidth": 65.02,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 2,
+      "rows": 3,
+      "boxWidth": 75.6,
+      "targetWidth": 172.98,
+      "drawer": 37
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 2,
+      "rows": 4,
+      "boxWidth": 61.76,
+      "targetWidth": 172.98,
+      "drawer": 37
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 2,
+      "rows": 5,
+      "boxWidth": 57.62,
+      "targetWidth": 172.98,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 2,
+      "rows": 6,
+      "boxWidth": 48.36,
+      "targetWidth": 172.98,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 3,
+      "rows": 3,
+      "boxWidth": 75.6,
+      "targetWidth": 113.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 3,
+      "rows": 4,
+      "boxWidth": 72.27,
+      "targetWidth": 113.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 3,
+      "rows": 5,
+      "boxWidth": 58.89,
+      "targetWidth": 113.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 3,
+      "rows": 6,
+      "boxWidth": 49.65,
+      "targetWidth": 113.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 4,
+      "rows": 3,
+      "boxWidth": 59.78,
+      "targetWidth": 84.47,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 4,
+      "rows": 4,
+      "boxWidth": 59.78,
+      "targetWidth": 84.47,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 4,
+      "rows": 5,
+      "boxWidth": 59.78,
+      "targetWidth": 84.47,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 4,
+      "rows": 6,
+      "boxWidth": 51.58,
+      "targetWidth": 84.47,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 5,
+      "rows": 3,
+      "boxWidth": 43.75,
+      "targetWidth": 66.77,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 5,
+      "rows": 4,
+      "boxWidth": 43.75,
+      "targetWidth": 66.77,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 5,
+      "rows": 5,
+      "boxWidth": 43.75,
+      "targetWidth": 66.77,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 5,
+      "rows": 6,
+      "boxWidth": 43.75,
+      "targetWidth": 66.77,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 6,
+      "rows": 3,
+      "boxWidth": 39.39,
+      "targetWidth": 54.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 6,
+      "rows": 4,
+      "boxWidth": 39.39,
+      "targetWidth": 54.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 6,
+      "rows": 5,
+      "boxWidth": 39.39,
+      "targetWidth": 54.97,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 39.39,
+      "targetWidth": 54.97,
+      "drawer": 0
+    }
+  ]
+}

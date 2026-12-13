@@ -1,0 +1,293 @@
+{
+  "groups": {
+    "FLOW-08": [
+      "source/sheet.js",
+      "source/masters/slip.ora",
+      "mobile/slip.png",
+      "proofs/overview.png",
+      "proofs/win.png"
+    ],
+    "FLOW-09": [
+      "source/data.cjs",
+      "source/sheet.js",
+      "proofs/win.png",
+      "proofs/again.png",
+      "proofs/burst.png",
+      "proofs/timeout.png",
+      "proofs/gate.png",
+      "proofs/finale.png"
+    ],
+    "FLOW-10": [
+      "source/data.cjs",
+      "source/sheet.js",
+      "proofs/daily.png",
+      "proofs/top.png",
+      "proofs/bronze.png",
+      "proofs/silver.png",
+      "proofs/platinum.png"
+    ],
+    "FLOW-11": [
+      "source/sheet.js",
+      "proofs/relax.png"
+    ],
+    "FLOW-12": [
+      "source/rewards.js",
+      "proofs/rewards.png"
+    ],
+    "FLOW-13": [
+      "actor/pose.js",
+      "source/check-actor.cjs",
+      "checks/actor.json",
+      "actor/slip.png",
+      "actor/parcel.png",
+      "actor/cap.png",
+      "actor/head.png",
+      "source/masters/dispatch.ora",
+      "proofs/actor.png"
+    ],
+    "FLOW-14": [
+      "source/motion.js",
+      "source/view.js",
+      "source/video.cjs",
+      "proofs/results.mp4",
+      "proofs/motion.png"
+    ]
+  },
+  "sourceFiles": {
+    "source/sheet.js": 10219,
+    "source/masters/slip.ora": 1158231,
+    "mobile/slip.png": 540175,
+    "proofs/overview.png": 906534,
+    "proofs/win.png": 1536408,
+    "source/data.cjs": 5222,
+    "proofs/again.png": 1472144,
+    "proofs/burst.png": 1505753,
+    "proofs/timeout.png": 1506150,
+    "proofs/gate.png": 1620510,
+    "proofs/finale.png": 1522139,
+    "proofs/daily.png": 1502493,
+    "proofs/top.png": 1482483,
+    "proofs/bronze.png": 1463482,
+    "proofs/silver.png": 1469334,
+    "proofs/platinum.png": 1483853,
+    "proofs/relax.png": 1454500,
+    "source/rewards.js": 2550,
+    "proofs/rewards.png": 546898,
+    "actor/pose.js": 6187,
+    "source/check-actor.cjs": 4032,
+    "checks/actor.json": 798,
+    "actor/slip.png": 16635,
+    "actor/parcel.png": 122779,
+    "actor/cap.png": 82348,
+    "actor/head.png": 326167,
+    "source/masters/dispatch.ora": 35045,
+    "proofs/actor.png": 1073724,
+    "source/motion.js": 1016,
+    "source/view.js": 7439,
+    "source/video.cjs": 5213,
+    "proofs/results.mp4": 2416296,
+    "proofs/motion.png": 547229,
+    "index.html": 3692920,
+    "checks/scenes.json": 126482,
+    "checks/viewer.json": 9340,
+    "checks/proofs.json": 7110,
+    "checks/video.json": 2212
+  },
+  "dimensions": [
+    {
+      "screen": "360x640",
+      "slip": [
+        332,
+        416
+      ],
+      "hero": [
+        100.61999999999999,
+        83.27172413793103
+      ],
+      "grade": 67.08,
+      "canvasTwoX": [
+        720,
+        1280
+      ],
+      "parcel": [
+        37.47227586206896,
+        31.660603448275857
+      ],
+      "cap": [
+        39.72755172413793,
+        21.685344827586203
+      ],
+      "dispatch": [
+        25.675448275862067,
+        30.35948275862069
+      ]
+    },
+    {
+      "screen": "390x845",
+      "slip": [
+        359.66666666666663,
+        575.9166666666666
+      ],
+      "hero": [
+        127.83333333333333,
+        105.79310344827586
+      ],
+      "grade": 84.5,
+      "canvasTwoX": [
+        780,
+        1690
+      ],
+      "parcel": [
+        47.60689655172414,
+        40.223419540229884
+      ],
+      "cap": [
+        50.47212643678161,
+        27.55028735632184
+      ],
+      "dispatch": [
+        32.619540229885054,
+        38.570402298850574
+      ]
+    },
+    {
+      "screen": "430x932",
+      "slip": [
+        396.55555555555554,
+        642.138888888889
+      ],
+      "hero": [
+        140.94444444444443,
+        116.64367816091954
+      ],
+      "grade": 93.16666666666667,
+      "canvasTwoX": [
+        860,
+        1864
+      ],
+      "parcel": [
+        52.489655172413784,
+        44.348898467432946
+      ],
+      "cap": [
+        55.648754789272026,
+        30.375957854406128
+      ],
+      "dispatch": [
+        35.965134099616854,
+        42.52634099616858
+      ]
+    },
+    {
+      "screen": "360x840",
+      "slip": [
+        332,
+        599
+      ],
+      "hero": [
+        118,
+        97.65517241379311
+      ],
+      "grade": 78,
+      "canvasTwoX": [
+        720,
+        1680
+      ],
+      "parcel": [
+        43.9448275862069,
+        37.12931034482759
+      ],
+      "cap": [
+        46.58965517241379,
+        25.43103448275862
+      ],
+      "dispatch": [
+        30.110344827586207,
+        35.60344827586207
+      ]
+    }
+  ],
+  "masters": {
+    "source/masters/slip.ora": {
+      "width": 996,
+      "height": 1458,
+      "layers": 5,
+      "png": "mobile/slip.png",
+      "exact": true
+    },
+    "source/masters/dispatch.ora": {
+      "width": 312,
+      "height": 364,
+      "layers": 3,
+      "png": "actor/slip.png",
+      "exact": true
+    }
+  },
+  "props": {
+    "head": {
+      "pixels": [
+        699,
+        629
+      ],
+      "transparentBorderLTRB": [
+        3,
+        91,
+        5,
+        15
+      ],
+      "crop": false
+    },
+    "cap": {
+      "pixels": [
+        458,
+        250
+      ],
+      "transparentBorderLTRB": [
+        7,
+        27,
+        8,
+        10
+      ],
+      "crop": false
+    },
+    "parcel": {
+      "pixels": [
+        360,
+        360
+      ],
+      "transparentBorderLTRB": [
+        20,
+        38,
+        21,
+        38
+      ],
+      "crop": false
+    },
+    "dispatch": {
+      "pixels": [
+        312,
+        364
+      ],
+      "transparentBorderLTRB": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "crop": false
+    },
+    "slip": {
+      "pixels": [
+        996,
+        1458
+      ],
+      "transparentBorderLTRB": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "crop": false
+    }
+  }
+}

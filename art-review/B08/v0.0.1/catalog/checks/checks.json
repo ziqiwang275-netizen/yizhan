@@ -1,0 +1,147 @@
+{
+  "geometry": 576,
+  "targets": 2016,
+  "cardPairs": 480,
+  "details": 120,
+  "unlocked": 4,
+  "blocked": 4,
+  "buttons": 384,
+  "taps": 288,
+  "slides": 4,
+  "interrupts": 4,
+  "minWidth": 54,
+  "minHeight": 46,
+  "minGap": 8,
+  "windows": [
+    {
+      "id": "360x640",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 640
+      },
+      "reduced": false
+    },
+    {
+      "id": "390x845",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 845
+      },
+      "reduced": true
+    },
+    {
+      "id": "430x932",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 932
+      },
+      "reduced": false
+    },
+    {
+      "id": "360x840",
+      "area": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 840
+      },
+      "reduced": true
+    }
+  ],
+  "errors": [],
+  "images": {
+    "bytes": 3767659,
+    "allRGBA8": 17264640,
+    "maxOnePageRGBA8": 1404928
+  },
+  "press": [
+    {
+      "id": "360x640",
+      "act": "back",
+      "travel": 1.5970123052596819,
+      "low": 0
+    },
+    {
+      "id": "360x640",
+      "act": "close",
+      "travel": 1.6125122904777527,
+      "low": 0
+    },
+    {
+      "id": "390x845",
+      "act": "back",
+      "travel": 1.6104691358713126,
+      "low": 0
+    },
+    {
+      "id": "390x845",
+      "act": "close",
+      "travel": 1.6134691330103124,
+      "low": 0
+    },
+    {
+      "id": "430x932",
+      "act": "back",
+      "travel": 1.6150426409965348,
+      "low": 0
+    },
+    {
+      "id": "430x932",
+      "act": "close",
+      "travel": 1.6180426381355346,
+      "low": 0
+    },
+    {
+      "id": "360x840",
+      "act": "back",
+      "travel": 1.5970123052596819,
+      "low": 0
+    },
+    {
+      "id": "360x840",
+      "act": "close",
+      "travel": 1.6125122904777527,
+      "low": 0
+    }
+  ],
+  "singleScrim": [
+    {
+      "id": "360x640",
+      "profile": "all"
+    },
+    {
+      "id": "360x640",
+      "profile": "none"
+    },
+    {
+      "id": "390x845",
+      "profile": "all"
+    },
+    {
+      "id": "390x845",
+      "profile": "none"
+    },
+    {
+      "id": "430x932",
+      "profile": "all"
+    },
+    {
+      "id": "430x932",
+      "profile": "none"
+    },
+    {
+      "id": "360x840",
+      "profile": "all"
+    },
+    {
+      "id": "360x840",
+      "profile": "none"
+    }
+  ]
+}

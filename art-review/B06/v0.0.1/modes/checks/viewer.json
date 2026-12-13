@@ -1,0 +1,536 @@
+{
+  "environment": "Chrome 159.0.8154.59, offline, software 2D Canvas, CDP touch and keyboard emulation",
+  "desktop": {
+    "width": 1280,
+    "height": 900,
+    "desktop": true,
+    "low": false,
+    "touches": 0,
+    "clicks": 12,
+    "cancels": 0,
+    "slides": 0,
+    "layouts": 12,
+    "entries": 4,
+    "restarts": 0,
+    "sameFrames": 0,
+    "tierSwitches": 0,
+    "resumes": 0,
+    "leaves": 0,
+    "ended": 0,
+    "bounds": [
+      {
+        "id": "easy",
+        "size": 0,
+        "scale": 1,
+        "actions": [
+          "start"
+        ]
+      },
+      {
+        "id": "easy",
+        "size": 1,
+        "scale": 1,
+        "actions": [
+          "start"
+        ]
+      },
+      {
+        "id": "easy",
+        "size": 2,
+        "scale": 0.927,
+        "actions": [
+          "start"
+        ]
+      },
+      {
+        "id": "easy",
+        "size": 3,
+        "scale": 1,
+        "actions": [
+          "start"
+        ]
+      }
+    ],
+    "minWidth": 188,
+    "minHeight": 48,
+    "deepLinks": [
+      {
+        "id": "easy",
+        "theme": "region",
+        "stage": "entry",
+        "seedMatches": true
+      },
+      {
+        "id": "night_rush",
+        "theme": "promo",
+        "stage": "entry",
+        "seedMatches": true
+      },
+      {
+        "id": "scan_mystery",
+        "theme": "night",
+        "stage": "entry",
+        "seedMatches": true
+      },
+      {
+        "id": "heavy_express",
+        "theme": "mega",
+        "stage": "entry",
+        "seedMatches": true
+      },
+      {
+        "id": "return_storm",
+        "theme": "promo",
+        "stage": "entry",
+        "seedMatches": true
+      },
+      {
+        "id": "dual_turbo",
+        "theme": "fresh",
+        "stage": "entry",
+        "seedMatches": true
+      },
+      {
+        "id": "mild",
+        "theme": "promo",
+        "stage": "entry",
+        "seedMatches": true
+      },
+      {
+        "id": "brisk",
+        "theme": "mega",
+        "stage": "entry",
+        "seedMatches": true
+      }
+    ],
+    "keys": [
+      "Space",
+      "Enter",
+      "Escape"
+    ],
+    "controls": [
+      "low",
+      "mono",
+      "safe",
+      "hit"
+    ]
+  },
+  "sizes": [
+    {
+      "width": 360,
+      "height": 640,
+      "desktop": false,
+      "low": false,
+      "touches": 68,
+      "clicks": 0,
+      "cancels": 3,
+      "slides": 3,
+      "layouts": 27,
+      "entries": 8,
+      "restarts": 5,
+      "sameFrames": 5,
+      "tierSwitches": 3,
+      "resumes": 8,
+      "leaves": 8,
+      "ended": 3,
+      "bounds": [
+        {
+          "id": "night_rush",
+          "size": 0,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "scan_mystery",
+          "size": 0,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "heavy_express",
+          "size": 0,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "return_storm",
+          "size": 0,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "dual_turbo",
+          "size": 0,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "easy",
+          "size": 0,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "mild",
+          "size": 0,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "brisk",
+          "size": 0,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        }
+      ],
+      "minWidth": 48,
+      "minHeight": 48,
+      "deepLinks": [
+        {
+          "id": "easy",
+          "theme": "region",
+          "stage": "entry",
+          "seedMatches": true
+        }
+      ],
+      "seek": true,
+      "controls": [
+        "low",
+        "mono",
+        "safe",
+        "hit"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "desktop": false,
+      "low": true,
+      "touches": 68,
+      "clicks": 0,
+      "cancels": 3,
+      "slides": 3,
+      "layouts": 27,
+      "entries": 8,
+      "restarts": 5,
+      "sameFrames": 5,
+      "tierSwitches": 3,
+      "resumes": 8,
+      "leaves": 8,
+      "ended": 3,
+      "bounds": [
+        {
+          "id": "night_rush",
+          "size": 1,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "scan_mystery",
+          "size": 1,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "heavy_express",
+          "size": 1,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "return_storm",
+          "size": 1,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "dual_turbo",
+          "size": 1,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "easy",
+          "size": 1,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "mild",
+          "size": 1,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "brisk",
+          "size": 1,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        }
+      ],
+      "minWidth": 48,
+      "minHeight": 48,
+      "deepLinks": [
+        {
+          "id": "easy",
+          "theme": "region",
+          "stage": "entry",
+          "seedMatches": true
+        }
+      ],
+      "seek": true,
+      "controls": [
+        "low",
+        "mono",
+        "safe",
+        "hit"
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "desktop": false,
+      "low": false,
+      "touches": 68,
+      "clicks": 0,
+      "cancels": 3,
+      "slides": 3,
+      "layouts": 27,
+      "entries": 8,
+      "restarts": 5,
+      "sameFrames": 5,
+      "tierSwitches": 3,
+      "resumes": 8,
+      "leaves": 8,
+      "ended": 3,
+      "bounds": [
+        {
+          "id": "night_rush",
+          "size": 2,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "scan_mystery",
+          "size": 2,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "heavy_express",
+          "size": 2,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "return_storm",
+          "size": 2,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "dual_turbo",
+          "size": 2,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "easy",
+          "size": 2,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "mild",
+          "size": 2,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "brisk",
+          "size": 2,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        }
+      ],
+      "minWidth": 48,
+      "minHeight": 48,
+      "deepLinks": [
+        {
+          "id": "easy",
+          "theme": "region",
+          "stage": "entry",
+          "seedMatches": true
+        }
+      ],
+      "seek": true,
+      "controls": [
+        "low",
+        "mono",
+        "safe",
+        "hit"
+      ]
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "desktop": false,
+      "low": true,
+      "touches": 68,
+      "clicks": 0,
+      "cancels": 3,
+      "slides": 3,
+      "layouts": 27,
+      "entries": 8,
+      "restarts": 5,
+      "sameFrames": 5,
+      "tierSwitches": 3,
+      "resumes": 8,
+      "leaves": 8,
+      "ended": 3,
+      "bounds": [
+        {
+          "id": "night_rush",
+          "size": 3,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "scan_mystery",
+          "size": 3,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "heavy_express",
+          "size": 3,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "return_storm",
+          "size": 3,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "dual_turbo",
+          "size": 3,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "easy",
+          "size": 3,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "mild",
+          "size": 3,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        },
+        {
+          "id": "brisk",
+          "size": 3,
+          "scale": 1,
+          "actions": [
+            "start"
+          ]
+        }
+      ],
+      "minWidth": 48,
+      "minHeight": 48,
+      "deepLinks": [
+        {
+          "id": "easy",
+          "theme": "region",
+          "stage": "entry",
+          "seedMatches": true
+        }
+      ],
+      "seek": true,
+      "controls": [
+        "low",
+        "mono",
+        "safe",
+        "hit"
+      ]
+    }
+  ],
+  "touches": 272,
+  "cancels": 12,
+  "slides": 12,
+  "layouts": 108,
+  "entries": 32,
+  "restarts": 20,
+  "sameFrames": 20,
+  "tierSwitches": 12,
+  "resumes": 32,
+  "leaves": 32,
+  "ended": 12,
+  "errors": []
+}

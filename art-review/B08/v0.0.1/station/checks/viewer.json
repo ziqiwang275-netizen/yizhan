@@ -1,0 +1,144 @@
+{
+  "environment": "Chrome 159.0.8154.59 · offline file · Playwright/CDP simulated screens · software 2D",
+  "desktop": {
+    "W": 1280,
+    "H": 940,
+    "low": false,
+    "scenes": 14,
+    "controls": 57,
+    "actions": 24,
+    "keyboard": [
+      "Space",
+      "Enter",
+      "repeat"
+    ],
+    "fullUpgradeCost": 37337
+  },
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "low": false,
+      "scenes": 14,
+      "controls": 57,
+      "minWidth": 99,
+      "minHeight": 48,
+      "actions": 7,
+      "firstOpen": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 640
+      },
+      "cases": [
+        "touchCancel",
+        "moveOutReturn",
+        "multiTouch",
+        "doubleTap",
+        "singleCash",
+        "singlePraise",
+        "claimed",
+        "back",
+        "challenge",
+        "wx",
+        "dy",
+        "hit",
+        "mono"
+      ]
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "low": true,
+      "scenes": 14,
+      "controls": 57,
+      "minWidth": 107.25,
+      "minHeight": 52,
+      "actions": 7,
+      "firstOpen": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 845
+      },
+      "cases": [
+        "touchCancel",
+        "moveOutReturn",
+        "multiTouch",
+        "doubleTap",
+        "singleCash",
+        "singlePraise",
+        "claimed",
+        "back",
+        "challenge",
+        "wx",
+        "dy",
+        "hit",
+        "mono"
+      ]
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "low": false,
+      "scenes": 14,
+      "controls": 57,
+      "minWidth": 118.25,
+      "minHeight": 57.328125,
+      "actions": 7,
+      "firstOpen": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 932
+      },
+      "cases": [
+        "touchCancel",
+        "moveOutReturn",
+        "multiTouch",
+        "doubleTap",
+        "singleCash",
+        "singlePraise",
+        "claimed",
+        "back",
+        "challenge",
+        "wx",
+        "dy",
+        "hit",
+        "mono"
+      ]
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "low": true,
+      "scenes": 14,
+      "controls": 57,
+      "minWidth": 99,
+      "minHeight": 48,
+      "actions": 7,
+      "firstOpen": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 840
+      },
+      "cases": [
+        "touchCancel",
+        "moveOutReturn",
+        "multiTouch",
+        "doubleTap",
+        "singleCash",
+        "singlePraise",
+        "claimed",
+        "back",
+        "challenge",
+        "wx",
+        "dy",
+        "hit",
+        "mono"
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,403 @@
+{
+  "labels": [
+    "美妆",
+    "食品",
+    "数码",
+    "服饰",
+    "礼盒"
+  ],
+  "stages": [
+    {
+      "level": 21,
+      "cols": 4,
+      "rows": 4,
+      "belts": 1,
+      "scale": false,
+      "urgent": false,
+      "seconds": 100,
+      "goal": 49100,
+      "travel": 7
+    },
+    {
+      "level": 22,
+      "cols": 4,
+      "rows": 4,
+      "belts": 1,
+      "scale": false,
+      "urgent": false,
+      "seconds": 100,
+      "goal": 46300,
+      "travel": 6.958
+    },
+    {
+      "level": 23,
+      "cols": 4,
+      "rows": 4,
+      "belts": 1,
+      "scale": false,
+      "urgent": false,
+      "seconds": 105,
+      "goal": 54300,
+      "travel": 6.923
+    },
+    {
+      "level": 24,
+      "cols": 4,
+      "rows": 4,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 105,
+      "goal": 54500,
+      "travel": 6.881
+    },
+    {
+      "level": 25,
+      "cols": 4,
+      "rows": 4,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 105,
+      "goal": 50800,
+      "travel": 6.846
+    },
+    {
+      "level": 26,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 105,
+      "goal": 48500,
+      "travel": 6.804
+    },
+    {
+      "level": 27,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 105,
+      "goal": 48600,
+      "travel": 6.769
+    },
+    {
+      "level": 28,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 105,
+      "goal": 46300,
+      "travel": 6.726999999999999
+    },
+    {
+      "level": 29,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 105,
+      "goal": 50500,
+      "travel": 6.692
+    },
+    {
+      "level": 30,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 105,
+      "goal": 50700,
+      "travel": 6.6499999999999995
+    },
+    {
+      "level": 31,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 110,
+      "goal": 51300,
+      "travel": 6.58
+    },
+    {
+      "level": 32,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": false,
+      "seconds": 110,
+      "goal": 53600,
+      "travel": 6.538
+    },
+    {
+      "level": 33,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": true,
+      "seconds": 110,
+      "goal": 56400,
+      "travel": 6.503
+    },
+    {
+      "level": 34,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": true,
+      "seconds": 110,
+      "goal": 53700,
+      "travel": 6.461
+    },
+    {
+      "level": 35,
+      "cols": 4,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": true,
+      "seconds": 110,
+      "goal": 56700,
+      "travel": 6.426
+    },
+    {
+      "level": 36,
+      "cols": 5,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": true,
+      "seconds": 110,
+      "goal": 59100,
+      "travel": 6.384
+    },
+    {
+      "level": 37,
+      "cols": 5,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": true,
+      "seconds": 110,
+      "goal": 56200,
+      "travel": 6.349
+    },
+    {
+      "level": 38,
+      "cols": 5,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": true,
+      "seconds": 110,
+      "goal": 58900,
+      "travel": 6.307
+    },
+    {
+      "level": 39,
+      "cols": 5,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": true,
+      "seconds": 115,
+      "goal": 63500,
+      "travel": 6.272
+    },
+    {
+      "level": 40,
+      "cols": 5,
+      "rows": 5,
+      "belts": 1,
+      "scale": true,
+      "urgent": true,
+      "seconds": 115,
+      "goal": 60800,
+      "travel": 6.23
+    }
+  ],
+  "receipts": {
+    "four": {
+      "direct": {
+        "score": 146,
+        "gain": 13,
+        "packed": 1,
+        "combo": 4,
+        "progress": 0.26,
+        "fast": true
+      },
+      "back": {
+        "score": 146,
+        "gain": 13,
+        "packed": 1,
+        "combo": 4,
+        "progress": 0.06,
+        "fast": true
+      },
+      "wrongOnly": {
+        "score": 146,
+        "gain": 13,
+        "packed": 1,
+        "combo": 1,
+        "progress": 0.26,
+        "fast": true
+      },
+      "retry": {
+        "score": 146,
+        "gain": 13,
+        "packed": 1,
+        "combo": 1,
+        "progress": 0.06,
+        "fast": true
+      }
+    },
+    "dense": {
+      "direct": {
+        "score": 19,
+        "gain": 19,
+        "packed": 0,
+        "combo": 4,
+        "progress": 0.27,
+        "fast": true
+      },
+      "back": {
+        "score": 19,
+        "gain": 19,
+        "packed": 0,
+        "combo": 4,
+        "progress": 0.07,
+        "fast": true
+      },
+      "wrongOnly": {
+        "score": 19,
+        "gain": 19,
+        "packed": 0,
+        "combo": 1,
+        "progress": 0.27,
+        "fast": true
+      },
+      "retry": {
+        "score": 19,
+        "gain": 19,
+        "packed": 0,
+        "combo": 1,
+        "progress": 0.07,
+        "fast": true
+      }
+    },
+    "five": {
+      "direct": {
+        "score": 10,
+        "gain": 10,
+        "packed": 0,
+        "combo": 4,
+        "progress": 0.61,
+        "fast": false
+      },
+      "back": {
+        "score": 10,
+        "gain": 10,
+        "packed": 0,
+        "combo": 4,
+        "progress": 0.41,
+        "fast": false
+      },
+      "wrongOnly": {
+        "score": 10,
+        "gain": 10,
+        "packed": 0,
+        "combo": 1,
+        "progress": 0.61,
+        "fast": false
+      },
+      "retry": {
+        "score": 10,
+        "gain": 10,
+        "packed": 0,
+        "combo": 1,
+        "progress": 0.41,
+        "fast": false
+      }
+    },
+    "reveal": {
+      "direct": {
+        "score": 13,
+        "gain": 13,
+        "packed": 0,
+        "combo": 4,
+        "progress": 0.34,
+        "fast": true
+      },
+      "back": {
+        "score": 13,
+        "gain": 13,
+        "packed": 0,
+        "combo": 4,
+        "progress": 0.14,
+        "fast": true
+      },
+      "wrongOnly": {
+        "score": 13,
+        "gain": 13,
+        "packed": 0,
+        "combo": 1,
+        "progress": 0.34,
+        "fast": true
+      },
+      "retry": {
+        "score": 13,
+        "gain": 13,
+        "packed": 0,
+        "combo": 1,
+        "progress": 0.14,
+        "fast": true
+      }
+    },
+    "clothes": {
+      "direct": {
+        "score": 10,
+        "gain": 10,
+        "packed": 0,
+        "combo": 4,
+        "progress": 0.54,
+        "fast": false
+      },
+      "back": {
+        "score": 13,
+        "gain": 13,
+        "packed": 0,
+        "combo": 4,
+        "progress": 0.34,
+        "fast": true
+      },
+      "wrongOnly": {
+        "score": 10,
+        "gain": 10,
+        "packed": 0,
+        "combo": 1,
+        "progress": 0.54,
+        "fast": false
+      },
+      "retry": {
+        "score": 13,
+        "gain": 13,
+        "packed": 0,
+        "combo": 1,
+        "progress": 0.34,
+        "fast": true
+      }
+    }
+  }
+}

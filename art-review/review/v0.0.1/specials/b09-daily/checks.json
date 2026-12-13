@@ -1,0 +1,24 @@
+{
+  "plate": "390x845 @2x",
+  "windowBandPx": {
+    "x": 0,
+    "y": 20,
+    "width": 556,
+    "height": 74
+  },
+  "metric": "mean absolute difference per RGB channel, 0–255",
+  "themes": {
+    "night_rush": {
+      "before": 43.573,
+      "after": 2.836
+    },
+    "dual_turbo": {
+      "before": 42.451,
+      "after": 3.17
+    }
+  },
+  "unchangedSlices": {
+    "windows": 3,
+    "props": 13
+  }
+}

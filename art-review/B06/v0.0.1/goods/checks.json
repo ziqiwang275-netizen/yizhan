@@ -1,0 +1,629 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B06a, offline, standalone",
+  "mobileBytes": 111569,
+  "simultaneousRGBA8": 414720,
+  "layers": 40,
+  "maxMeanError": 2.745,
+  "allLayerStacksMatch": true,
+  "edgeOrder": "left, top, right, bottom",
+  "comparisonBackings": [
+    "#fffcf4",
+    "#303654",
+    "column tint"
+  ],
+  "samples16": [
+    {
+      "keys": [
+        "beauty",
+        "food"
+      ],
+      "gray": 44.324,
+      "silhouette": 42.303
+    },
+    {
+      "keys": [
+        "beauty",
+        "digital"
+      ],
+      "gray": 53.737,
+      "silhouette": 48.516
+    },
+    {
+      "keys": [
+        "food",
+        "digital"
+      ],
+      "gray": 47.29,
+      "silhouette": 46.382
+    },
+    {
+      "keys": [
+        "beauty",
+        "clothing"
+      ],
+      "gray": 54.095,
+      "silhouette": 59.033
+    },
+    {
+      "keys": [
+        "food",
+        "clothing"
+      ],
+      "gray": 50.628,
+      "silhouette": 45.417
+    },
+    {
+      "keys": [
+        "digital",
+        "clothing"
+      ],
+      "gray": 40.53,
+      "silhouette": 31.077
+    },
+    {
+      "keys": [
+        "beauty",
+        "gift"
+      ],
+      "gray": 59.878,
+      "silhouette": 54.772
+    },
+    {
+      "keys": [
+        "food",
+        "gift"
+      ],
+      "gray": 43.47,
+      "silhouette": 25.479
+    },
+    {
+      "keys": [
+        "digital",
+        "gift"
+      ],
+      "gray": 50.096,
+      "silhouette": 41.421
+    },
+    {
+      "keys": [
+        "clothing",
+        "gift"
+      ],
+      "gray": 51.785,
+      "silhouette": 40.573
+    }
+  ],
+  "records": [
+    {
+      "key": "beauty",
+      "id": "CAT-01",
+      "title": "美妆",
+      "category": "美妆",
+      "layers": [
+        "粉盒底托",
+        "粉盒外沿",
+        "粉饼凹槽",
+        "桃色胭脂",
+        "斜切口红",
+        "口红顶面",
+        "旋转管",
+        "梅紫外壳",
+        "金腰环"
+      ],
+      "master": {
+        "file": "png/beauty.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 208330,
+        "edge": {
+          "padding": [
+            16,
+            39,
+            22,
+            35
+          ],
+          "count": 132137,
+          "extentPercent": 92.58
+        },
+        "signal": {
+          "padding": [
+            17,
+            41,
+            24,
+            37
+          ],
+          "count": 129163,
+          "extentPercent": 91.99
+        }
+      },
+      "mobile": {
+        "file": "mobile/beauty.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 22560,
+        "edge": {
+          "padding": [
+            2,
+            9,
+            4,
+            8
+          ],
+          "count": 10961,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            5,
+            11,
+            7,
+            10
+          ],
+          "count": 10217,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 127,
+          "meanAbsoluteRGBError": [
+            1.466,
+            1.148,
+            1.355
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 160,
+          "meanAbsoluteRGBError": [
+            2.179,
+            1.632,
+            2
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 215,
+          "meanAbsoluteRGBError": [
+            1.898,
+            1.317,
+            1.742
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 500,
+          "meanAbsoluteRGBError": [
+            1.913,
+            1.414,
+            1.737
+          ]
+        }
+      ]
+    },
+    {
+      "key": "food",
+      "id": "CAT-02",
+      "title": "食品",
+      "category": "食品",
+      "layers": [
+        "纸袋提手",
+        "备餐袋侧面",
+        "纸袋正面",
+        "袋口卷边",
+        "底层面包",
+        "烤肉排",
+        "芝士片",
+        "生菜叶",
+        "面包冠",
+        "三粒芝麻"
+      ],
+      "master": {
+        "file": "png/food.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 239342,
+        "edge": {
+          "padding": [
+            20,
+            18,
+            20,
+            30
+          ],
+          "count": 165412,
+          "extentPercent": 92.19
+        },
+        "signal": {
+          "padding": [
+            22,
+            20,
+            22,
+            32
+          ],
+          "count": 161954,
+          "extentPercent": 91.41
+        }
+      },
+      "mobile": {
+        "file": "mobile/food.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 23664,
+        "edge": {
+          "padding": [
+            4,
+            3,
+            4,
+            6
+          ],
+          "count": 13659,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            6,
+            6,
+            6,
+            9
+          ],
+          "count": 12801,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 160,
+          "meanAbsoluteRGBError": [
+            1.008,
+            0.945,
+            0.987
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 196,
+          "meanAbsoluteRGBError": [
+            2.745,
+            2.718,
+            2.704
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 278,
+          "meanAbsoluteRGBError": [
+            1.801,
+            1.47,
+            1.736
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 640,
+          "meanAbsoluteRGBError": [
+            1.855,
+            1.47,
+            1.782
+          ]
+        }
+      ]
+    },
+    {
+      "key": "digital",
+      "id": "CAT-03",
+      "title": "数码",
+      "category": "数码",
+      "layers": [
+        "手机包边",
+        "机身",
+        "蓝色屏幕",
+        "下沿波纹",
+        "屏幕反光",
+        "听筒",
+        "主屏键"
+      ],
+      "master": {
+        "file": "png/digital.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 207804,
+        "edge": {
+          "padding": [
+            73,
+            16,
+            74,
+            19
+          ],
+          "count": 138056,
+          "extentPercent": 93.16
+        },
+        "signal": {
+          "padding": [
+            75,
+            18,
+            75,
+            21
+          ],
+          "count": 135535,
+          "extentPercent": 92.38
+        }
+      },
+      "mobile": {
+        "file": "mobile/digital.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 20895,
+        "edge": {
+          "padding": [
+            18,
+            2,
+            19,
+            3
+          ],
+          "count": 11364,
+          "extentPercent": 96.53
+        },
+        "signal": {
+          "padding": [
+            21,
+            5,
+            21,
+            6
+          ],
+          "count": 10721,
+          "extentPercent": 92.36
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 133,
+          "meanAbsoluteRGBError": [
+            1.738,
+            1.049,
+            1.598
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 165,
+          "meanAbsoluteRGBError": [
+            2.22,
+            1.33,
+            2.041
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 230,
+          "meanAbsoluteRGBError": [
+            2.022,
+            1.281,
+            1.875
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 528,
+          "meanAbsoluteRGBError": [
+            1.871,
+            1.151,
+            1.724
+          ]
+        }
+      ]
+    },
+    {
+      "key": "clothing",
+      "id": "CAT-04",
+      "title": "服饰",
+      "category": "服饰",
+      "layers": [
+        "领内",
+        "短袖上衣",
+        "卷边袖口",
+        "厚领口",
+        "前袋",
+        "下摆"
+      ],
+      "master": {
+        "file": "png/clothing.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 208028,
+        "edge": {
+          "padding": [
+            18,
+            40,
+            24,
+            34
+          ],
+          "count": 139280,
+          "extentPercent": 91.8
+        },
+        "signal": {
+          "padding": [
+            20,
+            42,
+            26,
+            36
+          ],
+          "count": 136423,
+          "extentPercent": 91.02
+        }
+      },
+      "mobile": {
+        "file": "mobile/clothing.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 21869,
+        "edge": {
+          "padding": [
+            3,
+            9,
+            5,
+            8
+          ],
+          "count": 11505,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            6,
+            12,
+            7,
+            10
+          ],
+          "count": 10794,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 134,
+          "meanAbsoluteRGBError": [
+            1.233,
+            1.125,
+            1.154
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 167,
+          "meanAbsoluteRGBError": [
+            1.991,
+            1.265,
+            1.856
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 229,
+          "meanAbsoluteRGBError": [
+            1.957,
+            1.442,
+            1.847
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 531,
+          "meanAbsoluteRGBError": [
+            2.037,
+            1.333,
+            1.909
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gift",
+      "id": "CAT-05",
+      "title": "礼盒",
+      "category": "礼盒",
+      "layers": [
+        "紫色礼盒",
+        "缎带下段",
+        "礼盒盖",
+        "缎带上段",
+        "蝴蝶结左环",
+        "蝴蝶结右环",
+        "缎带内折",
+        "蝴蝶结中心"
+      ],
+      "master": {
+        "file": "png/gift.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 247676,
+        "edge": {
+          "padding": [
+            26,
+            22,
+            26,
+            26
+          ],
+          "count": 180365,
+          "extentPercent": 90.63
+        },
+        "signal": {
+          "padding": [
+            28,
+            24,
+            28,
+            28
+          ],
+          "count": 176969,
+          "extentPercent": 89.84
+        }
+      },
+      "mobile": {
+        "file": "mobile/gift.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 22581,
+        "edge": {
+          "padding": [
+            5,
+            4,
+            5,
+            5
+          ],
+          "count": 14865,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            8,
+            7,
+            8,
+            8
+          ],
+          "count": 13967,
+          "extentPercent": 89.58
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 166,
+          "meanAbsoluteRGBError": [
+            1.272,
+            0.924,
+            1.199
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 216,
+          "meanAbsoluteRGBError": [
+            1.683,
+            1.557,
+            1.6
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 302,
+          "meanAbsoluteRGBError": [
+            1.81,
+            1.834,
+            1.794
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 684,
+          "meanAbsoluteRGBError": [
+            1.531,
+            1.236,
+            1.464
+          ]
+        }
+      ]
+    }
+  ]
+}

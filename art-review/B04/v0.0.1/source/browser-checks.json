@@ -1,0 +1,13 @@
+{
+  "browser": "Chrome, offline, emulated touch",
+  "clips": 56,
+  "framePairs": 8,
+  "drags": 56,
+  "windows": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "errors": []
+}

@@ -1,0 +1,328 @@
+{
+  "night": [
+    {
+      "plate": "night_rush_360x640",
+      "old": [
+        142,
+        111,
+        119
+      ],
+      "wood": [
+        228,
+        172,
+        122
+      ],
+      "sky": [
+        56,
+        57,
+        115
+      ],
+      "cabinet": 1.003
+    },
+    {
+      "plate": "night_rush_390x845",
+      "old": [
+        161,
+        122,
+        120
+      ],
+      "wood": [
+        245,
+        183,
+        123
+      ],
+      "sky": [
+        65,
+        63,
+        122
+      ],
+      "cabinet": 0.956
+    },
+    {
+      "plate": "night_rush_430x932",
+      "old": [
+        154,
+        119,
+        122
+      ],
+      "wood": [
+        230,
+        172,
+        119
+      ],
+      "sky": [
+        62,
+        61,
+        120
+      ],
+      "cabinet": 0.803
+    },
+    {
+      "plate": "night_rush_360x840",
+      "old": [
+        156,
+        120,
+        121
+      ],
+      "wood": [
+        230,
+        172,
+        119
+      ],
+      "sky": [
+        62,
+        61,
+        120
+      ],
+      "cabinet": 0.988
+    },
+    {
+      "plate": "dual_turbo_360x640",
+      "old": [
+        150,
+        142,
+        85
+      ],
+      "wood": [
+        227,
+        182,
+        88
+      ],
+      "sky": [
+        54,
+        74,
+        108
+      ],
+      "cabinet": 0.595
+    },
+    {
+      "plate": "dual_turbo_390x845",
+      "old": [
+        116,
+        110,
+        112
+      ],
+      "wood": [
+        247,
+        180,
+        116
+      ],
+      "sky": [
+        60,
+        79,
+        111
+      ],
+      "cabinet": 0.507
+    },
+    {
+      "plate": "dual_turbo_430x932",
+      "old": [
+        105,
+        102,
+        110
+      ],
+      "wood": [
+        245,
+        179,
+        115
+      ],
+      "sky": [
+        60,
+        78,
+        110
+      ],
+      "cabinet": 0.545
+    },
+    {
+      "plate": "dual_turbo_360x840",
+      "old": [
+        113,
+        108,
+        111
+      ],
+      "wood": [
+        246,
+        179,
+        115
+      ],
+      "sky": [
+        59,
+        77,
+        110
+      ],
+      "cabinet": 0.548
+    }
+  ],
+  "rescue": [
+    {
+      "id": "rescue",
+      "window": "360x640",
+      "low": false,
+      "match": true
+    },
+    {
+      "id": "rescue",
+      "window": "360x640",
+      "low": true,
+      "match": true
+    },
+    {
+      "id": "rescue",
+      "window": "390x845",
+      "low": false,
+      "match": true
+    },
+    {
+      "id": "rescue",
+      "window": "390x845",
+      "low": true,
+      "match": true
+    },
+    {
+      "id": "rescue",
+      "window": "430x932",
+      "low": false,
+      "match": true
+    },
+    {
+      "id": "rescue",
+      "window": "430x932",
+      "low": true,
+      "match": true
+    },
+    {
+      "id": "rescue",
+      "window": "360x840",
+      "low": false,
+      "match": true
+    },
+    {
+      "id": "rescue",
+      "window": "360x840",
+      "low": true,
+      "match": true
+    },
+    {
+      "id": "daily",
+      "window": "360x640",
+      "low": false,
+      "match": true
+    },
+    {
+      "id": "daily",
+      "window": "360x640",
+      "low": true,
+      "match": true
+    },
+    {
+      "id": "daily",
+      "window": "390x845",
+      "low": false,
+      "match": true
+    },
+    {
+      "id": "daily",
+      "window": "390x845",
+      "low": true,
+      "match": true
+    },
+    {
+      "id": "daily",
+      "window": "430x932",
+      "low": false,
+      "match": true
+    },
+    {
+      "id": "daily",
+      "window": "430x932",
+      "low": true,
+      "match": true
+    },
+    {
+      "id": "daily",
+      "window": "360x840",
+      "low": false,
+      "match": true
+    },
+    {
+      "id": "daily",
+      "window": "360x840",
+      "low": true,
+      "match": true
+    }
+  ],
+  "controls": [
+    [
+      "360x640",
+      false,
+      5
+    ],
+    [
+      "360x640",
+      true,
+      5
+    ],
+    [
+      "390x845",
+      false,
+      5
+    ],
+    [
+      "390x845",
+      true,
+      5
+    ],
+    [
+      "430x932",
+      false,
+      5
+    ],
+    [
+      "430x932",
+      true,
+      5
+    ],
+    [
+      "360x840",
+      false,
+      5
+    ],
+    [
+      "360x840",
+      true,
+      5
+    ]
+  ],
+  "pages": [
+    "pressure",
+    "dispatch"
+  ],
+  "station": [
+    {
+      "id": "360x640",
+      "theme": "mega",
+      "daily": 4,
+      "community": 3
+    },
+    {
+      "id": "390x845",
+      "theme": "mega",
+      "daily": 4,
+      "community": 3
+    },
+    {
+      "id": "430x932",
+      "theme": "mega",
+      "daily": 4,
+      "community": 3
+    },
+    {
+      "id": "360x840",
+      "theme": "mega",
+      "daily": 4,
+      "community": 3
+    }
+  ],
+  "dialogs": 32,
+  "catalog": 8
+}

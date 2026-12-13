@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驿站不慌 · 驿站经营分层校样</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e2a27;--stroke:#41665e;--ink:#effdf6;--dim:#add4c9;--mint:#a3ecd2;--gold:#ffda8b}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;margin:0}
+main{display:grid;grid-template-columns:minmax(0,430px) minmax(316px,380px);grid-template-areas:"art choose" "art layers";grid-template-rows:auto 1fr;align-items:start;gap:14px 42px;max-width:930px;margin:0 auto;padding:26px 22px}
+figure{margin:0;grid-area:art;display:grid;justify-items:center;min-width:0}
+figcaption{margin-top:12px;color:var(--dim);font-size:14px;text-align:center}
+canvas{display:block;max-width:100%;height:auto;background:repeating-conic-gradient(#1c3934 0 25%,#284a43 25% 50%) 0 0 / 18px 18px;box-shadow:0 10px 30px #051c1966}
+#choose{grid-area:choose} #layers{grid-area:layers;border-top:1px solid var(--stroke);padding-top:12px}
+header,.line,.tabs,.pair,.eyes{display:flex;align-items:center;gap:8px}
+header,.line{justify-content:space-between}h1{font-size:23px;margin:0}h2{margin:0;font-size:17px}
+header span{color:var(--gold);font-weight:700;letter-spacing:.04em;font-size:14px}
+button,select{min-height:44px;background:#193e38;border:1px solid var(--stroke);color:var(--ink);border-radius:8px;font:inherit;padding:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#0e382f;font-weight:bold}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs{margin:14px 0 10px}.tabs>*{flex:1}
+#group button{padding-inline:2px}
+#mode button{font-size:14px;background:transparent;border:0;border-radius:0;border-bottom:3px solid var(--stroke);color:var(--dim)}
+#mode [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+select{min-width:0;width:100%}#device{flex:0 0 122px}
+label{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}input{margin:0;accent-color:var(--mint);width:18px;height:18px}
+fieldset{border:0;margin:10px 0 0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+fieldset[disabled]{opacity:.58}legend{color:var(--dim);font-size:13px;padding:0;margin-bottom:2px}
+fieldset label{font-size:14px;white-space:nowrap}
+#reset{color:var(--mint);background:transparent;padding:5px 10px}
+footer{color:var(--dim);font-size:13px;padding-top:14px;margin-top:12px;border-top:1px solid var(--stroke)}
+a{color:var(--mint)}#status[data-error]{color:#ffab98}
+@media(max-width:790px){
+ main{display:flex;flex-direction:column;align-items:center;padding:12px 0 24px;gap:8px}
+ #choose,#layers{padding-inline:12px;width:min(100%,460px)}
+ h1{font-size:19px}header span{font-size:12px}
+ .tabs{margin:8px 0}.pair{gap:6px}
+ figure{width:100%}figcaption{margin-top:8px}
+ fieldset{gap:0 4px}#device{flex-basis:114px}
+}
+@media(max-width:350px){fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{display:grid;grid-template-columns:1fr 105px}}
+</style>
+</head>
+<body>
+<main>
+<section id="choose">
+<header><h1>驿站经营 · 分层校样</h1><span>B08　美术评审</span></header>
+<nav id="group" class="tabs" aria-label="经营场景"><button data-k="upgrades">设施</button><button data-k="tasks">任务</button><button data-k="checkin">签到</button><button data-k="dailyBoard">榜单</button><button data-k="catalog">图鉴</button></nav>
+<div class="pair"><select id="sample" aria-label="画面状态"></select><select id="device" aria-label="手机窗口"></select></div>
+<nav id="mode" class="tabs" aria-label="对照"><button data-k="full">分层合成</button><button data-k="base">仅看底景</button><button data-k="original">原底图对照</button></nav>
+</section>
+<figure><canvas id="phone" width="360" height="640" aria-label="手机窗口"></canvas><figcaption id="status" role="status">正在读取本地分件…</figcaption></figure>
+<section id="layers">
+<div class="line"><h2>图层</h2><label><input id="hit" type="checkbox">热区与避让</label><button id="reset">全部显示</button></div>
+<div id="toggles"></div>
+<footer>仅作离线美术校对。原底图对照保留当前界面，切回原整屏背景。黄色实线为可用热区，虚线为禁用区。红色标出两端胶囊与安全边界。<p><a href="README.md">交付说明</a>　<a href="resolution.csv">分件表</a>　<a href="budgets.csv">场景预算</a></p></footer>
+</section>
+</main>
+<script src="../../../../B08/v0.0.1/station/source/chrome.js"></script>
+<script src="../../../../B08/v0.0.1/station/source/desk.js"></script>
+<script src="../../../../B08/v0.0.1/catalog/source/scene.js"></script>
+<script src="draw.js"></script>
+<script src="gallery.js"></script><script src="viewer.js"></script>
+</body></html>

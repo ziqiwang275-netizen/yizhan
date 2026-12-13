@@ -1,0 +1,161 @@
+{
+  "screens": [
+    {
+      "name": "core",
+      "id": "360x640",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 640
+      },
+      "swipe": 855,
+      "previewHeight": 386,
+      "zoomReachable": true
+    },
+    {
+      "name": "core",
+      "id": "390x845",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 845
+      },
+      "swipe": 855,
+      "previewHeight": 591,
+      "zoomReachable": true
+    },
+    {
+      "name": "core",
+      "id": "430x932",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 932
+      },
+      "swipe": 834,
+      "previewHeight": 678,
+      "zoomReachable": true
+    },
+    {
+      "name": "core",
+      "id": "360x840",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 840
+      },
+      "swipe": 855,
+      "previewHeight": 586,
+      "zoomReachable": true
+    },
+    {
+      "name": "widgets",
+      "id": "360x640",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 640
+      },
+      "swipe": 544,
+      "previewHeight": 380,
+      "zoomReachable": true
+    },
+    {
+      "name": "widgets",
+      "id": "390x845",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 845
+      },
+      "swipe": 544,
+      "previewHeight": 584,
+      "zoomReachable": true
+    },
+    {
+      "name": "widgets",
+      "id": "430x932",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 932
+      },
+      "swipe": 544,
+      "previewHeight": 671,
+      "zoomReachable": true
+    },
+    {
+      "name": "widgets",
+      "id": "360x840",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 840
+      },
+      "swipe": 544,
+      "previewHeight": 579,
+      "zoomReachable": true
+    },
+    {
+      "name": "home",
+      "id": "360x640",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 640
+      },
+      "swipe": 253,
+      "previewHeight": 496,
+      "zoomReachable": true
+    },
+    {
+      "name": "home",
+      "id": "390x845",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 845
+      },
+      "swipe": 266,
+      "previewHeight": 685,
+      "zoomReachable": true
+    },
+    {
+      "name": "home",
+      "id": "430x932",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 932
+      },
+      "swipe": 266,
+      "previewHeight": 772,
+      "zoomReachable": true
+    },
+    {
+      "name": "home",
+      "id": "360x840",
+      "native": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 840
+      },
+      "swipe": 266,
+      "previewHeight": 680,
+      "zoomReachable": true
+    }
+  ],
+  "errors": []
+}

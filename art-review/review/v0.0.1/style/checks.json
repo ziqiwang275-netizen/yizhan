@@ -1,0 +1,336 @@
+{
+  "windows": [
+    {
+      "id": "360x640",
+      "caseName": "B03 56",
+      "mae": 2.743
+    },
+    {
+      "id": "360x640",
+      "caseName": "B04 56",
+      "mae": 1.528
+    },
+    {
+      "id": "360x640",
+      "caseName": "B05 24",
+      "mae": 0.057
+    },
+    {
+      "id": "360x640",
+      "caseName": "B05 33",
+      "mae": 0.095
+    },
+    {
+      "id": "360x640",
+      "caseName": "B05 42",
+      "mae": 0.314
+    },
+    {
+      "id": "360x640",
+      "caseName": "B05 51",
+      "mae": 1.325
+    },
+    {
+      "id": "360x640",
+      "caseName": "B04 dual_turbo",
+      "mae": 0.224
+    },
+    {
+      "id": "360x640",
+      "caseName": "B05 night_rush",
+      "mae": 1.477
+    },
+    {
+      "id": "390x845",
+      "caseName": "B03 56",
+      "mae": 2.4
+    },
+    {
+      "id": "390x845",
+      "caseName": "B04 56",
+      "mae": 1.532
+    },
+    {
+      "id": "390x845",
+      "caseName": "B05 24",
+      "mae": 0.625
+    },
+    {
+      "id": "390x845",
+      "caseName": "B05 33",
+      "mae": 0.248
+    },
+    {
+      "id": "390x845",
+      "caseName": "B05 42",
+      "mae": 0.465
+    },
+    {
+      "id": "390x845",
+      "caseName": "B05 51",
+      "mae": 1.344
+    },
+    {
+      "id": "390x845",
+      "caseName": "B04 dual_turbo",
+      "mae": 0.201
+    },
+    {
+      "id": "390x845",
+      "caseName": "B05 night_rush",
+      "mae": 1.398
+    },
+    {
+      "id": "430x932",
+      "caseName": "B03 56",
+      "mae": 2.232
+    },
+    {
+      "id": "430x932",
+      "caseName": "B04 56",
+      "mae": 1.527
+    },
+    {
+      "id": "430x932",
+      "caseName": "B05 24",
+      "mae": 0.059
+    },
+    {
+      "id": "430x932",
+      "caseName": "B05 33",
+      "mae": 0.23
+    },
+    {
+      "id": "430x932",
+      "caseName": "B05 42",
+      "mae": 1.072
+    },
+    {
+      "id": "430x932",
+      "caseName": "B05 51",
+      "mae": 1.373
+    },
+    {
+      "id": "430x932",
+      "caseName": "B04 dual_turbo",
+      "mae": 0
+    },
+    {
+      "id": "430x932",
+      "caseName": "B05 night_rush",
+      "mae": 1.299
+    },
+    {
+      "id": "360x840",
+      "caseName": "B03 56",
+      "mae": 2.644
+    },
+    {
+      "id": "360x840",
+      "caseName": "B04 56",
+      "mae": 1.573
+    },
+    {
+      "id": "360x840",
+      "caseName": "B05 24",
+      "mae": 0.833
+    },
+    {
+      "id": "360x840",
+      "caseName": "B05 33",
+      "mae": 0.813
+    },
+    {
+      "id": "360x840",
+      "caseName": "B05 42",
+      "mae": 0.297
+    },
+    {
+      "id": "360x840",
+      "caseName": "B05 51",
+      "mae": 1.372
+    },
+    {
+      "id": "360x840",
+      "caseName": "B04 dual_turbo",
+      "mae": 0.868
+    },
+    {
+      "id": "360x840",
+      "caseName": "B05 night_rush",
+      "mae": 1.435
+    }
+  ],
+  "foreground": [
+    {
+      "id": "360x640",
+      "part": "tag0",
+      "mae": 5.272
+    },
+    {
+      "id": "360x640",
+      "part": "tag1",
+      "mae": 5.658
+    },
+    {
+      "id": "360x640",
+      "part": "tag2",
+      "mae": 6.121
+    },
+    {
+      "id": "360x640",
+      "part": "tag3",
+      "mae": 5.454
+    },
+    {
+      "id": "360x640",
+      "part": "tag4",
+      "mae": 5.828
+    },
+    {
+      "id": "360x640",
+      "part": "tag5",
+      "mae": 5.61
+    },
+    {
+      "id": "360x640",
+      "part": "scale",
+      "mae": 4.59
+    },
+    {
+      "id": "360x640",
+      "part": "bin",
+      "mae": 3.98
+    },
+    {
+      "id": "390x845",
+      "part": "tag0",
+      "mae": 5.195
+    },
+    {
+      "id": "390x845",
+      "part": "tag1",
+      "mae": 5.803
+    },
+    {
+      "id": "390x845",
+      "part": "tag2",
+      "mae": 6.166
+    },
+    {
+      "id": "390x845",
+      "part": "tag3",
+      "mae": 5.728
+    },
+    {
+      "id": "390x845",
+      "part": "tag4",
+      "mae": 5.975
+    },
+    {
+      "id": "390x845",
+      "part": "tag5",
+      "mae": 5.538
+    },
+    {
+      "id": "390x845",
+      "part": "scale",
+      "mae": 3.826
+    },
+    {
+      "id": "390x845",
+      "part": "bin",
+      "mae": 3.817
+    },
+    {
+      "id": "430x932",
+      "part": "tag0",
+      "mae": 5.196
+    },
+    {
+      "id": "430x932",
+      "part": "tag1",
+      "mae": 5.541
+    },
+    {
+      "id": "430x932",
+      "part": "tag2",
+      "mae": 5.956
+    },
+    {
+      "id": "430x932",
+      "part": "tag3",
+      "mae": 5.739
+    },
+    {
+      "id": "430x932",
+      "part": "tag4",
+      "mae": 5.584
+    },
+    {
+      "id": "430x932",
+      "part": "tag5",
+      "mae": 5.342
+    },
+    {
+      "id": "430x932",
+      "part": "scale",
+      "mae": 3.844
+    },
+    {
+      "id": "430x932",
+      "part": "bin",
+      "mae": 3.482
+    },
+    {
+      "id": "360x840",
+      "part": "tag0",
+      "mae": 5.384
+    },
+    {
+      "id": "360x840",
+      "part": "tag1",
+      "mae": 5.709
+    },
+    {
+      "id": "360x840",
+      "part": "tag2",
+      "mae": 6.151
+    },
+    {
+      "id": "360x840",
+      "part": "tag3",
+      "mae": 5.571
+    },
+    {
+      "id": "360x840",
+      "part": "tag4",
+      "mae": 5.896
+    },
+    {
+      "id": "360x840",
+      "part": "tag5",
+      "mae": 5.715
+    },
+    {
+      "id": "360x840",
+      "part": "scale",
+      "mae": 4.271
+    },
+    {
+      "id": "360x840",
+      "part": "bin",
+      "mae": 4.044
+    }
+  ],
+  "products": [
+    "fish",
+    "milk_tea",
+    "capsule",
+    "tulip",
+    "donut",
+    "ramen",
+    "vip"
+  ],
+  "urgent": 328
+}

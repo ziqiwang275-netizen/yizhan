@@ -1,0 +1,140 @@
+{
+  "files": [
+    {
+      "src": "parts/shirt.png",
+      "width": 340,
+      "height": 141,
+      "bytes": 68295
+    },
+    {
+      "src": "parts/tail.png",
+      "width": 75,
+      "height": 109,
+      "bytes": 13423
+    },
+    {
+      "src": "parts/face.png",
+      "width": 350,
+      "height": 315,
+      "bytes": 147986
+    },
+    {
+      "src": "parts/ear_l.png",
+      "width": 103,
+      "height": 178,
+      "bytes": 24124
+    },
+    {
+      "src": "parts/ear_r.png",
+      "width": 118,
+      "height": 143,
+      "bytes": 19858
+    },
+    {
+      "src": "parts/paw_l.png",
+      "width": 79,
+      "height": 70,
+      "bytes": 7762
+    },
+    {
+      "src": "parts/paw_r.png",
+      "width": 79,
+      "height": 70,
+      "bytes": 7269
+    },
+    {
+      "src": "parts/eye.png",
+      "width": 49,
+      "height": 45,
+      "bytes": 2866
+    },
+    {
+      "src": "parts/muzzle.png",
+      "width": 129,
+      "height": 105,
+      "bytes": 15956
+    }
+  ],
+  "reference": {
+    "width": 950,
+    "height": 824,
+    "alpha": 128,
+    "frames": 189,
+    "holes": 0,
+    "loose": 0
+  },
+  "windows": [
+    {
+      "id": "360x640",
+      "scale": 1,
+      "samples": 9,
+      "holes": 0,
+      "loose": 0,
+      "w": 101,
+      "h": 58.5
+    },
+    {
+      "id": "360x640",
+      "scale": 3,
+      "samples": 9,
+      "holes": 0,
+      "loose": 0,
+      "w": 303,
+      "h": 175.5
+    },
+    {
+      "id": "390x845",
+      "scale": 1,
+      "samples": 9,
+      "holes": 0,
+      "loose": 0,
+      "w": 109.41666666666666,
+      "h": 83.625
+    },
+    {
+      "id": "390x845",
+      "scale": 3,
+      "samples": 9,
+      "holes": 0,
+      "loose": 0,
+      "w": 328.25,
+      "h": 250.875
+    },
+    {
+      "id": "430x932",
+      "scale": 1,
+      "samples": 9,
+      "holes": 0,
+      "loose": 0,
+      "w": 120.63888888888889,
+      "h": 92.79166666666667
+    },
+    {
+      "id": "430x932",
+      "scale": 3,
+      "samples": 9,
+      "holes": 0,
+      "loose": 0,
+      "w": 361.91666666666663,
+      "h": 278.375
+    },
+    {
+      "id": "360x840",
+      "scale": 1,
+      "samples": 9,
+      "holes": 0,
+      "loose": 0,
+      "w": 101,
+      "h": 90.5
+    },
+    {
+      "id": "360x840",
+      "scale": 3,
+      "samples": 9,
+      "holes": 0,
+      "loose": 0,
+      "w": 303,
+      "h": 271.5
+    }
+  ]
+}

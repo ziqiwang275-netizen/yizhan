@@ -1,0 +1,324 @@
+{
+  "mode": "旧版按同时解码的静帧、底图及全套包裹和组件计算。新版按同一次试拖实际分件并加一块3倍局部缓冲计算。两侧均不计主画布、安全区画布及引擎缓存。",
+  "previousShared": {
+    "count": 18,
+    "bytes": 1169099,
+    "rgba8": 3717684
+  },
+  "peak": {
+    "id": "L56_430x932",
+    "window": "430x932",
+    "level": 56,
+    "before": {
+      "count": 20,
+      "bytes": 1857031,
+      "rgba8": 16542004
+    },
+    "after": {
+      "count": 36,
+      "bytes": 1123666,
+      "rgba8": 10638040
+    },
+    "scratch": 1625400,
+    "combined": 12263440,
+    "save": 0.2586484684685121
+  },
+  "byWindow": [
+    {
+      "id": "L56_360x640",
+      "window": "360x640",
+      "level": 56,
+      "before": {
+        "count": 20,
+        "bytes": 1647873,
+        "rgba8": 11090484
+      },
+      "after": {
+        "count": 36,
+        "bytes": 1028796,
+        "rgba8": 7892056
+      },
+      "scratch": 997920,
+      "combined": 8889976,
+      "save": 0.19841406380460946
+    },
+    {
+      "id": "L56_390x845",
+      "window": "390x845",
+      "level": 56,
+      "before": {
+        "count": 20,
+        "bytes": 1767421,
+        "rgba8": 14263284
+      },
+      "after": {
+        "count": 36,
+        "bytes": 1085830,
+        "rgba8": 9474580
+      },
+      "scratch": 1333800,
+      "combined": 10808380,
+      "save": 0.2422236001190189
+    },
+    {
+      "id": "L56_430x932",
+      "window": "430x932",
+      "level": 56,
+      "before": {
+        "count": 20,
+        "bytes": 1857031,
+        "rgba8": 16542004
+      },
+      "after": {
+        "count": 36,
+        "bytes": 1123666,
+        "rgba8": 10638040
+      },
+      "scratch": 1625400,
+      "combined": 12263440,
+      "save": 0.2586484684685121
+    },
+    {
+      "id": "L56_360x840",
+      "window": "360x840",
+      "level": 56,
+      "before": {
+        "count": 20,
+        "bytes": 1730685,
+        "rgba8": 13394484
+      },
+      "after": {
+        "count": 36,
+        "bytes": 1064776,
+        "rgba8": 8894016
+      },
+      "scratch": 1140480,
+      "combined": 10034496,
+      "save": 0.2508486329148626
+    }
+  ],
+  "list": [
+    {
+      "id": "L1_360x640",
+      "window": "360x640",
+      "level": 1,
+      "before": {
+        "count": 20,
+        "bytes": 1537423,
+        "rgba8": 11090484
+      },
+      "after": {
+        "count": 25,
+        "bytes": 511022,
+        "rgba8": 4730512
+      },
+      "scratch": 997920,
+      "combined": 5728432,
+      "save": 0.48348223576175753
+    },
+    {
+      "id": "L1_390x845",
+      "window": "390x845",
+      "level": 1,
+      "before": {
+        "count": 20,
+        "bytes": 1661285,
+        "rgba8": 14263284
+      },
+      "after": {
+        "count": 25,
+        "bytes": 583916,
+        "rgba8": 6144328
+      },
+      "scratch": 1333800,
+      "combined": 7478128,
+      "save": 0.4757078383912148
+    },
+    {
+      "id": "L1_430x932",
+      "window": "430x932",
+      "level": 1,
+      "before": {
+        "count": 20,
+        "bytes": 1739683,
+        "rgba8": 16542004
+      },
+      "after": {
+        "count": 25,
+        "bytes": 627802,
+        "rgba8": 7174072
+      },
+      "scratch": 1625400,
+      "combined": 8799472,
+      "save": 0.4680528429324524
+    },
+    {
+      "id": "L1_360x840",
+      "window": "360x840",
+      "level": 1,
+      "before": {
+        "count": 20,
+        "bytes": 1639863,
+        "rgba8": 13394484
+      },
+      "after": {
+        "count": 25,
+        "bytes": 561902,
+        "rgba8": 5710728
+      },
+      "scratch": 1153440,
+      "combined": 6864168,
+      "save": 0.4875377058197986
+    },
+    {
+      "id": "L2_360x640",
+      "window": "360x640",
+      "level": 2,
+      "before": {
+        "count": 20,
+        "bytes": 1563073,
+        "rgba8": 11090484
+      },
+      "after": {
+        "count": 27,
+        "bytes": 634810,
+        "rgba8": 5116416
+      },
+      "scratch": 997920,
+      "combined": 6114336,
+      "save": 0.4486862791560765
+    },
+    {
+      "id": "L2_390x845",
+      "window": "390x845",
+      "level": 2,
+      "before": {
+        "count": 20,
+        "bytes": 1695233,
+        "rgba8": 14263284
+      },
+      "after": {
+        "count": 27,
+        "bytes": 709708,
+        "rgba8": 6485080
+      },
+      "scratch": 1333800,
+      "combined": 7818880,
+      "save": 0.45181768798826416
+    },
+    {
+      "id": "L2_430x932",
+      "window": "430x932",
+      "level": 2,
+      "before": {
+        "count": 20,
+        "bytes": 1783055,
+        "rgba8": 16542004
+      },
+      "after": {
+        "count": 27,
+        "bytes": 753864,
+        "rgba8": 7469304
+      },
+      "scratch": 1625400,
+      "combined": 9094704,
+      "save": 0.4502054285562983
+    },
+    {
+      "id": "L2_360x840",
+      "window": "360x840",
+      "level": 2,
+      "before": {
+        "count": 20,
+        "bytes": 1672509,
+        "rgba8": 13394484
+      },
+      "after": {
+        "count": 27,
+        "bytes": 687508,
+        "rgba8": 6079352
+      },
+      "scratch": 1153440,
+      "combined": 7232792,
+      "save": 0.4600171234666449
+    },
+    {
+      "id": "L56_360x640",
+      "window": "360x640",
+      "level": 56,
+      "before": {
+        "count": 20,
+        "bytes": 1647873,
+        "rgba8": 11090484
+      },
+      "after": {
+        "count": 36,
+        "bytes": 1028796,
+        "rgba8": 7892056
+      },
+      "scratch": 997920,
+      "combined": 8889976,
+      "save": 0.19841406380460946
+    },
+    {
+      "id": "L56_390x845",
+      "window": "390x845",
+      "level": 56,
+      "before": {
+        "count": 20,
+        "bytes": 1767421,
+        "rgba8": 14263284
+      },
+      "after": {
+        "count": 36,
+        "bytes": 1085830,
+        "rgba8": 9474580
+      },
+      "scratch": 1333800,
+      "combined": 10808380,
+      "save": 0.2422236001190189
+    },
+    {
+      "id": "L56_430x932",
+      "window": "430x932",
+      "level": 56,
+      "before": {
+        "count": 20,
+        "bytes": 1857031,
+        "rgba8": 16542004
+      },
+      "after": {
+        "count": 36,
+        "bytes": 1123666,
+        "rgba8": 10638040
+      },
+      "scratch": 1625400,
+      "combined": 12263440,
+      "save": 0.2586484684685121
+    },
+    {
+      "id": "L56_360x840",
+      "window": "360x840",
+      "level": 56,
+      "before": {
+        "count": 20,
+        "bytes": 1730685,
+        "rgba8": 13394484
+      },
+      "after": {
+        "count": 36,
+        "bytes": 1064776,
+        "rgba8": 8894016
+      },
+      "scratch": 1140480,
+      "combined": 10034496,
+      "save": 0.2508486329148626
+    }
+  ],
+  "beforePng": 38571576,
+  "heroParts": {
+    "count": 147,
+    "bytes": 2385970,
+    "rgba8": 44724200
+  }
+}

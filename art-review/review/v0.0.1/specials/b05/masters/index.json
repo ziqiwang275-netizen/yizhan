@@ -1,0 +1,4200 @@
+[
+  {
+    "file": "masters/special-large.ora",
+    "case": "special-large",
+    "ms": 1920,
+    "window": "390x845",
+    "title": "双格大件 · 1920 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4453048,
+    "sha256": "0bbcdefba890ea5b55470ac08b1fb5c0d86958208a5d5947d1cf5574bb8c8f7a",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "7e3d175c8e5eb8d232e9a7f099a746cb7dbd0221e25ec0cd3eb795ae9fe95016"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "13e92312eddf83e3e57474d9d6e0b32fcee4813782ff41fbe821daf7dc68a255"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/2-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/3-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 108,
+        "sha256": "f9e2c9f9ddbbf41a9a229f0b7b094a45e613b6f4d70b84ee2c5d5877a7aaa4ee"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/4-shelves.png",
+        "x": 0,
+        "y": 742,
+        "width": 780,
+        "height": 518,
+        "sha256": "3eeac54c94b9c429cc9a7c295f2e71172dcdbacaab683570cc5fa554e5335852"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/5-signs.png",
+        "x": 94,
+        "y": 666,
+        "width": 106,
+        "height": 50,
+        "sha256": "17cc058d99378614d2a1c268e1055fadd8e8c483eaea95c560b6077351ddf690"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/6-signs.png",
+        "x": 337,
+        "y": 667,
+        "width": 107,
+        "height": 49,
+        "sha256": "f0c380ef05a235330dfe8c244e680a82bf6617f88065880c69f82b6258378d89"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 581,
+        "y": 666,
+        "width": 106,
+        "height": 50,
+        "sha256": "f4e93972e34507d5009caddae2dba37fedf921a161ce17b62d840462d39c2805"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/8-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/9-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/10-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/11-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/12-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/13-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "b5aaa08c6e9abd3309f5a883c8e17e845342346b145ad67d1c8c17bf14285581"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/14-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "542a4034ee573ba2da5045033492571356c03c4e54067de98226aa890fda1ae7"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/15-arrivals.png",
+        "x": 452,
+        "y": 466,
+        "width": 290,
+        "height": 86,
+        "sha256": "0885964b4c81f3079cf621bae351e45fba3d7f67aa6f02705b9f952e5b1eac93"
+      },
+      {
+        "key": "tape",
+        "title": "胶带座",
+        "src": "data/16-tape.png",
+        "x": 545,
+        "y": 1297,
+        "width": 132,
+        "height": 115,
+        "sha256": "a6148bf03a3ba8f6e64a3ee01c324e38d1552e952f8d2b1627595e913f82bcde"
+      },
+      {
+        "key": "stamp",
+        "title": "印章",
+        "src": "data/17-stamp.png",
+        "x": 660,
+        "y": 1286,
+        "width": 86,
+        "height": 125,
+        "sha256": "194e80d988b155cfdc8a36b8fe0bb4e1e8e1bab32ce1c9943d8a6edb2db1ca80"
+      },
+      {
+        "key": "contact",
+        "title": "值班投影",
+        "src": "data/18-contact.png",
+        "x": 31,
+        "y": 1398,
+        "width": 182,
+        "height": 15,
+        "sha256": "a149c402ade9f435abad907e860eb33857ec18e6b91c8159c1c05839a6990b90"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/19-actor.png",
+        "x": 29,
+        "y": 1246,
+        "width": 182,
+        "height": 161,
+        "sha256": "0aa794644f512d051a56f0abb21d5fd174ee59f5789defb9dd3e125d3b2591f3"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/20-notice.png",
+        "x": 213,
+        "y": 1298,
+        "width": 310,
+        "height": 83,
+        "sha256": "8316f8529dfcd8df1fb0303674396329b1701e946e1104fadaf161ff7f214607"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/21-stock.png",
+        "x": 86,
+        "y": 876,
+        "width": 124,
+        "height": 362,
+        "sha256": "510b524e3dc80541fd8fbef5225500dc7d1608d6870f06da889c22c8e3bdc210"
+      },
+      {
+        "key": "placed",
+        "title": "转入与落位",
+        "src": "data/23-placed.png",
+        "x": 329,
+        "y": 1009,
+        "width": 124,
+        "height": 229,
+        "sha256": "c027f17483ac561d69ea382f15bb92ae3f87cbe97f28389fb1e55b5b3677dff9"
+      },
+      {
+        "key": "receipt",
+        "title": "结果与签条",
+        "src": "data/26-receipt.png",
+        "x": 445,
+        "y": 1007,
+        "width": 65,
+        "height": 42,
+        "sha256": "785cd9a8dd5e7468ceb6cc7478481a7c131f1e3569a31e6eeae2d8cd0e2d4fed"
+      }
+    ],
+    "delta": {
+      "mae": 0.02587,
+      "max": 4,
+      "changed": 75482,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/wrap-manual.ora",
+    "case": "wrap-manual",
+    "ms": 2850,
+    "window": "390x845",
+    "title": "易碎加固 · 2850 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4411947,
+    "sha256": "dd3bb9ee09598e2059bde646af03bf85932c944e603403ce8b319be7fc46a589",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "7e3d175c8e5eb8d232e9a7f099a746cb7dbd0221e25ec0cd3eb795ae9fe95016"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "13e92312eddf83e3e57474d9d6e0b32fcee4813782ff41fbe821daf7dc68a255"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/2-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/3-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 108,
+        "sha256": "f9e2c9f9ddbbf41a9a229f0b7b094a45e613b6f4d70b84ee2c5d5877a7aaa4ee"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/4-shelves.png",
+        "x": 0,
+        "y": 742,
+        "width": 780,
+        "height": 518,
+        "sha256": "3eeac54c94b9c429cc9a7c295f2e71172dcdbacaab683570cc5fa554e5335852"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/5-signs.png",
+        "x": 94,
+        "y": 666,
+        "width": 106,
+        "height": 50,
+        "sha256": "17cc058d99378614d2a1c268e1055fadd8e8c483eaea95c560b6077351ddf690"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/6-signs.png",
+        "x": 337,
+        "y": 667,
+        "width": 107,
+        "height": 49,
+        "sha256": "f0c380ef05a235330dfe8c244e680a82bf6617f88065880c69f82b6258378d89"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 581,
+        "y": 666,
+        "width": 106,
+        "height": 50,
+        "sha256": "f4e93972e34507d5009caddae2dba37fedf921a161ce17b62d840462d39c2805"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/8-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/9-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/10-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/11-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/12-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/13-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "3cbecadafed0c321d9b00f1e5e0a2d2d85b2fcf3d047f4ef8d35cfc68e3f9a84"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/14-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "7a5e7dfba2f81ef5825991f9f0cb20797df8965d7c0e99e3ee3c2cc6a00d47d0"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/15-arrivals.png",
+        "x": 281,
+        "y": 466,
+        "width": 484,
+        "height": 86,
+        "sha256": "7a15ddc882ae2bda70d3979a84394e26357ae75c7addb026f6f19819efb1d80d"
+      },
+      {
+        "key": "tape",
+        "title": "胶带座",
+        "src": "data/16-tape.png",
+        "x": 545,
+        "y": 1297,
+        "width": 132,
+        "height": 115,
+        "sha256": "a6148bf03a3ba8f6e64a3ee01c324e38d1552e952f8d2b1627595e913f82bcde"
+      },
+      {
+        "key": "stamp",
+        "title": "印章",
+        "src": "data/17-stamp.png",
+        "x": 660,
+        "y": 1286,
+        "width": 86,
+        "height": 125,
+        "sha256": "194e80d988b155cfdc8a36b8fe0bb4e1e8e1bab32ce1c9943d8a6edb2db1ca80"
+      },
+      {
+        "key": "contact",
+        "title": "值班投影",
+        "src": "data/18-contact.png",
+        "x": 31,
+        "y": 1398,
+        "width": 182,
+        "height": 15,
+        "sha256": "a149c402ade9f435abad907e860eb33857ec18e6b91c8159c1c05839a6990b90"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/19-actor.png",
+        "x": 29,
+        "y": 1246,
+        "width": 182,
+        "height": 161,
+        "sha256": "245e33d3289eb4d6debf3cba66e6c6fa33dd9f10861690720484a0d34948016f"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/20-notice.png",
+        "x": 213,
+        "y": 1298,
+        "width": 310,
+        "height": 83,
+        "sha256": "85231767f10341d2013fbcc306fe470fbc620bf61136baf81974c1c548a755d7"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/21-stock.png",
+        "x": 86,
+        "y": 754,
+        "width": 124,
+        "height": 484,
+        "sha256": "ab3870da9a43362c93ade2e16a4223d3d3eefa65abd493249a2efb5b19b17bad"
+      },
+      {
+        "key": "lock",
+        "title": "锁列标记",
+        "src": "data/24-lock.png",
+        "x": 35,
+        "y": 667,
+        "width": 224,
+        "height": 574,
+        "sha256": "b75530df63b78d69b8e91e2a0bb9cc1fc509474d8ec296edaffe7d2428f737d1"
+      }
+    ],
+    "delta": {
+      "mae": 0.02461,
+      "max": 4,
+      "changed": 71461,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/special-scan.ora",
+    "case": "special-scan",
+    "ms": 1100,
+    "window": "390x845",
+    "title": "扫码显形 · 1100 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4396825,
+    "sha256": "324d8189a418ffd2552e43f2a17c1669996af1dcba0aee7d43366f6265287469",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "7e3d175c8e5eb8d232e9a7f099a746cb7dbd0221e25ec0cd3eb795ae9fe95016"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "13e92312eddf83e3e57474d9d6e0b32fcee4813782ff41fbe821daf7dc68a255"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/2-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/3-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 96,
+        "sha256": "b3d2de8ad0afb0d578aba37b34526c25f60b008a3fba44266cc2598e3e0f49ae"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/4-shelves.png",
+        "x": 0,
+        "y": 730,
+        "width": 780,
+        "height": 530,
+        "sha256": "b2ab2695cc48cd12b09346d7e5cc2b95ba89821bcf797a65369e2286fa49b730"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/5-signs.png",
+        "x": 67,
+        "y": 666,
+        "width": 91,
+        "height": 42,
+        "sha256": "77c99ae4cfadd5c32f367f74dafe46d7081f6d1f11e49aca73727c06f02f395e"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/6-signs.png",
+        "x": 248,
+        "y": 666,
+        "width": 92,
+        "height": 42,
+        "sha256": "c2551949610522422a6228809c686994837be99f06684dafeb4a4a6c052a5b4a"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 442,
+        "y": 666,
+        "width": 90,
+        "height": 42,
+        "sha256": "33d20fc4b90f260dd132c0a320738ff133e5af4c2fd5d0b6e680ba637f74c152"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 622,
+        "y": 666,
+        "width": 92,
+        "height": 42,
+        "sha256": "61c90921c54dbe38a9471b313d3d8e28ede276c9c8b54bac1e3381d0fce1e8de"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/9-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/10-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/11-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/12-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/13-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/14-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "defd0e88eb83c53d6c8bd3b01d95fa5068988895b34512b0338f53b5e6800546"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/15-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "ab349fa8bdc7c224571154d4e669c08cc657957446d79ebb9a28430ab173b06e"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/16-arrivals.png",
+        "x": 448,
+        "y": 466,
+        "width": 290,
+        "height": 86,
+        "sha256": "15e159e2da68aeff6a557111813b6af415189f995822ce566815c79e3389be9e"
+      },
+      {
+        "key": "tape",
+        "title": "胶带座",
+        "src": "data/17-tape.png",
+        "x": 545,
+        "y": 1297,
+        "width": 132,
+        "height": 115,
+        "sha256": "a6148bf03a3ba8f6e64a3ee01c324e38d1552e952f8d2b1627595e913f82bcde"
+      },
+      {
+        "key": "stamp",
+        "title": "印章",
+        "src": "data/18-stamp.png",
+        "x": 660,
+        "y": 1286,
+        "width": 86,
+        "height": 125,
+        "sha256": "194e80d988b155cfdc8a36b8fe0bb4e1e8e1bab32ce1c9943d8a6edb2db1ca80"
+      },
+      {
+        "key": "contact",
+        "title": "值班投影",
+        "src": "data/19-contact.png",
+        "x": 31,
+        "y": 1398,
+        "width": 182,
+        "height": 15,
+        "sha256": "a149c402ade9f435abad907e860eb33857ec18e6b91c8159c1c05839a6990b90"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/20-actor.png",
+        "x": 29,
+        "y": 1246,
+        "width": 182,
+        "height": 161,
+        "sha256": "0b6e2152b26d0d743aa8f7cc56c3009ff5ec0a27dcae710675bced245d730d6a"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/21-notice.png",
+        "x": 213,
+        "y": 1298,
+        "width": 310,
+        "height": 83,
+        "sha256": "332aeea31f0213316dd31736725f46fa3a3a07136ede5129aee8fec03d1d8af0"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/22-stock.png",
+        "x": 49,
+        "y": 867,
+        "width": 128,
+        "height": 371,
+        "sha256": "972ae1c93aad068305082b90652730c629e8e53e8e23bfd03b51e76b9f5e9de4"
+      }
+    ],
+    "delta": {
+      "mae": 0.02501,
+      "max": 4,
+      "changed": 72614,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/dispatch-gold.ora",
+    "case": "dispatch-gold",
+    "ms": 1920,
+    "window": "390x845",
+    "title": "满列赏金 · 1920 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4385652,
+    "sha256": "5b4629cdf6a11bd4c1b5e46565920f3716a85fd78baa66b533d37c993020ecb1",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "7e3d175c8e5eb8d232e9a7f099a746cb7dbd0221e25ec0cd3eb795ae9fe95016"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "13e92312eddf83e3e57474d9d6e0b32fcee4813782ff41fbe821daf7dc68a255"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/2-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/3-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 96,
+        "sha256": "b3d2de8ad0afb0d578aba37b34526c25f60b008a3fba44266cc2598e3e0f49ae"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/4-shelves.png",
+        "x": 0,
+        "y": 730,
+        "width": 780,
+        "height": 530,
+        "sha256": "b2ab2695cc48cd12b09346d7e5cc2b95ba89821bcf797a65369e2286fa49b730"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/5-signs.png",
+        "x": 67,
+        "y": 666,
+        "width": 91,
+        "height": 42,
+        "sha256": "77c99ae4cfadd5c32f367f74dafe46d7081f6d1f11e49aca73727c06f02f395e"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/6-signs.png",
+        "x": 248,
+        "y": 666,
+        "width": 92,
+        "height": 42,
+        "sha256": "c2551949610522422a6228809c686994837be99f06684dafeb4a4a6c052a5b4a"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 442,
+        "y": 666,
+        "width": 90,
+        "height": 42,
+        "sha256": "33d20fc4b90f260dd132c0a320738ff133e5af4c2fd5d0b6e680ba637f74c152"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 622,
+        "y": 666,
+        "width": 92,
+        "height": 42,
+        "sha256": "61c90921c54dbe38a9471b313d3d8e28ede276c9c8b54bac1e3381d0fce1e8de"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/9-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/10-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/11-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/12-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/13-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/14-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "38f586b0596cd0fc58646fd634e47c28d04db20121c7066181cdb14cede1e01f"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/15-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "cc31c019d57cdcdfc777fa987f9f72aea1998efe7fb4168a6b04878e38f03750"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/16-actor.png",
+        "x": 12,
+        "y": 1247,
+        "width": 185,
+        "height": 164,
+        "sha256": "52e7cea7d4462befa8d5b44e0271e061c39a1950a30da4074e674547fb63be88"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/18-notice.png",
+        "x": 241,
+        "y": 1300,
+        "width": 464,
+        "height": 83,
+        "sha256": "cc1994b8bbe212a6ecece37120575d146c3d7d7ef7d29d3b4379eed447eb9239"
+      },
+      {
+        "key": "receipt",
+        "title": "结果与签条",
+        "src": "data/21-receipt.png",
+        "x": 34,
+        "y": 1035,
+        "width": 156,
+        "height": 199,
+        "sha256": "e018e0e4c06c2122a21339d12df5fc9eca01be42fa6d7fabe6ef5a08e95dbf11"
+      },
+      {
+        "key": "receipt",
+        "title": "结果与签条",
+        "src": "data/22-receipt.png",
+        "x": 35,
+        "y": 740,
+        "width": 162,
+        "height": 95,
+        "sha256": "a1d432866fc1ac877486b9c6615f92a65ab43b52da827e38ae38ffaa8d8039ea"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/23-stock.png",
+        "x": 228,
+        "y": 1124,
+        "width": 133,
+        "height": 115,
+        "sha256": "3652c51ead7ffc44cf883538eab1a438196a978e67127d9248cbe40835d66293"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/27-stock.png",
+        "x": 423,
+        "y": 1124,
+        "width": 128,
+        "height": 114,
+        "sha256": "8eb26d1ce2803adba25948a6cd2d0f8253a80436e921a6a66a5b535926dc14ca"
+      },
+      {
+        "key": "lock",
+        "title": "锁列标记",
+        "src": "data/28-lock.png",
+        "x": 392,
+        "y": 726,
+        "width": 189,
+        "height": 513,
+        "sha256": "d1c5a8f8ffee667e75e2e99f1920a8c4988efa84bf915f5ea72f080d342b0003"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/35-arrivals.png",
+        "x": 76,
+        "y": 466,
+        "width": 488,
+        "height": 87,
+        "sha256": "bfe12358ec8e3e82982e81830144a8264a749f188470eb63c970cc9a0dd1c491"
+      }
+    ],
+    "delta": {
+      "mae": 0.02306,
+      "max": 4,
+      "changed": 65434,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/stations-weigh.ora",
+    "case": "stations-weigh",
+    "ms": 2020,
+    "window": "390x845",
+    "title": "称重读数 · 2020 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4431863,
+    "sha256": "e7382043b4e97c180acb1e456117d17f29f6248e24a169a78371d77109e6aa46",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "43e41e5b7c3584b872727c77dc8aa7f1c33f21477a6433cb46ccddb81ce37e9d"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "dc4a8fbfbc223b79de2ce274cbbeb56a1315c9a2aa2f6d42e7500f7b3ef3db8e"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 554,
+        "y": 0,
+        "width": 226,
+        "height": 57,
+        "sha256": "c5c56ed8cb9fd6e902b4005148d4dfb2734060eb62781dc2c517f5a815638d74"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 209,
+        "y": 55,
+        "width": 318,
+        "height": 112,
+        "sha256": "1adb149a616c550e9b59ef6a8c8661a6239da4a5ee813095fd9c019cedc4736d"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/5-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 96,
+        "sha256": "b3d2de8ad0afb0d578aba37b34526c25f60b008a3fba44266cc2598e3e0f49ae"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/6-shelves.png",
+        "x": 0,
+        "y": 730,
+        "width": 780,
+        "height": 530,
+        "sha256": "b2ab2695cc48cd12b09346d7e5cc2b95ba89821bcf797a65369e2286fa49b730"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 32,
+        "y": 652,
+        "width": 160,
+        "height": 72,
+        "sha256": "eee701cf60607821f10cd8f38496b312dc5b471a882990c54f509e46a56bd8dc"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 204,
+        "y": 652,
+        "width": 194,
+        "height": 72,
+        "sha256": "8d27262c581571c11a58c9898f6060501ee4ccd947cc6ae30e56bfad35e9ee7d"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 398,
+        "y": 652,
+        "width": 180,
+        "height": 72,
+        "sha256": "458fd5ace4661be0ca6aa0b1bbaee81c3dd5b89a9899c77ec73d703e49999a78"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 590,
+        "y": 652,
+        "width": 158,
+        "height": 72,
+        "sha256": "19af778b78a077aa7434c7cbe3f58068afc6600cfc6067daf9b305718af1585a"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/11-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/12-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/13-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/14-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/15-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/16-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "f8675ee695b5128dade1ec4502f53230a707572b140b2784793600477a7ae048"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/17-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "b0d7e94abdbd212f04a27206ad2672d8b26d79dadd8986e47f749dc997af6fcf"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/18-arrivals.png",
+        "x": 436,
+        "y": 466,
+        "width": 290,
+        "height": 86,
+        "sha256": "99e2e579a527f5f7b1d66065bb969e0de979a31d82c1a7a384f7f7dc5473a0bb"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/20-stock.png",
+        "x": 49,
+        "y": 867,
+        "width": 128,
+        "height": 371,
+        "sha256": "57a15857c08e357f7145a0586dac8ddbd7df089a1848d81e3719c0f90c2e0a9c"
+      },
+      {
+        "key": "scale",
+        "title": "称重台",
+        "src": "data/21-scale.png",
+        "x": 43,
+        "y": 1301,
+        "width": 325,
+        "height": 113,
+        "sha256": "55374baad0a18e13f3ab2ee00c0056f076d096cc0812b4cd614d80424674e088"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/23-notice.png",
+        "x": 416,
+        "y": 1316,
+        "width": 321,
+        "height": 81,
+        "sha256": "ef0390a49371008e9c6e5cd4c708522ac1ca799fbd7826b44a49bb69a9612d12"
+      }
+    ],
+    "delta": {
+      "mae": 0.02473,
+      "max": 4,
+      "changed": 71016,
+      "alpha": 0,
+      "peak": [
+        497,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/stations-lock.ora",
+    "case": "stations-lock",
+    "ms": 2660,
+    "window": "390x845",
+    "title": "锁列等待 · 2660 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4552988,
+    "sha256": "35f86be8ab7dd633b53210daeb46b5c882cf59cee93e22e968e6693cf3f000a5",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "43e41e5b7c3584b872727c77dc8aa7f1c33f21477a6433cb46ccddb81ce37e9d"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "dc4a8fbfbc223b79de2ce274cbbeb56a1315c9a2aa2f6d42e7500f7b3ef3db8e"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 554,
+        "y": 0,
+        "width": 226,
+        "height": 57,
+        "sha256": "c5c56ed8cb9fd6e902b4005148d4dfb2734060eb62781dc2c517f5a815638d74"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 209,
+        "y": 55,
+        "width": 318,
+        "height": 112,
+        "sha256": "1adb149a616c550e9b59ef6a8c8661a6239da4a5ee813095fd9c019cedc4736d"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/5-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 96,
+        "sha256": "b3d2de8ad0afb0d578aba37b34526c25f60b008a3fba44266cc2598e3e0f49ae"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/6-shelves.png",
+        "x": 0,
+        "y": 730,
+        "width": 780,
+        "height": 530,
+        "sha256": "b2ab2695cc48cd12b09346d7e5cc2b95ba89821bcf797a65369e2286fa49b730"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 32,
+        "y": 652,
+        "width": 160,
+        "height": 72,
+        "sha256": "eee701cf60607821f10cd8f38496b312dc5b471a882990c54f509e46a56bd8dc"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 204,
+        "y": 652,
+        "width": 194,
+        "height": 72,
+        "sha256": "8d27262c581571c11a58c9898f6060501ee4ccd947cc6ae30e56bfad35e9ee7d"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 398,
+        "y": 652,
+        "width": 180,
+        "height": 72,
+        "sha256": "458fd5ace4661be0ca6aa0b1bbaee81c3dd5b89a9899c77ec73d703e49999a78"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 590,
+        "y": 652,
+        "width": 158,
+        "height": 72,
+        "sha256": "19af778b78a077aa7434c7cbe3f58068afc6600cfc6067daf9b305718af1585a"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/11-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/12-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/13-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/14-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/15-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/16-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "7386135f00ce6db99a343ee79072762ef5a7c63491db7e16520d0eb03b1644c7"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/17-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "afb0f4c45aae0a6869815e05e0dfcc95d37dc04a817464dd6a91c527f33a348f"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/18-arrivals.png",
+        "x": 373,
+        "y": 466,
+        "width": 290,
+        "height": 86,
+        "sha256": "600784578c386e1971c085387db9277d1712c33840f2f435a9d7133d4b1af232"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/20-stock.png",
+        "x": 49,
+        "y": 867,
+        "width": 309,
+        "height": 371,
+        "sha256": "a87a755db34833f33a6dfac6a8aa34636eddbb0ed4b54adb04300c19910e645f"
+      },
+      {
+        "key": "lock",
+        "title": "锁列标记",
+        "src": "data/21-lock.png",
+        "x": 199,
+        "y": 726,
+        "width": 189,
+        "height": 513,
+        "sha256": "406cc9512c963ef8c94f49139dbad85a521fccf933e8166529a0824be3665807"
+      },
+      {
+        "key": "scale",
+        "title": "称重台",
+        "src": "data/22-scale.png",
+        "x": 43,
+        "y": 1301,
+        "width": 325,
+        "height": 113,
+        "sha256": "f0f953a328185345a52b88793f7e6f8d1db690619d7abe35607e80985b79ec64"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/24-notice.png",
+        "x": 515,
+        "y": 1270,
+        "width": 162,
+        "height": 144,
+        "sha256": "64204aec6a425daf4fca02b67a6bbdd1bec8722bea89ad888e2483956b22d5e4"
+      }
+    ],
+    "delta": {
+      "mae": 0.02596,
+      "max": 4,
+      "changed": 74105,
+      "alpha": 0,
+      "peak": [
+        497,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/stations-rush.ora",
+    "case": "stations-rush",
+    "ms": 1190,
+    "window": "390x845",
+    "title": "急件读秒 · 1190 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4417529,
+    "sha256": "bdc1662c38e81fd1a90f284195d284b4876f25228ac89b83c4ea6ca86e979bbe",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "43e41e5b7c3584b872727c77dc8aa7f1c33f21477a6433cb46ccddb81ce37e9d"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "dc4a8fbfbc223b79de2ce274cbbeb56a1315c9a2aa2f6d42e7500f7b3ef3db8e"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 554,
+        "y": 0,
+        "width": 226,
+        "height": 57,
+        "sha256": "c5c56ed8cb9fd6e902b4005148d4dfb2734060eb62781dc2c517f5a815638d74"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 209,
+        "y": 55,
+        "width": 318,
+        "height": 112,
+        "sha256": "1adb149a616c550e9b59ef6a8c8661a6239da4a5ee813095fd9c019cedc4736d"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/5-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 90,
+        "sha256": "630b67543eae5eaadf35d42dca9fd7f921d6e1a315c2f1680b1f2bc768b321a4"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/6-shelves.png",
+        "x": 0,
+        "y": 724,
+        "width": 780,
+        "height": 536,
+        "sha256": "495bb870d1ae68897e068e017749a9cf9d86e42d946be3c112d0fae8069ef39f"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 32,
+        "y": 648,
+        "width": 160,
+        "height": 72,
+        "sha256": "d4b5b77eb3d9cd1b711d705f11b39b13a89c254f8f3956b162768e300711c672"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 204,
+        "y": 648,
+        "width": 194,
+        "height": 72,
+        "sha256": "454da78fb0cffe60d64387eceec1780a821e10a5dbe02d444cc3d2f77fb2e258"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 398,
+        "y": 648,
+        "width": 180,
+        "height": 72,
+        "sha256": "86be3c53bdf3e1be2406d96e516184f1cea2579416e59280f4993f4a407970e6"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 590,
+        "y": 648,
+        "width": 158,
+        "height": 72,
+        "sha256": "42e7d19a4b2abfc54f88658a8e407a8f659bf6e637d05b524676270fc6f01adf"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/11-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/12-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/13-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/14-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/15-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/16-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "dce3b7538c7c09aa6551d05d03aecfd91cc4ee6934514a0d9fd3b672c73f32af"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/17-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "5dfa9f31cf3d0d4da55dbe460e48a0c0bb8daf8bf2924ac048db6fa01e754124"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/18-arrivals.png",
+        "x": 476,
+        "y": 466,
+        "width": 289,
+        "height": 86,
+        "sha256": "98c83c2fc4562fd6f996bea54352fd5b6f89eb58d2d7f2977b5f983d93bfe71a"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/20-stock.png",
+        "x": 61,
+        "y": 837,
+        "width": 104,
+        "height": 405,
+        "sha256": "5d0c7e2487a82f833421a5aa35419fe9d550d9bbf95cf18a520b06684697b6d7"
+      },
+      {
+        "key": "scale",
+        "title": "称重台",
+        "src": "data/21-scale.png",
+        "x": 43,
+        "y": 1301,
+        "width": 325,
+        "height": 113,
+        "sha256": "166664cd24f793c62383213dcae31a11dcd52b664d7a7ad3c574e97ffdfdc84c"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/23-notice.png",
+        "x": 515,
+        "y": 1270,
+        "width": 162,
+        "height": 144,
+        "sha256": "64204aec6a425daf4fca02b67a6bbdd1bec8722bea89ad888e2483956b22d5e4"
+      },
+      {
+        "key": "guide",
+        "title": "教学与落点",
+        "src": "data/24-guide.png",
+        "x": 0,
+        "y": 372,
+        "width": 780,
+        "height": 1250,
+        "sha256": "019c58ea97cd90cb67b232d1f1ef7ccca3b54115bf35480c3d99bc0f400c5b70"
+      },
+      {
+        "key": "held",
+        "title": "提起与回带",
+        "src": "data/25-held.png",
+        "x": 422,
+        "y": 721,
+        "width": 173,
+        "height": 101,
+        "sha256": "1c511bc42fee6d547d1f2ba08153c22c41d1f2ee72083d3ee81b9787a8ed9c6d"
+      }
+    ],
+    "delta": {
+      "mae": 0.01676,
+      "max": 4,
+      "changed": 51937,
+      "alpha": 0,
+      "peak": [
+        497,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/stations-returns.ora",
+    "case": "stations-returns",
+    "ms": 1838,
+    "window": "390x845",
+    "title": "退货入筐 · 1838 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4716431,
+    "sha256": "bfa5eaf211a77ea1aa2d1f7a76288d29b510795d51d6df122fa2fa8471b6a545",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "49d6b78184a620c65560a24ea311c9ccdb6b542191e33cdaa28e70ec88db0dc7"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "f2e3d4157fa81372512c3ffce138bb64868cbc417b33c728e31599c3df113499"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 128,
+        "sha256": "f0bb62d60f1dbfc2f1ca5e189a9e7f2f988c6787c272b494029b0b113c905ef1"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 180,
+        "y": 54,
+        "width": 221,
+        "height": 107,
+        "sha256": "455988228a55477a961cbcd0d6a775ca1dbc6b2e7360dad8c56ec9415b787aca"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/5-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 76,
+        "sha256": "cae45ecd7ad3c5984fec8c9c437007b3e45e6793cf1ad5e8237cb765a26bb759"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/6-shelves.png",
+        "x": 0,
+        "y": 710,
+        "width": 780,
+        "height": 550,
+        "sha256": "1e057a0976bdb298f333ae035db83449e1a40a33fe4dfd581d7966097f47a208"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 27,
+        "y": 648,
+        "width": 128,
+        "height": 58,
+        "sha256": "1b71fc119e4839aefdf5aa48908ec88c4bcd22e1888a2a97c2b7812a24e063f3"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 164,
+        "y": 648,
+        "width": 145,
+        "height": 58,
+        "sha256": "ef2749263b8fe0586e3e14d17785bbe6cc520bd0e5b4ec0c6570b92406ee9be0"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 318,
+        "y": 648,
+        "width": 156,
+        "height": 58,
+        "sha256": "3f873262cf94763d71ea944b341653425735208f92b3fb3e0df2a1bf6e43a6f9"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 474,
+        "y": 648,
+        "width": 154,
+        "height": 58,
+        "sha256": "75c7319be7563dbc86d679281f79bfe07925691fba058dc5dffdbf12d612f431"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/11-signs.png",
+        "x": 628,
+        "y": 648,
+        "width": 125,
+        "height": 58,
+        "sha256": "0d34edf417832cbd119890464e78f8b6b7ea0e3bb8fbaecaad3b4805a8fe4d30"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/12-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/13-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/14-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/15-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/16-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/17-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "49209428d97b1ec33d33537c3da9ad5c490189ac4ee6c031322b3acabd7a35cb"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/18-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "2d36b0aaad94562769696cd14494765ce39545bf88da81210e0061d0d3ead027"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/19-arrivals.png",
+        "x": 452,
+        "y": 466,
+        "width": 289,
+        "height": 86,
+        "sha256": "5138c9b2db95b37fc36816c13651bc6c1ac53059a22333fb00e1edcd88bf60a4"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/21-stock.png",
+        "x": 41,
+        "y": 831,
+        "width": 101,
+        "height": 411,
+        "sha256": "8e499b5bf8471fd701ff76ce5c25d036f568c4e76515417a97d0b8e6fdfe959c"
+      },
+      {
+        "key": "scale",
+        "title": "称重台",
+        "src": "data/22-scale.png",
+        "x": 43,
+        "y": 1301,
+        "width": 325,
+        "height": 113,
+        "sha256": "166664cd24f793c62383213dcae31a11dcd52b664d7a7ad3c574e97ffdfdc84c"
+      },
+      {
+        "key": "bin",
+        "title": "异常箱",
+        "src": "data/23-bin.png",
+        "x": 415,
+        "y": 1326,
+        "width": 318,
+        "height": 88,
+        "sha256": "d95afb9f6499933ae950eca3e3e04bd1e77be079419c0ebe94244f1339843e6e"
+      },
+      {
+        "key": "receipt",
+        "title": "结果与签条",
+        "src": "data/29-receipt.png",
+        "x": 562,
+        "y": 1251,
+        "width": 109,
+        "height": 59,
+        "sha256": "56d7eb0c8968743714693c16206a2f88b9a648dc60a07e549a89b9c4b10a269b"
+      }
+    ],
+    "delta": {
+      "mae": 0.02718,
+      "max": 4,
+      "changed": 77416,
+      "alpha": 0,
+      "peak": [
+        483,
+        364
+      ]
+    }
+  },
+  {
+    "file": "masters/dispatch-breath.ora",
+    "case": "dispatch-breath",
+    "ms": 1520,
+    "window": "390x845",
+    "title": "喘息暂停 · 1520 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4508643,
+    "sha256": "eefc6dbc861d554156bfa12aeb3fdaecc1060aac3519ac33964ff88e10d171f0",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "43e41e5b7c3584b872727c77dc8aa7f1c33f21477a6433cb46ccddb81ce37e9d"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "dc4a8fbfbc223b79de2ce274cbbeb56a1315c9a2aa2f6d42e7500f7b3ef3db8e"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 554,
+        "y": 0,
+        "width": 226,
+        "height": 57,
+        "sha256": "c5c56ed8cb9fd6e902b4005148d4dfb2734060eb62781dc2c517f5a815638d74"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 209,
+        "y": 55,
+        "width": 318,
+        "height": 112,
+        "sha256": "1adb149a616c550e9b59ef6a8c8661a6239da4a5ee813095fd9c019cedc4736d"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/5-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 90,
+        "sha256": "630b67543eae5eaadf35d42dca9fd7f921d6e1a315c2f1680b1f2bc768b321a4"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/6-shelves.png",
+        "x": 0,
+        "y": 724,
+        "width": 780,
+        "height": 536,
+        "sha256": "495bb870d1ae68897e068e017749a9cf9d86e42d946be3c112d0fae8069ef39f"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 32,
+        "y": 648,
+        "width": 160,
+        "height": 72,
+        "sha256": "d4b5b77eb3d9cd1b711d705f11b39b13a89c254f8f3956b162768e300711c672"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 204,
+        "y": 648,
+        "width": 194,
+        "height": 72,
+        "sha256": "454da78fb0cffe60d64387eceec1780a821e10a5dbe02d444cc3d2f77fb2e258"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 398,
+        "y": 648,
+        "width": 180,
+        "height": 72,
+        "sha256": "86be3c53bdf3e1be2406d96e516184f1cea2579416e59280f4993f4a407970e6"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 590,
+        "y": 648,
+        "width": 158,
+        "height": 72,
+        "sha256": "42e7d19a4b2abfc54f88658a8e407a8f659bf6e637d05b524676270fc6f01adf"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/11-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/12-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/13-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/14-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/15-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/16-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "d37fa0149253a82416136d7d966b1a9f0c843536a81a8bcab7ba579b35cedfa2"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/17-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "3e258277bed97ecf86e7540b2f5ce41535d471f385ecb4e2ca5b94eae58075b5"
+      },
+      {
+        "key": "scale",
+        "title": "称重台",
+        "src": "data/18-scale.png",
+        "x": 43,
+        "y": 1301,
+        "width": 325,
+        "height": 113,
+        "sha256": "820b786536e48aed12ba6e504e921a705ee5c01e473dca0cc661f5b47bbb5223"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/20-notice.png",
+        "x": 416,
+        "y": 1300,
+        "width": 324,
+        "height": 83,
+        "sha256": "435cd0f596fb1952d6e164a7fdb2dad61e2819bdd49a25912f3de653db034e82"
+      },
+      {
+        "key": "tools",
+        "title": "道具状态",
+        "src": "data/21-tools.png",
+        "x": 26,
+        "y": 1430,
+        "width": 234,
+        "height": 183,
+        "sha256": "13617516c27ffeebed24106747f60a311f6452e3fcabf8021e179ae912d8e199"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/22-stock.png",
+        "x": 59,
+        "y": 1149,
+        "width": 108,
+        "height": 94,
+        "sha256": "a0c2700fee65ac375b3fdbe613d947f55da0833621971fdd7371b2fb74e6b13c"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/34-stock.png",
+        "x": 614,
+        "y": 1043,
+        "width": 109,
+        "height": 200,
+        "sha256": "98becce9ec82ae8834617d63382d94df32ad37b97da5348c52b63839e45b6149"
+      },
+      {
+        "key": "parcel",
+        "title": "特殊件",
+        "src": "data/39-parcel.png",
+        "x": 380,
+        "y": 419,
+        "width": 239,
+        "height": 129,
+        "sha256": "b3ef8c9dc99bb82499555e5785d0331278f9077dd1d5d8fe27dc89f012cc38f6"
+      }
+    ],
+    "delta": {
+      "mae": 0.02525,
+      "max": 4,
+      "changed": 72142,
+      "alpha": 0,
+      "peak": [
+        497,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/dispatch-helper.ora",
+    "case": "dispatch-helper",
+    "ms": 1300,
+    "window": "390x845",
+    "title": "帮手出勤 · 1300 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4886970,
+    "sha256": "16524c2de351929ef34e07b4b7ca02297479b6a40f57bf7f03064731548b9859",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "49d6b78184a620c65560a24ea311c9ccdb6b542191e33cdaa28e70ec88db0dc7"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "f2e3d4157fa81372512c3ffce138bb64868cbc417b33c728e31599c3df113499"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 128,
+        "sha256": "f0bb62d60f1dbfc2f1ca5e189a9e7f2f988c6787c272b494029b0b113c905ef1"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 180,
+        "y": 54,
+        "width": 221,
+        "height": 107,
+        "sha256": "455988228a55477a961cbcd0d6a775ca1dbc6b2e7360dad8c56ec9415b787aca"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/5-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 76,
+        "sha256": "cae45ecd7ad3c5984fec8c9c437007b3e45e6793cf1ad5e8237cb765a26bb759"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/6-shelves.png",
+        "x": 0,
+        "y": 710,
+        "width": 780,
+        "height": 550,
+        "sha256": "1e057a0976bdb298f333ae035db83449e1a40a33fe4dfd581d7966097f47a208"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 27,
+        "y": 648,
+        "width": 128,
+        "height": 58,
+        "sha256": "1b71fc119e4839aefdf5aa48908ec88c4bcd22e1888a2a97c2b7812a24e063f3"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 164,
+        "y": 648,
+        "width": 145,
+        "height": 58,
+        "sha256": "ef2749263b8fe0586e3e14d17785bbe6cc520bd0e5b4ec0c6570b92406ee9be0"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 318,
+        "y": 648,
+        "width": 156,
+        "height": 58,
+        "sha256": "3f873262cf94763d71ea944b341653425735208f92b3fb3e0df2a1bf6e43a6f9"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 474,
+        "y": 648,
+        "width": 154,
+        "height": 58,
+        "sha256": "75c7319be7563dbc86d679281f79bfe07925691fba058dc5dffdbf12d612f431"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/11-signs.png",
+        "x": 628,
+        "y": 648,
+        "width": 125,
+        "height": 58,
+        "sha256": "0d34edf417832cbd119890464e78f8b6b7ea0e3bb8fbaecaad3b4805a8fe4d30"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/12-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/13-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/14-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/15-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/16-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/17-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "8c817edfff41549c3076712eecf69dc546ec372c05222f873dc3b597588b5777"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/18-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "f5586e216cc6b05db427bea8616b327efd62a677a051022f9dfce26364b91b12"
+      },
+      {
+        "key": "scale",
+        "title": "称重台",
+        "src": "data/19-scale.png",
+        "x": 43,
+        "y": 1301,
+        "width": 325,
+        "height": 113,
+        "sha256": "166664cd24f793c62383213dcae31a11dcd52b664d7a7ad3c574e97ffdfdc84c"
+      },
+      {
+        "key": "bin",
+        "title": "异常箱",
+        "src": "data/20-bin.png",
+        "x": 415,
+        "y": 1303,
+        "width": 318,
+        "height": 111,
+        "sha256": "c5b091160dd7f96c5345bff26992b492211e833718248f378d7b02bdc3b18c0b"
+      },
+      {
+        "key": "tools",
+        "title": "道具状态",
+        "src": "data/22-tools.png",
+        "x": 519,
+        "y": 1430,
+        "width": 236,
+        "height": 182,
+        "sha256": "087407e6703766bbc9a2f564fccb925f79b703a1da79d202b2166062b918d02c"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/23-stock.png",
+        "x": 39,
+        "y": 1151,
+        "width": 105,
+        "height": 92,
+        "sha256": "4df3c3fa706c012aca98142dc9be035a93d7b31adf53a880e7891c173246efce"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/31-stock.png",
+        "x": 338,
+        "y": 1151,
+        "width": 105,
+        "height": 92,
+        "sha256": "b225afe7552e0b0d7f1aee23d00c15863326cb2e4e444f8d67431db5904896bb"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/39-stock.png",
+        "x": 637,
+        "y": 1151,
+        "width": 105,
+        "height": 92,
+        "sha256": "2ce0c1da77dce1ea7a47b2e9b334ac95fde7244a24fa1e5c9b76409ab1d55ede"
+      },
+      {
+        "key": "parcel",
+        "title": "特殊件",
+        "src": "data/44-parcel.png",
+        "x": 184,
+        "y": 466,
+        "width": 472,
+        "height": 777,
+        "sha256": "622fd0c467b6147f2e01b3e9e892e0e43b485921ff524830b0e370b58db51cbd"
+      },
+      {
+        "key": "held",
+        "title": "提起与回带",
+        "src": "data/45-held.png",
+        "x": 611,
+        "y": 941,
+        "width": 140,
+        "height": 188,
+        "sha256": "f301044597082e13435b21802a91d22a6a1ab16c8cfa7dc0f05041bcd1efef63"
+      },
+      {
+        "key": "crew",
+        "title": "店员与帮手",
+        "src": "data/46-crew.png",
+        "x": 226,
+        "y": 884,
+        "width": 124,
+        "height": 79,
+        "sha256": "8f9f0c5250a3863ca48e6f605ac88ea054455a5e76c6cb590bd6ce12116b5d1d"
+      }
+    ],
+    "delta": {
+      "mae": 0.02783,
+      "max": 4,
+      "changed": 79472,
+      "alpha": 0,
+      "peak": [
+        483,
+        364
+      ]
+    }
+  },
+  {
+    "file": "masters/dispatch-group.ora",
+    "case": "dispatch-group",
+    "ms": 1100,
+    "window": "390x845",
+    "title": "团购落章 · 1100 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4386594,
+    "sha256": "afb6d03629bb3c55e3682e1e3c9153c3960f72f6c8e8a42fbdadb4442f2f3576",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "7e3d175c8e5eb8d232e9a7f099a746cb7dbd0221e25ec0cd3eb795ae9fe95016"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "13e92312eddf83e3e57474d9d6e0b32fcee4813782ff41fbe821daf7dc68a255"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/2-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/3-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 90,
+        "sha256": "630b67543eae5eaadf35d42dca9fd7f921d6e1a315c2f1680b1f2bc768b321a4"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/4-shelves.png",
+        "x": 0,
+        "y": 724,
+        "width": 780,
+        "height": 536,
+        "sha256": "495bb870d1ae68897e068e017749a9cf9d86e42d946be3c112d0fae8069ef39f"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/5-signs.png",
+        "x": 67,
+        "y": 660,
+        "width": 91,
+        "height": 42,
+        "sha256": "7a69c26d9004e697727dc8d128c4a69e60d3e1abbf96433d89cbe9acb60915e1"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/6-signs.png",
+        "x": 248,
+        "y": 660,
+        "width": 92,
+        "height": 42,
+        "sha256": "3c4342e4f4ede2662314e8d6014d79bfb31dabbc601a61b2cb11826e46719b39"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 442,
+        "y": 660,
+        "width": 90,
+        "height": 42,
+        "sha256": "74d12be9a09b7b833a9086b0e05f392a51ad8e4a7ea7fb44b9e880b902f5d5a1"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 622,
+        "y": 660,
+        "width": 92,
+        "height": 42,
+        "sha256": "a1611faad379c136620ce8493fa2807702f6ea1d6266ff3d9bb57f77a1c2a7bf"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/9-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/10-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/11-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/12-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/13-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/14-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "8ddb144c899bd3961fd6fd92a66b492aaafb1b56ce6a888d08c571b1d2a345df"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/15-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "8d14ee01ab9b148b10381dc2d84a87d84a2468ca4c780dd3d58f60915bf2e05b"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/16-actor.png",
+        "x": 12,
+        "y": 1247,
+        "width": 185,
+        "height": 164,
+        "sha256": "52e7cea7d4462befa8d5b44e0271e061c39a1950a30da4074e674547fb63be88"
+      },
+      {
+        "key": "notice",
+        "title": "工位提示",
+        "src": "data/18-notice.png",
+        "x": 241,
+        "y": 1300,
+        "width": 464,
+        "height": 83,
+        "sha256": "71ba7126a22e938ec3bcc1dbff327887292dfe97d3fffeca5e5455557616b208"
+      },
+      {
+        "key": "receipt",
+        "title": "结果与签条",
+        "src": "data/21-receipt.png",
+        "x": 34,
+        "y": 1077,
+        "width": 156,
+        "height": 162,
+        "sha256": "1b0646c145b836c65f7970cbe15cd99b490c3f4d018927a540f36854367d4ab8"
+      },
+      {
+        "key": "receipt",
+        "title": "结果与签条",
+        "src": "data/22-receipt.png",
+        "x": 35,
+        "y": 737,
+        "width": 154,
+        "height": 93,
+        "sha256": "bed9666d36a88a41c4899873d52cb74827a3ecfb11e54b349ccd7f11b23c0339"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/27-stock.png",
+        "x": 433,
+        "y": 1149,
+        "width": 108,
+        "height": 94,
+        "sha256": "b2f6134421756688f3eb56cfb301375c19df75876dfd4c6d74b2c1db1dc9af85"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/31-stock.png",
+        "x": 614,
+        "y": 1043,
+        "width": 109,
+        "height": 200,
+        "sha256": "72242b73978176672608c7078e393d88ecc18a41e4dead21ad7b3124462adfed"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/36-arrivals.png",
+        "x": 139,
+        "y": 466,
+        "width": 612,
+        "height": 87,
+        "sha256": "823c202cd29b9b585e36b4432e3409143a81352bfaf0422783ae49fc1f81775a"
+      }
+    ],
+    "delta": {
+      "mae": 0.0202,
+      "max": 4,
+      "changed": 57326,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/dispatch-daily.ora",
+    "case": "dispatch-daily",
+    "ms": 1180,
+    "window": "390x845",
+    "title": "每日救场 · 1180 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4110438,
+    "sha256": "545df6eef87c58419dfee83f9e5b9a3027fd3829c00765806e06eaa9e8c2aba1",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "bc67ca02f34d447852651e00d5ae0132ae09d8f53b3f67063c4a84f65f3bf2bb"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "916f0e3fe0575477e8d216d809e0c207236c927489bbf5a36d72d68ee2b2ce0f"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 554,
+        "y": 0,
+        "width": 226,
+        "height": 57,
+        "sha256": "c5c56ed8cb9fd6e902b4005148d4dfb2734060eb62781dc2c517f5a815638d74"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 209,
+        "y": 55,
+        "width": 318,
+        "height": 112,
+        "sha256": "1adb149a616c550e9b59ef6a8c8661a6239da4a5ee813095fd9c019cedc4736d"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/5-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 96,
+        "sha256": "b3d2de8ad0afb0d578aba37b34526c25f60b008a3fba44266cc2598e3e0f49ae"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/6-shelves.png",
+        "x": 0,
+        "y": 730,
+        "width": 780,
+        "height": 530,
+        "sha256": "b2ab2695cc48cd12b09346d7e5cc2b95ba89821bcf797a65369e2286fa49b730"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 32,
+        "y": 652,
+        "width": 160,
+        "height": 72,
+        "sha256": "eee701cf60607821f10cd8f38496b312dc5b471a882990c54f509e46a56bd8dc"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 204,
+        "y": 652,
+        "width": 194,
+        "height": 72,
+        "sha256": "8d27262c581571c11a58c9898f6060501ee4ccd947cc6ae30e56bfad35e9ee7d"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 398,
+        "y": 652,
+        "width": 180,
+        "height": 72,
+        "sha256": "458fd5ace4661be0ca6aa0b1bbaee81c3dd5b89a9899c77ec73d703e49999a78"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 590,
+        "y": 652,
+        "width": 158,
+        "height": 72,
+        "sha256": "19af778b78a077aa7434c7cbe3f58068afc6600cfc6067daf9b305718af1585a"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/11-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/12-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/13-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/14-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/15-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/16-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "448ecad3fe47b50129f946eaac32d9b0a71719f46921962dc4e5c6d95467d6d7"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/17-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "4b4c149aedb85a33a14c50eca0c59f34eba29e5b666c6677f2aae90797f9fe5c"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/18-actor.png",
+        "x": 20,
+        "y": 1264,
+        "width": 172,
+        "height": 147,
+        "sha256": "c1dd7729edb9597bb95d044f93e76adc5e6cdf9c63a7dc925fff2a089d4dc145"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/22-stock.png",
+        "x": 47,
+        "y": 993,
+        "width": 132,
+        "height": 246,
+        "sha256": "7485f42e702600d104472175ca7838ccbf25c0188a0cc7a359c715d7b7a53141"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/26-stock.png",
+        "x": 228,
+        "y": 1124,
+        "width": 133,
+        "height": 115,
+        "sha256": "cf190dc945ebd2ccc5579c29069f5754b1610c170239eb3f164a24587c08c900"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/34-stock.png",
+        "x": 602,
+        "y": 993,
+        "width": 133,
+        "height": 246,
+        "sha256": "9be85c9d468a7158a2963a01be9dbaee55c6adf4ecd7c91ef31ae9e598de2372"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/39-arrivals.png",
+        "x": 16,
+        "y": 466,
+        "width": 681,
+        "height": 87,
+        "sha256": "6d6ac26cb53560f18974a13a93f6d17a6810477064e7f5af9156e8f4091bff1d"
+      },
+      {
+        "key": "panel",
+        "title": "救场面板",
+        "src": "data/40-panel.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 1690,
+        "sha256": "39ddc52cd9156a8791850dd7c8ab302341718696eaad4205e40b7c498a5080c7"
+      }
+    ],
+    "delta": {
+      "mae": 0.01035,
+      "max": 2,
+      "changed": 32784,
+      "alpha": 0,
+      "peak": [
+        758,
+        199
+      ]
+    }
+  },
+  {
+    "file": "masters/lessons-first.ora",
+    "case": "lessons-first",
+    "ms": 460,
+    "window": "390x845",
+    "title": "首次归架 · 460 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4145032,
+    "sha256": "3a1473c15dfcf5dfc7eb26190c58fe3e2d6cf469d1e0f9a1e41a558e421933ae",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "7e3d175c8e5eb8d232e9a7f099a746cb7dbd0221e25ec0cd3eb795ae9fe95016"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "13e92312eddf83e3e57474d9d6e0b32fcee4813782ff41fbe821daf7dc68a255"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/2-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/3-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 116,
+        "sha256": "bc96c1bb74a24269d17b0362078cabedd1909d7c5b1c993b4522c4b4933cfa24"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/4-shelves.png",
+        "x": 0,
+        "y": 750,
+        "width": 780,
+        "height": 510,
+        "sha256": "7be4cc84badfe180dc33d90307c8db09ed77ead67134ac2c4db707ca89086db5"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/5-signs.png",
+        "x": 156,
+        "y": 674,
+        "width": 106,
+        "height": 50,
+        "sha256": "453c4ad2d0cce8c6d8ee91c59d74a12d82d7a0288369c3c8f9648df52a5022e6"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/6-signs.png",
+        "x": 518,
+        "y": 675,
+        "width": 107,
+        "height": 49,
+        "sha256": "ede0989a95a99ddb167afdbecc21181e941695df3805eabbb41f260deffeb137"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/7-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/8-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/9-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/10-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "tape",
+        "title": "胶带座",
+        "src": "data/11-tape.png",
+        "x": 545,
+        "y": 1297,
+        "width": 132,
+        "height": 115,
+        "sha256": "a6148bf03a3ba8f6e64a3ee01c324e38d1552e952f8d2b1627595e913f82bcde"
+      },
+      {
+        "key": "stamp",
+        "title": "印章",
+        "src": "data/12-stamp.png",
+        "x": 660,
+        "y": 1286,
+        "width": 86,
+        "height": 125,
+        "sha256": "194e80d988b155cfdc8a36b8fe0bb4e1e8e1bab32ce1c9943d8a6edb2db1ca80"
+      },
+      {
+        "key": "contact",
+        "title": "值班投影",
+        "src": "data/13-contact.png",
+        "x": 31,
+        "y": 1398,
+        "width": 182,
+        "height": 15,
+        "sha256": "a149c402ade9f435abad907e860eb33857ec18e6b91c8159c1c05839a6990b90"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/14-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/15-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "ea96aca49f7050433063f248783d09b1fcdfe2ac361a4b7f87bcade3489619df"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/16-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "5dfa9f31cf3d0d4da55dbe460e48a0c0bb8daf8bf2924ac048db6fa01e754124"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/17-arrivals.png",
+        "x": 573,
+        "y": 466,
+        "width": 192,
+        "height": 86,
+        "sha256": "d91a1ab8caec9c475772db258a06d97bbc5861b59992f447e7b8e5c6094e7749"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/18-actor.png",
+        "x": 29,
+        "y": 1246,
+        "width": 182,
+        "height": 161,
+        "sha256": "0153ee627a8b251e120edb872242e5238340e2979ea80e43156f858c2ccab674"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/19-stock.png",
+        "x": 142,
+        "y": 896,
+        "width": 135,
+        "height": 261,
+        "sha256": "9b0a3c05d716f727b2f3b58d7ac6e77542fe10398175f93964c629cd46d96f57"
+      },
+      {
+        "key": "guide",
+        "title": "教学与落点",
+        "src": "data/21-guide.png",
+        "x": 0,
+        "y": 372,
+        "width": 780,
+        "height": 1250,
+        "sha256": "ec3d24be10c0cb04070e9c455b22828a34dee6a32f386851bf1471a21951b202"
+      }
+    ],
+    "delta": {
+      "mae": 0.01675,
+      "max": 4,
+      "changed": 51797,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/lessons-pack.ora",
+    "case": "lessons-pack",
+    "ms": 1120,
+    "window": "390x845",
+    "title": "满列发货 · 1120 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4234517,
+    "sha256": "e9c7d81beada9ef38459a69d7da0853ffa49dc76532140bc09b08d5a7f251932",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "7e3d175c8e5eb8d232e9a7f099a746cb7dbd0221e25ec0cd3eb795ae9fe95016"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 452,
+        "sha256": "13e92312eddf83e3e57474d9d6e0b32fcee4813782ff41fbe821daf7dc68a255"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/2-upperRail.png",
+        "x": 8,
+        "y": 391,
+        "width": 772,
+        "height": 219,
+        "sha256": "386ceb9ad29ce5e8479a638ecf570930e654466d3ef41313df6aa5f58929093f"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/3-headers.png",
+        "x": 0,
+        "y": 634,
+        "width": 780,
+        "height": 116,
+        "sha256": "2ea79bc15544230b43c258fcf2a67ea55191db962643a5a2de0b3fa23afde3cf"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/4-shelves.png",
+        "x": 0,
+        "y": 750,
+        "width": 780,
+        "height": 510,
+        "sha256": "db1ed2a434e382945d6b8b9857d4be17f00bf3c207249423606a9f49645a0f1f"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/5-signs.png",
+        "x": 94,
+        "y": 674,
+        "width": 106,
+        "height": 50,
+        "sha256": "e476e9d8437d7a51f7e5b8e684b7d8241c7b37123235892508824c83b1e5d3d5"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/6-signs.png",
+        "x": 336,
+        "y": 675,
+        "width": 108,
+        "height": 49,
+        "sha256": "bf05483d8e652450c7ec1cd2469bbc84d67bdba522299820f9c79ea1d5cf708e"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/7-signs.png",
+        "x": 581,
+        "y": 674,
+        "width": 106,
+        "height": 50,
+        "sha256": "243669e0d8bfa43344ec596c77ee422aaa0d30e35f4495db9a746b52908e9a1a"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/8-worktop.png",
+        "x": 0,
+        "y": 1260,
+        "width": 780,
+        "height": 430,
+        "sha256": "91556fde17be21b1c5a8de84a0db8093d1f8bc957405b501fc398efb7d1645ee"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/9-dock0.png",
+        "x": 6,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "3929d9e2154d21499115c9e782c23220e5f1dcc3a6583ac7f918ab07783b64d0"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/10-dock1.png",
+        "x": 266,
+        "y": 1424,
+        "width": 248,
+        "height": 196,
+        "sha256": "04429db4380e356c7ab93fdbd47f0d9ac31bc9e92e259f0b2039ff8b355310eb"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/11-dock2.png",
+        "x": 514,
+        "y": 1424,
+        "width": 260,
+        "height": 196,
+        "sha256": "4bfeb2ff1c5129c71bc9e8f9aba863e8def50ef6191c242d2f20092dbc74e0b0"
+      },
+      {
+        "key": "tape",
+        "title": "胶带座",
+        "src": "data/12-tape.png",
+        "x": 545,
+        "y": 1297,
+        "width": 132,
+        "height": 115,
+        "sha256": "a6148bf03a3ba8f6e64a3ee01c324e38d1552e952f8d2b1627595e913f82bcde"
+      },
+      {
+        "key": "stamp",
+        "title": "印章",
+        "src": "data/13-stamp.png",
+        "x": 660,
+        "y": 1286,
+        "width": 86,
+        "height": 125,
+        "sha256": "194e80d988b155cfdc8a36b8fe0bb4e1e8e1bab32ce1c9943d8a6edb2db1ca80"
+      },
+      {
+        "key": "contact",
+        "title": "值班投影",
+        "src": "data/14-contact.png",
+        "x": 31,
+        "y": 1398,
+        "width": 182,
+        "height": 15,
+        "sha256": "a149c402ade9f435abad907e860eb33857ec18e6b91c8159c1c05839a6990b90"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/15-labels.png",
+        "x": 106,
+        "y": 1441,
+        "width": 625,
+        "height": 147,
+        "sha256": "496adfa0e7fe471c9c676a97709749a23a9f5f373dae03e06f76729ac164a520"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/16-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "01ac51a94b3729df19c6bc9de038764b24f5040c51a238be1ebbfc1902112ce1"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/17-motion.png",
+        "x": 10,
+        "y": 515,
+        "width": 760,
+        "height": 95,
+        "sha256": "5dfa9f31cf3d0d4da55dbe460e48a0c0bb8daf8bf2924ac048db6fa01e754124"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/18-arrivals.png",
+        "x": 566,
+        "y": 466,
+        "width": 199,
+        "height": 87,
+        "sha256": "25ca5e4c7fc574919c512192ad269fe510264b1f5e235c2b1538af07ccdad7f4"
+      },
+      {
+        "key": "actor",
+        "title": "值班阿柴",
+        "src": "data/19-actor.png",
+        "x": 29,
+        "y": 1246,
+        "width": 182,
+        "height": 161,
+        "sha256": "e8698e3f7378faae6e5bec640403824f061a8863414d4868c9c3537d803fae9c"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/20-stock.png",
+        "x": 68,
+        "y": 924,
+        "width": 160,
+        "height": 308,
+        "sha256": "df6c3dec0ee3165c5897f3c2aed4d8b5e4b4fac3099efa9e0d1db5c1fd13b186"
+      },
+      {
+        "key": "guide",
+        "title": "教学与落点",
+        "src": "data/22-guide.png",
+        "x": 0,
+        "y": 372,
+        "width": 780,
+        "height": 1250,
+        "sha256": "0d0af788c761f6ed3baaba8d74355b6aea340048f4baa8db7233e277db2615cf"
+      },
+      {
+        "key": "held",
+        "title": "提起与回带",
+        "src": "data/23-held.png",
+        "x": 421,
+        "y": 530,
+        "width": 111,
+        "height": 97,
+        "sha256": "d53959e4b09deeda8883150789b8cc8f433da8a1268b78b748773e11722ebc58"
+      }
+    ],
+    "delta": {
+      "mae": 0.0162,
+      "max": 4,
+      "changed": 51096,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/lessons-lower.ora",
+    "case": "lessons-lower",
+    "ms": 580,
+    "window": "390x845",
+    "title": "下带奶茶 · 580 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4756657,
+    "sha256": "f1ba1f1802e57938eb8a4c73d65215c08e82fcc8b83cde160841d840a3bc0a6b",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "49d6b78184a620c65560a24ea311c9ccdb6b542191e33cdaa28e70ec88db0dc7"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 522,
+        "sha256": "9b3c32cdc2039136d47fcee0fa3f1f56927270d698dfa0ba294385bfc05bdd22"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 128,
+        "sha256": "f0bb62d60f1dbfc2f1ca5e189a9e7f2f988c6787c272b494029b0b113c905ef1"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 180,
+        "y": 54,
+        "width": 221,
+        "height": 107,
+        "sha256": "455988228a55477a961cbcd0d6a775ca1dbc6b2e7360dad8c56ec9415b787aca"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 410,
+        "width": 772,
+        "height": 144,
+        "sha256": "fa0b68e34d5596d3890085831795a4fa50aa49b726dcaed0f8e09f5003c09aa7"
+      },
+      {
+        "key": "lowerRail",
+        "title": "下带",
+        "src": "data/5-lowerRail.png",
+        "x": 8,
+        "y": 560,
+        "width": 772,
+        "height": 142,
+        "sha256": "0770b4468d3e45d2a75b64db1f3ca898aa3ec71820771b170c7e19918a735161"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/6-headers.png",
+        "x": 0,
+        "y": 704,
+        "width": 780,
+        "height": 74,
+        "sha256": "8d98ee0c6a59d62d5ab2b6acba0eeaf5818704d3d072928af6928f5f60c91456"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/7-shelves.png",
+        "x": 0,
+        "y": 778,
+        "width": 780,
+        "height": 520,
+        "sha256": "37b521a99790a6ff2af855f70ba9ba675dba626de9fb607cd8fe9ea17fe86884"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 27,
+        "y": 718,
+        "width": 128,
+        "height": 58,
+        "sha256": "2ed138c419a9f9e872c9811ed66ec0a6bcdfc32d6312f4010aa1dbaf28343723"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 164,
+        "y": 718,
+        "width": 145,
+        "height": 58,
+        "sha256": "e632bb9089bb0e3dd2b3159261f41515c8d2b78f03ca1f2481e9fd15b40c6626"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 318,
+        "y": 718,
+        "width": 156,
+        "height": 58,
+        "sha256": "50ea4677d84cb1118e4d30e53660337812b0f7cc0fa78024b5a29db6708ce20d"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/11-signs.png",
+        "x": 474,
+        "y": 718,
+        "width": 154,
+        "height": 58,
+        "sha256": "b1e8f0b287d597e2c6b22f7c9d39f428d17ff3478904d9f45973f0dd9bf39411"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/12-signs.png",
+        "x": 628,
+        "y": 718,
+        "width": 125,
+        "height": 58,
+        "sha256": "e209da24478991baadc3852c5ad0c9bb69e91a4d2057cfc24a6d7e0203c55d31"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/13-worktop.png",
+        "x": 0,
+        "y": 1298,
+        "width": 780,
+        "height": 166,
+        "sha256": "9098a16296035e2e2a8835398e699e38f07cca898c4a6e5837abd6f7e5c7bae8"
+      },
+      {
+        "key": "board",
+        "title": "台前板",
+        "src": "data/14-board.png",
+        "x": 0,
+        "y": 1464,
+        "width": 780,
+        "height": 226,
+        "sha256": "0e0a16503f6a9e446ef83364910c2f77d1f5c29a851c35afb3b1fe49a424bb68"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/15-dock0.png",
+        "x": 6,
+        "y": 1442,
+        "width": 260,
+        "height": 178,
+        "sha256": "78375debc53cc3fad24dcfda9786107b8e2d6cc75fcf8d8dea28b4470323f4e2"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/16-dock1.png",
+        "x": 266,
+        "y": 1442,
+        "width": 248,
+        "height": 178,
+        "sha256": "d93f26a58d5fc9b8ddd15f128b7320227de3a7a4839049591b1c376febb0bdb8"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/17-dock2.png",
+        "x": 514,
+        "y": 1442,
+        "width": 260,
+        "height": 178,
+        "sha256": "b3aade2bada9504109916e39b296c0b154c940fd7e56b2ffef8d1ac12a0dd007"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/18-labels.png",
+        "x": 106,
+        "y": 1459,
+        "width": 625,
+        "height": 133,
+        "sha256": "d1ecb8b647eb8068b38d9328526ddfe004839ec3e5efe9eee77e242a51767505"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/19-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "dc7511e7b65e8e3c3a8aad82f0ff7eb2ebf4af779ec56754215cb70017ee7398"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/20-motion.png",
+        "x": 10,
+        "y": 480,
+        "width": 760,
+        "height": 222,
+        "sha256": "255083d1764b9e9390be8d03638ed5ea32cb09ab1b7a4eee7ef6884b4d5d226b"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/21-arrivals.png",
+        "x": 478,
+        "y": 427,
+        "width": 285,
+        "height": 232,
+        "sha256": "cbc062c6ddf302fe6ff275495465817ea6541958deb9a9675757ff135a640a72"
+      },
+      {
+        "key": "scale",
+        "title": "称重台",
+        "src": "data/22-scale.png",
+        "x": 43,
+        "y": 1319,
+        "width": 325,
+        "height": 113,
+        "sha256": "aa9211f1e2016fa7a934cd06f7608e4b0a256cd1d49414f53163e979e6ff352d"
+      },
+      {
+        "key": "bin",
+        "title": "异常箱",
+        "src": "data/23-bin.png",
+        "x": 415,
+        "y": 1321,
+        "width": 318,
+        "height": 111,
+        "sha256": "24a632227e38735aaa14d3e140aa8bbb8d521f745dcb93e82cfe198a4177317b"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/24-stock.png",
+        "x": 41,
+        "y": 887,
+        "width": 101,
+        "height": 394,
+        "sha256": "98e5b25aa05b73cea467da741a07efe362a216d2ccf4d0389573918d381342f1"
+      },
+      {
+        "key": "guide",
+        "title": "教学与落点",
+        "src": "data/26-guide.png",
+        "x": 0,
+        "y": 372,
+        "width": 780,
+        "height": 1250,
+        "sha256": "ab43b2c3aa22ab188e54e7354d08457d3e992ac5814a701148ef1ff5ee2a8de1"
+      }
+    ],
+    "delta": {
+      "mae": 0.02469,
+      "max": 4,
+      "changed": 76001,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  },
+  {
+    "file": "masters/lessons-upper.ora",
+    "case": "lessons-upper",
+    "ms": 1190,
+    "window": "390x845",
+    "title": "上带鲜花 · 1190 ms",
+    "width": 780,
+    "height": 1690,
+    "bytes": 4964278,
+    "sha256": "af761d01e25ab0af50c5b2e17002f3ec27b2f5731f0660e8d6d2b50248287c68",
+    "layers": [
+      {
+        "key": "transom",
+        "title": "上窗",
+        "src": "data/0-transom.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 182,
+        "sha256": "49d6b78184a620c65560a24ea311c9ccdb6b542191e33cdaa28e70ec88db0dc7"
+      },
+      {
+        "key": "window",
+        "title": "街景",
+        "src": "data/1-window.png",
+        "x": 0,
+        "y": 182,
+        "width": 780,
+        "height": 522,
+        "sha256": "9b3c32cdc2039136d47fcee0fa3f1f56927270d698dfa0ba294385bfc05bdd22"
+      },
+      {
+        "key": "canopy",
+        "title": "遮阳篷",
+        "src": "data/2-canopy.png",
+        "x": 0,
+        "y": 0,
+        "width": 780,
+        "height": 128,
+        "sha256": "f0bb62d60f1dbfc2f1ca5e189a9e7f2f988c6787c272b494029b0b113c905ef1"
+      },
+      {
+        "key": "display",
+        "title": "窗边陈列",
+        "src": "data/3-display.png",
+        "x": 180,
+        "y": 54,
+        "width": 221,
+        "height": 107,
+        "sha256": "455988228a55477a961cbcd0d6a775ca1dbc6b2e7360dad8c56ec9415b787aca"
+      },
+      {
+        "key": "upperRail",
+        "title": "上带",
+        "src": "data/4-upperRail.png",
+        "x": 8,
+        "y": 410,
+        "width": 772,
+        "height": 144,
+        "sha256": "fa0b68e34d5596d3890085831795a4fa50aa49b726dcaed0f8e09f5003c09aa7"
+      },
+      {
+        "key": "lowerRail",
+        "title": "下带",
+        "src": "data/5-lowerRail.png",
+        "x": 8,
+        "y": 560,
+        "width": 772,
+        "height": 142,
+        "sha256": "0770b4468d3e45d2a75b64db1f3ca898aa3ec71820771b170c7e19918a735161"
+      },
+      {
+        "key": "headers",
+        "title": "列牌底座",
+        "src": "data/6-headers.png",
+        "x": 0,
+        "y": 704,
+        "width": 780,
+        "height": 74,
+        "sha256": "8d98ee0c6a59d62d5ab2b6acba0eeaf5818704d3d072928af6928f5f60c91456"
+      },
+      {
+        "key": "shelves",
+        "title": "空柜",
+        "src": "data/7-shelves.png",
+        "x": 0,
+        "y": 778,
+        "width": 780,
+        "height": 520,
+        "sha256": "37b521a99790a6ff2af855f70ba9ba675dba626de9fb607cd8fe9ea17fe86884"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/8-signs.png",
+        "x": 27,
+        "y": 718,
+        "width": 128,
+        "height": 58,
+        "sha256": "2ed138c419a9f9e872c9811ed66ec0a6bcdfc32d6312f4010aa1dbaf28343723"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/9-signs.png",
+        "x": 164,
+        "y": 718,
+        "width": 145,
+        "height": 58,
+        "sha256": "e632bb9089bb0e3dd2b3159261f41515c8d2b78f03ca1f2481e9fd15b40c6626"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/10-signs.png",
+        "x": 318,
+        "y": 718,
+        "width": 156,
+        "height": 58,
+        "sha256": "50ea4677d84cb1118e4d30e53660337812b0f7cc0fa78024b5a29db6708ce20d"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/11-signs.png",
+        "x": 474,
+        "y": 718,
+        "width": 154,
+        "height": 58,
+        "sha256": "b1e8f0b287d597e2c6b22f7c9d39f428d17ff3478904d9f45973f0dd9bf39411"
+      },
+      {
+        "key": "signs",
+        "title": "列名图案",
+        "src": "data/12-signs.png",
+        "x": 628,
+        "y": 718,
+        "width": 125,
+        "height": 58,
+        "sha256": "e209da24478991baadc3852c5ad0c9bb69e91a4d2057cfc24a6d7e0203c55d31"
+      },
+      {
+        "key": "worktop",
+        "title": "工作台",
+        "src": "data/13-worktop.png",
+        "x": 0,
+        "y": 1298,
+        "width": 780,
+        "height": 166,
+        "sha256": "9098a16296035e2e2a8835398e699e38f07cca898c4a6e5837abd6f7e5c7bae8"
+      },
+      {
+        "key": "board",
+        "title": "台前板",
+        "src": "data/14-board.png",
+        "x": 0,
+        "y": 1464,
+        "width": 780,
+        "height": 226,
+        "sha256": "0e0a16503f6a9e446ef83364910c2f77d1f5c29a851c35afb3b1fe49a424bb68"
+      },
+      {
+        "key": "dock0",
+        "title": "喘息底板",
+        "src": "data/15-dock0.png",
+        "x": 6,
+        "y": 1442,
+        "width": 260,
+        "height": 178,
+        "sha256": "78375debc53cc3fad24dcfda9786107b8e2d6cc75fcf8d8dea28b4470323f4e2"
+      },
+      {
+        "key": "dock1",
+        "title": "清仓底板",
+        "src": "data/16-dock1.png",
+        "x": 266,
+        "y": 1442,
+        "width": 248,
+        "height": 178,
+        "sha256": "d93f26a58d5fc9b8ddd15f128b7320227de3a7a4839049591b1c376febb0bdb8"
+      },
+      {
+        "key": "dock2",
+        "title": "帮手底板",
+        "src": "data/17-dock2.png",
+        "x": 514,
+        "y": 1442,
+        "width": 260,
+        "height": 178,
+        "sha256": "b3aade2bada9504109916e39b296c0b154c940fd7e56b2ffef8d1ac12a0dd007"
+      },
+      {
+        "key": "labels",
+        "title": "道具读数",
+        "src": "data/18-labels.png",
+        "x": 106,
+        "y": 1459,
+        "width": 625,
+        "height": 133,
+        "sha256": "d1ecb8b647eb8068b38d9328526ddfe004839ec3e5efe9eee77e242a51767505"
+      },
+      {
+        "key": "meter",
+        "title": "仪表读数",
+        "src": "data/19-meter.png",
+        "x": 2,
+        "y": 182,
+        "width": 776,
+        "height": 190,
+        "sha256": "af6cfc19ed22516277d4f2776d6aabef375379e0bc5b644c9d067b2b114182bb"
+      },
+      {
+        "key": "motion",
+        "title": "带面滚轮",
+        "src": "data/20-motion.png",
+        "x": 10,
+        "y": 480,
+        "width": 760,
+        "height": 222,
+        "sha256": "5b8342bbdbf17e54ed320cf47d53cecc05c0148e9f67fd665eebdfac1efca6a3"
+      },
+      {
+        "key": "arrivals",
+        "title": "带上来件",
+        "src": "data/21-arrivals.png",
+        "x": 394,
+        "y": 427,
+        "width": 292,
+        "height": 83,
+        "sha256": "cc7ce58e76f264538a770be87dd55cf9c82380cfd1814bc0b466e8a2439ba608"
+      },
+      {
+        "key": "scale",
+        "title": "称重台",
+        "src": "data/22-scale.png",
+        "x": 43,
+        "y": 1319,
+        "width": 325,
+        "height": 113,
+        "sha256": "aa9211f1e2016fa7a934cd06f7608e4b0a256cd1d49414f53163e979e6ff352d"
+      },
+      {
+        "key": "bin",
+        "title": "异常箱",
+        "src": "data/23-bin.png",
+        "x": 415,
+        "y": 1321,
+        "width": 318,
+        "height": 111,
+        "sha256": "24a632227e38735aaa14d3e140aa8bbb8d521f745dcb93e82cfe198a4177317b"
+      },
+      {
+        "key": "stock",
+        "title": "在柜库存",
+        "src": "data/24-stock.png",
+        "x": 41,
+        "y": 887,
+        "width": 246,
+        "height": 394,
+        "sha256": "fae9760faec7e16981423f75caaec538fb47fdfe6175e49ed0777e5523e0b4cb"
+      },
+      {
+        "key": "guide",
+        "title": "教学与落点",
+        "src": "data/26-guide.png",
+        "x": 473,
+        "y": 1184,
+        "width": 142,
+        "height": 94,
+        "sha256": "b878d1a9b516bc0777735c6f921ac8167a6fbea0cfc7fa99b29527cdb2e168c6"
+      },
+      {
+        "key": "held",
+        "title": "提起与回带",
+        "src": "data/27-held.png",
+        "x": 29,
+        "y": 718,
+        "width": 722,
+        "height": 97,
+        "sha256": "28978d0741b8315d39fbec940ea1bb60ba9d7bd8488fa713347abe280d4a3a3b"
+      }
+    ],
+    "delta": {
+      "mae": 0.03655,
+      "max": 4,
+      "changed": 105305,
+      "alpha": 0,
+      "peak": [
+        282,
+        323
+      ]
+    }
+  }
+]

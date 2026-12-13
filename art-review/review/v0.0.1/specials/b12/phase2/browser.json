@@ -1,0 +1,376 @@
+{
+  "offline": true,
+  "groups": 8,
+  "scenes": 64,
+  "errors": [],
+  "rows": [
+    {
+      "win": "360x640",
+      "reduced": false,
+      "scenes": [
+        {
+          "id": "five",
+          "score": 1270
+        },
+        {
+          "id": "twin",
+          "score": 1273
+        },
+        {
+          "id": "dense",
+          "score": 1279
+        },
+        {
+          "id": "lower",
+          "score": 1273
+        },
+        {
+          "id": "four",
+          "score": 1406
+        },
+        {
+          "id": "single",
+          "score": 1440
+        },
+        {
+          "id": "night_rush",
+          "score": 1270
+        },
+        {
+          "id": "dual_turbo",
+          "score": 1437
+        }
+      ],
+      "drags": [
+        "礼盒错列重试",
+        "上带中断重抓",
+        "食品急件",
+        "下带偏好中断与投放",
+        "美妆满列",
+        "生鲜满列"
+      ]
+    },
+    {
+      "win": "360x640",
+      "reduced": true,
+      "scenes": [
+        {
+          "id": "five",
+          "score": 1270
+        },
+        {
+          "id": "twin",
+          "score": 1273
+        },
+        {
+          "id": "dense",
+          "score": 1279
+        },
+        {
+          "id": "lower",
+          "score": 1273
+        },
+        {
+          "id": "four",
+          "score": 1406
+        },
+        {
+          "id": "single",
+          "score": 1440
+        },
+        {
+          "id": "night_rush",
+          "score": 1270
+        },
+        {
+          "id": "dual_turbo",
+          "score": 1437
+        }
+      ],
+      "drags": [
+        "礼盒错列重试",
+        "上带中断重抓",
+        "食品急件",
+        "下带偏好中断与投放",
+        "美妆满列",
+        "生鲜满列"
+      ]
+    },
+    {
+      "win": "390x845",
+      "reduced": false,
+      "scenes": [
+        {
+          "id": "five",
+          "score": 1270
+        },
+        {
+          "id": "twin",
+          "score": 1273
+        },
+        {
+          "id": "dense",
+          "score": 1279
+        },
+        {
+          "id": "lower",
+          "score": 1273
+        },
+        {
+          "id": "four",
+          "score": 1406
+        },
+        {
+          "id": "single",
+          "score": 1440
+        },
+        {
+          "id": "night_rush",
+          "score": 1270
+        },
+        {
+          "id": "dual_turbo",
+          "score": 1437
+        }
+      ],
+      "drags": [
+        "礼盒错列重试",
+        "上带中断重抓",
+        "食品急件",
+        "下带偏好中断与投放",
+        "美妆满列",
+        "生鲜满列"
+      ]
+    },
+    {
+      "win": "390x845",
+      "reduced": true,
+      "scenes": [
+        {
+          "id": "five",
+          "score": 1270
+        },
+        {
+          "id": "twin",
+          "score": 1273
+        },
+        {
+          "id": "dense",
+          "score": 1279
+        },
+        {
+          "id": "lower",
+          "score": 1273
+        },
+        {
+          "id": "four",
+          "score": 1406
+        },
+        {
+          "id": "single",
+          "score": 1440
+        },
+        {
+          "id": "night_rush",
+          "score": 1270
+        },
+        {
+          "id": "dual_turbo",
+          "score": 1437
+        }
+      ],
+      "drags": [
+        "礼盒错列重试",
+        "上带中断重抓",
+        "食品急件",
+        "下带偏好中断与投放",
+        "美妆满列",
+        "生鲜满列"
+      ]
+    },
+    {
+      "win": "430x932",
+      "reduced": false,
+      "scenes": [
+        {
+          "id": "five",
+          "score": 1270
+        },
+        {
+          "id": "twin",
+          "score": 1273
+        },
+        {
+          "id": "dense",
+          "score": 1279
+        },
+        {
+          "id": "lower",
+          "score": 1273
+        },
+        {
+          "id": "four",
+          "score": 1406
+        },
+        {
+          "id": "single",
+          "score": 1440
+        },
+        {
+          "id": "night_rush",
+          "score": 1270
+        },
+        {
+          "id": "dual_turbo",
+          "score": 1437
+        }
+      ],
+      "drags": [
+        "礼盒错列重试",
+        "上带中断重抓",
+        "食品急件",
+        "下带偏好中断与投放",
+        "美妆满列",
+        "生鲜满列"
+      ]
+    },
+    {
+      "win": "430x932",
+      "reduced": true,
+      "scenes": [
+        {
+          "id": "five",
+          "score": 1270
+        },
+        {
+          "id": "twin",
+          "score": 1273
+        },
+        {
+          "id": "dense",
+          "score": 1279
+        },
+        {
+          "id": "lower",
+          "score": 1273
+        },
+        {
+          "id": "four",
+          "score": 1406
+        },
+        {
+          "id": "single",
+          "score": 1440
+        },
+        {
+          "id": "night_rush",
+          "score": 1270
+        },
+        {
+          "id": "dual_turbo",
+          "score": 1437
+        }
+      ],
+      "drags": [
+        "礼盒错列重试",
+        "上带中断重抓",
+        "食品急件",
+        "下带偏好中断与投放",
+        "美妆满列",
+        "生鲜满列"
+      ]
+    },
+    {
+      "win": "360x840",
+      "reduced": false,
+      "scenes": [
+        {
+          "id": "five",
+          "score": 1270
+        },
+        {
+          "id": "twin",
+          "score": 1273
+        },
+        {
+          "id": "dense",
+          "score": 1279
+        },
+        {
+          "id": "lower",
+          "score": 1273
+        },
+        {
+          "id": "four",
+          "score": 1406
+        },
+        {
+          "id": "single",
+          "score": 1440
+        },
+        {
+          "id": "night_rush",
+          "score": 1270
+        },
+        {
+          "id": "dual_turbo",
+          "score": 1437
+        }
+      ],
+      "drags": [
+        "礼盒错列重试",
+        "上带中断重抓",
+        "食品急件",
+        "下带偏好中断与投放",
+        "美妆满列",
+        "生鲜满列"
+      ]
+    },
+    {
+      "win": "360x840",
+      "reduced": true,
+      "scenes": [
+        {
+          "id": "five",
+          "score": 1270
+        },
+        {
+          "id": "twin",
+          "score": 1273
+        },
+        {
+          "id": "dense",
+          "score": 1279
+        },
+        {
+          "id": "lower",
+          "score": 1273
+        },
+        {
+          "id": "four",
+          "score": 1406
+        },
+        {
+          "id": "single",
+          "score": 1440
+        },
+        {
+          "id": "night_rush",
+          "score": 1270
+        },
+        {
+          "id": "dual_turbo",
+          "score": 1437
+        }
+      ],
+      "drags": [
+        "礼盒错列重试",
+        "上带中断重抓",
+        "食品急件",
+        "下带偏好中断与投放",
+        "美妆满列",
+        "生鲜满列"
+      ]
+    }
+  ]
+}

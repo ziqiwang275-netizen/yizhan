@@ -1,0 +1,83 @@
+{
+  "screens": {
+    "width": 1640,
+    "height": 1052,
+    "t": 1950,
+    "phones": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 100
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 100
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 100
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 100
+      }
+    ]
+  },
+  "teach": {
+    "width": 780,
+    "height": 1690,
+    "fps": 60,
+    "frames": 249,
+    "seconds": 4.15,
+    "bytes": 873702,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "decodedFrame": 117,
+    "lumaMAE": 1.493
+  },
+  "compare": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 363,
+    "seconds": 6.05,
+    "bytes": 2443216,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "decodedFrame": 177,
+    "lumaMAE": 1.917,
+    "panel": [
+      {
+        "id": "manual",
+        "end": 4150,
+        "width": 430,
+        "height": 932
+      },
+      {
+        "id": "flow",
+        "end": 3950,
+        "width": 430,
+        "height": 932
+      },
+      {
+        "id": "auto",
+        "end": 6040,
+        "width": 430,
+        "height": 932
+      },
+      {
+        "id": "partial",
+        "end": 4050,
+        "width": 430,
+        "height": 932
+      }
+    ]
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "w": 360,
+  "h": 321,
+  "paper": [
+    48,
+    89,
+    264,
+    220
+  ],
+  "symbol": [
+    88,
+    104,
+    184,
+    184
+  ],
+  "aspect": 0.8916666666666667,
+  "beltPivot": [
+    0.5,
+    0.5
+  ],
+  "rackPivot": [
+    0.5,
+    1
+  ],
+  "plaque": [
+    432,
+    180
+  ],
+  "protected": [
+    43,
+    40,
+    43,
+    43
+  ],
+  "plaqueLayers": [
+    "base",
+    "symbol",
+    "name"
+  ],
+  "sources": [
+    {
+      "id": "CAT-01",
+      "key": "beauty",
+      "label": "美妆",
+      "icon": "../goods/png/beauty.png",
+      "base": "../parts/plaque_beauty.png",
+      "paper": "../parts/paper_beauty.png",
+      "tag": "tags/beauty.png"
+    },
+    {
+      "id": "CAT-17",
+      "key": "meal",
+      "label": "美食",
+      "icon": "signs/png/meal.png",
+      "base": "../parts/plaque_food.png",
+      "paper": "../parts/paper_food.png",
+      "tag": "tags/meal.png"
+    },
+    {
+      "id": "CAT-03",
+      "key": "digital",
+      "label": "数码",
+      "icon": "../goods/png/digital.png",
+      "base": "../parts/plaque_digital.png",
+      "paper": "../parts/paper_digital.png",
+      "tag": "tags/digital.png"
+    },
+    {
+      "id": "CAT-04",
+      "key": "clothing",
+      "label": "服饰",
+      "icon": "../goods/png/clothing.png",
+      "base": "../parts/plaque_clothing.png",
+      "paper": "../parts/paper_clothing.png",
+      "tag": "tags/clothing.png"
+    },
+    {
+      "id": "CAT-18",
+      "key": "bookpen",
+      "label": "文创",
+      "icon": "signs/png/bookpen.png",
+      "base": "../parts/plaque_gift.png",
+      "paper": "../parts/paper_gift.png",
+      "tag": "tags/bookpen.png"
+    },
+    {
+      "id": "CAT-15",
+      "key": "pets",
+      "label": "萌宠",
+      "icon": "../night/signs/png/pets.png",
+      "base": "../fresh/market/parts/plaque_apricot.png",
+      "paper": "../fresh/market/parts/paper_apricot.png",
+      "tag": "tags/pets.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "ITEM-25",
+      "key": "lipstick",
+      "name": "口红",
+      "zone": 0,
+      "label": "美妆",
+      "dir": "../night/counter",
+      "reuse": true
+    },
+    {
+      "id": "ITEM-49",
+      "key": "cream",
+      "name": "面霜",
+      "zone": 0,
+      "label": "美妆",
+      "dir": "essentials",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-50",
+      "key": "polish",
+      "name": "甲油",
+      "zone": 0,
+      "label": "美妆",
+      "dir": "essentials",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-51",
+      "key": "mirror",
+      "name": "妆镜",
+      "zone": 0,
+      "label": "美妆",
+      "dir": "essentials",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-52",
+      "key": "burger",
+      "name": "汉堡",
+      "zone": 1,
+      "label": "美食",
+      "dir": "essentials",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-17",
+      "key": "cake",
+      "name": "蛋糕",
+      "zone": 1,
+      "label": "美食",
+      "dir": "../fresh/market/kitchen",
+      "reuse": true
+    },
+    {
+      "id": "ITEM-53",
+      "key": "sushi",
+      "name": "寿司",
+      "zone": 1,
+      "label": "美食",
+      "dir": "essentials",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-05",
+      "key": "milk_tea",
+      "name": "奶茶",
+      "zone": 1,
+      "label": "美食",
+      "dir": "../fresh/goods",
+      "reuse": true
+    },
+    {
+      "id": "ITEM-30",
+      "key": "headset",
+      "name": "耳机",
+      "zone": 2,
+      "label": "数码",
+      "dir": "../night/counter",
+      "reuse": true
+    },
+    {
+      "id": "ITEM-31",
+      "key": "camera",
+      "name": "相机",
+      "zone": 2,
+      "label": "数码",
+      "dir": "../night/counter",
+      "reuse": true
+    },
+    {
+      "id": "ITEM-33",
+      "key": "gamepad",
+      "name": "手柄",
+      "zone": 2,
+      "label": "数码",
+      "dir": "../night/style",
+      "reuse": true
+    },
+    {
+      "id": "ITEM-54",
+      "key": "watch",
+      "name": "手表",
+      "zone": 2,
+      "label": "数码",
+      "dir": "essentials",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-55",
+      "key": "dress",
+      "name": "裙装",
+      "zone": 3,
+      "label": "服饰",
+      "dir": "studio",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-56",
+      "key": "runner",
+      "name": "跑鞋",
+      "zone": 3,
+      "label": "服饰",
+      "dir": "studio",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-57",
+      "key": "coat",
+      "name": "外套",
+      "zone": 3,
+      "label": "服饰",
+      "dir": "studio",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-58",
+      "key": "tote",
+      "name": "手袋",
+      "zone": 3,
+      "label": "服饰",
+      "dir": "studio",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-59",
+      "key": "books",
+      "name": "图书",
+      "zone": 4,
+      "label": "文创",
+      "dir": "studio",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-60",
+      "key": "paint",
+      "name": "颜料",
+      "zone": 4,
+      "label": "文创",
+      "dir": "studio",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-61",
+      "key": "pencils",
+      "name": "文具",
+      "zone": 4,
+      "label": "文创",
+      "dir": "workshop",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-62",
+      "key": "puzzle",
+      "name": "拼图",
+      "zone": 4,
+      "label": "文创",
+      "dir": "workshop",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-63",
+      "key": "bone",
+      "name": "骨头",
+      "zone": 5,
+      "label": "萌宠",
+      "dir": "workshop",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-64",
+      "key": "catfood",
+      "name": "猫粮",
+      "zone": 5,
+      "label": "萌宠",
+      "dir": "workshop",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-65",
+      "key": "vest",
+      "name": "宠衣",
+      "zone": 5,
+      "label": "萌宠",
+      "dir": "workshop",
+      "reuse": false
+    },
+    {
+      "id": "ITEM-66",
+      "key": "fishbowl",
+      "name": "鱼缸",
+      "zone": 5,
+      "label": "萌宠",
+      "dir": "workshop",
+      "reuse": false
+    }
+  ]
+}

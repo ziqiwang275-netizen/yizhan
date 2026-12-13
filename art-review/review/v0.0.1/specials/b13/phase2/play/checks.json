@@ -1,0 +1,270 @@
+{
+  "summary": {
+    "entries": 8,
+    "textures": 48,
+    "shared": 16,
+    "frames": 296,
+    "bytesBefore": 2041976,
+    "bytesAfter": 1033730,
+    "rgbaBefore": 40419520,
+    "rgbaAfter": 23375216
+  },
+  "reports": [
+    {
+      "source": "art-review/B04/v0.0.1/pressure/plates/six-360x640.webp",
+      "window": "360x640",
+      "base": [
+        {
+          "scale": 1,
+          "mae": 1.8564,
+          "ui": 1.4813,
+          "psnr": 38.647
+        },
+        {
+          "scale": 2,
+          "mae": 2.0443,
+          "ui": 1.7492,
+          "psnr": 37.8954
+        }
+      ],
+      "clips": [
+        {
+          "id": "six",
+          "frames": 26,
+          "layerRestores": 0,
+          "worstMAE": 1.4442,
+          "worstUI": 1.4813,
+          "minPSNR": 39.6368
+        },
+        {
+          "id": "peak",
+          "frames": 24,
+          "layerRestores": 6,
+          "worstMAE": 1.4544,
+          "worstUI": 1.4813,
+          "minPSNR": 39.659
+        }
+      ]
+    },
+    {
+      "source": "art-review/B04/v0.0.1/pressure/plates/six-390x845.webp",
+      "window": "390x845",
+      "base": [
+        {
+          "scale": 1,
+          "mae": 2.0652,
+          "ui": 1.4596,
+          "psnr": 37.3668
+        },
+        {
+          "scale": 2,
+          "mae": 2.2134,
+          "ui": 1.6793,
+          "psnr": 36.8076
+        }
+      ],
+      "clips": [
+        {
+          "id": "six",
+          "frames": 26,
+          "layerRestores": 0,
+          "worstMAE": 1.6313,
+          "worstUI": 1.4596,
+          "minPSNR": 38.5213
+        },
+        {
+          "id": "peak",
+          "frames": 24,
+          "layerRestores": 4,
+          "worstMAE": 1.6431,
+          "worstUI": 1.4596,
+          "minPSNR": 38.5335
+        }
+      ]
+    },
+    {
+      "source": "art-review/B04/v0.0.1/pressure/plates/six-430x932.webp",
+      "window": "430x932",
+      "base": [
+        {
+          "scale": 1,
+          "mae": 1.9089,
+          "ui": 1.4205,
+          "psnr": 38.5406
+        },
+        {
+          "scale": 2,
+          "mae": 2.0571,
+          "ui": 1.6233,
+          "psnr": 37.9044
+        }
+      ],
+      "clips": [
+        {
+          "id": "six",
+          "frames": 26,
+          "layerRestores": 0,
+          "worstMAE": 1.5214,
+          "worstUI": 1.4205,
+          "minPSNR": 39.4796
+        },
+        {
+          "id": "peak",
+          "frames": 24,
+          "layerRestores": 4,
+          "worstMAE": 1.5413,
+          "worstUI": 1.4205,
+          "minPSNR": 39.4437
+        }
+      ]
+    },
+    {
+      "source": "art-review/B04/v0.0.1/pressure/plates/six-360x840.webp",
+      "window": "360x840",
+      "base": [
+        {
+          "scale": 1,
+          "mae": 1.9896,
+          "ui": 1.4469,
+          "psnr": 37.7981
+        },
+        {
+          "scale": 2,
+          "mae": 2.1638,
+          "ui": 1.6701,
+          "psnr": 37.0353
+        }
+      ],
+      "clips": [
+        {
+          "id": "six",
+          "frames": 26,
+          "layerRestores": 0,
+          "worstMAE": 1.6118,
+          "worstUI": 1.4469,
+          "minPSNR": 38.5637
+        },
+        {
+          "id": "peak",
+          "frames": 24,
+          "layerRestores": 6,
+          "worstMAE": 1.631,
+          "worstUI": 1.4469,
+          "minPSNR": 38.5204
+        }
+      ]
+    },
+    {
+      "source": "art-review/B06/v0.0.1/night/plates/night_360x640.webp",
+      "window": "360x640",
+      "base": [
+        {
+          "scale": 1,
+          "mae": 1.7378,
+          "ui": 1.3137,
+          "psnr": 38.5989
+        },
+        {
+          "scale": 2,
+          "mae": 1.9774,
+          "ui": 1.613,
+          "psnr": 37.3828
+        }
+      ],
+      "clips": [
+        {
+          "id": "night",
+          "frames": 24,
+          "layerRestores": 5,
+          "worstMAE": 1.1889,
+          "worstUI": 1.0169,
+          "minPSNR": 40.6385
+        }
+      ]
+    },
+    {
+      "source": "art-review/B06/v0.0.1/night/plates/night_390x845.webp",
+      "window": "390x845",
+      "base": [
+        {
+          "scale": 1,
+          "mae": 1.9022,
+          "ui": 1.3175,
+          "psnr": 37.4781
+        },
+        {
+          "scale": 2,
+          "mae": 2.1082,
+          "ui": 1.5474,
+          "psnr": 36.2821
+        }
+      ],
+      "clips": [
+        {
+          "id": "night",
+          "frames": 24,
+          "layerRestores": 4,
+          "worstMAE": 1.397,
+          "worstUI": 1.106,
+          "minPSNR": 38.7124
+        }
+      ]
+    },
+    {
+      "source": "art-review/B06/v0.0.1/night/plates/night_430x932.webp",
+      "window": "430x932",
+      "base": [
+        {
+          "scale": 1,
+          "mae": 1.6908,
+          "ui": 1.284,
+          "psnr": 39.2963
+        },
+        {
+          "scale": 2,
+          "mae": 1.8991,
+          "ui": 1.5298,
+          "psnr": 38.0951
+        }
+      ],
+      "clips": [
+        {
+          "id": "night",
+          "frames": 24,
+          "layerRestores": 3,
+          "worstMAE": 1.2565,
+          "worstUI": 1.0858,
+          "minPSNR": 40.302
+        }
+      ]
+    },
+    {
+      "source": "art-review/B06/v0.0.1/night/plates/night_360x840.webp",
+      "window": "360x840",
+      "base": [
+        {
+          "scale": 1,
+          "mae": 1.8322,
+          "ui": 1.2996,
+          "psnr": 37.9971
+        },
+        {
+          "scale": 2,
+          "mae": 2.0534,
+          "ui": 1.5505,
+          "psnr": 36.7968
+        }
+      ],
+      "clips": [
+        {
+          "id": "night",
+          "frames": 24,
+          "layerRestores": 3,
+          "worstMAE": 1.3442,
+          "worstUI": 1.0753,
+          "minPSNR": 39.3597
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "summary": {
+    "pages": 11,
+    "sprites": 236,
+    "changed": 70,
+    "edges": 396844,
+    "before": 68,
+    "after": 0,
+    "samples": 923198,
+    "errors": 0,
+    "beforeSamples": 383574,
+    "beforeErrors": 278308
+  },
+  "reports": [
+    {
+      "batch": "B03",
+      "file": "mobile/atlas.webp",
+      "width": 1536,
+      "height": 1124,
+      "sprites": 37,
+      "pad": 3,
+      "minGap": 8,
+      "edges": 76536,
+      "visible": 35385,
+      "maxAlpha": 0,
+      "maxRGB": 20,
+      "meanRGB": 1.78636,
+      "oldExposed": 0,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 12694,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 18974,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1,
+          "tested": 25216,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.25,
+          "tested": 31506,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.5,
+          "tested": 37762,
+          "errors": 0,
+          "previousErrors": 0
+        }
+      ]
+    },
+    {
+      "batch": "B06",
+      "file": "mobile/promo.webp",
+      "width": 1024,
+      "height": 1024,
+      "sprites": 21,
+      "pad": 2,
+      "minGap": 9,
+      "edges": 29160,
+      "visible": 17730,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 0,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 7296,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 10902,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1,
+          "tested": 14496,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.25,
+          "tested": 18114,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.5,
+          "tested": 21708,
+          "errors": 0,
+          "previousErrors": 0
+        }
+      ]
+    },
+    {
+      "batch": "B06",
+      "file": "fresh/market/mobile/fresh.webp",
+      "width": 1024,
+      "height": 1024,
+      "sprites": 36,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 45744,
+      "visible": 26904,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 0,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 11436,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 17088,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1,
+          "tested": 22728,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.25,
+          "tested": 28380,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.5,
+          "tested": 34020,
+          "errors": 0,
+          "previousErrors": 0
+        }
+      ]
+    },
+    {
+      "batch": "B06",
+      "file": "night/mobile/night.webp",
+      "width": 1024,
+      "height": 1024,
+      "sprites": 36,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 45744,
+      "visible": 26904,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 0,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 11436,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 17088,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1,
+          "tested": 22728,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.25,
+          "tested": 28380,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.5,
+          "tested": 34020,
+          "errors": 0,
+          "previousErrors": 0
+        }
+      ]
+    },
+    {
+      "batch": "B06",
+      "file": "mega/mobile/mega.webp",
+      "width": 1024,
+      "height": 1024,
+      "sprites": 36,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 45744,
+      "visible": 26904,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 0,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 11436,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 17088,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1,
+          "tested": 22728,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.25,
+          "tested": 28380,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 1.5,
+          "tested": 34020,
+          "errors": 0,
+          "previousErrors": 0
+        }
+      ]
+    },
+    {
+      "batch": "B06",
+      "file": "modes/daily/mobile/windows.webp",
+      "width": 564,
+      "height": 730,
+      "sprites": 5,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 13960,
+      "visible": 13960,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 5,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 3490,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 5230,
+          "errors": 0,
+          "previousErrors": 5230
+        },
+        {
+          "scale": 1,
+          "tested": 6960,
+          "errors": 0,
+          "previousErrors": 6960
+        },
+        {
+          "scale": 1.25,
+          "tested": 8700,
+          "errors": 0,
+          "previousErrors": 8700
+        },
+        {
+          "scale": 1.5,
+          "tested": 10430,
+          "errors": 0,
+          "previousErrors": 10430
+        }
+      ]
+    },
+    {
+      "batch": "B06",
+      "file": "modes/daily/mobile/props.webp",
+      "width": 772,
+      "height": 496,
+      "sprites": 13,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 16764,
+      "visible": 7096,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 11,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 4198,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 6268,
+          "errors": 0,
+          "previousErrors": 2700
+        },
+        {
+          "scale": 1,
+          "tested": 8330,
+          "errors": 0,
+          "previousErrors": 3601
+        },
+        {
+          "scale": 1.25,
+          "tested": 10414,
+          "errors": 0,
+          "previousErrors": 4493
+        },
+        {
+          "scale": 1.5,
+          "tested": 12476,
+          "errors": 0,
+          "previousErrors": 5373
+        }
+      ]
+    },
+    {
+      "batch": "B07",
+      "file": "levels/mobile/360x640.webp",
+      "width": 1344,
+      "height": 750,
+      "sprites": 13,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 27800,
+      "visible": 23444,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 13,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 6958,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 10418,
+          "errors": 0,
+          "previousErrors": 8848
+        },
+        {
+          "scale": 1,
+          "tested": 13848,
+          "errors": 0,
+          "previousErrors": 11782
+        },
+        {
+          "scale": 1.25,
+          "tested": 17308,
+          "errors": 0,
+          "previousErrors": 14738
+        },
+        {
+          "scale": 1.5,
+          "tested": 20754,
+          "errors": 0,
+          "previousErrors": 17651
+        }
+      ]
+    },
+    {
+      "batch": "B07",
+      "file": "levels/mobile/390x845.webp",
+      "width": 1456,
+      "height": 964,
+      "sprites": 13,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 31304,
+      "visible": 25926,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 13,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 7830,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 11724,
+          "errors": 0,
+          "previousErrors": 9759
+        },
+        {
+          "scale": 1,
+          "tested": 15600,
+          "errors": 0,
+          "previousErrors": 13023
+        },
+        {
+          "scale": 1.25,
+          "tested": 19502,
+          "errors": 0,
+          "previousErrors": 16275
+        },
+        {
+          "scale": 1.5,
+          "tested": 23378,
+          "errors": 0,
+          "previousErrors": 19506
+        }
+      ]
+    },
+    {
+      "batch": "B07",
+      "file": "levels/mobile/430x932.webp",
+      "width": 1600,
+      "height": 1074,
+      "sprites": 13,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 34536,
+      "visible": 28492,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 13,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 8642,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 12936,
+          "errors": 0,
+          "previousErrors": 10718
+        },
+        {
+          "scale": 1,
+          "tested": 17216,
+          "errors": 0,
+          "previousErrors": 14306
+        },
+        {
+          "scale": 1.25,
+          "tested": 21526,
+          "errors": 0,
+          "previousErrors": 17870
+        },
+        {
+          "scale": 1.5,
+          "tested": 25806,
+          "errors": 0,
+          "previousErrors": 21422
+        }
+      ]
+    },
+    {
+      "batch": "B07",
+      "file": "levels/mobile/360x840.webp",
+      "width": 1344,
+      "height": 976,
+      "sprites": 13,
+      "pad": 2,
+      "minGap": 8,
+      "edges": 29552,
+      "visible": 24300,
+      "maxAlpha": 0,
+      "maxRGB": 0,
+      "meanRGB": 0,
+      "oldExposed": 13,
+      "exposed": 0,
+      "scales": [
+        {
+          "scale": 0.5,
+          "tested": 7388,
+          "errors": 0,
+          "previousErrors": 0
+        },
+        {
+          "scale": 0.75,
+          "tested": 11062,
+          "errors": 0,
+          "previousErrors": 9174
+        },
+        {
+          "scale": 1,
+          "tested": 14724,
+          "errors": 0,
+          "previousErrors": 12210
+        },
+        {
+          "scale": 1.25,
+          "tested": 18398,
+          "errors": 0,
+          "previousErrors": 15254
+        },
+        {
+          "scale": 1.5,
+          "tested": 22060,
+          "errors": 0,
+          "previousErrors": 18285
+        }
+      ]
+    }
+  ]
+}

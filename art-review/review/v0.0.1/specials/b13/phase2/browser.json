@@ -1,0 +1,147 @@
+{
+  "pages": 20,
+  "offline": true,
+  "errors": [],
+  "rows": [
+    {
+      "id": "daily",
+      "window": "360x640",
+      "core": 56,
+      "withPause": 61,
+      "taps": 6
+    },
+    {
+      "id": "daily",
+      "window": "390x845",
+      "core": 56,
+      "withPause": 61,
+      "taps": 6
+    },
+    {
+      "id": "daily",
+      "window": "430x932",
+      "core": 56,
+      "withPause": 61,
+      "taps": 6
+    },
+    {
+      "id": "daily",
+      "window": "360x840",
+      "core": 56,
+      "withPause": 61,
+      "taps": 6
+    },
+    {
+      "id": "daily_night_rush",
+      "window": "360x640",
+      "core": 49,
+      "withPause": 54,
+      "taps": 6
+    },
+    {
+      "id": "daily_night_rush",
+      "window": "390x845",
+      "core": 49,
+      "withPause": 54,
+      "taps": 6
+    },
+    {
+      "id": "daily_night_rush",
+      "window": "430x932",
+      "core": 49,
+      "withPause": 54,
+      "taps": 6
+    },
+    {
+      "id": "daily_night_rush",
+      "window": "360x840",
+      "core": 49,
+      "withPause": 54,
+      "taps": 6
+    },
+    {
+      "id": "daily_scan_mystery",
+      "window": "360x640",
+      "core": 54,
+      "withPause": 59,
+      "taps": 6
+    },
+    {
+      "id": "daily_scan_mystery",
+      "window": "390x845",
+      "core": 54,
+      "withPause": 59,
+      "taps": 6
+    },
+    {
+      "id": "daily_scan_mystery",
+      "window": "430x932",
+      "core": 54,
+      "withPause": 59,
+      "taps": 6
+    },
+    {
+      "id": "daily_scan_mystery",
+      "window": "360x840",
+      "core": 54,
+      "withPause": 59,
+      "taps": 6
+    },
+    {
+      "id": "daily_return_storm",
+      "window": "360x640",
+      "core": 45,
+      "withPause": 50,
+      "taps": 6
+    },
+    {
+      "id": "daily_return_storm",
+      "window": "390x845",
+      "core": 45,
+      "withPause": 50,
+      "taps": 6
+    },
+    {
+      "id": "daily_return_storm",
+      "window": "430x932",
+      "core": 45,
+      "withPause": 50,
+      "taps": 6
+    },
+    {
+      "id": "daily_return_storm",
+      "window": "360x840",
+      "core": 45,
+      "withPause": 50,
+      "taps": 6
+    },
+    {
+      "id": "daily_dual_turbo",
+      "window": "360x640",
+      "core": 63,
+      "withPause": 68,
+      "taps": 6
+    },
+    {
+      "id": "daily_dual_turbo",
+      "window": "390x845",
+      "core": 63,
+      "withPause": 68,
+      "taps": 6
+    },
+    {
+      "id": "daily_dual_turbo",
+      "window": "430x932",
+      "core": 63,
+      "withPause": 68,
+      "taps": 6
+    },
+    {
+      "id": "daily_dual_turbo",
+      "window": "360x840",
+      "core": 63,
+      "withPause": 68,
+      "taps": 6
+    }
+  ]
+}

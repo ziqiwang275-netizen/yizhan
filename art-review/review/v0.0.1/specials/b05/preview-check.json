@@ -1,0 +1,21 @@
+{
+  "name": "B05-preview-v0.0.1.zip",
+  "bytes": 9569848,
+  "sha256": "f53556ddfd8ecd9e75efb212bfdb93d096fccbd79857b73ea67d78f05dd89881",
+  "crc": true,
+  "run": {
+    "windows": [
+      "360x640",
+      "390x845",
+      "430x932",
+      "360x840"
+    ],
+    "tracks": 38,
+    "views": 152,
+    "toggles": 0,
+    "steps": 0,
+    "errors": [],
+    "fitChecks": 4,
+    "served": 414
+  }
+}

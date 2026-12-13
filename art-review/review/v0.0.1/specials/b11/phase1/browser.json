@@ -1,0 +1,71 @@
+{
+  "groups": 8,
+  "offline": true,
+  "errors": [],
+  "targets": 208,
+  "holds": 24,
+  "slideOutAndBack": 24,
+  "demonstrations": [
+    "home",
+    "dialog",
+    "reward"
+  ],
+  "rows": [
+    {
+      "win": "360x640",
+      "low": false,
+      "targets": 26,
+      "contact": 3,
+      "cancelled": 3
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "targets": 26,
+      "contact": 3,
+      "cancelled": 3
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "targets": 26,
+      "contact": 3,
+      "cancelled": 3
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "targets": 26,
+      "contact": 3,
+      "cancelled": 3
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "targets": 26,
+      "contact": 3,
+      "cancelled": 3
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "targets": 26,
+      "contact": 3,
+      "cancelled": 3
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "targets": 26,
+      "contact": 3,
+      "cancelled": 3
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "targets": 26,
+      "contact": 3,
+      "cancelled": 3
+    }
+  ]
+}

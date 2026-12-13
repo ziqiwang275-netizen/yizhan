@@ -1,0 +1,35 @@
+{
+  "browser": "159.0.8154.59",
+  "mode": "offline mobile emulation",
+  "windows": [
+    {
+      "window": "360x640",
+      "presets": 69,
+      "groups": 3,
+      "checks": 12,
+      "targets": 336
+    },
+    {
+      "window": "390x845",
+      "presets": 69,
+      "groups": 3,
+      "checks": 12,
+      "targets": 336
+    },
+    {
+      "window": "430x932",
+      "presets": 69,
+      "groups": 3,
+      "checks": 12,
+      "targets": 336
+    },
+    {
+      "window": "360x840",
+      "presets": 69,
+      "groups": 3,
+      "checks": 12,
+      "targets": 336
+    }
+  ],
+  "errors": []
+}

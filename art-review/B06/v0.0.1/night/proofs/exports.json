@@ -1,0 +1,423 @@
+{
+  "open": {
+    "width": 1640,
+    "height": 1059,
+    "t": 300,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "scan": {
+    "width": 1640,
+    "height": 1059,
+    "t": 300,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "rush": {
+    "width": 1640,
+    "height": 1059,
+    "t": 300,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 432,
+    "seconds": 7.2,
+    "bytes": 3189552,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "pages": [
+      {
+        "panels": [
+          {
+            "id": "open",
+            "title": "普通盲盒",
+            "level": 61,
+            "item": 10,
+            "name": "盲盒",
+            "label": "潮玩",
+            "zone": 2,
+            "lane": 1,
+            "scan": 320,
+            "reveal": 920,
+            "start": 1260,
+            "land": 2160,
+            "duration": 3600,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 0
+              },
+              {
+                "step": "drag",
+                "frame": 76
+              },
+              {
+                "step": "land",
+                "frame": 130
+              }
+            ]
+          },
+          {
+            "id": "scan",
+            "title": "扫码揭示",
+            "level": 70,
+            "item": 10,
+            "name": "盲盒",
+            "label": "潮玩",
+            "zone": 2,
+            "lane": 0,
+            "scan": 320,
+            "reveal": 920,
+            "start": 1260,
+            "land": 2160,
+            "duration": 3600,
+            "packed": true,
+            "steps": [
+              {
+                "step": "hidden",
+                "frame": 0
+              },
+              {
+                "step": "scan",
+                "frame": 20
+              },
+              {
+                "step": "ready",
+                "frame": 56
+              },
+              {
+                "step": "drag",
+                "frame": 76
+              },
+              {
+                "step": "pack",
+                "frame": 130
+              }
+            ]
+          },
+          {
+            "id": "rush",
+            "title": "临界警报",
+            "level": 80,
+            "item": 23,
+            "name": "影碟",
+            "label": "影音",
+            "zone": 5,
+            "lane": 1,
+            "scan": 320,
+            "reveal": 920,
+            "start": 1260,
+            "land": 2160,
+            "duration": 3600,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 0
+              },
+              {
+                "step": "drag",
+                "frame": 76
+              },
+              {
+                "step": "land",
+                "frame": 130
+              }
+            ]
+          }
+        ],
+        "frames": 216,
+        "startFrame": 0
+      },
+      {
+        "panels": [
+          {
+            "id": "open",
+            "title": "普通玩偶",
+            "level": 61,
+            "item": 9,
+            "name": "玩偶",
+            "label": "潮玩",
+            "zone": 2,
+            "lane": 1,
+            "scan": 320,
+            "reveal": 920,
+            "start": 1260,
+            "land": 2160,
+            "duration": 3600,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 216
+              },
+              {
+                "step": "drag",
+                "frame": 292
+              },
+              {
+                "step": "land",
+                "frame": 346
+              }
+            ]
+          },
+          {
+            "id": "scan",
+            "title": "扫码揭示",
+            "level": 70,
+            "item": 5,
+            "name": "耳机",
+            "label": "数码",
+            "zone": 1,
+            "lane": 0,
+            "scan": 320,
+            "reveal": 920,
+            "start": 1260,
+            "land": 2160,
+            "duration": 3600,
+            "packed": false,
+            "steps": [
+              {
+                "step": "hidden",
+                "frame": 216
+              },
+              {
+                "step": "scan",
+                "frame": 236
+              },
+              {
+                "step": "ready",
+                "frame": 272
+              },
+              {
+                "step": "drag",
+                "frame": 292
+              },
+              {
+                "step": "land",
+                "frame": 346
+              }
+            ]
+          },
+          {
+            "id": "rush",
+            "title": "临界警报",
+            "level": 80,
+            "item": 17,
+            "name": "猫罐",
+            "label": "萌宠",
+            "zone": 4,
+            "lane": 1,
+            "scan": 320,
+            "reveal": 920,
+            "start": 1260,
+            "land": 2160,
+            "duration": 3600,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 216
+              },
+              {
+                "step": "drag",
+                "frame": 292
+              },
+              {
+                "step": "land",
+                "frame": 346
+              }
+            ]
+          }
+        ],
+        "frames": 216,
+        "startFrame": 216
+      }
+    ],
+    "decoded": [
+      {
+        "frame": 18,
+        "lumaMAE": [
+          1.687,
+          1.719,
+          1.741,
+          1.213
+        ]
+      },
+      {
+        "frame": 38,
+        "lumaMAE": [
+          1.685,
+          1.72,
+          1.731,
+          1.213
+        ]
+      },
+      {
+        "frame": 61,
+        "lumaMAE": [
+          1.676,
+          1.708,
+          1.727,
+          1.213
+        ]
+      },
+      {
+        "frame": 103,
+        "lumaMAE": [
+          1.693,
+          1.718,
+          1.738,
+          1.213
+        ]
+      },
+      {
+        "frame": 141,
+        "lumaMAE": [
+          1.692,
+          1.712,
+          1.725,
+          1.212
+        ]
+      },
+      {
+        "frame": 234,
+        "lumaMAE": [
+          1.658,
+          1.678,
+          1.688,
+          1.213
+        ]
+      },
+      {
+        "frame": 254,
+        "lumaMAE": [
+          1.56,
+          1.566,
+          1.56,
+          1.15
+        ]
+      },
+      {
+        "frame": 277,
+        "lumaMAE": [
+          1.584,
+          1.607,
+          1.621,
+          1.15
+        ]
+      },
+      {
+        "frame": 319,
+        "lumaMAE": [
+          1.601,
+          1.617,
+          1.63,
+          1.15
+        ]
+      },
+      {
+        "frame": 357,
+        "lumaMAE": [
+          1.605,
+          1.622,
+          1.628,
+          1.15
+        ]
+      }
+    ],
+    "identicalPreRevealFrames": 56
+  }
+}

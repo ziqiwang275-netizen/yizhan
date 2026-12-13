@@ -1,0 +1,137 @@
+{
+  "ENV-02": [
+    "清晨窗景、薄荷篷、保温箱与配送车。",
+    "分开陈设和传送带。第 42、51、56 关对照四档胶囊与仪表净空。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/stages.png"
+  ],
+  "CAT-07": [
+    "生鲜挂牌，类名、主图、底板三层独立。",
+    "冰块留一条宽反光，叉形尾鳍出框。与整条鲜鱼区分。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/single.png"
+  ],
+  "CAT-08": [
+    "饮品挂牌，类名、主图、底板三层独立。",
+    "宽杯盖与弯吸管配叶标，单品另靠杯把、珍珠和方盒辨认。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/lower.png"
+  ],
+  "CAT-09": [
+    "医药挂牌，类名、主图、底板三层独立。",
+    "提手加十字扣的药箱，与小药瓶和斜放的胶囊区分。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/monochrome.png"
+  ],
+  "CAT-10": [
+    "鲜花挂牌，类名、主图、底板三层独立。",
+    "三朵花汇在交叉茎上。商品花束保留外层包纸。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/twin.png"
+  ],
+  "CAT-11": [
+    "烘焙挂牌，类名、主图、底板三层独立。",
+    "盘托切面配顶果，区别于带波纹纸托的单个杯糕。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/pressure.png"
+  ],
+  "CAT-12": [
+    "热食挂牌，类名、主图、底板三层独立。",
+    "双股蒸汽露在碗外。拉面面单使用挑起的面条和筷子。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/twin.png"
+  ],
+  "ITEM-01": [
+    "龙虾归生鲜，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "双钳分开，尾节向右上卷，和鲜鱼的扇尾分开。",
+    "art-review/B06/v0.0.1/fresh/market/pantry/compare.png"
+  ],
+  "ITEM-03": [
+    "牛排归生鲜，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "奶白脂边顺着肉排转折，避免看成正圆果实。",
+    "art-review/B06/v0.0.1/fresh/market/pantry/compare.png"
+  ],
+  "ITEM-04": [
+    "草莓归生鲜，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "心形果肩和绿萼在缩小后保留。",
+    "art-review/B06/v0.0.1/fresh/market/pantry/compare.png"
+  ],
+  "ITEM-06": [
+    "咖啡归饮品，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "矮杯外凸把手，杯口保留心形拉花。",
+    "art-review/B06/v0.0.1/fresh/market/pantry/compare.png"
+  ],
+  "ITEM-07": [
+    "果汁归饮品，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "折角纸盒加短吸管，与收底的奶茶杯并排比。",
+    "art-review/B06/v0.0.1/fresh/market/pantry/compare.png"
+  ],
+  "ITEM-08": [
+    "茗茶归饮品，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "茶盏上翻口沿配双叶，侧面不画杯把。",
+    "art-review/B06/v0.0.1/fresh/market/pantry/compare.png"
+  ],
+  "ITEM-10": [
+    "创可贴归医药，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "长圆贴布与方形棉垫分层，孔点只作辅纹。",
+    "art-review/B06/v0.0.1/fresh/market/care/compare.png"
+  ],
+  "ITEM-11": [
+    "体温计归医药，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "红色测温头朝右下，与胶囊反向倾斜。",
+    "art-review/B06/v0.0.1/fresh/market/care/compare.png"
+  ],
+  "ITEM-12": [
+    "药剂归医药，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "保留细颈窄口和前侧量杯，避免和饮品单杯混读。",
+    "art-review/B06/v0.0.1/fresh/market/care/compare.png"
+  ],
+  "ITEM-13": [
+    "玫瑰归鲜花，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "卷瓣逐层向花心收紧，双带并看向日葵的花盘。",
+    "art-review/B06/v0.0.1/fresh/market/care/compare.png"
+  ],
+  "ITEM-14": [
+    "向日葵归鲜花，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "深色大花盘和放射花瓣在灰阶下保留明暗差。",
+    "art-review/B06/v0.0.1/fresh/market/care/compare.png"
+  ],
+  "ITEM-15": [
+    "郁金香归鲜花，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "三个尖瓣形成杯形，根部保留两片上托的叶。",
+    "art-review/B06/v0.0.1/fresh/market/care/compare.png"
+  ],
+  "ITEM-17": [
+    "蛋糕归烘焙，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "切角露出夹层和顶果，与圆形纸托区别。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/gray.png"
+  ],
+  "ITEM-18": [
+    "牛角包归烘焙，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "下弯两角，分层烤色留出内弧，和饺子的平底对照。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/gray.png"
+  ],
+  "ITEM-19": [
+    "甜甜圈归烘焙，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "糖霜保留实心边缘和贯通圆孔。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/gray.png"
+  ],
+  "ITEM-20": [
+    "杯糕归烘焙，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "奶油向上收尖，纸托下窄，避免读成糖霜圆环。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/gray.png"
+  ],
+  "ITEM-21": [
+    "拉面归热食，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "挑起的面条和筷子与品类碗上的蒸汽分开。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/gray.png"
+  ],
+  "ITEM-22": [
+    "饺子归热食，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "加深褶边压痕，在白底上留出浅色面皮的边缘。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/gray.png"
+  ],
+  "ITEM-23": [
+    "披萨归热食，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "三角切片宽边加厚，尖角朝下。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/gray.png"
+  ],
+  "ITEM-24": [
+    "便当归热食，双带移动箱宽 40，最小入柜箱宽 35.67。",
+    "米饭和配菜分格，盒沿倾斜，保留方形外轮廓。",
+    "art-review/B06/v0.0.1/fresh/market/proofs/gray.png"
+  ]
+}

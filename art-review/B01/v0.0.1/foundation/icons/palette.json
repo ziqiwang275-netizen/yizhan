@@ -1,0 +1,30 @@
+{
+  "version": "0.0.1",
+  "space": "sRGB",
+  "base": {
+    "cream": "#FFF3DD",
+    "paper": "#FFFCF4",
+    "espresso": "#35251F",
+    "cocoa": "#694838",
+    "honey": "#F5A14C",
+    "coral": "#F47758",
+    "mint": "#79CDB3",
+    "pine": "#12624F",
+    "sky": "#83BFE5",
+    "track": "#334955",
+    "cheese": "#F7D56B",
+    "lilac": "#BAA6DE",
+    "warning": "#E9554C",
+    "red": "#A52924",
+    "night": "#303654"
+  },
+  "columns": ["#FFD4C5", "#CBE7FB", "#FBE5A8", "#E4D6F5", "#CDEEDC", "#F6D6B2"],
+  "clay": {
+    "chocolate": "#523326",
+    "stone": "#70655E",
+    "caramel": "#863B18",
+    "cherry": "#BE3D2A",
+    "jam": "#B53623",
+    "teal": "#23715C"
+  }
+}

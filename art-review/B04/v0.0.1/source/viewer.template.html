@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>驿站不慌 · B04 发货动作试映</title>
+<style>
+:root{--bg:#101b1b;--text:#f5f8f4;--soft:#bed0cb;--mint:#a0edd1;--line:#3a5350;--field:#1d302f;--ink:#0a352a;color:var(--text);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}
+body{padding:22px}
+main{margin:auto;display:grid;grid-template-columns:minmax(310px,450px) minmax(360px,410px);max-width:925px;column-gap:58px;align-items:start}
+figure{position:sticky;top:22px;height:calc(100vh - 44px);height:calc(100dvh - 44px);min-width:0;overflow:auto;overscroll-behavior:contain}
+#wrap{margin:auto;position:relative}
+canvas{width:100%;height:100%;display:block;user-select:none;touch-action:pan-x pan-y}
+#grab{position:absolute;left:0;width:100%;touch-action:none;cursor:grab}#grab:active{cursor:grabbing}
+#hudPlay{position:absolute;touch-action:none;border:0;background:transparent;min-height:0;min-width:0;transform:none;padding:0;-webkit-tap-highlight-color:transparent}
+#hudPlay:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#compact{display:none;position:absolute;left:10px;width:64px;height:44px;min-height:44px;background:none;border:0;padding:0;touch-action:none;transform:none;-webkit-tap-highlight-color:transparent}
+#compact span{display:block;line-height:30px;color:white;background:#173b35ed;border-radius:11px;outline:1px solid #ffffffa8;font-weight:700}
+#compact[data-down] span{box-shadow:inset 0 0 0 3px #0a1b1a;outline-color:var(--mint)}
+main>div{min-width:0;padding:10px 0 20px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--mint)}
+h1{font-size:29px;line-height:1.25;font-weight:720;margin:7px 0 12px;letter-spacing:.025em}
+p{color:var(--soft);font-size:14px}#note{min-height:3em}
+section{border-top:1px solid var(--line);padding:18px 0 20px}header{padding-bottom:20px}
+h2{font-size:14px;font-weight:550;color:var(--soft);margin-bottom:9px}
+.row{display:flex;align-items:center;gap:8px}.row>*{flex:1}
+button,select,label{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);font-weight:550;border-radius:10px;min-height:45px;padding:7px 6px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+button,select,label,input{min-width:0}
+select{padding-left:12px}
+button:focus-visible,select:focus-visible,label:focus-within,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true],button.accent{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+#mode button{font-size:16px;font-weight:680}
+#mode{margin-bottom:12px}
+#clip{width:100%;font-size:15px}
+#timeline{width:100%;display:block;accent-color:var(--mint);height:44px;margin:0;cursor:ew-resize}
+.clock{display:flex;justify-content:space-between;align-items:center;margin:16px 0 0;font-weight:600}
+output{color:var(--mint);font-size:14px}
+#beats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:9px}
+#beats button{font-size:13px;min-height:44px;padding:6px 2px;border-radius:8px}
+#beats button[aria-current=true]{border-color:var(--mint);color:var(--mint);background:#284d42}
+#beats.long{grid-template-columns:repeat(3,1fr)}
+#sizes{display:grid;gap:6px;grid-template-columns:repeat(4,1fr)}
+#sizes small{font-size:12px;display:block;font-weight:450;letter-spacing:-.03em}
+#resize{margin-top:10px}
+label{display:flex;gap:7px;align-items:center;justify-content:center}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--mint);margin:0}
+#reset{width:100%;margin-top:10px}
+#result{margin-top:16px;color:var(--mint);min-height:3em}
+footer{font-size:13px;color:var(--soft)}
+#scale{color:var(--mint);float:right} [hidden]{display:none!important}
+@media(max-width:800px){
+ body{padding:0 12px 20px}main{display:flex;gap:14px;flex-direction:column;align-items:center}
+ main>div{width:100%;max-width:440px;padding:0}
+ figure{width:calc(100% + 24px);height:70vh;height:70dvh;top:0;background:var(--bg);z-index:2}
+ figure.native{position:relative;height:auto;max-height:100dvh;overscroll-behavior:auto}
+ figure.native #compact{display:block}
+ header{padding-bottom:10px}h1{font-size:21px;margin:3px 0 6px}
+ section{padding:12px 0}.row{gap:6px}#note{min-height:0}#sizes{gap:4px}#sizes small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<figure id="screen">
+ <div id="wrap"><canvas id="stage" aria-label="驿站不慌第二关，三列货架与单条传送带"></canvas><div id="grab" hidden></div>
+  <button id="hudPlay" aria-label="暂停回放" type="button"></button>
+  <button id="compact" aria-label="缩览并查看回放选项" type="button"><span>缩览</span></button>
+ </div>
+</figure>
+<div>
+<header>
+ <div class="eyebrow">驿站不慌　/　B04 · 动作试映</div>
+ <h1>从上架到发货</h1>
+ <p id="note">正在装配货架和传送带…</p>
+</header>
+<section>
+ <div id="mode" class="row"><button id="demo" aria-pressed="true">动作回放</button><button id="trial" aria-pressed="false">自己试拖</button></div>
+ <div id="cinema">
+  <select id="clip" aria-label="选择片段"></select>
+  <div class="clock"><span id="mark"></span><output id="time"></output></div>
+  <input type="range" min="0" max="4800" step="1" value="0" id="timeline" aria-label="逐帧查看动作">
+  <div class="row"><button id="play" class="accent">暂停</button><button id="restart">从头看</button><select id="speed" aria-label="播放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">四分之一速</option></select></div>
+  <div id="beats" aria-label="跳到动作关键帧"></div>
+ </div>
+ <div id="practice" hidden>
+  <div class="row"><label><input type="checkbox" id="lock">锁住东区</label><label><input type="checkbox" id="teach">教学时停</label></div>
+  <button id="reset">恢复初始货架</button>
+  <p id="result" role="status"></p>
+ </div>
+</section>
+<section>
+ <h2>手机尺寸 <span id="scale"></span></h2>
+ <div id="sizes"></div>
+ <div class="row" id="resize"><label><input id="low" type="checkbox">低动效</label><label><input id="gray" type="checkbox">灰度</label><button id="one" aria-pressed="false">原大 1×</button></div>
+</section>
+<footer><a href="pressure/index.html" style="color:var(--mint)">双带高峰与警报</a>　<a href="buttons/index.html" style="color:var(--mint)">按钮试按</a><br>独立校样 · v0.0.1　右上角可暂停或继续回放与试拖。道具仅作占位，试拖使用固定来件，分数只在本页演示。</footer>
+</div>
+</main>
+<script>const B04_DATA=__DATA__;</script>
+<script>__CODE__</script>
+</body>
+</html>

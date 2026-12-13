@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>驿站不慌 · 双带高峰试映</title>
+<style>
+:root{background:#101b1b;color:#f5f8f4;--mint:#a0edd1;--gold:#ffd386;--line:#39524f;--soft:#bbceca;--field:#1c302e;--ink:#0b352a;font:15px/1.48 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{padding:22px}
+main{display:grid;grid-template-columns:minmax(318px,440px) minmax(356px,418px);gap:54px;align-items:start;max-width:912px;margin:auto}
+figure{position:sticky;top:22px;height:calc(100vh - 44px);height:calc(100dvh - 44px);overflow:auto;overscroll-behavior:contain}
+#wrap{position:relative;margin:auto}
+canvas{display:block;width:100%;height:100%}
+#pad{position:absolute;left:0;width:100%;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+#pad:active{cursor:grabbing}
+#hudPlay{position:absolute;touch-action:none;border:0;background:transparent;min-height:0;min-width:0;transform:none;padding:0;-webkit-tap-highlight-color:transparent}
+#hudPlay:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+#compact{display:none;position:absolute;left:10px;width:64px;height:44px;min-height:44px;background:none;border:0;padding:0;touch-action:none;transform:none;-webkit-tap-highlight-color:transparent}
+#compact span{display:block;line-height:30px;color:white;background:#173b35ed;border-radius:11px;outline:1px solid #ffffffa8;font-weight:700}
+#compact[data-down] span{box-shadow:inset 0 0 0 3px #0a1b1a;outline-color:var(--mint)}
+aside{min-width:0;padding:6px 0 10px}
+nav,.row,header,.clock{display:flex;align-items:center;gap:8px}
+nav{gap:16px}
+header,.clock{justify-content:space-between}
+header{font-size:13px;color:var(--soft);font-weight:600}
+header span{letter-spacing:.06em}
+a{color:var(--mint);text-underline-offset:5px}
+h1{font-size:29px;line-height:1.3;letter-spacing:.03em;margin:16px 0 7px}
+h2,.caption{color:var(--soft);font-size:14px;font-weight:500;margin-bottom:10px}
+p{font-size:14px;color:var(--soft);min-height:3em}
+section{padding-top:17px;margin-top:17px;border-top:1px solid var(--line)}
+#clips,#sizes,#beats{display:grid;gap:7px}
+#clips{grid-template-columns:repeat(3,1fr)}
+#sizes{grid-template-columns:repeat(4,1fr)}
+#beats{grid-template-columns:repeat(4,1fr);margin-top:9px}
+.row>*{flex:1}
+button,label,select{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:45px;border-radius:10px;background:var(--field);border:1px solid var(--line);color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:7px 5px;white-space:nowrap;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true],#play{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+:is(input,button,select,a):focus-visible,label:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+select{padding-left:9px}
+input{min-width:0;accent-color:var(--mint);cursor:pointer;margin:0}
+input[type=checkbox]{width:17px;height:17px}
+#beats button{font-size:13px;min-height:44px;padding:5px 1px}
+#beats button[aria-current=true]{border-color:var(--gold);color:var(--gold);background:#343326}
+#sizes button{flex-direction:column;gap:0}
+small{font-size:12px;font-weight:450}
+#clock{margin-top:18px}
+#mark{color:var(--gold);font-weight:600}
+output{color:var(--soft);font-size:14px}
+#seek{width:100%;height:44px;accent-color:var(--gold)}
+#playback{gap:7px}
+#zoom{color:var(--mint);float:right}
+#options{margin-top:9px}
+#guides{margin-top:8px;font-size:14px}
+#guides select{flex:1.55}
+#hint{font-size:13px;margin:12px 0 0;color:var(--soft)}
+#hint.active{color:var(--gold)}
+#clips button{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:825px){
+ html{scroll-padding-top:calc(67dvh + 4px)}body{padding:0 12px 12px}main{display:flex;flex-direction:column;align-items:center;gap:10px}
+ figure{background:#101b1b;top:0;width:calc(100% + 24px);height:67vh;height:67dvh;z-index:3}
+ figure.native{position:relative;height:auto;max-height:100dvh;overscroll-behavior:auto}
+ figure.native #compact{display:block}
+ aside{width:100%;max-width:442px;padding:0}h1{font-size:21px;margin:9px 0 5px}
+ section{padding-top:12px;margin-top:12px}#sizes,#clips,#beats{gap:5px}
+ #clips button,label,select,button{font-size:13px}small{font-size:11px}header{font-size:12px}nav{gap:10px}
+}
+@media(max-width:825px) and (max-height:720px){html{scroll-padding-top:calc(60dvh + 4px)}figure{height:60vh;height:60dvh}}
+@media(max-width:825px) and (max-height:490px){html{scroll-padding-top:0}figure{position:relative;height:94vh}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+ <figure id="screen"><div id="wrap">
+  <canvas id="stage" aria-label="分拣台、传送带及实时动作"></canvas>
+  <div id="pad" hidden></div>
+  <button id="hudPlay" aria-label="暂停回放" type="button"></button>
+  <button id="compact" aria-label="缩览并查看回放选项" type="button"><span>缩览</span></button>
+ </div></figure>
+ <aside>
+  <header><span>驿站不慌　/　B04</span><nav><a href="../index.html">基础发货</a><a href="../buttons/index.html">按钮试按</a></nav></header>
+  <h1 id="title">双带高峰</h1>
+  <p id="explain">正在读取本地样片…</p>
+  <section aria-label="选择片段">
+   <div id="clips"></div>
+   <div id="clock" class="clock"><span id="mark"></span><output id="time"></output></div>
+   <input id="seek" type="range" min="0" max="3520" value="0" step="1" aria-label="片段时间">
+   <div class="row" id="playback">
+    <button id="play">暂停</button><button id="back">重播</button>
+    <select id="speed" aria-label="回放速度"><option value="1">原速</option><option value=".5">半速</option><option value=".25">0.25 倍</option></select>
+    <button id="probe" aria-pressed="false">停帧试拖</button>
+   </div>
+   <div id="beats" aria-label="跳至关键动作"></div>
+  </section>
+  <section>
+   <h2>手机窗口 <span id="zoom"></span></h2>
+   <div id="sizes"></div>
+   <div class="row" id="options"><label><input id="low" type="checkbox">低动效</label><label><input id="gray" type="checkbox">灰度</label><button id="one" aria-pressed="false">原大 1×</button></div>
+   <div class="row" id="guides"><select id="host" aria-label="菜单占位"><option value="none">无菜单占位</option><option value="wx">微信菜单占位</option><option value="dy">抖音菜单占位</option></select>
+   <label><input type="checkbox" id="safe">安全区</label><label><input type="checkbox" id="hits">热区</label></div>
+  </section>
+  <p id="hint" role="status">离线校样 · v0.0.1　右上角可暂停或继续回放。试拖只检查命中与遮挡。菜单和安全区为模拟值，设备保留占位。</p>
+ </aside>
+</main>
+<script>const PRESSURE=__DATA__;</script>
+<script>__SCRIPTS__</script>
+</body>
+</html>

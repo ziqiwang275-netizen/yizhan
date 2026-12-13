@@ -1,0 +1,423 @@
+{
+  "none": [
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "normal"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    }
+  ],
+  "scale": [
+    {
+      "name": "磅秤",
+      "id": "scale",
+      "rect": [
+        20,
+        489,
+        150,
+        50
+      ]
+    },
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "normal"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    }
+  ],
+  "bin": [
+    {
+      "name": "异常箱",
+      "id": "bin",
+      "rect": [
+        190,
+        489,
+        150,
+        50
+      ]
+    },
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "normal"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    }
+  ],
+  "both": [
+    {
+      "name": "磅秤",
+      "id": "scale",
+      "rect": [
+        20,
+        511,
+        150,
+        46
+      ]
+    },
+    {
+      "name": "异常箱",
+      "id": "bin",
+      "rect": [
+        190,
+        511,
+        150,
+        46
+      ]
+    },
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        9,
+        566,
+        107.33333333333333,
+        50
+      ],
+      "amount": 2,
+      "state": "normal"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        126.33333333333333,
+        566,
+        107.33333333333333,
+        50
+      ],
+      "amount": 1,
+      "state": "normal"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        243.66666666666666,
+        566,
+        107.33333333333333,
+        50
+      ],
+      "amount": 2,
+      "state": "normal"
+    }
+  ],
+  "relax": [],
+  "mode0": [
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "normal"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    }
+  ],
+  "mode1": [
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 0,
+      "state": "empty"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 0,
+      "state": "empty"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 0,
+      "state": "empty"
+    }
+  ],
+  "mode2": [
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "hint"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "normal"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    }
+  ],
+  "mode3": [
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "active"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "normal"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    }
+  ],
+  "mode4": [
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "active"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    }
+  ],
+  "mode5": [
+    {
+      "id": "breath",
+      "name": "喘息",
+      "rect": [
+        14,
+        550,
+        104,
+        63
+      ],
+      "amount": 2,
+      "state": "normal"
+    },
+    {
+      "id": "clear",
+      "name": "清仓",
+      "rect": [
+        128,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "normal"
+    },
+    {
+      "id": "helper",
+      "name": "帮手",
+      "rect": [
+        242,
+        550,
+        104,
+        63
+      ],
+      "amount": 1,
+      "state": "active"
+    }
+  ]
+}

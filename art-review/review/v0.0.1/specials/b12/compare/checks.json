@@ -1,0 +1,220 @@
+{
+  "environmentSamples": 12960,
+  "comparisons": [
+    {
+      "theme": "community",
+      "previous": 14.638,
+      "after": 8.871,
+      "reduction": 39.4
+    },
+    {
+      "theme": "promo",
+      "previous": 6.496,
+      "after": 6.496,
+      "reduction": 0
+    },
+    {
+      "theme": "fresh",
+      "previous": 27.604,
+      "after": 12.166,
+      "reduction": 55.9
+    },
+    {
+      "theme": "night",
+      "previous": 9.682,
+      "after": 9.682,
+      "reduction": 0
+    },
+    {
+      "theme": "mega",
+      "previous": 8.718,
+      "after": 8.718,
+      "reduction": 0
+    }
+  ],
+  "gates": [
+    {
+      "win": "360x640",
+      "id": "play",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x640",
+      "id": "five",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x640",
+      "id": "twin",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x640",
+      "id": "open",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x640",
+      "id": "arrival",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "390x845",
+      "id": "play",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "390x845",
+      "id": "five",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "390x845",
+      "id": "twin",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "390x845",
+      "id": "open",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "390x845",
+      "id": "arrival",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "430x932",
+      "id": "play",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "430x932",
+      "id": "five",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "430x932",
+      "id": "twin",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "430x932",
+      "id": "open",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "430x932",
+      "id": "arrival",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x840",
+      "id": "play",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x840",
+      "id": "five",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x840",
+      "id": "twin",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x840",
+      "id": "open",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    },
+    {
+      "win": "360x840",
+      "id": "arrival",
+      "tests": [
+        "wrong",
+        "cancel",
+        "success"
+      ]
+    }
+  ],
+  "scoreChecks": 400,
+  "rawAlarmChecks": 100,
+  "earlyReleases": 20
+}

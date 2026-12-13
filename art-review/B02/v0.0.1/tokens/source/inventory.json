@@ -1,0 +1,233 @@
+{
+  "version": "0.0.1",
+  "source": "../source/art/tokens.png",
+  "width": 1086,
+  "height": 1448,
+  "insetOrder": [
+    "left",
+    "top",
+    "right",
+    "bottom"
+  ],
+  "alpha": 8,
+  "totalBytes": 1807990,
+  "totalRgba8": 4137392,
+  "records": [
+    {
+      "key": "cash",
+      "title": "钞票",
+      "group": "HOME-08",
+      "rect": {
+        "left": 43,
+        "top": 53,
+        "width": 298,
+        "height": 268
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 131280
+    },
+    {
+      "key": "heart",
+      "title": "好评",
+      "group": "HOME-08",
+      "rect": {
+        "left": 393,
+        "top": 62,
+        "width": 296,
+        "height": 254
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 113768
+    },
+    {
+      "key": "star",
+      "title": "星章",
+      "group": "HOME-08",
+      "rect": {
+        "left": 759,
+        "top": 45,
+        "width": 278,
+        "height": 268
+      },
+      "inset": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "bytes": 105479
+    },
+    {
+      "key": "clock",
+      "title": "挑战",
+      "group": "HOME-09",
+      "rect": {
+        "left": 41,
+        "top": 383,
+        "width": 279,
+        "height": 325
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 163172
+    },
+    {
+      "key": "flame",
+      "title": "每日无尽",
+      "group": "HOME-09",
+      "rect": {
+        "left": 398,
+        "top": 383,
+        "width": 286,
+        "height": 318
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 150215
+    },
+    {
+      "key": "cup",
+      "title": "解压",
+      "group": "HOME-09",
+      "rect": {
+        "left": 742,
+        "top": 364,
+        "width": 314,
+        "height": 341
+      },
+      "inset": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "bytes": 151445
+    },
+    {
+      "key": "upgrade",
+      "title": "升级",
+      "group": "HOME-11",
+      "rect": {
+        "left": 31,
+        "top": 771,
+        "width": 295,
+        "height": 273
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 163882
+    },
+    {
+      "key": "book",
+      "title": "图鉴",
+      "group": "HOME-11",
+      "rect": {
+        "left": 368,
+        "top": 782,
+        "width": 349,
+        "height": 246
+      },
+      "inset": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "bytes": 179655
+    },
+    {
+      "key": "task",
+      "title": "任务",
+      "group": "HOME-11",
+      "rect": {
+        "left": 756,
+        "top": 734,
+        "width": 276,
+        "height": 304
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 165835
+    },
+    {
+      "key": "calendar",
+      "title": "签到",
+      "group": "HOME-11",
+      "rect": {
+        "left": 33,
+        "top": 1108,
+        "width": 299,
+        "height": 296
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 166268
+    },
+    {
+      "key": "tape",
+      "title": "胶带座",
+      "group": "HOME-06",
+      "rect": {
+        "left": 381,
+        "top": 1125,
+        "width": 322,
+        "height": 266
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 154172
+    },
+    {
+      "key": "flowers",
+      "title": "雏菊盆栽",
+      "group": "HOME-06",
+      "rect": {
+        "left": 757,
+        "top": 1086,
+        "width": 282,
+        "height": 325
+      },
+      "inset": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "bytes": 162819
+    }
+  ]
+}

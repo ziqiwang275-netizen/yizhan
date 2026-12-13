@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驿站不慌 · 触摸反馈试按</title>
+<style>
+:root{color-scheme:dark;--ink:#f4faf5;--accent:#8fe6c4;--soft:#bad4ca;--line:#426459;--field:#20463c;--dark:#102f29;--gold:#ffda85;font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#102d27;color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,p,h1,figure{margin:0}
+body{padding:18px 20px}
+main{display:grid;grid-template-columns:430px minmax(330px,390px);gap:50px;place-content:center;align-items:center;min-height:calc(100svh - 36px)}
+aside{min-width:0}
+#stage{position:relative;margin:auto;isolation:isolate;box-shadow:0 16px 48px #031a175c;overflow:hidden;-webkit-user-select:none;user-select:none}
+canvas{display:block;width:100%;height:100%;pointer-events:none}
+header{display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-size:14px;letter-spacing:.06em;font-weight:700}
+header span{color:var(--soft);font-size:13px;font-weight:500}
+h1{font-size:30px;margin:16px 0 5px;line-height:1.3}
+p{color:var(--soft);font-size:14px}
+#instruction{min-height:48px;line-height:1.65}
+button,select,label{cursor:pointer;min-height:46px;font:inherit;font-size:15px;touch-action:manipulation}
+button,select{color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-width:0}
+button:disabled{opacity:.62;cursor:default}
+button:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+nav{display:flex;gap:7px;margin:16px 0 22px}
+nav button{font-weight:600;flex:1}
+nav button[aria-pressed=true]{color:var(--dark);background:var(--gold);border-color:var(--gold)}
+#stage button{position:absolute;min-height:0;border:0;padding:0;background:transparent;touch-action:none;-webkit-tap-highlight-color:transparent;border-radius:7px}
+#stage button[aria-disabled=true]{cursor:default}
+#stage button:focus-visible{outline:3px solid #15574e;outline-offset:-3px}
+#stage.hits button{outline:2px dashed #12508a;outline-offset:-2px;background:#87dfff24}
+#stage.hits button[aria-disabled=true]{outline-color:#804328}
+#loading{position:absolute;inset:0;background:var(--dark);text-align:center;align-content:center;z-index:2;padding:18px}
+#result{padding:17px 0 15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#readout{display:flex;align-items:center;justify-content:space-between;color:var(--soft);font-size:14px;min-height:25px}
+#readout strong{font-size:17px;color:var(--accent)}
+#note{font-size:15px;color:var(--ink);min-height:46px;margin:8px 0 6px}
+#track{display:flex;gap:9px;align-items:center}
+#meter{height:6px;background:#33574d;border-radius:4px;flex:1;overflow:hidden}
+#bar{width:100%;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+#depth{text-align:right;min-width:4ch}
+#options,.controls{display:flex;gap:8px;align-items:center}
+.controls{margin:20px 0 8px}
+#size{flex:1.3}
+#demo{flex:1;font-weight:700;color:var(--dark);background:var(--accent);border-color:var(--accent)}
+#reset{flex:.6}
+.controls button{white-space:nowrap}
+#options{justify-content:space-between}
+label{display:inline-flex;align-items:center;gap:5px;font-size:14px}
+input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+footer{font-size:13px;color:var(--soft);line-height:1.8;margin-top:14px}
+@media(max-width:920px){main{gap:24px;grid-template-columns: minmax(360px,430px) minmax(316px,376px)}}
+@media(max-width:780px){
+ body{padding:0 0 max(12px,env(safe-area-inset-bottom))}
+ main{display:block;max-width:460px;margin:auto}
+ aside{padding:18px 12px}h1{font-size:24px;margin:12px 0 5px}
+ #instruction,#note{min-height:auto}nav{margin:14px 0}
+ .controls{margin-top:14px}button,select{padding:0 6px}
+}
+</style>
+<main>
+ <figure aria-label="可操作的手机原大校样">
+  <div id="stage"><canvas aria-hidden="true"></canvas><div id="loading" role="status">正在准备分件…</div></div>
+ </figure>
+ <aside>
+  <header>驿站不慌<span>B11　/　触摸反馈</span></header>
+  <h1 id="title">首页试按</h1>
+  <p id="instruction"></p>
+  <nav aria-label="试按场景"><button data-page="home">首页</button><button data-page="dialog">暂停与道具</button><button data-page="reward">任务领奖</button></nav>
+  <div id="result">
+   <div id="readout"><strong id="event">等待触摸</strong><span id="counts">确认 0　撤销 0</span></div>
+   <p role="status" id="note"></p>
+   <p id="track"><span id="meter"><span id="bar" style="display:block"></span></span><span id="depth">0%</span></p>
+  </div>
+  <div class="controls"><select id="size" aria-label="手机尺寸"></select><button id="demo">动作示范</button><button id="reset">重置</button></div>
+  <div id="options">
+   <label><input type="checkbox" id="low">低动效</label>
+   <label><input type="checkbox" id="hits">显示热区</label>
+   <label><input type="checkbox" id="mono">灰度校对</label>
+  </div>
+  <footer>按下 70 ms，回位 110 ms。进度条表示接触程度。<br>滑出热区或按 Esc 撤销。仅演示本地样例，不读写游戏进度。</footer>
+ </aside>
+</main>
+<script id="payload" type="application/json">__DATA__</script>
+<script>__CODE__</script>
+</html>

@@ -1,0 +1,24 @@
+{
+  "sampleIntervalMs": 25,
+  "scale": 2,
+  "level": 4,
+  "zone": 0,
+  "results": [
+    {
+      "screen": "360x640",
+      "sampledFrames": 132
+    },
+    {
+      "screen": "390x845",
+      "sampledFrames": 132
+    },
+    {
+      "screen": "430x932",
+      "sampledFrames": 132
+    },
+    {
+      "screen": "360x840",
+      "sampledFrames": 132
+    }
+  ]
+}

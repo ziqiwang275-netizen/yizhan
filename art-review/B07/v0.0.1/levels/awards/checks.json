@@ -1,0 +1,923 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B07 FLOW-03 offline",
+  "mobileBytes": 140914,
+  "simultaneousRGBA8": 497664,
+  "layers": 25,
+  "edgeOrder": "left, top, right, bottom",
+  "allLayerStacksMatch": true,
+  "contrastSampling": "Alpha >= 230, letter layer vs grade face or star rim vs paper. IEC sRGB relative luminance.",
+  "records": [
+    {
+      "key": "S",
+      "title": "评级 S",
+      "layers": [
+        "压印章底",
+        "花边轮缘",
+        "章面内圈",
+        "软陶章面",
+        "深咖字母 S"
+      ],
+      "master": {
+        "file": "png/S.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 262346,
+        "edge": {
+          "padding": [
+            20,
+            14,
+            20,
+            20
+          ],
+          "count": 166851,
+          "extentPercent": 93.36
+        },
+        "signal": {
+          "padding": [
+            22,
+            16,
+            22,
+            22
+          ],
+          "count": 164145,
+          "extentPercent": 92.58
+        }
+      },
+      "mobile": {
+        "file": "mobile/S.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 27615,
+        "edge": {
+          "padding": [
+            4,
+            2,
+            4,
+            4
+          ],
+          "count": 13666,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "count": 12986,
+          "extentPercent": 92.36
+        }
+      },
+      "samples": [
+        {
+          "size": 25,
+          "opaquePixels": 393,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 109,
+              "min": 7.641,
+              "median": 10.647,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 109,
+              "min": 7.641,
+              "median": 10.647,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 27,
+          "opaquePixels": 463,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 129,
+              "min": 7.985,
+              "median": 10.609,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 129,
+              "min": 7.985,
+              "median": 10.609,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 30,
+          "opaquePixels": 560,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 159,
+              "min": 7.88,
+              "median": 10.657,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 159,
+              "min": 7.88,
+              "median": 10.657,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 644,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 179,
+              "min": 8.045,
+              "median": 10.55,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 179,
+              "min": 8.045,
+              "median": 10.55,
+              "limit": 4.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "A",
+      "title": "评级 A",
+      "layers": [
+        "压印章底",
+        "花边轮缘",
+        "章面内圈",
+        "软陶章面",
+        "深咖字母 A"
+      ],
+      "master": {
+        "file": "png/A.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 250159,
+        "edge": {
+          "padding": [
+            20,
+            14,
+            20,
+            20
+          ],
+          "count": 166851,
+          "extentPercent": 93.36
+        },
+        "signal": {
+          "padding": [
+            22,
+            16,
+            22,
+            22
+          ],
+          "count": 164145,
+          "extentPercent": 92.58
+        }
+      },
+      "mobile": {
+        "file": "mobile/A.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 25558,
+        "edge": {
+          "padding": [
+            4,
+            2,
+            4,
+            4
+          ],
+          "count": 13666,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "count": 12986,
+          "extentPercent": 92.36
+        }
+      },
+      "samples": [
+        {
+          "size": 25,
+          "opaquePixels": 393,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 98,
+              "min": 4.799,
+              "median": 7.178,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 98,
+              "min": 4.799,
+              "median": 7.178,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 27,
+          "opaquePixels": 463,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 112,
+              "min": 4.743,
+              "median": 7.165,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 112,
+              "min": 4.743,
+              "median": 7.165,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 30,
+          "opaquePixels": 560,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 146,
+              "min": 4.957,
+              "median": 7.151,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 146,
+              "min": 4.957,
+              "median": 7.151,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 644,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 154,
+              "min": 4.999,
+              "median": 7.155,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 154,
+              "min": 4.999,
+              "median": 7.155,
+              "limit": 4.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "B",
+      "title": "评级 B",
+      "layers": [
+        "压印章底",
+        "花边轮缘",
+        "章面内圈",
+        "软陶章面",
+        "深咖字母 B"
+      ],
+      "master": {
+        "file": "png/B.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 245380,
+        "edge": {
+          "padding": [
+            20,
+            14,
+            20,
+            20
+          ],
+          "count": 166851,
+          "extentPercent": 93.36
+        },
+        "signal": {
+          "padding": [
+            22,
+            16,
+            22,
+            22
+          ],
+          "count": 164145,
+          "extentPercent": 92.58
+        }
+      },
+      "mobile": {
+        "file": "mobile/B.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 25717,
+        "edge": {
+          "padding": [
+            4,
+            2,
+            4,
+            4
+          ],
+          "count": 13666,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "count": 12986,
+          "extentPercent": 92.36
+        }
+      },
+      "samples": [
+        {
+          "size": 25,
+          "opaquePixels": 393,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 122,
+              "min": 7.426,
+              "median": 9.269,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 122,
+              "min": 7.426,
+              "median": 9.269,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 27,
+          "opaquePixels": 463,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 139,
+              "min": 6.77,
+              "median": 9.22,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 139,
+              "min": 6.77,
+              "median": 9.22,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 30,
+          "opaquePixels": 560,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 167,
+              "min": 6.69,
+              "median": 9.205,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 167,
+              "min": 6.69,
+              "median": 9.205,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 644,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 197,
+              "min": 6.493,
+              "median": 9.273,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 197,
+              "min": 6.493,
+              "median": 9.273,
+              "limit": 4.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "C",
+      "title": "评级 C",
+      "layers": [
+        "压印章底",
+        "花边轮缘",
+        "章面内圈",
+        "软陶章面",
+        "深咖字母 C"
+      ],
+      "master": {
+        "file": "png/C.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 250203,
+        "edge": {
+          "padding": [
+            20,
+            14,
+            20,
+            20
+          ],
+          "count": 166851,
+          "extentPercent": 93.36
+        },
+        "signal": {
+          "padding": [
+            22,
+            16,
+            22,
+            22
+          ],
+          "count": 164145,
+          "extentPercent": 92.58
+        }
+      },
+      "mobile": {
+        "file": "mobile/C.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 27220,
+        "edge": {
+          "padding": [
+            4,
+            2,
+            4,
+            4
+          ],
+          "count": 13666,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "count": 12986,
+          "extentPercent": 92.36
+        }
+      },
+      "samples": [
+        {
+          "size": 25,
+          "opaquePixels": 393,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 94,
+              "min": 6.854,
+              "median": 9.46,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 94,
+              "min": 6.854,
+              "median": 9.46,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 27,
+          "opaquePixels": 463,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 113,
+              "min": 7.339,
+              "median": 9.483,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 113,
+              "min": 7.339,
+              "median": 9.483,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 30,
+          "opaquePixels": 560,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 138,
+              "min": 7.053,
+              "median": 9.44,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 138,
+              "min": 7.053,
+              "median": 9.44,
+              "limit": 4.5
+            }
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 644,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 157,
+              "min": 6.723,
+              "median": 9.453,
+              "limit": 4.5
+            },
+            {
+              "back": "#fffcf4",
+              "count": 157,
+              "min": 6.723,
+              "median": 9.453,
+              "limit": 4.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "full",
+      "title": "实心星",
+      "layers": [
+        "圆角星底",
+        "星章压边",
+        "奶酪黄填芯"
+      ],
+      "master": {
+        "file": "png/full.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 186036,
+        "edge": {
+          "padding": [
+            16,
+            18,
+            16,
+            28
+          ],
+          "count": 118606,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            18,
+            20,
+            18,
+            30
+          ],
+          "count": 115684,
+          "extentPercent": 92.97
+        }
+      },
+      "mobile": {
+        "file": "mobile/full.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 19473,
+        "edge": {
+          "padding": [
+            2,
+            3,
+            2,
+            6
+          ],
+          "count": 9880,
+          "extentPercent": 97.22
+        },
+        "signal": {
+          "padding": [
+            5,
+            6,
+            5,
+            8
+          ],
+          "count": 9154,
+          "extentPercent": 93.06
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 112,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 31,
+              "min": 3.957,
+              "median": 6.798,
+              "limit": 3
+            },
+            {
+              "back": "#fffcf4",
+              "count": 31,
+              "min": 4.239,
+              "median": 7.283,
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "size": 17,
+          "opaquePixels": 123,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 30,
+              "min": 3.971,
+              "median": 6.556,
+              "limit": 3
+            },
+            {
+              "back": "#fffcf4",
+              "count": 30,
+              "min": 4.22,
+              "median": 7.025,
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 136,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 36,
+              "min": 3.964,
+              "median": 6.389,
+              "limit": 3
+            },
+            {
+              "back": "#fffcf4",
+              "count": 36,
+              "min": 4.247,
+              "median": 6.846,
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "size": 19,
+          "opaquePixels": 163,
+          "centerAlpha": 255,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 43,
+              "min": 3.996,
+              "median": 6.702,
+              "limit": 3
+            },
+            {
+              "back": "#fffcf4",
+              "count": 43,
+              "min": 4.282,
+              "median": 7.181,
+              "limit": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "title": "空心星",
+      "layers": [
+        "圆角星底",
+        "星章压边"
+      ],
+      "master": {
+        "file": "png/empty.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 117975,
+        "edge": {
+          "padding": [
+            16,
+            18,
+            16,
+            28
+          ],
+          "count": 66837,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            18,
+            20,
+            18,
+            30
+          ],
+          "count": 61942,
+          "extentPercent": 92.97
+        }
+      },
+      "mobile": {
+        "file": "mobile/empty.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 15331,
+        "edge": {
+          "padding": [
+            2,
+            3,
+            2,
+            6
+          ],
+          "count": 6118,
+          "extentPercent": 97.22
+        },
+        "signal": {
+          "padding": [
+            5,
+            6,
+            5,
+            8
+          ],
+          "count": 4904,
+          "extentPercent": 93.06
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 58,
+          "centerAlpha": 0,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 56,
+              "min": 3.677,
+              "median": 5.757,
+              "limit": 3
+            },
+            {
+              "back": "#fffcf4",
+              "count": 56,
+              "min": 3.94,
+              "median": 6.168,
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "size": 17,
+          "opaquePixels": 64,
+          "centerAlpha": 0,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 60,
+              "min": 3.664,
+              "median": 5.844,
+              "limit": 3
+            },
+            {
+              "back": "#fffcf4",
+              "count": 60,
+              "min": 3.926,
+              "median": 6.262,
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 70,
+          "centerAlpha": 0,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 64,
+              "min": 3.677,
+              "median": 5.507,
+              "limit": 3
+            },
+            {
+              "back": "#fffcf4",
+              "count": 64,
+              "min": 3.94,
+              "median": 5.9,
+              "limit": 3
+            }
+          ]
+        },
+        {
+          "size": 19,
+          "opaquePixels": 89,
+          "centerAlpha": 0,
+          "contrast": [
+            {
+              "back": "#fff3dd",
+              "count": 79,
+              "min": 3.675,
+              "median": 5.934,
+              "limit": 3
+            },
+            {
+              "back": "#fffcf4",
+              "count": 79,
+              "min": 3.938,
+              "median": 6.358,
+              "limit": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "starRows": [
+    [
+      "empty",
+      "empty",
+      "empty"
+    ],
+    [
+      "full",
+      "empty",
+      "empty"
+    ],
+    [
+      "full",
+      "full",
+      "empty"
+    ],
+    [
+      "full",
+      "full",
+      "full"
+    ]
+  ]
+}

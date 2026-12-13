@@ -1,0 +1,167 @@
+{
+  "offline": true,
+  "groups": 8,
+  "errors": [],
+  "rows": [
+    {
+      "win": "360x640",
+      "reduced": false,
+      "homeConfirmations": 6,
+      "cancelled": [
+        "leave",
+        "pointercancel",
+        "drag",
+        "motionChange"
+      ],
+      "native": true,
+      "masks": [
+        "wx",
+        "dy"
+      ],
+      "sameFrameComparison": true,
+      "manualScore": 1729,
+      "replayScore": 2069,
+      "ended": 4800
+    },
+    {
+      "win": "360x640",
+      "reduced": true,
+      "homeConfirmations": 6,
+      "cancelled": [
+        "leave",
+        "pointercancel",
+        "drag",
+        "motionChange"
+      ],
+      "native": true,
+      "masks": [
+        "wx",
+        "dy"
+      ],
+      "sameFrameComparison": true,
+      "manualScore": 1729,
+      "replayScore": 2069,
+      "ended": 4800
+    },
+    {
+      "win": "390x845",
+      "reduced": false,
+      "homeConfirmations": 6,
+      "cancelled": [
+        "leave",
+        "pointercancel",
+        "drag",
+        "motionChange"
+      ],
+      "native": true,
+      "masks": [
+        "wx",
+        "dy"
+      ],
+      "sameFrameComparison": true,
+      "manualScore": 1729,
+      "replayScore": 2069,
+      "ended": 4800
+    },
+    {
+      "win": "390x845",
+      "reduced": true,
+      "homeConfirmations": 6,
+      "cancelled": [
+        "leave",
+        "pointercancel",
+        "drag",
+        "motionChange"
+      ],
+      "native": true,
+      "masks": [
+        "wx",
+        "dy"
+      ],
+      "sameFrameComparison": true,
+      "manualScore": 1729,
+      "replayScore": 2069,
+      "ended": 4800
+    },
+    {
+      "win": "430x932",
+      "reduced": false,
+      "homeConfirmations": 6,
+      "cancelled": [
+        "leave",
+        "pointercancel",
+        "drag",
+        "motionChange"
+      ],
+      "native": true,
+      "masks": [
+        "wx",
+        "dy"
+      ],
+      "sameFrameComparison": true,
+      "manualScore": 1729,
+      "replayScore": 2069,
+      "ended": 4800
+    },
+    {
+      "win": "430x932",
+      "reduced": true,
+      "homeConfirmations": 6,
+      "cancelled": [
+        "leave",
+        "pointercancel",
+        "drag",
+        "motionChange"
+      ],
+      "native": true,
+      "masks": [
+        "wx",
+        "dy"
+      ],
+      "sameFrameComparison": true,
+      "manualScore": 1729,
+      "replayScore": 2069,
+      "ended": 4800
+    },
+    {
+      "win": "360x840",
+      "reduced": false,
+      "homeConfirmations": 6,
+      "cancelled": [
+        "leave",
+        "pointercancel",
+        "drag",
+        "motionChange"
+      ],
+      "native": true,
+      "masks": [
+        "wx",
+        "dy"
+      ],
+      "sameFrameComparison": true,
+      "manualScore": 1729,
+      "replayScore": 2069,
+      "ended": 4800
+    },
+    {
+      "win": "360x840",
+      "reduced": true,
+      "homeConfirmations": 6,
+      "cancelled": [
+        "leave",
+        "pointercancel",
+        "drag",
+        "motionChange"
+      ],
+      "native": true,
+      "masks": [
+        "wx",
+        "dy"
+      ],
+      "sameFrameComparison": true,
+      "manualScore": 1729,
+      "replayScore": 2069,
+      "ended": 4800
+    }
+  ]
+}

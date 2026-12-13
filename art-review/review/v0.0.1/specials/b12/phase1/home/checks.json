@@ -1,0 +1,122 @@
+[
+  {
+    "id": "360x640",
+    "first": {
+      "twig": {
+        "pixels": 27626,
+        "maxRGB": 250
+      },
+      "awning": {
+        "pixels": 4291,
+        "maxRGB": 44
+      }
+    },
+    "second": {
+      "twig": {
+        "pixels": 26681,
+        "maxRGB": 249
+      },
+      "awning": {
+        "pixels": 4163,
+        "maxRGB": 19
+      }
+    },
+    "glint": {
+      "glass": {
+        "pixels": 411,
+        "maxRGB": 60
+      }
+    },
+    "stableKeys": 8
+  },
+  {
+    "id": "390x845",
+    "first": {
+      "twig": {
+        "pixels": 36643,
+        "maxRGB": 248
+      },
+      "awning": {
+        "pixels": 5031,
+        "maxRGB": 44
+      }
+    },
+    "second": {
+      "twig": {
+        "pixels": 35307,
+        "maxRGB": 247
+      },
+      "awning": {
+        "pixels": 4861,
+        "maxRGB": 19
+      }
+    },
+    "glint": {
+      "glass": {
+        "pixels": 627,
+        "maxRGB": 61
+      }
+    },
+    "stableKeys": 8
+  },
+  {
+    "id": "430x932",
+    "first": {
+      "twig": {
+        "pixels": 43121,
+        "maxRGB": 248
+      },
+      "awning": {
+        "pixels": 6133,
+        "maxRGB": 44
+      }
+    },
+    "second": {
+      "twig": {
+        "pixels": 41584,
+        "maxRGB": 247
+      },
+      "awning": {
+        "pixels": 5915,
+        "maxRGB": 19
+      }
+    },
+    "glint": {
+      "glass": {
+        "pixels": 759,
+        "maxRGB": 61
+      }
+    },
+    "stableKeys": 8
+  },
+  {
+    "id": "360x840",
+    "first": {
+      "twig": {
+        "pixels": 31899,
+        "maxRGB": 248
+      },
+      "awning": {
+        "pixels": 4287,
+        "maxRGB": 43
+      }
+    },
+    "second": {
+      "twig": {
+        "pixels": 30739,
+        "maxRGB": 248
+      },
+      "awning": {
+        "pixels": 4150,
+        "maxRGB": 19
+      }
+    },
+    "glint": {
+      "glass": {
+        "pixels": 533,
+        "maxRGB": 62
+      }
+    },
+    "stableKeys": 8
+  }
+]

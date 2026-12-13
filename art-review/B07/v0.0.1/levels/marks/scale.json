@@ -1,0 +1,73 @@
+{
+  "backing": {
+    "flag": "#FFF3DD",
+    "lock": "#D8E3EB",
+    "crown": "#FFF0BC"
+  },
+  "inspect": [
+    {
+      "key": "flag",
+      "n": 24,
+      "covered": 252
+    },
+    {
+      "key": "flag",
+      "n": 28,
+      "covered": 327
+    },
+    {
+      "key": "flag",
+      "n": 32,
+      "covered": 439
+    },
+    {
+      "key": "flag",
+      "n": 38,
+      "covered": 597
+    },
+    {
+      "key": "lock",
+      "n": 24,
+      "covered": 320,
+      "keyholeContrast": 6.17
+    },
+    {
+      "key": "lock",
+      "n": 28,
+      "covered": 454,
+      "keyholeContrast": 3.55
+    },
+    {
+      "key": "lock",
+      "n": 32,
+      "covered": 582,
+      "keyholeContrast": 7.8
+    },
+    {
+      "key": "lock",
+      "n": 38,
+      "covered": 814,
+      "keyholeContrast": 6.66
+    },
+    {
+      "key": "crown",
+      "n": 24,
+      "covered": 282
+    },
+    {
+      "key": "crown",
+      "n": 28,
+      "covered": 382
+    },
+    {
+      "key": "crown",
+      "n": 32,
+      "covered": 502
+    },
+    {
+      "key": "crown",
+      "n": 38,
+      "covered": 698
+    }
+  ]
+}

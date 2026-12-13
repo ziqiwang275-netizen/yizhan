@@ -1,0 +1,363 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B07 FLOW-06, offline, standalone",
+  "mobileBytes": 109642,
+  "simultaneousRGBA8": 442368,
+  "layers": 26,
+  "maxMeanError": 2.46,
+  "allLayerStacksMatch": true,
+  "edgeOrder": "left, top, right, bottom",
+  "comparisonBackings": [
+    "#fff3dd",
+    "#fffcf4",
+    "#303654"
+  ],
+  "samples32": [
+    {
+      "keys": [
+        "sweep",
+        "reset"
+      ],
+      "color": 56.588,
+      "gray": 51.083,
+      "silhouette": 67.565
+    },
+    {
+      "keys": [
+        "sweep",
+        "stop"
+      ],
+      "color": 57.914,
+      "gray": 50.769,
+      "silhouette": 64.061
+    },
+    {
+      "keys": [
+        "reset",
+        "stop"
+      ],
+      "color": 52.51,
+      "gray": 40.074,
+      "silhouette": 39.404
+    }
+  ],
+  "records": [
+    {
+      "key": "sweep",
+      "id": "FLOW-06",
+      "title": "清积压",
+      "layers": [
+        "扫过的弧线",
+        "积压纸箱",
+        "蜂蜜橙箱面",
+        "封箱带",
+        "扫帚长柄",
+        "手柄软套",
+        "扫帚扇面",
+        "扫帚外缘",
+        "扫帚中束",
+        "扫帚内束",
+        "刷头包边",
+        "紧固扣"
+      ],
+      "master": {
+        "file": "png/sweep.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 200606,
+        "edge": {
+          "padding": [
+            20,
+            19,
+            22,
+            23
+          ],
+          "count": 119501,
+          "extentPercent": 91.8
+        },
+        "signal": {
+          "padding": [
+            22,
+            21,
+            23,
+            25
+          ],
+          "count": 115439,
+          "extentPercent": 91.21
+        }
+      },
+      "mobile": {
+        "file": "mobile/sweep.png",
+        "width": 192,
+        "height": 192,
+        "bytes": 36655,
+        "edge": {
+          "padding": [
+            6,
+            5,
+            6,
+            7
+          ],
+          "count": 17596,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            8,
+            8,
+            9,
+            9
+          ],
+          "count": 16237,
+          "extentPercent": 91.15
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 447,
+          "meanAbsoluteRGBError": [
+            1.572,
+            1.644,
+            1.13
+          ]
+        },
+        {
+          "size": 44,
+          "opaquePixels": 860,
+          "meanAbsoluteRGBError": [
+            1.285,
+            1.335,
+            0.973
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1021,
+          "meanAbsoluteRGBError": [
+            1.639,
+            1.712,
+            1.129
+          ]
+        },
+        {
+          "size": 54,
+          "opaquePixels": 1281,
+          "meanAbsoluteRGBError": [
+            1.45,
+            1.513,
+            1.046
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reset",
+      "id": "FLOW-06",
+      "title": "溢出归零",
+      "layers": [
+        "复位箭头侧缘",
+        "复位弧线",
+        "计数槽底座",
+        "木色压边",
+        "三枚凹槽",
+        "槽底受光面"
+      ],
+      "master": {
+        "file": "png/reset.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 217754,
+        "edge": {
+          "padding": [
+            20,
+            38,
+            20,
+            38
+          ],
+          "count": 140759,
+          "extentPercent": 92.19
+        },
+        "signal": {
+          "padding": [
+            22,
+            40,
+            22,
+            40
+          ],
+          "count": 136110,
+          "extentPercent": 91.41
+        }
+      },
+      "mobile": {
+        "file": "mobile/reset.png",
+        "width": 192,
+        "height": 192,
+        "bytes": 39834,
+        "edge": {
+          "padding": [
+            6,
+            12,
+            6,
+            12
+          ],
+          "count": 20729,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            8,
+            15,
+            8,
+            15
+          ],
+          "count": 19162,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 543,
+          "meanAbsoluteRGBError": [
+            2.218,
+            2.28,
+            1.642
+          ]
+        },
+        {
+          "size": 44,
+          "opaquePixels": 1011,
+          "meanAbsoluteRGBError": [
+            2.379,
+            2.46,
+            1.551
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1192,
+          "meanAbsoluteRGBError": [
+            1.998,
+            2.053,
+            1.502
+          ]
+        },
+        {
+          "size": 54,
+          "opaquePixels": 1540,
+          "meanAbsoluteRGBError": [
+            2.031,
+            2.104,
+            1.613
+          ]
+        }
+      ]
+    },
+    {
+      "key": "stop",
+      "id": "FLOW-06",
+      "title": "紧急停带",
+      "layers": [
+        "双杆压边",
+        "蓝色暂停杆",
+        "传送带厚边",
+        "传送带外框",
+        "蓝灰胶带",
+        "带面压纹",
+        "两侧轴套",
+        "金色滚轮"
+      ],
+      "master": {
+        "file": "png/stop.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 201962,
+        "edge": {
+          "padding": [
+            20,
+            32,
+            20,
+            42
+          ],
+          "count": 140280,
+          "extentPercent": 92.19
+        },
+        "signal": {
+          "padding": [
+            22,
+            34,
+            22,
+            44
+          ],
+          "count": 136109,
+          "extentPercent": 91.41
+        }
+      },
+      "mobile": {
+        "file": "mobile/stop.png",
+        "width": 192,
+        "height": 192,
+        "bytes": 33153,
+        "edge": {
+          "padding": [
+            6,
+            10,
+            6,
+            14
+          ],
+          "count": 20399,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            8,
+            13,
+            8,
+            17
+          ],
+          "count": 19209,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 32,
+          "opaquePixels": 522,
+          "meanAbsoluteRGBError": [
+            1.484,
+            1.515,
+            1.344
+          ]
+        },
+        {
+          "size": 44,
+          "opaquePixels": 1014,
+          "meanAbsoluteRGBError": [
+            1.833,
+            1.892,
+            1.506
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1192,
+          "meanAbsoluteRGBError": [
+            2.099,
+            2.168,
+            1.941
+          ]
+        },
+        {
+          "size": 54,
+          "opaquePixels": 1504,
+          "meanAbsoluteRGBError": [
+            1.96,
+            2.004,
+            1.37
+          ]
+        }
+      ]
+    }
+  ]
+}

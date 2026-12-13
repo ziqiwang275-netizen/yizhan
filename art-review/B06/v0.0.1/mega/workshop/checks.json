@@ -1,0 +1,779 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B06d, offline, standalone",
+  "mobileBytes": 136281,
+  "simultaneousRGBA8": 497664,
+  "layers": 52,
+  "maxMeanError": 3.048,
+  "allLayerStacksMatch": true,
+  "edgeOrder": "left, top, right, bottom",
+  "comparisonBackings": [
+    "#fffcf4",
+    "#303654",
+    "column tint"
+  ],
+  "samples16": [
+    {
+      "keys": [
+        "pencils",
+        "puzzle"
+      ],
+      "gray": 34.066,
+      "silhouette": 53.529
+    },
+    {
+      "keys": [
+        "pencils",
+        "bone"
+      ],
+      "gray": 44.053,
+      "silhouette": 60.236
+    },
+    {
+      "keys": [
+        "puzzle",
+        "bone"
+      ],
+      "gray": 46.846,
+      "silhouette": 39.639
+    },
+    {
+      "keys": [
+        "pencils",
+        "catfood"
+      ],
+      "gray": 37.086,
+      "silhouette": 50.603
+    },
+    {
+      "keys": [
+        "puzzle",
+        "catfood"
+      ],
+      "gray": 39.363,
+      "silhouette": 53.301
+    },
+    {
+      "keys": [
+        "bone",
+        "catfood"
+      ],
+      "gray": 60.118,
+      "silhouette": 73.727
+    },
+    {
+      "keys": [
+        "pencils",
+        "vest"
+      ],
+      "gray": 41.91,
+      "silhouette": 37.867
+    },
+    {
+      "keys": [
+        "puzzle",
+        "vest"
+      ],
+      "gray": 47.81,
+      "silhouette": 50.107
+    },
+    {
+      "keys": [
+        "bone",
+        "vest"
+      ],
+      "gray": 64.193,
+      "silhouette": 62.918
+    },
+    {
+      "keys": [
+        "catfood",
+        "vest"
+      ],
+      "gray": 38.645,
+      "silhouette": 28.079
+    },
+    {
+      "keys": [
+        "pencils",
+        "fishbowl"
+      ],
+      "gray": 33.852,
+      "silhouette": 49.016
+    },
+    {
+      "keys": [
+        "puzzle",
+        "fishbowl"
+      ],
+      "gray": 36.546,
+      "silhouette": 47.919
+    },
+    {
+      "keys": [
+        "bone",
+        "fishbowl"
+      ],
+      "gray": 55.303,
+      "silhouette": 60.025
+    },
+    {
+      "keys": [
+        "catfood",
+        "fishbowl"
+      ],
+      "gray": 34.333,
+      "silhouette": 31.842
+    },
+    {
+      "keys": [
+        "vest",
+        "fishbowl"
+      ],
+      "gray": 39.22,
+      "silhouette": 31.779
+    }
+  ],
+  "records": [
+    {
+      "key": "pencils",
+      "id": "ITEM-61",
+      "title": "文具",
+      "category": "文创",
+      "layers": [
+        "筒后沿",
+        "筒内阴影",
+        "木芯0",
+        "笔尖0",
+        "笔杆0",
+        "木芯1",
+        "笔尖1",
+        "笔杆1",
+        "木芯2",
+        "笔尖2",
+        "笔杆2",
+        "筒身",
+        "包边",
+        "下沿"
+      ],
+      "master": {
+        "file": "png/pencils.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 186349,
+        "edge": {
+          "padding": [
+            78,
+            24,
+            78,
+            23
+          ],
+          "count": 115259,
+          "extentPercent": 90.82
+        },
+        "signal": {
+          "padding": [
+            80,
+            26,
+            80,
+            25
+          ],
+          "count": 112125,
+          "extentPercent": 90.04
+        }
+      },
+      "mobile": {
+        "file": "mobile/pencils.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 19206,
+        "edge": {
+          "padding": [
+            20,
+            5,
+            20,
+            4
+          ],
+          "count": 9642,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            22,
+            7,
+            22,
+            7
+          ],
+          "count": 8879,
+          "extentPercent": 90.28
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 109,
+          "meanAbsoluteRGBError": [
+            0.984,
+            1.366,
+            0.948
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 137,
+          "meanAbsoluteRGBError": [
+            1.51,
+            1.42,
+            1.363
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 186,
+          "meanAbsoluteRGBError": [
+            1.993,
+            2.209,
+            1.885
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 429,
+          "meanAbsoluteRGBError": [
+            1.747,
+            1.314,
+            1.57
+          ]
+        }
+      ]
+    },
+    {
+      "key": "puzzle",
+      "id": "ITEM-62",
+      "title": "拼图",
+      "category": "文创",
+      "layers": [
+        "深色底板",
+        "夹层",
+        "青绿拼片"
+      ],
+      "master": {
+        "file": "png/puzzle.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 194317,
+        "edge": {
+          "padding": [
+            22,
+            20,
+            28,
+            24
+          ],
+          "count": 131579,
+          "extentPercent": 91.41
+        },
+        "signal": {
+          "padding": [
+            24,
+            22,
+            30,
+            26
+          ],
+          "count": 127497,
+          "extentPercent": 90.63
+        }
+      },
+      "mobile": {
+        "file": "mobile/puzzle.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 19608,
+        "edge": {
+          "padding": [
+            4,
+            4,
+            6,
+            5
+          ],
+          "count": 11062,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            7,
+            6,
+            8,
+            7
+          ],
+          "count": 10129,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 127,
+          "meanAbsoluteRGBError": [
+            0.918,
+            0.598,
+            0.858
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 153,
+          "meanAbsoluteRGBError": [
+            1.493,
+            0.845,
+            1.34
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 218,
+          "meanAbsoluteRGBError": [
+            2.156,
+            1.217,
+            1.845
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 502,
+          "meanAbsoluteRGBError": [
+            1.994,
+            0.957,
+            1.726
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bone",
+      "id": "ITEM-63",
+      "title": "骨头",
+      "category": "萌宠",
+      "layers": [
+        "烘烤深边",
+        "饼干边",
+        "奶白圆骨"
+      ],
+      "master": {
+        "file": "png/bone.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 179000,
+        "edge": {
+          "padding": [
+            16,
+            30,
+            16,
+            26
+          ],
+          "count": 105327,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            18,
+            32,
+            18,
+            28
+          ],
+          "count": 102561,
+          "extentPercent": 92.97
+        }
+      },
+      "mobile": {
+        "file": "mobile/bone.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 20098,
+        "edge": {
+          "padding": [
+            2,
+            6,
+            2,
+            5
+          ],
+          "count": 8802,
+          "extentPercent": 97.22
+        },
+        "signal": {
+          "padding": [
+            5,
+            9,
+            5,
+            8
+          ],
+          "count": 8116,
+          "extentPercent": 93.06
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 99,
+          "meanAbsoluteRGBError": [
+            1.363,
+            0.793,
+            1.227
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 125,
+          "meanAbsoluteRGBError": [
+            2.273,
+            1.376,
+            2.069
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 174,
+          "meanAbsoluteRGBError": [
+            2.574,
+            1.252,
+            2.265
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 403,
+          "meanAbsoluteRGBError": [
+            1.659,
+            0.893,
+            1.485
+          ]
+        }
+      ]
+    },
+    {
+      "key": "catfood",
+      "id": "ITEM-64",
+      "title": "猫粮",
+      "category": "萌宠",
+      "layers": [
+        "猫耳袋",
+        "粉耳内衬",
+        "下袋",
+        "猫眼",
+        "猫鼻",
+        "猫嘴",
+        "胡须",
+        "小鱼标",
+        "颗粒1",
+        "颗粒2",
+        "颗粒3",
+        "颗粒4"
+      ],
+      "master": {
+        "file": "png/catfood.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 254225,
+        "edge": {
+          "padding": [
+            39,
+            20,
+            38,
+            26
+          ],
+          "count": 164538,
+          "extentPercent": 91.02
+        },
+        "signal": {
+          "padding": [
+            41,
+            22,
+            40,
+            28
+          ],
+          "count": 161310,
+          "extentPercent": 90.23
+        }
+      },
+      "mobile": {
+        "file": "mobile/catfood.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 25507,
+        "edge": {
+          "padding": [
+            9,
+            3,
+            9,
+            5
+          ],
+          "count": 13552,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            11,
+            6,
+            11,
+            8
+          ],
+          "count": 12758,
+          "extentPercent": 90.28
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 163,
+          "meanAbsoluteRGBError": [
+            1.647,
+            1.639,
+            1.549
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 192,
+          "meanAbsoluteRGBError": [
+            3.048,
+            2.667,
+            2.573
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 274,
+          "meanAbsoluteRGBError": [
+            1.673,
+            1.656,
+            1.562
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 615,
+          "meanAbsoluteRGBError": [
+            2.274,
+            2.064,
+            2.019
+          ]
+        }
+      ]
+    },
+    {
+      "key": "vest",
+      "id": "ITEM-65",
+      "title": "宠衣",
+      "category": "萌宠",
+      "layers": [
+        "里布",
+        "背心",
+        "领口",
+        "袖窿",
+        "下摆",
+        "爪垫",
+        "趾垫"
+      ],
+      "master": {
+        "file": "png/vest.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 231607,
+        "edge": {
+          "padding": [
+            54,
+            24,
+            53,
+            21
+          ],
+          "count": 148275,
+          "extentPercent": 91.21
+        },
+        "signal": {
+          "padding": [
+            55,
+            26,
+            55,
+            23
+          ],
+          "count": 145218,
+          "extentPercent": 90.43
+        }
+      },
+      "mobile": {
+        "file": "mobile/vest.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 23814,
+        "edge": {
+          "padding": [
+            13,
+            5,
+            13,
+            4
+          ],
+          "count": 12245,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            16,
+            7,
+            15,
+            6
+          ],
+          "count": 11491,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 142,
+          "meanAbsoluteRGBError": [
+            1.288,
+            1.169,
+            1.176
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 184,
+          "meanAbsoluteRGBError": [
+            2.227,
+            1.686,
+            1.966
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 242,
+          "meanAbsoluteRGBError": [
+            2.072,
+            1.707,
+            1.82
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 568,
+          "meanAbsoluteRGBError": [
+            1.938,
+            1.476,
+            1.685
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fishbowl",
+      "id": "ITEM-66",
+      "title": "鱼缸",
+      "category": "萌宠",
+      "layers": [
+        "厚底",
+        "弧形缸",
+        "水面下",
+        "水面",
+        "厚缸口",
+        "敞口",
+        "尾鳍",
+        "背鳍",
+        "小鱼",
+        "胸鳍",
+        "眼白",
+        "黑眼",
+        "水泡"
+      ],
+      "master": {
+        "file": "png/fishbowl.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 266132,
+        "edge": {
+          "padding": [
+            24,
+            30,
+            24,
+            28
+          ],
+          "count": 174320,
+          "extentPercent": 90.63
+        },
+        "signal": {
+          "padding": [
+            26,
+            32,
+            26,
+            30
+          ],
+          "count": 171415,
+          "extentPercent": 89.84
+        }
+      },
+      "mobile": {
+        "file": "mobile/fishbowl.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 28048,
+        "edge": {
+          "padding": [
+            5,
+            6,
+            5,
+            6
+          ],
+          "count": 14250,
+          "extentPercent": 93.06
+        },
+        "signal": {
+          "padding": [
+            7,
+            9,
+            7,
+            8
+          ],
+          "count": 13587,
+          "extentPercent": 90.28
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 166,
+          "meanAbsoluteRGBError": [
+            1.677,
+            1.785,
+            1.694
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 215,
+          "meanAbsoluteRGBError": [
+            2.699,
+            2.668,
+            2.643
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 294,
+          "meanAbsoluteRGBError": [
+            2.642,
+            2.532,
+            2.546
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 667,
+          "meanAbsoluteRGBError": [
+            2.132,
+            2.097,
+            2.067
+          ]
+        }
+      ]
+    }
+  ]
+}

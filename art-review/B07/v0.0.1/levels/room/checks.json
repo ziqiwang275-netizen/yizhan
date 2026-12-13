@@ -1,0 +1,282 @@
+{
+  "windows": 20,
+  "slots": 220,
+  "minMenuClearance": 12.62,
+  "source": {
+    "width": 1170,
+    "height": 2535,
+    "layers": 10,
+    "defaultCompositeExact": true,
+    "checks": [
+      {
+        "theme": "region",
+        "rgbaMAE": 0.0029
+      },
+      {
+        "theme": "promo",
+        "rgbaMAE": 0.0033
+      },
+      {
+        "theme": "fresh",
+        "rgbaMAE": 0.0029
+      },
+      {
+        "theme": "night",
+        "rgbaMAE": 0.0031
+      },
+      {
+        "theme": "mega",
+        "rgbaMAE": 0.0031
+      }
+    ]
+  },
+  "examples": [
+    {
+      "theme": "region",
+      "motif": "街坊小车",
+      "cropHeight": 91
+    },
+    {
+      "theme": "promo",
+      "motif": "纸箱和胶带",
+      "cropHeight": 91
+    },
+    {
+      "theme": "fresh",
+      "motif": "花束与保温箱",
+      "cropHeight": 91
+    },
+    {
+      "theme": "night",
+      "motif": "弦月和摩天轮",
+      "cropHeight": 91
+    },
+    {
+      "theme": "mega",
+      "motif": "高窗取货臂",
+      "cropHeight": 91
+    }
+  ],
+  "test": [
+    {
+      "id": "360x640",
+      "theme": "region",
+      "opaque": true,
+      "menuClearance": 39,
+      "board": [
+        143,
+        555
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x640",
+      "theme": "promo",
+      "opaque": true,
+      "menuClearance": 14.6,
+      "board": [
+        143,
+        555
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x640",
+      "theme": "fresh",
+      "opaque": true,
+      "menuClearance": 12.62,
+      "board": [
+        143,
+        555
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x640",
+      "theme": "night",
+      "opaque": true,
+      "menuClearance": 13.61,
+      "board": [
+        143,
+        555
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x640",
+      "theme": "mega",
+      "opaque": true,
+      "menuClearance": 19.21,
+      "board": [
+        143,
+        555
+      ],
+      "slots": 11
+    },
+    {
+      "id": "390x845",
+      "theme": "region",
+      "opaque": true,
+      "menuClearance": 51.58,
+      "board": [
+        183.42,
+        718.58
+      ],
+      "slots": 11
+    },
+    {
+      "id": "390x845",
+      "theme": "promo",
+      "opaque": true,
+      "menuClearance": 19.96,
+      "board": [
+        183.42,
+        718.58
+      ],
+      "slots": 11
+    },
+    {
+      "id": "390x845",
+      "theme": "fresh",
+      "opaque": true,
+      "menuClearance": 20.07,
+      "board": [
+        183.42,
+        718.58
+      ],
+      "slots": 11
+    },
+    {
+      "id": "390x845",
+      "theme": "night",
+      "opaque": true,
+      "menuClearance": 24.08,
+      "board": [
+        183.42,
+        718.58
+      ],
+      "slots": 11
+    },
+    {
+      "id": "390x845",
+      "theme": "mega",
+      "opaque": true,
+      "menuClearance": 30.15,
+      "board": [
+        183.42,
+        718.58
+      ],
+      "slots": 11
+    },
+    {
+      "id": "430x932",
+      "theme": "region",
+      "opaque": true,
+      "menuClearance": 68.36,
+      "board": [
+        198.64,
+        796.36
+      ],
+      "slots": 11
+    },
+    {
+      "id": "430x932",
+      "theme": "promo",
+      "opaque": true,
+      "menuClearance": 36.11,
+      "board": [
+        198.64,
+        796.36
+      ],
+      "slots": 11
+    },
+    {
+      "id": "430x932",
+      "theme": "fresh",
+      "opaque": true,
+      "menuClearance": 36.23,
+      "board": [
+        198.64,
+        796.36
+      ],
+      "slots": 11
+    },
+    {
+      "id": "430x932",
+      "theme": "night",
+      "opaque": true,
+      "menuClearance": 38.04,
+      "board": [
+        198.64,
+        796.36
+      ],
+      "slots": 11
+    },
+    {
+      "id": "430x932",
+      "theme": "mega",
+      "opaque": true,
+      "menuClearance": 44.73,
+      "board": [
+        198.64,
+        796.36
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x840",
+      "theme": "region",
+      "opaque": true,
+      "menuClearance": 39,
+      "board": [
+        183,
+        727
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x840",
+      "theme": "promo",
+      "opaque": true,
+      "menuClearance": 12.95,
+      "board": [
+        183,
+        727
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x840",
+      "theme": "fresh",
+      "opaque": true,
+      "menuClearance": 12.62,
+      "board": [
+        183,
+        727
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x840",
+      "theme": "night",
+      "opaque": true,
+      "menuClearance": 13.61,
+      "board": [
+        183,
+        727
+      ],
+      "slots": 11
+    },
+    {
+      "id": "360x840",
+      "theme": "mega",
+      "opaque": true,
+      "menuClearance": 19.21,
+      "board": [
+        183,
+        727
+      ],
+      "slots": 11
+    }
+  ]
+}

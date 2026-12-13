@@ -1,0 +1,509 @@
+{
+  "engine": "Chrome offline · CDP touch",
+  "trials": 116,
+  "topChecks": 16,
+  "hudChecks": 24,
+  "tiltChecks": 12,
+  "screens": [
+    {
+      "id": "360x640",
+      "level": 2,
+      "standard": [
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        "cancel",
+        "outside"
+      ],
+      "reduced": [
+        "correct",
+        "wrong",
+        "cancel"
+      ]
+    },
+    {
+      "id": "390x845",
+      "level": 2,
+      "standard": [
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        "cancel",
+        "outside"
+      ],
+      "reduced": [
+        "correct",
+        "wrong",
+        "cancel"
+      ]
+    },
+    {
+      "id": "430x932",
+      "level": 2,
+      "standard": [
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        "cancel",
+        "outside"
+      ],
+      "reduced": [
+        "correct",
+        "wrong",
+        "cancel"
+      ]
+    },
+    {
+      "id": "360x840",
+      "level": 2,
+      "standard": [
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        "cancel",
+        "outside"
+      ],
+      "reduced": [
+        "correct",
+        "wrong",
+        "cancel"
+      ]
+    },
+    {
+      "id": "360x640",
+      "level": 1,
+      "standard": [
+        "correct",
+        "correct",
+        "teach",
+        "cancel"
+      ],
+      "reduced": [
+        "correct",
+        "teach",
+        "cancel"
+      ]
+    },
+    {
+      "id": "390x845",
+      "level": 1,
+      "standard": [
+        "correct",
+        "correct",
+        "teach",
+        "cancel"
+      ],
+      "reduced": [
+        "correct",
+        "teach",
+        "cancel"
+      ]
+    },
+    {
+      "id": "430x932",
+      "level": 1,
+      "standard": [
+        "correct",
+        "correct",
+        "teach",
+        "cancel"
+      ],
+      "reduced": [
+        "correct",
+        "teach",
+        "cancel"
+      ]
+    },
+    {
+      "id": "360x840",
+      "level": 1,
+      "standard": [
+        "correct",
+        "correct",
+        "teach",
+        "cancel"
+      ],
+      "reduced": [
+        "correct",
+        "teach",
+        "cancel"
+      ]
+    },
+    {
+      "id": "360x640",
+      "level": 56,
+      "standard": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        "cancel"
+      ],
+      "reduced": [
+        "correct",
+        "wrong",
+        "cancel"
+      ]
+    },
+    {
+      "id": "390x845",
+      "level": 56,
+      "standard": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        "cancel"
+      ],
+      "reduced": [
+        "correct",
+        "wrong",
+        "cancel"
+      ]
+    },
+    {
+      "id": "430x932",
+      "level": 56,
+      "standard": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        "cancel"
+      ],
+      "reduced": [
+        "correct",
+        "wrong",
+        "cancel"
+      ]
+    },
+    {
+      "id": "360x840",
+      "level": 56,
+      "standard": [
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "correct",
+        "wrong",
+        "cancel"
+      ],
+      "reduced": [
+        "correct",
+        "wrong",
+        "cancel"
+      ]
+    }
+  ],
+  "full": [
+    {
+      "id": "360x640",
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 640
+      },
+      "controls": {
+        "pause": [
+          307,
+          71,
+          48,
+          48
+        ],
+        "exit": [
+          10,
+          28,
+          64,
+          44
+        ],
+        "belt": 62.666666666666664,
+        "shelf": 55.28205128205128,
+        "minBox": 35.671326230769225,
+        "inset": 28,
+        "top": 71,
+        "hit": [
+          307,
+          71,
+          48,
+          48
+        ]
+      },
+      "pose": {
+        "press": 0.9954324924563088,
+        "initial": 222.36794057628285,
+        "base": 221.95999999999998,
+        "scale": 1.07,
+        "lift": 35
+      },
+      "exitEvents": [
+        "blur",
+        "pagehide",
+        "reduce",
+        "resize"
+      ],
+      "edgeColumns": [
+        5,
+        0
+      ],
+      "multiTouchCancel": true,
+      "buttonCancel": [
+        "pause",
+        "leave"
+      ],
+      "pauseRestart": [
+        "normal",
+        "reduced"
+      ]
+    },
+    {
+      "id": "390x845",
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 845
+      },
+      "controls": {
+        "pause": [
+          337,
+          96,
+          48,
+          48
+        ],
+        "exit": [
+          10,
+          48,
+          64,
+          44
+        ],
+        "belt": 67.88888888888889,
+        "shelf": 59.888888888888886,
+        "minBox": 40.41061133252846,
+        "inset": 48,
+        "top": 91,
+        "hit": [
+          337,
+          96,
+          48,
+          48
+        ]
+      },
+      "pose": {
+        "press": 0.9954324924563088,
+        "initial": 308.3812739096162,
+        "base": 307.97333333333336,
+        "scale": 1.07,
+        "lift": 35
+      },
+      "exitEvents": [
+        "blur",
+        "pagehide",
+        "reduce",
+        "resize"
+      ],
+      "edgeColumns": [
+        5,
+        0
+      ],
+      "multiTouchCancel": true,
+      "buttonCancel": [
+        "pause",
+        "leave"
+      ],
+      "pauseRestart": [
+        "normal",
+        "reduced"
+      ]
+    },
+    {
+      "id": "430x932",
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 932
+      },
+      "controls": {
+        "pause": [
+          377,
+          105,
+          48,
+          48
+        ],
+        "exit": [
+          10,
+          54,
+          64,
+          44
+        ],
+        "belt": 74.85185185185185,
+        "shelf": 66.03133903133903,
+        "minBox": 46.14325372755242,
+        "inset": 54,
+        "top": 97,
+        "hit": [
+          377,
+          105,
+          48,
+          48
+        ]
+      },
+      "pose": {
+        "press": 0.9954324924563088,
+        "initial": 336.8657183540606,
+        "base": 336.4577777777778,
+        "scale": 1.07,
+        "lift": 38.3416666666667
+      },
+      "exitEvents": [
+        "blur",
+        "pagehide",
+        "reduce",
+        "resize"
+      ],
+      "edgeColumns": [
+        5,
+        0
+      ],
+      "multiTouchCancel": true,
+      "buttonCancel": [
+        "pause",
+        "leave"
+      ],
+      "pauseRestart": [
+        "normal",
+        "reduced"
+      ]
+    },
+    {
+      "id": "360x840",
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 840
+      },
+      "controls": {
+        "pause": [
+          307,
+          83,
+          48,
+          48
+        ],
+        "exit": [
+          10,
+          37,
+          64,
+          44
+        ],
+        "belt": 62.666666666666664,
+        "shelf": 55.28205128205128,
+        "minBox": 39.65674666666663,
+        "inset": 37,
+        "top": 80,
+        "hit": [
+          307,
+          83,
+          48,
+          48
+        ]
+      },
+      "pose": {
+        "press": 0.9954324924563088,
+        "initial": 280.76794057628274,
+        "base": 280.35999999999996,
+        "scale": 1.07,
+        "lift": 35
+      },
+      "exitEvents": [
+        "blur",
+        "pagehide",
+        "reduce",
+        "resize"
+      ],
+      "edgeColumns": [
+        5,
+        0
+      ],
+      "multiTouchCancel": true,
+      "buttonCancel": [
+        "pause",
+        "leave"
+      ],
+      "pauseRestart": [
+        "normal",
+        "reduced"
+      ]
+    }
+  ],
+  "firstOpen": [
+    {
+      "id": "360x640",
+      "rendered": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 640
+      },
+      "start": "drag",
+      "exit": "still"
+    },
+    {
+      "id": "390x845",
+      "rendered": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 845
+      },
+      "start": "drag",
+      "exit": "still"
+    },
+    {
+      "id": "430x932",
+      "rendered": {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 932
+      },
+      "start": "drag",
+      "exit": "still"
+    },
+    {
+      "id": "360x840",
+      "rendered": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 840
+      },
+      "start": "drag",
+      "exit": "still"
+    }
+  ]
+}

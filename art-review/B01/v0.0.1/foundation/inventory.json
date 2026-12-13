@@ -1,0 +1,1211 @@
+{
+  "version": "0.0.1",
+  "screens": 24,
+  "targets": 40,
+  "minW": 48,
+  "minH": 48,
+  "templates": [
+    {
+      "view": "task",
+      "layers": 13,
+      "hidden": 5,
+      "changedChannels": 0,
+      "maxDifference": 0
+    },
+    {
+      "view": "play",
+      "layers": 15,
+      "hidden": 5,
+      "changedChannels": 0,
+      "maxDifference": 0
+    },
+    {
+      "view": "pause",
+      "layers": 12,
+      "hidden": 5,
+      "changedChannels": 0,
+      "maxDifference": 0
+    }
+  ],
+  "sum": {
+    "png": 51,
+    "bytes": 2785960,
+    "rgba8": 13497688,
+    "rgba8WithoutCounterDuplicates": 13000024
+  },
+  "components": [
+    {
+      "file": "png/badge.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 165,
+      "height": 91,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        38,
+        93
+      ],
+      "bytes": 22060,
+      "rgba8": 60060
+    },
+    {
+      "file": "png/bubble.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 522,
+      "height": 201,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        120,
+        305
+      ],
+      "bytes": 97367,
+      "rgba8": 419688
+    },
+    {
+      "file": "png/card_shadow.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-06",
+      "width": 384,
+      "height": 288,
+      "padding": [
+        20,
+        26,
+        20,
+        17
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        146,
+        462
+      ],
+      "bytes": 15851,
+      "rgba8": 442368
+    },
+    {
+      "file": "png/count.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 112,
+      "height": 112,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        22,
+        36
+      ],
+      "bytes": 18018,
+      "rgba8": 50176
+    },
+    {
+      "file": "png/divider.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-06",
+      "width": 126,
+      "height": 12,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        18,
+        380
+      ],
+      "bytes": 2778,
+      "rgba8": 6048
+    },
+    {
+      "file": "png/dot.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 72,
+      "height": 72,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        10,
+        19
+      ],
+      "bytes": 4836,
+      "rgba8": 20736
+    },
+    {
+      "file": "png/frame.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-06",
+      "width": 606,
+      "height": 420,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        230,
+        414
+      ],
+      "bytes": 268414,
+      "rgba8": 1018080
+    },
+    {
+      "file": "png/paper.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-06",
+      "width": 540,
+      "height": 390,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        210,
+        407
+      ],
+      "bytes": 191286,
+      "rgba8": 842400
+    },
+    {
+      "file": "png/parcel_wings.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-10",
+      "width": 576,
+      "height": 271,
+      "padding": [
+        20,
+        20,
+        22,
+        21
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        44,
+        248
+      ],
+      "bytes": 175588,
+      "rgba8": 624384
+    },
+    {
+      "file": "png/paw_mask.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-10",
+      "width": 300,
+      "height": 260,
+      "padding": [
+        9,
+        11,
+        9,
+        21
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        18,
+        90
+      ],
+      "bytes": 7947,
+      "rgba8": 312000
+    },
+    {
+      "file": "png/paw_relief.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-10",
+      "width": 240,
+      "height": 208,
+      "padding": [
+        7,
+        9,
+        7,
+        11
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        16,
+        78
+      ],
+      "bytes": 43843,
+      "rgba8": 199680
+    },
+    {
+      "file": "png/paw_stamp.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-10",
+      "width": 324,
+      "height": 324,
+      "padding": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        34,
+        90
+      ],
+      "bytes": 29105,
+      "rgba8": 419904
+    },
+    {
+      "file": "png/pill.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-06",
+      "width": 420,
+      "height": 132,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        66,
+        220
+      ],
+      "bytes": 72253,
+      "rgba8": 221760
+    },
+    {
+      "file": "png/plaque.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-06",
+      "width": 640,
+      "height": 158,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        105,
+        315
+      ],
+      "bytes": 156837,
+      "rgba8": 404480
+    },
+    {
+      "file": "png/progress_fill.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 288,
+      "height": 36,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        0.5
+      ],
+      "displayWidth": [
+        8,
+        294
+      ],
+      "bytes": 13126,
+      "rgba8": 41472
+    },
+    {
+      "file": "png/progress_track.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 285,
+      "height": 45,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        0.5
+      ],
+      "displayWidth": [
+        64,
+        298
+      ],
+      "bytes": 1508,
+      "rgba8": 51300
+    },
+    {
+      "file": "png/rivet.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-06",
+      "width": 84,
+      "height": 84,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        7,
+        20
+      ],
+      "bytes": 11438,
+      "rgba8": 28224
+    },
+    {
+      "file": "png/scrim.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 24,
+      "height": 24,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "displayWidth": [
+        360,
+        430
+      ],
+      "bytes": 125,
+      "rgba8": 2304
+    },
+    {
+      "file": "png/secondary_disabled.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-05",
+      "width": 640,
+      "height": 192,
+      "padding": [
+        0,
+        13,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        94,
+        304
+      ],
+      "bytes": 125631,
+      "rgba8": 491520
+    },
+    {
+      "file": "png/secondary_down.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-05",
+      "width": 640,
+      "height": 192,
+      "padding": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        94,
+        304
+      ],
+      "bytes": 133061,
+      "rgba8": 491520
+    },
+    {
+      "file": "png/secondary_pending.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-05",
+      "width": 640,
+      "height": 192,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        94,
+        304
+      ],
+      "bytes": 134225,
+      "rgba8": 491520
+    },
+    {
+      "file": "png/secondary_selected.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-05",
+      "width": 640,
+      "height": 192,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        94,
+        304
+      ],
+      "bytes": 149036,
+      "rgba8": 491520
+    },
+    {
+      "file": "png/secondary_up.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-05",
+      "width": 640,
+      "height": 192,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        94,
+        304
+      ],
+      "bytes": 136830,
+      "rgba8": 491520
+    },
+    {
+      "file": "png/tag.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-06",
+      "width": 444,
+      "height": 126,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        75,
+        205
+      ],
+      "bytes": 65980,
+      "rgba8": 223776
+    },
+    {
+      "file": "png/tail.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 90,
+      "height": 78,
+      "padding": [
+        4,
+        0,
+        2,
+        3
+      ],
+      "anchor": [
+        1,
+        0.5
+      ],
+      "displayWidth": [
+        12,
+        28
+      ],
+      "bytes": 1713,
+      "rgba8": 28080
+    },
+    {
+      "file": "png/toast.png",
+      "source": "source/kit.cjs",
+      "id": "BASE-07",
+      "width": 582,
+      "height": 144,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        134,
+        380
+      ],
+      "bytes": 105865,
+      "rgba8": 335232
+    },
+    {
+      "file": "icons/png/alert.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        67,
+        17,
+        67,
+        18
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 15661,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/back.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        19,
+        26,
+        16,
+        26
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 18599,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/check.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        18,
+        31,
+        16,
+        35
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 17874,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/check_cream.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        18,
+        31,
+        16,
+        35
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 17246,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/claim.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        17,
+        12,
+        16,
+        21
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 41764,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/claimed.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        18,
+        20,
+        17,
+        18
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 24610,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/close.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        23,
+        20,
+        22,
+        20
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 21899,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/disabled.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        18,
+        15,
+        17,
+        17
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 28211,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/double.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        14,
+        29,
+        14,
+        36
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 25439,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/error.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        21,
+        18,
+        20,
+        18
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 28733,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/lock.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        25,
+        10,
+        25,
+        17
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 31324,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/next.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        52,
+        18,
+        45,
+        19
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 15373,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/pause.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        34,
+        20,
+        34,
+        20
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 22505,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/pause_cream.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        34,
+        20,
+        34,
+        20
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 22742,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/prev.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        46,
+        18,
+        51,
+        19
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 15335,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/retry.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        15,
+        22,
+        19,
+        13
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 27451,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/video.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-08",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        15,
+        36,
+        13,
+        35
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 29865,
+      "rgba8": 147456
+    },
+    {
+      "file": "icons/png/waiting.png",
+      "source": "icons/shapes.cjs",
+      "id": "BASE-03",
+      "width": 192,
+      "height": 192,
+      "padding": [
+        21,
+        18,
+        19,
+        19
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        24,
+        48
+      ],
+      "bytes": 27722,
+      "rgba8": 147456
+    },
+    {
+      "file": "lighting/png/contact.png",
+      "source": "lighting/source/parts.cjs",
+      "id": "BASE-13",
+      "width": 512,
+      "height": 96,
+      "padding": [
+        40,
+        24,
+        17,
+        17
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        36,
+        160
+      ],
+      "bytes": 13019,
+      "rgba8": 196608
+    },
+    {
+      "file": "lighting/png/counter.png",
+      "source": "lighting/source/parts.cjs",
+      "id": "BASE-12",
+      "width": 864,
+      "height": 144,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "displayWidth": [
+        360,
+        430
+      ],
+      "bytes": 152310,
+      "rgba8": 497664
+    },
+    {
+      "file": "lighting/png/counter_lip.png",
+      "source": "lighting/source/parts.cjs",
+      "id": "BASE-12",
+      "width": 864,
+      "height": 44,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "displayWidth": [
+        360,
+        430
+      ],
+      "bytes": 50832,
+      "rgba8": 152064
+    },
+    {
+      "file": "lighting/png/counter_top.png",
+      "source": "lighting/source/parts.cjs",
+      "id": "BASE-12",
+      "width": 864,
+      "height": 100,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "displayWidth": [
+        360,
+        430
+      ],
+      "bytes": 101768,
+      "rgba8": 345600
+    },
+    {
+      "file": "lighting/png/hover.png",
+      "source": "lighting/source/parts.cjs",
+      "id": "BASE-13",
+      "width": 512,
+      "height": 128,
+      "padding": [
+        34,
+        18,
+        20,
+        14
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        36,
+        160
+      ],
+      "bytes": 14961,
+      "rgba8": 262144
+    },
+    {
+      "file": "lighting/png/rim.png",
+      "source": "lighting/source/parts.cjs",
+      "id": "BASE-13",
+      "width": 512,
+      "height": 64,
+      "padding": [
+        21,
+        8,
+        65,
+        8
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "displayWidth": [
+        36,
+        160
+      ],
+      "bytes": 8194,
+      "rgba8": 131072
+    },
+    {
+      "file": "lighting/png/vignette.png",
+      "source": "lighting/source/parts.cjs",
+      "id": "BASE-13",
+      "width": 512,
+      "height": 512,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "displayWidth": [
+        360,
+        430
+      ],
+      "bytes": 27802,
+      "rgba8": 1048576
+    }
+  ]
+}

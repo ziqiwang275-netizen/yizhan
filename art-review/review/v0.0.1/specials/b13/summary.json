@@ -1,0 +1,410 @@
+{
+  "version": "v0.0.1",
+  "files": 1861,
+  "items": 232,
+  "kinds": {
+    "评审专用": {
+      "files": 555,
+      "bytes": 532595758,
+      "rgba8": 2128085092
+    },
+    "候选": {
+      "files": 314,
+      "bytes": 22182638,
+      "rgba8": 142230404
+    },
+    "变体备选": {
+      "files": 98,
+      "bytes": 6794517,
+      "rgba8": 29045168
+    },
+    "源稿与模板": {
+      "files": 212,
+      "bytes": 232518707,
+      "rgba8": 63884900
+    },
+    "制作分件": {
+      "files": 260,
+      "bytes": 58811539,
+      "rgba8": 262906860
+    },
+    "场景合成参考": {
+      "files": 296,
+      "bytes": 106879245,
+      "rgba8": 1559288272
+    },
+    "图集输入": {
+      "files": 126,
+      "bytes": 18235288,
+      "rgba8": 54778340
+    }
+  },
+  "batches": {
+    "B01": {
+      "files": 62,
+      "bytes": 5452727,
+      "rgba8": 21720680
+    },
+    "B02": {
+      "files": 28,
+      "bytes": 1994832,
+      "rgba8": 19064980
+    },
+    "B03": {
+      "files": 15,
+      "bytes": 2075396,
+      "rgba8": 12172224
+    },
+    "B04": {
+      "files": 14,
+      "bytes": 552207,
+      "rgba8": 1752532
+    },
+    "B05": {
+      "files": 45,
+      "bytes": 2711069,
+      "rgba8": 11534376
+    },
+    "B06": {
+      "files": 20,
+      "bytes": 3344544,
+      "rgba8": 21200804
+    },
+    "B07": {
+      "files": 29,
+      "bytes": 1868345,
+      "rgba8": 35898152
+    },
+    "B08": {
+      "files": 101,
+      "bytes": 4183518,
+      "rgba8": 18886656
+    }
+  },
+  "scopes": {
+    "通用界面": {
+      "files": 52,
+      "bytes": 3085763,
+      "rgba8": 14801240
+    },
+    "基础": {
+      "files": 1,
+      "bytes": 115191,
+      "rgba8": 627264
+    },
+    "局内": {
+      "files": 24,
+      "bytes": 4327169,
+      "rgba8": 18464400
+    },
+    "首页": {
+      "files": 28,
+      "bytes": 1994832,
+      "rgba8": 19064980
+    },
+    "发货与反馈": {
+      "files": 14,
+      "bytes": 552207,
+      "rgba8": 1752532
+    },
+    "特殊件与装置": {
+      "files": 45,
+      "bytes": 2711069,
+      "rgba8": 11534376
+    },
+    "电商大促": {
+      "files": 3,
+      "bytes": 531634,
+      "rgba8": 4444036
+    },
+    "同城鲜活": {
+      "files": 4,
+      "bytes": 701948,
+      "rgba8": 4443136
+    },
+    "超级云仓": {
+      "files": 2,
+      "bytes": 671232,
+      "rgba8": 4277248
+    },
+    "每日与解压": {
+      "files": 10,
+      "bytes": 801650,
+      "rgba8": 3842080
+    },
+    "夜市潮玩": {
+      "files": 1,
+      "bytes": 638080,
+      "rgba8": 4194304
+    },
+    "弹窗": {
+      "files": 11,
+      "bytes": 333036,
+      "rgba8": 4386716
+    },
+    "选关": {
+      "files": 13,
+      "bytes": 447205,
+      "rgba8": 22513408
+    },
+    "结算": {
+      "files": 5,
+      "bytes": 1088104,
+      "rgba8": 8998028
+    },
+    "图鉴": {
+      "files": 90,
+      "bytes": 3767659,
+      "rgba8": 17264640
+    },
+    "经营": {
+      "files": 11,
+      "bytes": 415859,
+      "rgba8": 1622016
+    }
+  },
+  "primary": {
+    "files": 314,
+    "bytes": 22182638,
+    "rgba8": 142230404
+  },
+  "startup": [
+    {
+      "name": "首页手机分件",
+      "files": 28,
+      "bytes": 1994832,
+      "rgba8": 19064980,
+      "headroom": 1205168,
+      "paths": [
+        "art-review/B02/v0.0.1/mobile/actor/ear.webp",
+        "art-review/B02/v0.0.1/mobile/actor/eye_l.webp",
+        "art-review/B02/v0.0.1/mobile/actor/eye_r.webp",
+        "art-review/B02/v0.0.1/mobile/actor/head.webp",
+        "art-review/B02/v0.0.1/mobile/actor/parcel.webp",
+        "art-review/B02/v0.0.1/mobile/actor/paw_l.webp",
+        "art-review/B02/v0.0.1/mobile/actor/paw_r.webp",
+        "art-review/B02/v0.0.1/mobile/actor/shadow.webp",
+        "art-review/B02/v0.0.1/mobile/actor/torso.webp",
+        "art-review/B02/v0.0.1/mobile/scene/canopy.webp",
+        "art-review/B02/v0.0.1/mobile/scene/leaves.webp",
+        "art-review/B02/v0.0.1/mobile/scene/sign.webp",
+        "art-review/B02/v0.0.1/mobile/scene/stockroom.webp",
+        "art-review/B02/v0.0.1/mobile/scene/street.webp",
+        "art-review/B02/v0.0.1/mobile/scene/van_far.webp",
+        "art-review/B02/v0.0.1/mobile/scene/vine.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/book.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/calendar.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/cash.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/clock.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/cup.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/flame.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/flowers.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/heart.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/star.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/tape.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/task.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/upgrade.webp"
+      ]
+    },
+    {
+      "name": "首页分件及无字主按钮",
+      "files": 29,
+      "bytes": 2435760,
+      "rgba8": 20620180,
+      "headroom": 764240,
+      "paths": [
+        "art-review/B01/v0.0.1/mobile/parts/button.png",
+        "art-review/B02/v0.0.1/mobile/actor/ear.webp",
+        "art-review/B02/v0.0.1/mobile/actor/eye_l.webp",
+        "art-review/B02/v0.0.1/mobile/actor/eye_r.webp",
+        "art-review/B02/v0.0.1/mobile/actor/head.webp",
+        "art-review/B02/v0.0.1/mobile/actor/parcel.webp",
+        "art-review/B02/v0.0.1/mobile/actor/paw_l.webp",
+        "art-review/B02/v0.0.1/mobile/actor/paw_r.webp",
+        "art-review/B02/v0.0.1/mobile/actor/shadow.webp",
+        "art-review/B02/v0.0.1/mobile/actor/torso.webp",
+        "art-review/B02/v0.0.1/mobile/scene/canopy.webp",
+        "art-review/B02/v0.0.1/mobile/scene/leaves.webp",
+        "art-review/B02/v0.0.1/mobile/scene/sign.webp",
+        "art-review/B02/v0.0.1/mobile/scene/stockroom.webp",
+        "art-review/B02/v0.0.1/mobile/scene/street.webp",
+        "art-review/B02/v0.0.1/mobile/scene/van_far.webp",
+        "art-review/B02/v0.0.1/mobile/scene/vine.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/book.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/calendar.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/cash.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/clock.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/cup.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/flame.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/flowers.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/heart.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/star.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/tape.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/task.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/upgrade.webp"
+      ]
+    },
+    {
+      "name": "首页分件及五件通用组件",
+      "files": 33,
+      "bytes": 3045973,
+      "rgba8": 22937140,
+      "headroom": 154027,
+      "paths": [
+        "art-review/B01/v0.0.1/foundation/png/paper.png",
+        "art-review/B01/v0.0.1/foundation/png/secondary_down.png",
+        "art-review/B01/v0.0.1/foundation/png/secondary_selected.png",
+        "art-review/B01/v0.0.1/foundation/png/secondary_up.png",
+        "art-review/B01/v0.0.1/mobile/parts/button.png",
+        "art-review/B02/v0.0.1/mobile/actor/ear.webp",
+        "art-review/B02/v0.0.1/mobile/actor/eye_l.webp",
+        "art-review/B02/v0.0.1/mobile/actor/eye_r.webp",
+        "art-review/B02/v0.0.1/mobile/actor/head.webp",
+        "art-review/B02/v0.0.1/mobile/actor/parcel.webp",
+        "art-review/B02/v0.0.1/mobile/actor/paw_l.webp",
+        "art-review/B02/v0.0.1/mobile/actor/paw_r.webp",
+        "art-review/B02/v0.0.1/mobile/actor/shadow.webp",
+        "art-review/B02/v0.0.1/mobile/actor/torso.webp",
+        "art-review/B02/v0.0.1/mobile/scene/canopy.webp",
+        "art-review/B02/v0.0.1/mobile/scene/leaves.webp",
+        "art-review/B02/v0.0.1/mobile/scene/sign.webp",
+        "art-review/B02/v0.0.1/mobile/scene/stockroom.webp",
+        "art-review/B02/v0.0.1/mobile/scene/street.webp",
+        "art-review/B02/v0.0.1/mobile/scene/van_far.webp",
+        "art-review/B02/v0.0.1/mobile/scene/vine.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/book.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/calendar.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/cash.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/clock.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/cup.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/flame.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/flowers.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/heart.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/star.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/tape.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/task.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/upgrade.webp"
+      ]
+    },
+    {
+      "name": "首页分件及全部通用界面",
+      "files": 80,
+      "bytes": 5080595,
+      "rgba8": 33866220,
+      "headroom": -1880595,
+      "paths": [
+        "art-review/B01/v0.0.1/foundation/icons/png/alert.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/back.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/check.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/check_cream.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/claim.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/claimed.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/close.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/disabled.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/double.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/error.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/lock.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/next.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/pause.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/pause_cream.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/prev.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/retry.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/video.png",
+        "art-review/B01/v0.0.1/foundation/icons/png/waiting.png",
+        "art-review/B01/v0.0.1/foundation/lighting/png/contact.png",
+        "art-review/B01/v0.0.1/foundation/lighting/png/counter_lip.png",
+        "art-review/B01/v0.0.1/foundation/lighting/png/counter_top.png",
+        "art-review/B01/v0.0.1/foundation/lighting/png/hover.png",
+        "art-review/B01/v0.0.1/foundation/lighting/png/rim.png",
+        "art-review/B01/v0.0.1/foundation/lighting/png/vignette.png",
+        "art-review/B01/v0.0.1/foundation/png/badge.png",
+        "art-review/B01/v0.0.1/foundation/png/bubble.png",
+        "art-review/B01/v0.0.1/foundation/png/card_shadow.png",
+        "art-review/B01/v0.0.1/foundation/png/count.png",
+        "art-review/B01/v0.0.1/foundation/png/divider.png",
+        "art-review/B01/v0.0.1/foundation/png/dot.png",
+        "art-review/B01/v0.0.1/foundation/png/frame.png",
+        "art-review/B01/v0.0.1/foundation/png/paper.png",
+        "art-review/B01/v0.0.1/foundation/png/parcel_wings.png",
+        "art-review/B01/v0.0.1/foundation/png/paw_mask.png",
+        "art-review/B01/v0.0.1/foundation/png/paw_relief.png",
+        "art-review/B01/v0.0.1/foundation/png/paw_stamp.png",
+        "art-review/B01/v0.0.1/foundation/png/pill.png",
+        "art-review/B01/v0.0.1/foundation/png/plaque.png",
+        "art-review/B01/v0.0.1/foundation/png/progress_fill.png",
+        "art-review/B01/v0.0.1/foundation/png/progress_track.png",
+        "art-review/B01/v0.0.1/foundation/png/rivet.png",
+        "art-review/B01/v0.0.1/foundation/png/scrim.png",
+        "art-review/B01/v0.0.1/foundation/png/secondary_disabled.png",
+        "art-review/B01/v0.0.1/foundation/png/secondary_down.png",
+        "art-review/B01/v0.0.1/foundation/png/secondary_pending.png",
+        "art-review/B01/v0.0.1/foundation/png/secondary_selected.png",
+        "art-review/B01/v0.0.1/foundation/png/secondary_up.png",
+        "art-review/B01/v0.0.1/foundation/png/tag.png",
+        "art-review/B01/v0.0.1/foundation/png/tail.png",
+        "art-review/B01/v0.0.1/foundation/png/toast.png",
+        "art-review/B01/v0.0.1/mobile/parts/button.png",
+        "art-review/B01/v0.0.1/png/parts/play.png",
+        "art-review/B02/v0.0.1/mobile/actor/ear.webp",
+        "art-review/B02/v0.0.1/mobile/actor/eye_l.webp",
+        "art-review/B02/v0.0.1/mobile/actor/eye_r.webp",
+        "art-review/B02/v0.0.1/mobile/actor/head.webp",
+        "art-review/B02/v0.0.1/mobile/actor/parcel.webp",
+        "art-review/B02/v0.0.1/mobile/actor/paw_l.webp",
+        "art-review/B02/v0.0.1/mobile/actor/paw_r.webp",
+        "art-review/B02/v0.0.1/mobile/actor/shadow.webp",
+        "art-review/B02/v0.0.1/mobile/actor/torso.webp",
+        "art-review/B02/v0.0.1/mobile/scene/canopy.webp",
+        "art-review/B02/v0.0.1/mobile/scene/leaves.webp",
+        "art-review/B02/v0.0.1/mobile/scene/sign.webp",
+        "art-review/B02/v0.0.1/mobile/scene/stockroom.webp",
+        "art-review/B02/v0.0.1/mobile/scene/street.webp",
+        "art-review/B02/v0.0.1/mobile/scene/van_far.webp",
+        "art-review/B02/v0.0.1/mobile/scene/vine.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/book.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/calendar.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/cash.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/clock.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/cup.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/flame.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/flowers.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/heart.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/star.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/tape.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/task.webp",
+        "art-review/B02/v0.0.1/mobile/tokens/upgrade.webp"
+      ]
+    }
+  ],
+  "duplicate": {
+    "binary": 14,
+    "pixelOnly": 9,
+    "extraFiles": 27,
+    "rawBytes": 4093667
+  },
+  "atlas": {
+    "files": 11,
+    "bytes": 3653814,
+    "rgba8": 48628512,
+    "slices": 236,
+    "duplicateGroups": 17,
+    "extra": 30
+  },
+  "metadata": {
+    "fixedOrByRenderer": 225,
+    "display": 80,
+    "slice": 18
+  },
+  "scenarios": {
+    "count": 36,
+    "frames": 4980,
+    "references": 1200,
+    "unresolved": 56
+  },
+  "themes": {
+    "ids": 83,
+    "uses": 95,
+    "shared": 6,
+    "reclassified": 3
+  }
+}

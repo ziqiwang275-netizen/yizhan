@@ -1,0 +1,187 @@
+{
+  "props/breath": {
+    "sheet": "props",
+    "rect": [
+      129,
+      72,
+      288,
+      385
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "props/clear": {
+    "sheet": "props",
+    "rect": [
+      564,
+      89,
+      367,
+      367
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "props/helper": {
+    "sheet": "props",
+    "rect": [
+      1013,
+      103,
+      445,
+      336
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "props/stamp": {
+    "sheet": "props",
+    "rect": [
+      129,
+      534,
+      294,
+      424
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "props/sole": {
+    "sheet": "props",
+    "rect": [
+      579,
+      580,
+      336,
+      345
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "props/hand": {
+    "sheet": "props",
+    "rect": [
+      1106,
+      542,
+      276,
+      405
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "samples/fish": {
+    "sheet": "fresh",
+    "rect": [
+      54,
+      100,
+      454,
+      345
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "samples/tea": {
+    "sheet": "fresh",
+    "rect": [
+      593,
+      34,
+      346,
+      443
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "samples/pill": {
+    "sheet": "fresh",
+    "rect": [
+      1093,
+      91,
+      356,
+      369
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "samples/tulip": {
+    "sheet": "fresh",
+    "rect": [
+      86,
+      549,
+      374,
+      427
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "samples/donut": {
+    "sheet": "fresh",
+    "rect": [
+      549,
+      553,
+      418,
+      415
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "samples/noodles": {
+    "sheet": "fresh",
+    "rect": [
+      1045,
+      526,
+      414,
+      446
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "belt/track": {
+    "sheet": "belt",
+    "rect": [
+      21,
+      95,
+      1729,
+      292
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "belt/hood": {
+    "sheet": "belt",
+    "rect": [
+      124,
+      429,
+      470,
+      424
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "belt/wheel": {
+    "sheet": "belt",
+    "rect": [
+      764,
+      519,
+      271,
+      280
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "belt/arrow": {
+    "sheet": "belt",
+    "rect": [
+      1257,
+      534,
+      340,
+      265
+    ],
+    "pad": 4,
+    "alpha": 12
+  },
+  "belt/tread": {
+    "sheet": "belt",
+    "rect": [
+      780,
+      142,
+      204,
+      92
+    ]
+  }
+}

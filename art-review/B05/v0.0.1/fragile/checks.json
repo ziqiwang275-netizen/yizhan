@@ -1,0 +1,111 @@
+{
+  "zones": [
+    0,
+    1,
+    2
+  ],
+  "widths": [
+    73,
+    64,
+    53,
+    40,
+    35.67
+  ],
+  "progress": [
+    0,
+    0.12,
+    0.24,
+    0.37,
+    0.5,
+    0.62,
+    0.75,
+    0.87,
+    0.99,
+    1
+  ],
+  "testedFrames": 1440,
+  "maxStars": 2,
+  "minVisibleInk": 84,
+  "minFilmGain": 0.312,
+  "files": [
+    {
+      "filename": "parts/corners.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 59590,
+      "rgba8": 462240
+    },
+    {
+      "filename": "parts/cup.png",
+      "w": 119,
+      "h": 109,
+      "bytes": 22522,
+      "rgba8": 51884
+    },
+    {
+      "filename": "parts/sleeve_ready.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 39091,
+      "rgba8": 462240
+    },
+    {
+      "filename": "parts/bubble.png",
+      "w": 128,
+      "h": 128,
+      "bytes": 14396,
+      "rgba8": 65536
+    },
+    {
+      "filename": "parts/sleeve.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 15549,
+      "rgba8": 462240
+    },
+    {
+      "filename": "png/bare_0.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 177890,
+      "rgba8": 462240
+    },
+    {
+      "filename": "png/wrapped_0.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 139838,
+      "rgba8": 462240
+    },
+    {
+      "filename": "png/bare_1.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 172894,
+      "rgba8": 462240
+    },
+    {
+      "filename": "png/wrapped_1.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 134782,
+      "rgba8": 462240
+    },
+    {
+      "filename": "png/bare_2.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 176360,
+      "rgba8": 462240
+    },
+    {
+      "filename": "png/wrapped_2.png",
+      "w": 360,
+      "h": 321,
+      "bytes": 138117,
+      "rgba8": 462240
+    }
+  ],
+  "addedBytes": 135599,
+  "addedRGBA8": 1041900
+}

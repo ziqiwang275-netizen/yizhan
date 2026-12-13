@@ -1,0 +1,71 @@
+{
+  "scope": "B11–B13 独立评审，未接入游戏",
+  "browser": {
+    "b11/phase1": 8,
+    "b11/phase2": 8,
+    "b12/phase1": 8,
+    "b12/phase2": 8,
+    "b12/phase3": 8,
+    "b12/compare": 5
+  },
+  "handOffs": 192,
+  "chromeCatches": 32,
+  "feedback": {
+    "windows": 4,
+    "pairedStates": 4156,
+    "legacyStates": 2804,
+    "rendered": 416,
+    "regrabs": 32,
+    "reversible": 40
+  },
+  "ambientSamples": 12960,
+  "feedbackScores": 400,
+  "alarmChecks": 100,
+  "atlas": {
+    "themes": 480,
+    "levels": 80,
+    "pages": 13,
+    "windows": [
+      "360x640",
+      "390x845",
+      "430x932",
+      "360x840"
+    ],
+    "compactExact": 25,
+    "maxDelta": 1,
+    "maxChanged": 373
+  },
+  "selection": {
+    "base": {
+      "count": 706,
+      "bytes": 29158632,
+      "rgba8": 258093772
+    },
+    "conditional": {
+      "count": 24,
+      "bytes": 209586,
+      "rgba8": 1938280
+    },
+    "compactOnHold": {
+      "count": 5,
+      "bytes": 221662,
+      "rgba8": 17686016
+    },
+    "staticOnHold": {
+      "count": 4,
+      "bytes": 43674,
+      "rgba8": 424260
+    },
+    "atlas": {
+      "count": 15,
+      "bytes": 2528122,
+      "rgba8": 42773920
+    },
+    "rectangles": 210,
+    "references": 236,
+    "scope": 232,
+    "signed": 2
+  },
+  "candidateSprites": 236,
+  "files": 730
+}

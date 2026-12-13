@@ -1,0 +1,683 @@
+{
+  "samePixels": 368,
+  "cardButtons": 192,
+  "envelopes": [
+    {
+      "id": "promo-four",
+      "window": "360x640",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-dense",
+      "window": "360x640",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-five",
+      "window": "360x640",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-reveal",
+      "window": "360x640",
+      "alarm": false,
+      "start": 600,
+      "quiet": 780,
+      "land": 2500
+    },
+    {
+      "id": "promo-clothes",
+      "window": "360x640",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "fresh-single",
+      "window": "360x640",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "fresh-lower",
+      "window": "360x640",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "fresh-twin",
+      "window": "360x640",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "night-open",
+      "window": "360x640",
+      "alarm": false,
+      "start": 1260,
+      "quiet": 1440,
+      "land": 2160
+    },
+    {
+      "id": "night-scan",
+      "window": "360x640",
+      "alarm": false,
+      "start": 320,
+      "quiet": 500,
+      "land": 2160
+    },
+    {
+      "id": "night-rush",
+      "window": "360x640",
+      "alarm": true,
+      "start": 1260,
+      "quiet": 1440,
+      "land": 2160
+    },
+    {
+      "id": "mega-arrival",
+      "window": "360x640",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "mega-finale",
+      "window": "360x640",
+      "alarm": true,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "mega-brisk",
+      "window": "360x640",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "modes-night_rush",
+      "window": "360x640",
+      "alarm": false,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "modes-scan_mystery",
+      "window": "360x640",
+      "alarm": false,
+      "start": 300,
+      "quiet": 480,
+      "land": 1750
+    },
+    {
+      "id": "modes-heavy_express",
+      "window": "360x640",
+      "alarm": false,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "modes-dual_turbo",
+      "window": "360x640",
+      "alarm": true,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "promo-four",
+      "window": "390x845",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-dense",
+      "window": "390x845",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-five",
+      "window": "390x845",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-reveal",
+      "window": "390x845",
+      "alarm": false,
+      "start": 600,
+      "quiet": 780,
+      "land": 2500
+    },
+    {
+      "id": "promo-clothes",
+      "window": "390x845",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "fresh-single",
+      "window": "390x845",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "fresh-lower",
+      "window": "390x845",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "fresh-twin",
+      "window": "390x845",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "night-open",
+      "window": "390x845",
+      "alarm": false,
+      "start": 1260,
+      "quiet": 1440,
+      "land": 2160
+    },
+    {
+      "id": "night-scan",
+      "window": "390x845",
+      "alarm": false,
+      "start": 320,
+      "quiet": 500,
+      "land": 2160
+    },
+    {
+      "id": "night-rush",
+      "window": "390x845",
+      "alarm": true,
+      "start": 1260,
+      "quiet": 1440,
+      "land": 2160
+    },
+    {
+      "id": "mega-arrival",
+      "window": "390x845",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "mega-finale",
+      "window": "390x845",
+      "alarm": true,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "mega-brisk",
+      "window": "390x845",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "modes-night_rush",
+      "window": "390x845",
+      "alarm": false,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "modes-scan_mystery",
+      "window": "390x845",
+      "alarm": false,
+      "start": 300,
+      "quiet": 480,
+      "land": 1750
+    },
+    {
+      "id": "modes-heavy_express",
+      "window": "390x845",
+      "alarm": false,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "modes-dual_turbo",
+      "window": "390x845",
+      "alarm": true,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "promo-four",
+      "window": "430x932",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-dense",
+      "window": "430x932",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-five",
+      "window": "430x932",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-reveal",
+      "window": "430x932",
+      "alarm": false,
+      "start": 600,
+      "quiet": 780,
+      "land": 2500
+    },
+    {
+      "id": "promo-clothes",
+      "window": "430x932",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "fresh-single",
+      "window": "430x932",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "fresh-lower",
+      "window": "430x932",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "fresh-twin",
+      "window": "430x932",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "night-open",
+      "window": "430x932",
+      "alarm": false,
+      "start": 1260,
+      "quiet": 1440,
+      "land": 2160
+    },
+    {
+      "id": "night-scan",
+      "window": "430x932",
+      "alarm": false,
+      "start": 320,
+      "quiet": 500,
+      "land": 2160
+    },
+    {
+      "id": "night-rush",
+      "window": "430x932",
+      "alarm": true,
+      "start": 1260,
+      "quiet": 1440,
+      "land": 2160
+    },
+    {
+      "id": "mega-arrival",
+      "window": "430x932",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "mega-finale",
+      "window": "430x932",
+      "alarm": true,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "mega-brisk",
+      "window": "430x932",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "modes-night_rush",
+      "window": "430x932",
+      "alarm": false,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "modes-scan_mystery",
+      "window": "430x932",
+      "alarm": false,
+      "start": 300,
+      "quiet": 480,
+      "land": 1750
+    },
+    {
+      "id": "modes-heavy_express",
+      "window": "430x932",
+      "alarm": false,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "modes-dual_turbo",
+      "window": "430x932",
+      "alarm": true,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "promo-four",
+      "window": "360x840",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-dense",
+      "window": "360x840",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-five",
+      "window": "360x840",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "promo-reveal",
+      "window": "360x840",
+      "alarm": false,
+      "start": 600,
+      "quiet": 780,
+      "land": 2500
+    },
+    {
+      "id": "promo-clothes",
+      "window": "360x840",
+      "alarm": false,
+      "start": 850,
+      "quiet": 1030,
+      "land": 1750
+    },
+    {
+      "id": "fresh-single",
+      "window": "360x840",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "fresh-lower",
+      "window": "360x840",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "fresh-twin",
+      "window": "360x840",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "night-open",
+      "window": "360x840",
+      "alarm": false,
+      "start": 1260,
+      "quiet": 1440,
+      "land": 2160
+    },
+    {
+      "id": "night-scan",
+      "window": "360x840",
+      "alarm": false,
+      "start": 320,
+      "quiet": 500,
+      "land": 2160
+    },
+    {
+      "id": "night-rush",
+      "window": "360x840",
+      "alarm": true,
+      "start": 1260,
+      "quiet": 1440,
+      "land": 2160
+    },
+    {
+      "id": "mega-arrival",
+      "window": "360x840",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "mega-finale",
+      "window": "360x840",
+      "alarm": true,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "mega-brisk",
+      "window": "360x840",
+      "alarm": false,
+      "start": 860,
+      "quiet": 1040,
+      "land": 1760
+    },
+    {
+      "id": "modes-night_rush",
+      "window": "360x840",
+      "alarm": false,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "modes-scan_mystery",
+      "window": "360x840",
+      "alarm": false,
+      "start": 300,
+      "quiet": 480,
+      "land": 1750
+    },
+    {
+      "id": "modes-heavy_express",
+      "window": "360x840",
+      "alarm": false,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    },
+    {
+      "id": "modes-dual_turbo",
+      "window": "360x840",
+      "alarm": true,
+      "start": 1000,
+      "quiet": 1180,
+      "land": 1750
+    }
+  ],
+  "scan": [
+    {
+      "win": "360x640",
+      "ms": 600,
+      "before": 0,
+      "after": 765
+    },
+    {
+      "win": "360x640",
+      "ms": 780,
+      "before": 402,
+      "after": 0
+    },
+    {
+      "win": "360x640",
+      "ms": 930,
+      "before": 765,
+      "after": 0
+    },
+    {
+      "win": "360x640",
+      "ms": 1199,
+      "before": 766,
+      "after": 0
+    },
+    {
+      "win": "390x845",
+      "ms": 600,
+      "before": 0,
+      "after": 1011
+    },
+    {
+      "win": "390x845",
+      "ms": 780,
+      "before": 458,
+      "after": 0
+    },
+    {
+      "win": "390x845",
+      "ms": 930,
+      "before": 1009,
+      "after": 0
+    },
+    {
+      "win": "390x845",
+      "ms": 1199,
+      "before": 1011,
+      "after": 0
+    },
+    {
+      "win": "430x932",
+      "ms": 600,
+      "before": 0,
+      "after": 1234
+    },
+    {
+      "win": "430x932",
+      "ms": 780,
+      "before": 532,
+      "after": 0
+    },
+    {
+      "win": "430x932",
+      "ms": 930,
+      "before": 1232,
+      "after": 0
+    },
+    {
+      "win": "430x932",
+      "ms": 1199,
+      "before": 1233,
+      "after": 0
+    },
+    {
+      "win": "360x840",
+      "ms": 600,
+      "before": 0,
+      "after": 837
+    },
+    {
+      "win": "360x840",
+      "ms": 780,
+      "before": 400,
+      "after": 0
+    },
+    {
+      "win": "360x840",
+      "ms": 930,
+      "before": 836,
+      "after": 0
+    },
+    {
+      "win": "360x840",
+      "ms": 1199,
+      "before": 837,
+      "after": 0
+    }
+  ],
+  "alarms": 12,
+  "normal": 60,
+  "reduced": 184
+}

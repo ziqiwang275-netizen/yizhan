@@ -1,0 +1,308 @@
+{
+  "version": "v0.0.1",
+  "part": "ENV-01",
+  "test": "offline composition, logical units, no live host or touch",
+  "assets": [
+    {
+      "file": "parts/stack.png",
+      "w": 540,
+      "h": 312,
+      "bytes": 182686,
+      "rgba8": 673920,
+      "transparentBorder": [
+        18,
+        11,
+        14,
+        10
+      ]
+    },
+    {
+      "file": "mobile/stack.png",
+      "w": 270,
+      "h": 156,
+      "bytes": 46558,
+      "rgba8": 168480,
+      "transparentBorder": [
+        9,
+        5,
+        7,
+        5
+      ]
+    },
+    {
+      "file": "parts/reels.png",
+      "w": 366,
+      "h": 222,
+      "bytes": 97502,
+      "rgba8": 325008,
+      "transparentBorder": [
+        23,
+        16,
+        11,
+        14
+      ]
+    },
+    {
+      "file": "mobile/reels.png",
+      "w": 183,
+      "h": 111,
+      "bytes": 27732,
+      "rgba8": 81252,
+      "transparentBorder": [
+        11,
+        8,
+        5,
+        7
+      ]
+    }
+  ],
+  "mobile": {
+    "bytes": 74290,
+    "rgba8": 249732
+  },
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "inset": 28,
+      "compact": [
+        8,
+        28,
+        64,
+        44
+      ],
+      "wx": [
+        261,
+        34,
+        90,
+        32
+      ],
+      "dy": [
+        248,
+        33,
+        102,
+        34
+      ],
+      "hudTop": 71,
+      "stock": {
+        "rect": [
+          99,
+          15.23,
+          81.9,
+          47.32
+        ],
+        "minPixelsPerUnit": 3.3
+      },
+      "tape": {
+        "rect": [
+          168.16,
+          27.52,
+          55.51,
+          33.67
+        ],
+        "minPixelsPerUnit": 3.3
+      },
+      "gap": [
+        9,
+        45
+      ],
+      "canopy": [
+        255,
+        0,
+        105,
+        26
+      ],
+      "light": [
+        0,
+        0,
+        360,
+        217
+      ]
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "inset": 48,
+      "compact": [
+        8,
+        48,
+        64,
+        44
+      ],
+      "wx": [
+        291,
+        54,
+        90,
+        32
+      ],
+      "dy": [
+        278,
+        53,
+        102,
+        34
+      ],
+      "hudTop": 91,
+      "stock": {
+        "rect": [
+          107,
+          26,
+          97.5,
+          56.33
+        ],
+        "minPixelsPerUnit": 2.77
+      },
+      "tape": {
+        "rect": [
+          189.33,
+          40.63,
+          66.08,
+          40.08
+        ],
+        "minPixelsPerUnit": 2.77
+      },
+      "gap": [
+        9,
+        62
+      ],
+      "canopy": [
+        276,
+        0,
+        114,
+        29
+      ],
+      "light": [
+        0,
+        0,
+        390,
+        291
+      ]
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "inset": 54,
+      "compact": [
+        8,
+        54,
+        64,
+        44
+      ],
+      "wx": [
+        331,
+        60,
+        90,
+        32
+      ],
+      "dy": [
+        318,
+        59,
+        102,
+        34
+      ],
+      "hudTop": 97,
+      "stock": {
+        "rect": [
+          118,
+          25.33,
+          107.5,
+          62.11
+        ],
+        "minPixelsPerUnit": 2.51
+      },
+      "tape": {
+        "rect": [
+          208.78,
+          41.46,
+          72.86,
+          44.19
+        ],
+        "minPixelsPerUnit": 2.51
+      },
+      "gap": [
+        10,
+        65
+      ],
+      "canopy": [
+        305,
+        0,
+        125,
+        32
+      ],
+      "light": [
+        0,
+        0,
+        430,
+        319
+      ]
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "inset": 37,
+      "compact": [
+        8,
+        37,
+        64,
+        44
+      ],
+      "wx": [
+        261,
+        43,
+        90,
+        32
+      ],
+      "dy": [
+        248,
+        42,
+        102,
+        34
+      ],
+      "hudTop": 80,
+      "stock": {
+        "rect": [
+          99,
+          20,
+          90,
+          52
+        ],
+        "minPixelsPerUnit": 3
+      },
+      "tape": {
+        "rect": [
+          175,
+          33.5,
+          61,
+          37
+        ],
+        "minPixelsPerUnit": 3
+      },
+      "gap": [
+        8,
+        54
+      ],
+      "canopy": [
+        255,
+        0,
+        105,
+        26
+      ],
+      "light": [
+        0,
+        0,
+        360,
+        291
+      ]
+    }
+  ],
+  "source": {
+    "width": 1080,
+    "height": 2340,
+    "layerNames": [
+      "data/wood.png",
+      "data/courtyard.png",
+      "data/light.png",
+      "data/awning.png",
+      "data/stock.png"
+    ]
+  }
+}

@@ -1,0 +1,1085 @@
+{
+  "groups": 8,
+  "rows": [
+    {
+      "id": "360x640",
+      "low": false,
+      "keys": {
+        "board/pause": {
+          "inside": 3448,
+          "outside": 0,
+          "rect": [
+            307,
+            71,
+            48,
+            48
+          ],
+          "disabled": false
+        },
+        "board/breath": {
+          "inside": 22544,
+          "outside": 0,
+          "rect": [
+            14,
+            550,
+            104,
+            63
+          ],
+          "disabled": false
+        },
+        "pause/resume": {
+          "inside": 63084,
+          "outside": 0,
+          "rect": [
+            49,
+            319,
+            262,
+            58
+          ],
+          "disabled": false
+        },
+        "pause/retry": {
+          "inside": 55057,
+          "outside": 0,
+          "rect": [
+            49,
+            387,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "pause/back": {
+          "inside": 51202,
+          "outside": 0,
+          "rect": [
+            49,
+            449,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "prop/buy": {
+          "inside": 0,
+          "outside": 0,
+          "rect": [
+            49,
+            327,
+            262,
+            52
+          ],
+          "disabled": true
+        },
+        "prop/video": {
+          "inside": 62932,
+          "outside": 0,
+          "rect": [
+            49,
+            389,
+            262,
+            58
+          ],
+          "disabled": false
+        },
+        "prop/cancel": {
+          "inside": 7993,
+          "outside": 0,
+          "rect": [
+            49,
+            457,
+            262,
+            48
+          ],
+          "disabled": false
+        },
+        "waiting/cancel": {
+          "inside": 9082,
+          "outside": 0,
+          "rect": [
+            49,
+            419,
+            262,
+            48
+          ],
+          "disabled": false
+        },
+        "cancelled/again": {
+          "inside": 54576,
+          "outside": 0,
+          "rect": [
+            49,
+            353,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "cancelled/cancel": {
+          "inside": 50965,
+          "outside": 0,
+          "rect": [
+            49,
+            415,
+            262,
+            52
+          ],
+          "disabled": false
+        }
+      },
+      "verified": [
+        "board",
+        "pause",
+        "prop",
+        "waiting",
+        "cancelled",
+        "done"
+      ]
+    },
+    {
+      "id": "360x640",
+      "low": true,
+      "keys": {
+        "board/pause": {
+          "inside": 1067,
+          "outside": 0,
+          "rect": [
+            307,
+            71,
+            48,
+            48
+          ],
+          "disabled": false
+        },
+        "board/breath": {
+          "inside": 3043,
+          "outside": 0,
+          "rect": [
+            14,
+            550,
+            104,
+            63
+          ],
+          "disabled": false
+        },
+        "pause/resume": {
+          "inside": 6802,
+          "outside": 0,
+          "rect": [
+            49,
+            319,
+            262,
+            58
+          ],
+          "disabled": false
+        },
+        "pause/retry": {
+          "inside": 6704,
+          "outside": 0,
+          "rect": [
+            49,
+            387,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "pause/back": {
+          "inside": 6704,
+          "outside": 0,
+          "rect": [
+            49,
+            449,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "prop/buy": {
+          "inside": 0,
+          "outside": 0,
+          "rect": [
+            49,
+            327,
+            262,
+            52
+          ],
+          "disabled": true
+        },
+        "prop/video": {
+          "inside": 6802,
+          "outside": 0,
+          "rect": [
+            49,
+            389,
+            262,
+            58
+          ],
+          "disabled": false
+        },
+        "prop/cancel": {
+          "inside": 6645,
+          "outside": 0,
+          "rect": [
+            49,
+            457,
+            262,
+            48
+          ],
+          "disabled": false
+        },
+        "waiting/cancel": {
+          "inside": 6645,
+          "outside": 0,
+          "rect": [
+            49,
+            419,
+            262,
+            48
+          ],
+          "disabled": false
+        },
+        "cancelled/again": {
+          "inside": 6704,
+          "outside": 0,
+          "rect": [
+            49,
+            353,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "cancelled/cancel": {
+          "inside": 6704,
+          "outside": 0,
+          "rect": [
+            49,
+            415,
+            262,
+            52
+          ],
+          "disabled": false
+        }
+      },
+      "verified": [
+        "board",
+        "pause",
+        "prop",
+        "waiting",
+        "cancelled",
+        "done"
+      ]
+    },
+    {
+      "id": "390x845",
+      "low": false,
+      "keys": {
+        "board/pause": {
+          "inside": 4800,
+          "outside": 0,
+          "rect": [
+            337,
+            96,
+            48,
+            48
+          ],
+          "disabled": false
+        },
+        "board/breath": {
+          "inside": 33650,
+          "outside": 0,
+          "rect": [
+            15.166667,
+            718.5,
+            112.666667,
+            84.916667
+          ],
+          "disabled": false
+        },
+        "pause/resume": {
+          "inside": 73294,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            424.24994300000003,
+            283.83324600000003,
+            62.83331400000001
+          ],
+          "disabled": false
+        },
+        "pause/retry": {
+          "inside": 64168,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            497.91658700000005,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": false
+        },
+        "pause/back": {
+          "inside": 59943,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            565.0832330000001,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": false
+        },
+        "prop/buy": {
+          "inside": 0,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            432.083277,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": true
+        },
+        "prop/video": {
+          "inside": 73205,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            499.249923,
+            283.83324600000003,
+            62.83331400000001
+          ],
+          "disabled": false
+        },
+        "prop/cancel": {
+          "inside": 9795,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            572.916567,
+            283.83324600000003,
+            51.999984000000005
+          ],
+          "disabled": false
+        },
+        "waiting/cancel": {
+          "inside": 10367,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            532.666592,
+            283.83324600000003,
+            51.999984000000005
+          ],
+          "disabled": false
+        },
+        "cancelled/again": {
+          "inside": 63522,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            461.24994300000003,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": false
+        },
+        "cancelled/cancel": {
+          "inside": 59337,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            528.416589,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": false
+        }
+      },
+      "verified": [
+        "board",
+        "pause",
+        "prop",
+        "waiting",
+        "cancelled",
+        "done"
+      ]
+    },
+    {
+      "id": "390x845",
+      "low": true,
+      "keys": {
+        "board/pause": {
+          "inside": 1289,
+          "outside": 0,
+          "rect": [
+            337,
+            96,
+            48,
+            48
+          ],
+          "disabled": false
+        },
+        "board/breath": {
+          "inside": 3368,
+          "outside": 0,
+          "rect": [
+            15.166667,
+            718.5,
+            112.666667,
+            84.916667
+          ],
+          "disabled": false
+        },
+        "pause/resume": {
+          "inside": 7465,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            424.24994300000003,
+            283.83324600000003,
+            62.83331400000001
+          ],
+          "disabled": false
+        },
+        "pause/retry": {
+          "inside": 7389,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            497.91658700000005,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": false
+        },
+        "pause/back": {
+          "inside": 6451,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            565.0832330000001,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": false
+        },
+        "prop/buy": {
+          "inside": 0,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            432.083277,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": true
+        },
+        "prop/video": {
+          "inside": 7465,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            499.249923,
+            283.83324600000003,
+            62.83331400000001
+          ],
+          "disabled": false
+        },
+        "prop/cancel": {
+          "inside": 6856,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            572.916567,
+            283.83324600000003,
+            51.999984000000005
+          ],
+          "disabled": false
+        },
+        "waiting/cancel": {
+          "inside": 7300,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            532.666592,
+            283.83324600000003,
+            51.999984000000005
+          ],
+          "disabled": false
+        },
+        "cancelled/again": {
+          "inside": 7376,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            461.24994300000003,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": false
+        },
+        "cancelled/cancel": {
+          "inside": 7389,
+          "outside": 0,
+          "rect": [
+            53.083376999999984,
+            528.416589,
+            283.83324600000003,
+            56.333316
+          ],
+          "disabled": false
+        }
+      },
+      "verified": [
+        "board",
+        "pause",
+        "prop",
+        "waiting",
+        "cancelled",
+        "done"
+      ]
+    },
+    {
+      "id": "430x932",
+      "low": false,
+      "keys": {
+        "board/pause": {
+          "inside": 4791,
+          "outside": 0,
+          "rect": [
+            377,
+            105,
+            48,
+            48
+          ],
+          "disabled": false
+        },
+        "board/breath": {
+          "inside": 40867,
+          "outside": 0,
+          "rect": [
+            16.722222,
+            796.166667,
+            124.222222,
+            93.472222
+          ],
+          "disabled": false
+        },
+        "pause/resume": {
+          "inside": 89136,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            470.249924,
+            312.94432800000004,
+            69.277752
+          ],
+          "disabled": false
+        },
+        "pause/retry": {
+          "inside": 77722,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            551.472116,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": false
+        },
+        "pause/back": {
+          "inside": 72566,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            625.527644,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": false
+        },
+        "prop/buy": {
+          "inside": 0,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            478.861036,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": true
+        },
+        "prop/video": {
+          "inside": 88610,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            552.916564,
+            312.94432800000004,
+            69.277752
+          ],
+          "disabled": false
+        },
+        "prop/cancel": {
+          "inside": 11737,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            634.1387560000001,
+            312.94432800000004,
+            57.33331200000001
+          ],
+          "disabled": false
+        },
+        "waiting/cancel": {
+          "inside": 12354,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            589.555456,
+            312.94432800000004,
+            57.33331200000001
+          ],
+          "disabled": false
+        },
+        "cancelled/again": {
+          "inside": 76907,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            510.249924,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": false
+        },
+        "cancelled/cancel": {
+          "inside": 72154,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            584.3054520000001,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": false
+        }
+      },
+      "verified": [
+        "board",
+        "pause",
+        "prop",
+        "waiting",
+        "cancelled",
+        "done"
+      ]
+    },
+    {
+      "id": "430x932",
+      "low": true,
+      "keys": {
+        "board/pause": {
+          "inside": 1289,
+          "outside": 0,
+          "rect": [
+            377,
+            105,
+            48,
+            48
+          ],
+          "disabled": false
+        },
+        "board/breath": {
+          "inside": 3850,
+          "outside": 0,
+          "rect": [
+            16.722222,
+            796.166667,
+            124.222222,
+            93.472222
+          ],
+          "disabled": false
+        },
+        "pause/resume": {
+          "inside": 9426,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            470.249924,
+            312.94432800000004,
+            69.277752
+          ],
+          "disabled": false
+        },
+        "pause/retry": {
+          "inside": 9299,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            551.472116,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": false
+        },
+        "pause/back": {
+          "inside": 8803,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            625.527644,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": false
+        },
+        "prop/buy": {
+          "inside": 0,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            478.861036,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": true
+        },
+        "prop/video": {
+          "inside": 9408,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            552.916564,
+            312.94432800000004,
+            69.277752
+          ],
+          "disabled": false
+        },
+        "prop/cancel": {
+          "inside": 8210,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            634.1387560000001,
+            312.94432800000004,
+            57.33331200000001
+          ],
+          "disabled": false
+        },
+        "waiting/cancel": {
+          "inside": 8238,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            589.555456,
+            312.94432800000004,
+            57.33331200000001
+          ],
+          "disabled": false
+        },
+        "cancelled/again": {
+          "inside": 8812,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            510.249924,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": false
+        },
+        "cancelled/cancel": {
+          "inside": 8798,
+          "outside": 0,
+          "rect": [
+            58.52783599999998,
+            584.3054520000001,
+            312.94432800000004,
+            62.111088
+          ],
+          "disabled": false
+        }
+      },
+      "verified": [
+        "board",
+        "pause",
+        "prop",
+        "waiting",
+        "cancelled",
+        "done"
+      ]
+    },
+    {
+      "id": "360x840",
+      "low": false,
+      "keys": {
+        "board/pause": {
+          "inside": 4282,
+          "outside": 0,
+          "rect": [
+            307,
+            83,
+            48,
+            48
+          ],
+          "disabled": false
+        },
+        "board/breath": {
+          "inside": 28449,
+          "outside": 0,
+          "rect": [
+            14,
+            727,
+            104,
+            78
+          ],
+          "disabled": false
+        },
+        "pause/resume": {
+          "inside": 63085,
+          "outside": 0,
+          "rect": [
+            49,
+            420,
+            262,
+            58
+          ],
+          "disabled": false
+        },
+        "pause/retry": {
+          "inside": 55057,
+          "outside": 0,
+          "rect": [
+            49,
+            488,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "pause/back": {
+          "inside": 51202,
+          "outside": 0,
+          "rect": [
+            49,
+            550,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "prop/buy": {
+          "inside": 0,
+          "outside": 0,
+          "rect": [
+            49,
+            427,
+            262,
+            52
+          ],
+          "disabled": true
+        },
+        "prop/video": {
+          "inside": 62932,
+          "outside": 0,
+          "rect": [
+            49,
+            489,
+            262,
+            58
+          ],
+          "disabled": false
+        },
+        "prop/cancel": {
+          "inside": 7993,
+          "outside": 0,
+          "rect": [
+            49,
+            557,
+            262,
+            48
+          ],
+          "disabled": false
+        },
+        "waiting/cancel": {
+          "inside": 9082,
+          "outside": 0,
+          "rect": [
+            49,
+            520,
+            262,
+            48
+          ],
+          "disabled": false
+        },
+        "cancelled/again": {
+          "inside": 54576,
+          "outside": 0,
+          "rect": [
+            49,
+            454,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "cancelled/cancel": {
+          "inside": 50965,
+          "outside": 0,
+          "rect": [
+            49,
+            516,
+            262,
+            52
+          ],
+          "disabled": false
+        }
+      },
+      "verified": [
+        "board",
+        "pause",
+        "prop",
+        "waiting",
+        "cancelled",
+        "done"
+      ]
+    },
+    {
+      "id": "360x840",
+      "low": true,
+      "keys": {
+        "board/pause": {
+          "inside": 1229,
+          "outside": 0,
+          "rect": [
+            307,
+            83,
+            48,
+            48
+          ],
+          "disabled": false
+        },
+        "board/breath": {
+          "inside": 3387,
+          "outside": 0,
+          "rect": [
+            14,
+            727,
+            104,
+            78
+          ],
+          "disabled": false
+        },
+        "pause/resume": {
+          "inside": 6802,
+          "outside": 0,
+          "rect": [
+            49,
+            420,
+            262,
+            58
+          ],
+          "disabled": false
+        },
+        "pause/retry": {
+          "inside": 6704,
+          "outside": 0,
+          "rect": [
+            49,
+            488,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "pause/back": {
+          "inside": 6704,
+          "outside": 0,
+          "rect": [
+            49,
+            550,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "prop/buy": {
+          "inside": 0,
+          "outside": 0,
+          "rect": [
+            49,
+            427,
+            262,
+            52
+          ],
+          "disabled": true
+        },
+        "prop/video": {
+          "inside": 6802,
+          "outside": 0,
+          "rect": [
+            49,
+            489,
+            262,
+            58
+          ],
+          "disabled": false
+        },
+        "prop/cancel": {
+          "inside": 6645,
+          "outside": 0,
+          "rect": [
+            49,
+            557,
+            262,
+            48
+          ],
+          "disabled": false
+        },
+        "waiting/cancel": {
+          "inside": 6645,
+          "outside": 0,
+          "rect": [
+            49,
+            520,
+            262,
+            48
+          ],
+          "disabled": false
+        },
+        "cancelled/again": {
+          "inside": 6704,
+          "outside": 0,
+          "rect": [
+            49,
+            454,
+            262,
+            52
+          ],
+          "disabled": false
+        },
+        "cancelled/cancel": {
+          "inside": 6704,
+          "outside": 0,
+          "rect": [
+            49,
+            516,
+            262,
+            52
+          ],
+          "disabled": false
+        }
+      },
+      "verified": [
+        "board",
+        "pause",
+        "prop",
+        "waiting",
+        "cancelled",
+        "done"
+      ]
+    }
+  ]
+}

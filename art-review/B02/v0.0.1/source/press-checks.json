@@ -1,0 +1,130 @@
+{
+  "stateChecks": [
+    "70ms contact and 110ms return",
+    "1ms tap, repeated tap continuity, cancellation before contact",
+    "low-motion short tap and immediate cancel"
+  ],
+  "results": [
+    {
+      "id": "360x640",
+      "minHeights": {
+        "sizes": 57,
+        "state": 57,
+        "guides": 57,
+        "motion": 57
+      },
+      "visibleAndFixed": [
+        "challenge",
+        "daily",
+        "relax",
+        "start",
+        "upgrade",
+        "book",
+        "task",
+        "checkin"
+      ],
+      "confirmed": 14,
+      "cancelled": 10,
+      "cancelChecks": [
+        "drag-out and back",
+        "touchcancel",
+        "Escape",
+        "blur",
+        "low motion cancel",
+        "preference change"
+      ],
+      "nativeSize": true
+    },
+    {
+      "id": "390x845",
+      "minHeights": {
+        "sizes": 73.65625,
+        "state": 73.65625,
+        "guides": 73.65625,
+        "motion": 73.65625
+      },
+      "visibleAndFixed": [
+        "challenge",
+        "daily",
+        "relax",
+        "start",
+        "upgrade",
+        "book",
+        "task",
+        "checkin"
+      ],
+      "confirmed": 14,
+      "cancelled": 10,
+      "cancelChecks": [
+        "drag-out and back",
+        "touchcancel",
+        "Escape",
+        "blur",
+        "low motion cancel",
+        "preference change"
+      ],
+      "nativeSize": true
+    },
+    {
+      "id": "430x932",
+      "minHeights": {
+        "sizes": 81.21875,
+        "state": 81.21875,
+        "guides": 81.21875,
+        "motion": 81.21875
+      },
+      "visibleAndFixed": [
+        "challenge",
+        "daily",
+        "relax",
+        "start",
+        "upgrade",
+        "book",
+        "task",
+        "checkin"
+      ],
+      "confirmed": 14,
+      "cancelled": 10,
+      "cancelChecks": [
+        "drag-out and back",
+        "touchcancel",
+        "Escape",
+        "blur",
+        "low motion cancel",
+        "preference change"
+      ],
+      "nativeSize": true
+    },
+    {
+      "id": "360x840",
+      "minHeights": {
+        "sizes": 73.515625,
+        "state": 73.515625,
+        "guides": 73.515625,
+        "motion": 73.515625
+      },
+      "visibleAndFixed": [
+        "challenge",
+        "daily",
+        "relax",
+        "start",
+        "upgrade",
+        "book",
+        "task",
+        "checkin"
+      ],
+      "confirmed": 14,
+      "cancelled": 10,
+      "cancelChecks": [
+        "drag-out and back",
+        "touchcancel",
+        "Escape",
+        "blur",
+        "low motion cancel",
+        "preference change"
+      ],
+      "nativeSize": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "name": "B06-preview-v0.0.1.zip",
+  "bytes": 17481364,
+  "sha256": "f1ebdcdcabeee0e016107c618e729fb502211e48dc1eab192ab0b43d640b3903",
+  "crc": true,
+  "run": {
+    "windows": [
+      "360x640",
+      "390x845",
+      "430x932",
+      "360x840"
+    ],
+    "tracks": 22,
+    "views": 88,
+    "toggles": 176,
+    "steps": 0,
+    "items": 0,
+    "cards": 96,
+    "profiles": 216,
+    "errors": [],
+    "fitChecks": 4,
+    "served": 473
+  }
+}

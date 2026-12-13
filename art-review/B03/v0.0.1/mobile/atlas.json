@@ -1,0 +1,239 @@
+{
+  "stats": {
+    "width": 1536,
+    "height": 1124,
+    "pad": 3,
+    "gap": 2,
+    "count": 37,
+    "sourceBytes": 5693791,
+    "bytes": 412740,
+    "rgba8": 6905856,
+    "alphaPixels": 1216660,
+    "maxAlphaDelta": 0
+  },
+  "origin": "upper left, xywh, without extrusion",
+  "parts": {
+    "actor/desk": [
+      3,
+      3,
+      390,
+      346
+    ],
+    "belt/hood": [
+      401,
+      3,
+      340,
+      307
+    ],
+    "actor/small": [
+      749,
+      3,
+      268,
+      238
+    ],
+    "belt/track": [
+      3,
+      357,
+      1296,
+      219
+    ],
+    "props/stamp": [
+      1307,
+      357,
+      143,
+      206
+    ],
+    "props/hand": [
+      3,
+      584,
+      129,
+      190
+    ],
+    "props/clear": [
+      140,
+      584,
+      180,
+      180
+    ],
+    "props/breath": [
+      328,
+      584,
+      135,
+      180
+    ],
+    "props/helper": [
+      471,
+      584,
+      232,
+      175
+    ],
+    "actor/avatar": [
+      711,
+      584,
+      222,
+      172
+    ],
+    "shelf/png/label_almond": [
+      941,
+      584,
+      152,
+      120
+    ],
+    "shelf/png/label_blue": [
+      1101,
+      584,
+      152,
+      120
+    ],
+    "shelf/png/label_lavender": [
+      1261,
+      584,
+      152,
+      120
+    ],
+    "shelf/png/label_pea": [
+      3,
+      782,
+      152,
+      120
+    ],
+    "shelf/png/label_peach": [
+      163,
+      782,
+      152,
+      120
+    ],
+    "shelf/png/label_wheat": [
+      323,
+      782,
+      152,
+      120
+    ],
+    "belt/wheel": [
+      483,
+      782,
+      108,
+      112
+    ],
+    "shelf/png/plaque_almond": [
+      599,
+      782,
+      288,
+      106
+    ],
+    "shelf/png/plaque_blue": [
+      895,
+      782,
+      288,
+      106
+    ],
+    "shelf/png/plaque_lavender": [
+      1191,
+      782,
+      288,
+      106
+    ],
+    "shelf/png/plaque_pea": [
+      3,
+      910,
+      288,
+      106
+    ],
+    "shelf/png/plaque_peach": [
+      299,
+      910,
+      288,
+      106
+    ],
+    "shelf/png/plaque_wheat": [
+      595,
+      910,
+      288,
+      106
+    ],
+    "shelf/png/label_small_almond": [
+      891,
+      910,
+      120,
+      96
+    ],
+    "shelf/png/label_small_blue": [
+      1019,
+      910,
+      120,
+      96
+    ],
+    "shelf/png/label_small_lavender": [
+      1147,
+      910,
+      120,
+      96
+    ],
+    "shelf/png/label_small_pea": [
+      1275,
+      910,
+      120,
+      96
+    ],
+    "shelf/png/label_small_peach": [
+      1403,
+      910,
+      120,
+      96
+    ],
+    "shelf/png/label_small_wheat": [
+      3,
+      1024,
+      120,
+      96
+    ],
+    "samples/pill": [
+      131,
+      1024,
+      93,
+      96
+    ],
+    "samples/noodles": [
+      232,
+      1024,
+      89,
+      96
+    ],
+    "samples/tulip": [
+      329,
+      1024,
+      84,
+      96
+    ],
+    "samples/tea": [
+      421,
+      1024,
+      75,
+      96
+    ],
+    "samples/donut": [
+      504,
+      1024,
+      96,
+      95
+    ],
+    "samples/fish": [
+      608,
+      1024,
+      96,
+      73
+    ],
+    "belt/tread": [
+      712,
+      1024,
+      160,
+      72
+    ],
+    "belt/arrow": [
+      880,
+      1024,
+      88,
+      69
+    ]
+  }
+}

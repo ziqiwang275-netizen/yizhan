@@ -1,0 +1,511 @@
+{
+  "frames": 2532,
+  "pairs": 1088,
+  "windows": [
+    {
+      "id": "night_rush",
+      "size": "360x640",
+      "theme": "promo",
+      "date": "2026-12-15",
+      "seed": "#3FE6",
+      "device": null,
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "night_rush",
+      "size": "390x845",
+      "theme": "promo",
+      "date": "2026-12-15",
+      "seed": "#3FE6",
+      "device": null,
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "night_rush",
+      "size": "430x932",
+      "theme": "promo",
+      "date": "2026-12-15",
+      "seed": "#3FE6",
+      "device": null,
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "night_rush",
+      "size": "360x840",
+      "theme": "promo",
+      "date": "2026-12-15",
+      "seed": "#3FE6",
+      "device": null,
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "scan_mystery",
+      "size": "360x640",
+      "theme": "night",
+      "date": "2026-12-16",
+      "seed": "#3E53",
+      "device": null,
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "scan_mystery",
+      "size": "390x845",
+      "theme": "night",
+      "date": "2026-12-16",
+      "seed": "#3E53",
+      "device": null,
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "scan_mystery",
+      "size": "430x932",
+      "theme": "night",
+      "date": "2026-12-16",
+      "seed": "#3E53",
+      "device": null,
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "scan_mystery",
+      "size": "360x840",
+      "theme": "night",
+      "date": "2026-12-16",
+      "seed": "#3E53",
+      "device": null,
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "heavy_express",
+      "size": "360x640",
+      "theme": "mega",
+      "date": "2026-12-12",
+      "seed": "#449F",
+      "device": "scale",
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "heavy_express",
+      "size": "390x845",
+      "theme": "mega",
+      "date": "2026-12-12",
+      "seed": "#449F",
+      "device": "scale",
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "heavy_express",
+      "size": "430x932",
+      "theme": "mega",
+      "date": "2026-12-12",
+      "seed": "#449F",
+      "device": "scale",
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "heavy_express",
+      "size": "360x840",
+      "theme": "mega",
+      "date": "2026-12-12",
+      "seed": "#449F",
+      "device": "scale",
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "return_storm",
+      "size": "360x640",
+      "theme": "promo",
+      "date": "2026-12-13",
+      "seed": "#430C",
+      "device": "bin",
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "return_storm",
+      "size": "390x845",
+      "theme": "promo",
+      "date": "2026-12-13",
+      "seed": "#430C",
+      "device": "bin",
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "return_storm",
+      "size": "430x932",
+      "theme": "promo",
+      "date": "2026-12-13",
+      "seed": "#430C",
+      "device": "bin",
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "return_storm",
+      "size": "360x840",
+      "theme": "promo",
+      "date": "2026-12-13",
+      "seed": "#430C",
+      "device": "bin",
+      "shots": [
+        {
+          "score": 1270,
+          "packed": false,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "dual_turbo",
+      "size": "360x640",
+      "theme": "fresh",
+      "date": "2026-12-14",
+      "seed": "#4179",
+      "device": null,
+      "shots": [
+        {
+          "score": 1437,
+          "packed": true,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "dual_turbo",
+      "size": "390x845",
+      "theme": "fresh",
+      "date": "2026-12-14",
+      "seed": "#4179",
+      "device": null,
+      "shots": [
+        {
+          "score": 1437,
+          "packed": true,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "dual_turbo",
+      "size": "430x932",
+      "theme": "fresh",
+      "date": "2026-12-14",
+      "seed": "#4179",
+      "device": null,
+      "shots": [
+        {
+          "score": 1437,
+          "packed": true,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "dual_turbo",
+      "size": "360x840",
+      "theme": "fresh",
+      "date": "2026-12-14",
+      "seed": "#4179",
+      "device": null,
+      "shots": [
+        {
+          "score": 1437,
+          "packed": true,
+          "elapsed": 32.4,
+          "wave": 2
+        }
+      ]
+    },
+    {
+      "id": "easy",
+      "size": "360x640",
+      "theme": "region",
+      "device": null,
+      "shots": [
+        {
+          "score": 740,
+          "packed": true,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "easy",
+      "size": "390x845",
+      "theme": "region",
+      "device": null,
+      "shots": [
+        {
+          "score": 740,
+          "packed": true,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "easy",
+      "size": "430x932",
+      "theme": "region",
+      "device": null,
+      "shots": [
+        {
+          "score": 740,
+          "packed": true,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "easy",
+      "size": "360x840",
+      "theme": "region",
+      "device": null,
+      "shots": [
+        {
+          "score": 740,
+          "packed": true,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "mild",
+      "size": "360x640",
+      "theme": "promo",
+      "device": null,
+      "shots": [
+        {
+          "score": 640,
+          "packed": false,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "mild",
+      "size": "390x845",
+      "theme": "promo",
+      "device": null,
+      "shots": [
+        {
+          "score": 640,
+          "packed": false,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "mild",
+      "size": "430x932",
+      "theme": "promo",
+      "device": null,
+      "shots": [
+        {
+          "score": 640,
+          "packed": false,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "mild",
+      "size": "360x840",
+      "theme": "promo",
+      "device": null,
+      "shots": [
+        {
+          "score": 640,
+          "packed": false,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "brisk",
+      "size": "360x640",
+      "theme": "mega",
+      "device": null,
+      "shots": [
+        {
+          "score": 640,
+          "packed": false,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "brisk",
+      "size": "390x845",
+      "theme": "mega",
+      "device": null,
+      "shots": [
+        {
+          "score": 640,
+          "packed": false,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "brisk",
+      "size": "430x932",
+      "theme": "mega",
+      "device": null,
+      "shots": [
+        {
+          "score": 640,
+          "packed": false,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    },
+    {
+      "id": "brisk",
+      "size": "360x840",
+      "theme": "mega",
+      "device": null,
+      "shots": [
+        {
+          "score": 640,
+          "packed": false,
+          "elapsed": 0,
+          "wave": null
+        }
+      ]
+    }
+  ],
+  "min": {
+    "box": 37.548534355666895,
+    "captionContrast": 4.758056971475836,
+    "tapW": 48,
+    "tapH": 48,
+    "label": 18.37036
+  },
+  "max": {
+    "box": 73.22300414993391,
+    "captionContrast": 13.471810026326018,
+    "tapW": 301,
+    "tapH": 71.66666666666667,
+    "label": 27.091772136000003
+  },
+  "overlay": 76,
+  "hidden": 80,
+  "captions": 2660
+}

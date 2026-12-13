@@ -1,0 +1,6654 @@
+{
+  "chapters": [
+    {
+      "n": 1,
+      "name": "开业第一天",
+      "theme": "region",
+      "topic": "片区派送",
+      "need": 0,
+      "levels": [
+        {
+          "id": 1,
+          "type": "tutorial",
+          "duration": 30,
+          "targetScore": 200
+        },
+        {
+          "id": 2,
+          "type": "normal",
+          "duration": 45,
+          "targetScore": 8700
+        },
+        {
+          "id": 3,
+          "type": "normal",
+          "duration": 55,
+          "targetScore": 15600
+        },
+        {
+          "id": 4,
+          "type": "rush",
+          "duration": 60,
+          "targetScore": 17500
+        },
+        {
+          "id": 5,
+          "type": "normal",
+          "duration": 65,
+          "targetScore": 22900
+        },
+        {
+          "id": 6,
+          "type": "normal",
+          "duration": 70,
+          "targetScore": 26500
+        },
+        {
+          "id": 7,
+          "type": "normal",
+          "duration": 75,
+          "targetScore": 30500
+        },
+        {
+          "id": 8,
+          "type": "rush",
+          "duration": 80,
+          "targetScore": 31600
+        },
+        {
+          "id": 9,
+          "type": "normal",
+          "duration": 85,
+          "targetScore": 37900
+        },
+        {
+          "id": 10,
+          "type": "boss",
+          "duration": 90,
+          "targetScore": 38500
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "name": "小区熟了",
+      "theme": "region",
+      "topic": "片区派送",
+      "need": 12,
+      "levels": [
+        {
+          "id": 11,
+          "type": "normal",
+          "duration": 95,
+          "targetScore": 40000
+        },
+        {
+          "id": 12,
+          "type": "normal",
+          "duration": 95,
+          "targetScore": 40800
+        },
+        {
+          "id": 13,
+          "type": "normal",
+          "duration": 95,
+          "targetScore": 41800
+        },
+        {
+          "id": 14,
+          "type": "normal",
+          "duration": 95,
+          "targetScore": 42300
+        },
+        {
+          "id": 15,
+          "type": "rush",
+          "duration": 100,
+          "targetScore": 45000
+        },
+        {
+          "id": 16,
+          "type": "normal",
+          "duration": 100,
+          "targetScore": 41100
+        },
+        {
+          "id": 17,
+          "type": "normal",
+          "duration": 100,
+          "targetScore": 46500
+        },
+        {
+          "id": 18,
+          "type": "normal",
+          "duration": 100,
+          "targetScore": 46700
+        },
+        {
+          "id": 19,
+          "type": "normal",
+          "duration": 100,
+          "targetScore": 44000
+        },
+        {
+          "id": 20,
+          "type": "boss",
+          "duration": 100,
+          "targetScore": 48700
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "name": "双十一",
+      "theme": "promo",
+      "topic": "品类分拣",
+      "need": 30,
+      "levels": [
+        {
+          "id": 21,
+          "type": "normal",
+          "duration": 100,
+          "targetScore": 49100
+        },
+        {
+          "id": 22,
+          "type": "normal",
+          "duration": 100,
+          "targetScore": 46300
+        },
+        {
+          "id": 23,
+          "type": "normal",
+          "duration": 105,
+          "targetScore": 54300
+        },
+        {
+          "id": 24,
+          "type": "normal",
+          "duration": 105,
+          "targetScore": 54500
+        },
+        {
+          "id": 25,
+          "type": "rush",
+          "duration": 105,
+          "targetScore": 50800
+        },
+        {
+          "id": 26,
+          "type": "normal",
+          "duration": 105,
+          "targetScore": 48500
+        },
+        {
+          "id": 27,
+          "type": "normal",
+          "duration": 105,
+          "targetScore": 48600
+        },
+        {
+          "id": 28,
+          "type": "normal",
+          "duration": 105,
+          "targetScore": 46300
+        },
+        {
+          "id": 29,
+          "type": "normal",
+          "duration": 105,
+          "targetScore": 50500
+        },
+        {
+          "id": 30,
+          "type": "boss",
+          "duration": 105,
+          "targetScore": 50700
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "name": "年货节",
+      "theme": "promo",
+      "topic": "品类分拣",
+      "need": 50,
+      "levels": [
+        {
+          "id": 31,
+          "type": "normal",
+          "duration": 110,
+          "targetScore": 51300
+        },
+        {
+          "id": 32,
+          "type": "normal",
+          "duration": 110,
+          "targetScore": 53600
+        },
+        {
+          "id": 33,
+          "type": "normal",
+          "duration": 110,
+          "targetScore": 56400
+        },
+        {
+          "id": 34,
+          "type": "normal",
+          "duration": 110,
+          "targetScore": 53700
+        },
+        {
+          "id": 35,
+          "type": "rush",
+          "duration": 110,
+          "targetScore": 56700
+        },
+        {
+          "id": 36,
+          "type": "normal",
+          "duration": 110,
+          "targetScore": 59100
+        },
+        {
+          "id": 37,
+          "type": "normal",
+          "duration": 110,
+          "targetScore": 56200
+        },
+        {
+          "id": 38,
+          "type": "normal",
+          "duration": 110,
+          "targetScore": 58900
+        },
+        {
+          "id": 39,
+          "type": "normal",
+          "duration": 115,
+          "targetScore": 63500
+        },
+        {
+          "id": 40,
+          "type": "boss",
+          "duration": 115,
+          "targetScore": 60800
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "name": "同城急送",
+      "theme": "fresh",
+      "topic": "鲜活归类",
+      "need": 72,
+      "levels": [
+        {
+          "id": 41,
+          "type": "normal",
+          "duration": 115,
+          "targetScore": 62300
+        },
+        {
+          "id": 42,
+          "type": "normal",
+          "duration": 115,
+          "targetScore": 60800
+        },
+        {
+          "id": 43,
+          "type": "normal",
+          "duration": 115,
+          "targetScore": 56800
+        },
+        {
+          "id": 44,
+          "type": "normal",
+          "duration": 115,
+          "targetScore": 58700
+        },
+        {
+          "id": 45,
+          "type": "rush",
+          "duration": 115,
+          "targetScore": 62100
+        },
+        {
+          "id": 46,
+          "type": "normal",
+          "duration": 115,
+          "targetScore": 58900
+        },
+        {
+          "id": 47,
+          "type": "normal",
+          "duration": 120,
+          "targetScore": 64100
+        },
+        {
+          "id": 48,
+          "type": "normal",
+          "duration": 120,
+          "targetScore": 66200
+        },
+        {
+          "id": 49,
+          "type": "normal",
+          "duration": 120,
+          "targetScore": 64900
+        },
+        {
+          "id": 50,
+          "type": "boss",
+          "duration": 120,
+          "targetScore": 83700
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "name": "爆仓危机",
+      "theme": "fresh",
+      "topic": "鲜活归类",
+      "need": 95,
+      "levels": [
+        {
+          "id": 51,
+          "type": "normal",
+          "duration": 120,
+          "targetScore": 88700
+        },
+        {
+          "id": 52,
+          "type": "normal",
+          "duration": 120,
+          "targetScore": 83500
+        },
+        {
+          "id": 53,
+          "type": "normal",
+          "duration": 120,
+          "targetScore": 87300
+        },
+        {
+          "id": 54,
+          "type": "normal",
+          "duration": 120,
+          "targetScore": 88900
+        },
+        {
+          "id": 55,
+          "type": "rush",
+          "duration": 125,
+          "targetScore": 90700
+        },
+        {
+          "id": 56,
+          "type": "normal",
+          "duration": 125,
+          "targetScore": 85300
+        },
+        {
+          "id": 57,
+          "type": "normal",
+          "duration": 125,
+          "targetScore": 86600
+        },
+        {
+          "id": 58,
+          "type": "normal",
+          "duration": 125,
+          "targetScore": 84900
+        },
+        {
+          "id": 59,
+          "type": "normal",
+          "duration": 125,
+          "targetScore": 87200
+        },
+        {
+          "id": 60,
+          "type": "boss",
+          "duration": 125,
+          "targetScore": 90200
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "name": "星夜大促",
+      "theme": "night",
+      "topic": "潮玩归类",
+      "need": 115,
+      "levels": [
+        {
+          "id": 61,
+          "type": "normal",
+          "duration": 125,
+          "targetScore": 89000
+        },
+        {
+          "id": 62,
+          "type": "normal",
+          "duration": 125,
+          "targetScore": 89000
+        },
+        {
+          "id": 63,
+          "type": "normal",
+          "duration": 130,
+          "targetScore": 98600
+        },
+        {
+          "id": 64,
+          "type": "normal",
+          "duration": 130,
+          "targetScore": 94500
+        },
+        {
+          "id": 65,
+          "type": "rush",
+          "duration": 130,
+          "targetScore": 98800
+        },
+        {
+          "id": 66,
+          "type": "normal",
+          "duration": 130,
+          "targetScore": 100900
+        },
+        {
+          "id": 67,
+          "type": "normal",
+          "duration": 130,
+          "targetScore": 96700
+        },
+        {
+          "id": 68,
+          "type": "normal",
+          "duration": 130,
+          "targetScore": 99600
+        },
+        {
+          "id": 69,
+          "type": "normal",
+          "duration": 130,
+          "targetScore": 101900
+        },
+        {
+          "id": 70,
+          "type": "boss",
+          "duration": 130,
+          "targetScore": 101400
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "全城闪送",
+      "theme": "night",
+      "topic": "潮玩归类",
+      "need": 135,
+      "levels": [
+        {
+          "id": 71,
+          "type": "normal",
+          "duration": 135,
+          "targetScore": 110300
+        },
+        {
+          "id": 72,
+          "type": "normal",
+          "duration": 135,
+          "targetScore": 106600
+        },
+        {
+          "id": 73,
+          "type": "normal",
+          "duration": 135,
+          "targetScore": 113100
+        },
+        {
+          "id": 74,
+          "type": "normal",
+          "duration": 135,
+          "targetScore": 111800
+        },
+        {
+          "id": 75,
+          "type": "rush",
+          "duration": 135,
+          "targetScore": 107500
+        },
+        {
+          "id": 76,
+          "type": "normal",
+          "duration": 135,
+          "targetScore": 113100
+        },
+        {
+          "id": 77,
+          "type": "normal",
+          "duration": 135,
+          "targetScore": 113300
+        },
+        {
+          "id": 78,
+          "type": "normal",
+          "duration": 135,
+          "targetScore": 109100
+        },
+        {
+          "id": 79,
+          "type": "normal",
+          "duration": 140,
+          "targetScore": 120100
+        },
+        {
+          "id": 80,
+          "type": "boss",
+          "duration": 140,
+          "targetScore": 117500
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "跨年狂潮",
+      "theme": "mega",
+      "topic": "超级云仓",
+      "need": 155,
+      "levels": [
+        {
+          "id": 81,
+          "type": "normal",
+          "duration": 140,
+          "targetScore": 118200
+        },
+        {
+          "id": 82,
+          "type": "normal",
+          "duration": 140,
+          "targetScore": 123600
+        },
+        {
+          "id": 83,
+          "type": "normal",
+          "duration": 140,
+          "targetScore": 123400
+        },
+        {
+          "id": 84,
+          "type": "normal",
+          "duration": 140,
+          "targetScore": 120800
+        },
+        {
+          "id": 85,
+          "type": "rush",
+          "duration": 140,
+          "targetScore": 127400
+        },
+        {
+          "id": 86,
+          "type": "normal",
+          "duration": 140,
+          "targetScore": 124500
+        },
+        {
+          "id": 87,
+          "type": "normal",
+          "duration": 145,
+          "targetScore": 129200
+        },
+        {
+          "id": 88,
+          "type": "normal",
+          "duration": 145,
+          "targetScore": 131500
+        },
+        {
+          "id": 89,
+          "type": "normal",
+          "duration": 145,
+          "targetScore": 130500
+        },
+        {
+          "id": 90,
+          "type": "boss",
+          "duration": 145,
+          "targetScore": 129400
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "name": "驿站之巅",
+      "theme": "mega",
+      "topic": "超级云仓",
+      "need": 175,
+      "levels": [
+        {
+          "id": 91,
+          "type": "normal",
+          "duration": 145,
+          "targetScore": 134000
+        },
+        {
+          "id": 92,
+          "type": "normal",
+          "duration": 145,
+          "targetScore": 130100
+        },
+        {
+          "id": 93,
+          "type": "normal",
+          "duration": 145,
+          "targetScore": 130400
+        },
+        {
+          "id": 94,
+          "type": "normal",
+          "duration": 145,
+          "targetScore": 131500
+        },
+        {
+          "id": 95,
+          "type": "rush",
+          "duration": 150,
+          "targetScore": 136900
+        },
+        {
+          "id": 96,
+          "type": "normal",
+          "duration": 150,
+          "targetScore": 139900
+        },
+        {
+          "id": 97,
+          "type": "normal",
+          "duration": 150,
+          "targetScore": 135200
+        },
+        {
+          "id": 98,
+          "type": "normal",
+          "duration": 150,
+          "targetScore": 133000
+        },
+        {
+          "id": 99,
+          "type": "boss",
+          "duration": 150,
+          "targetScore": 140500
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "route": {
+      "title": "首章进行中",
+      "start": 1,
+      "total": 14,
+      "current": 7,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 6,
+          "cards": [
+            {
+              "id": 1,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 2,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 3,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 5,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 6,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 7,
+              "state": "current",
+              "enabled": true
+            },
+            {
+              "id": 8,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 9,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 10,
+              "state": "level",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": true,
+          "gap": 0,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 11,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 12,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 13,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 14,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 15,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 16,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 17,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 18,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 19,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 20,
+              "state": "level",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": false,
+          "gap": 16,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 21,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 22,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 23,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 24,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 25,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 26,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 27,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 28,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 29,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 30,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": false,
+          "gap": 36,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 31,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 32,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 33,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 34,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 35,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 36,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 37,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 38,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 39,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 40,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": false,
+          "gap": 58,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 41,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 42,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 43,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 44,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 45,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 46,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 47,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 48,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 49,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 50,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": false,
+          "gap": 81,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 51,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 52,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 53,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 54,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 55,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 56,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 57,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 58,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 59,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 60,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": false,
+          "gap": 101,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 61,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 62,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 63,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 64,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 65,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 66,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 67,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 68,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 69,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 70,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": false,
+          "gap": 121,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 71,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 72,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 73,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 74,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 75,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 76,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 77,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 78,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 79,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 80,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": false,
+          "gap": 141,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 81,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 82,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 83,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 84,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 85,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 86,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 87,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 88,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 89,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 90,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": false,
+          "gap": 161,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 91,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 92,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 93,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 94,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 95,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 96,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 97,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 98,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 99,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    "new": {
+      "title": "初次开业",
+      "start": 1,
+      "total": 0,
+      "current": 1,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 1,
+              "state": "current",
+              "enabled": true
+            },
+            {
+              "id": 2,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 3,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 4,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 5,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 6,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 7,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 8,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 9,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 10,
+              "state": "level",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": false,
+          "gap": 12,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 11,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 12,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 13,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 14,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 15,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 16,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 17,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 18,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 19,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 20,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": false,
+          "gap": 30,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 21,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 22,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 23,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 24,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 25,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 26,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 27,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 28,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 29,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 30,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": false,
+          "gap": 50,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 31,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 32,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 33,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 34,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 35,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 36,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 37,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 38,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 39,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 40,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": false,
+          "gap": 72,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 41,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 42,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 43,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 44,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 45,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 46,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 47,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 48,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 49,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 50,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": false,
+          "gap": 95,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 51,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 52,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 53,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 54,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 55,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 56,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 57,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 58,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 59,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 60,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": false,
+          "gap": 115,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 61,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 62,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 63,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 64,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 65,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 66,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 67,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 68,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 69,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 70,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": false,
+          "gap": 135,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 71,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 72,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 73,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 74,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 75,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 76,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 77,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 78,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 79,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 80,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": false,
+          "gap": 155,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 81,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 82,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 83,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 84,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 85,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 86,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 87,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 88,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 89,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 90,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": false,
+          "gap": 175,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 91,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 92,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 93,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 94,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 95,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 96,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 97,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 98,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 99,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    "gate": {
+      "title": "第二章缺一星",
+      "start": 2,
+      "total": 11,
+      "current": null,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 1,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 2,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 3,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 5,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 6,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 7,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 8,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 9,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 10,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": false,
+          "gap": 1,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 11,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 12,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 13,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 14,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 15,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 16,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 17,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 18,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 19,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 20,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": false,
+          "gap": 19,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 21,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 22,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 23,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 24,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 25,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 26,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 27,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 28,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 29,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 30,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": false,
+          "gap": 39,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 31,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 32,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 33,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 34,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 35,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 36,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 37,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 38,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 39,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 40,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": false,
+          "gap": 61,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 41,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 42,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 43,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 44,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 45,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 46,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 47,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 48,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 49,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 50,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": false,
+          "gap": 84,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 51,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 52,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 53,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 54,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 55,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 56,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 57,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 58,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 59,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 60,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": false,
+          "gap": 104,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 61,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 62,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 63,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 64,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 65,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 66,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 67,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 68,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 69,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 70,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": false,
+          "gap": 124,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 71,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 72,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 73,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 74,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 75,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 76,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 77,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 78,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 79,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 80,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": false,
+          "gap": 144,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 81,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 82,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 83,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 84,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 85,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 86,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 87,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 88,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 89,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 90,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": false,
+          "gap": 164,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 91,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 92,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 93,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 94,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 95,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 96,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 97,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 98,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 99,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    "exact": {
+      "title": "刚好达标",
+      "start": 2,
+      "total": 12,
+      "current": 11,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 1,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 2,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 3,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 5,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 6,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 7,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 8,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 9,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 10,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": true,
+          "gap": 0,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 11,
+              "state": "current",
+              "enabled": true
+            },
+            {
+              "id": 12,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 13,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 14,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 15,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 16,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 17,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 18,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 19,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 20,
+              "state": "level",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": false,
+          "gap": 18,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 21,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 22,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 23,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 24,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 25,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 26,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 27,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 28,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 29,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 30,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": false,
+          "gap": 38,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 31,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 32,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 33,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 34,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 35,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 36,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 37,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 38,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 39,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 40,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": false,
+          "gap": 60,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 41,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 42,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 43,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 44,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 45,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 46,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 47,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 48,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 49,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 50,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": false,
+          "gap": 83,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 51,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 52,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 53,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 54,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 55,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 56,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 57,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 58,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 59,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 60,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": false,
+          "gap": 103,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 61,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 62,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 63,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 64,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 65,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 66,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 67,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 68,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 69,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 70,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": false,
+          "gap": 123,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 71,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 72,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 73,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 74,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 75,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 76,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 77,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 78,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 79,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 80,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": false,
+          "gap": 143,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 81,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 82,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 83,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 84,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 85,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 86,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 87,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 88,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 89,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 90,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": false,
+          "gap": 163,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 91,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 92,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 93,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 94,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 95,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 96,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 97,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 98,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 99,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    "promo": {
+      "title": "双十一分拣",
+      "start": 3,
+      "total": 48,
+      "current": 25,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 1,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 2,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 3,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 5,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 6,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 7,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 8,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 9,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 10,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 11,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 12,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 13,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 14,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 15,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 16,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 17,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 18,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 19,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 20,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": true,
+          "gap": 0,
+          "passed": 4,
+          "cards": [
+            {
+              "id": 21,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 22,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 23,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 24,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 25,
+              "state": "current",
+              "enabled": true
+            },
+            {
+              "id": 26,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 27,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 28,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 29,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 30,
+              "state": "level",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": false,
+          "gap": 2,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 31,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 32,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 33,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 34,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 35,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 36,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 37,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 38,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 39,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 40,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": false,
+          "gap": 24,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 41,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 42,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 43,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 44,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 45,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 46,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 47,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 48,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 49,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 50,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": false,
+          "gap": 47,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 51,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 52,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 53,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 54,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 55,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 56,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 57,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 58,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 59,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 60,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": false,
+          "gap": 67,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 61,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 62,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 63,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 64,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 65,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 66,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 67,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 68,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 69,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 70,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": false,
+          "gap": 87,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 71,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 72,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 73,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 74,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 75,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 76,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 77,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 78,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 79,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 80,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": false,
+          "gap": 107,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 81,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 82,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 83,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 84,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 85,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 86,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 87,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 88,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 89,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 90,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": false,
+          "gap": 127,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 91,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 92,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 93,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 94,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 95,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 96,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 97,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 98,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 99,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    "fresh": {
+      "title": "同城急送",
+      "start": 5,
+      "total": 94,
+      "current": 48,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 1,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 2,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 3,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 5,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 6,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 7,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 8,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 9,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 10,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 11,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 12,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 13,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 14,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 15,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 16,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 17,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 18,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 19,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 20,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 21,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 22,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 23,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 24,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 25,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 26,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 27,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 28,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 29,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 30,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 31,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 32,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 33,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 34,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 35,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 36,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 37,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 38,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 39,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 40,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": true,
+          "gap": 0,
+          "passed": 7,
+          "cards": [
+            {
+              "id": 41,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 42,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 43,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 44,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 45,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 46,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 47,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 48,
+              "state": "current",
+              "enabled": true
+            },
+            {
+              "id": 49,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 50,
+              "state": "level",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": false,
+          "gap": 1,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 51,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 52,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 53,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 54,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 55,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 56,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 57,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 58,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 59,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 60,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": false,
+          "gap": 21,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 61,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 62,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 63,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 64,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 65,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 66,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 67,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 68,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 69,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 70,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": false,
+          "gap": 41,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 71,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 72,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 73,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 74,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 75,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 76,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 77,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 78,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 79,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 80,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": false,
+          "gap": 61,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 81,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 82,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 83,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 84,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 85,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 86,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 87,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 88,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 89,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 90,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": false,
+          "gap": 81,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 91,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 92,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 93,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 94,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 95,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 96,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 97,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 98,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 99,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    "night": {
+      "title": "星夜大促",
+      "start": 7,
+      "total": 129,
+      "current": 65,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 1,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 2,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 3,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 5,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 6,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 7,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 8,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 9,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 10,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 11,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 12,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 13,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 14,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 15,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 16,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 17,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 18,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 19,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 20,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 21,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 22,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 23,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 24,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 25,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 26,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 27,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 28,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 29,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 30,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 31,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 32,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 33,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 34,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 35,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 36,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 37,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 38,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 39,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 40,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 41,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 42,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 43,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 44,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 45,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 46,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 47,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 48,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 49,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 50,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 51,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 52,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 53,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 54,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 55,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 56,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 57,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 58,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 59,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 60,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": true,
+          "gap": 0,
+          "passed": 4,
+          "cards": [
+            {
+              "id": 61,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 62,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 63,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 64,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 65,
+              "state": "current",
+              "enabled": true
+            },
+            {
+              "id": 66,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 67,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 68,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 69,
+              "state": "level",
+              "enabled": false
+            },
+            {
+              "id": 70,
+              "state": "level",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": false,
+          "gap": 6,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 71,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 72,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 73,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 74,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 75,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 76,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 77,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 78,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 79,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 80,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": false,
+          "gap": 26,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 81,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 82,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 83,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 84,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 85,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 86,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 87,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 88,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 89,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 90,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": false,
+          "gap": 46,
+          "passed": 0,
+          "cards": [
+            {
+              "id": 91,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 92,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 93,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 94,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 95,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 96,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 97,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 98,
+              "state": "chapter",
+              "enabled": false
+            },
+            {
+              "id": 99,
+              "state": "chapter",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    "final": {
+      "title": "第 99 关待挑战",
+      "start": 10,
+      "total": 197,
+      "current": 99,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 1,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 2,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 3,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 4,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 5,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 6,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 7,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 8,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 9,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 10,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 11,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 12,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 13,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 14,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 15,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 16,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 17,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 18,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 19,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 20,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 21,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 22,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 23,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 24,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 25,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 26,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 27,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 28,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 29,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 30,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 31,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 32,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 33,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 34,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 35,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 36,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 37,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 38,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 39,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 40,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 41,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 42,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 43,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 44,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 45,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 46,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 47,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 48,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 49,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 50,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 51,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 52,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 53,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 54,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 55,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 56,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 57,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 58,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 59,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 60,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 61,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 62,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 63,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 64,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 65,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 66,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 67,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 68,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 69,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 70,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 71,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 72,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 73,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 74,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 75,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 76,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 77,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 78,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 79,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 80,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 81,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 82,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 83,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 84,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 85,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 86,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 87,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 88,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 89,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 90,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": true,
+          "gap": 0,
+          "passed": 8,
+          "cards": [
+            {
+              "id": 91,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 92,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 93,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 94,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 95,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 96,
+              "state": "passed",
+              "enabled": true,
+              "stars": 2,
+              "grade": "A"
+            },
+            {
+              "id": 97,
+              "state": "passed",
+              "enabled": true,
+              "stars": 1,
+              "grade": "B"
+            },
+            {
+              "id": 98,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 99,
+              "state": "current",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    },
+    "perfect": {
+      "title": "全关满星",
+      "start": 10,
+      "total": 297,
+      "current": null,
+      "pages": [
+        {
+          "n": 1,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 1,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 2,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 3,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 4,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 5,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 6,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 7,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 8,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 9,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 10,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 11,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 12,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 13,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 14,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 15,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 16,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 17,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 18,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 19,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 20,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 21,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 22,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 23,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 24,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 25,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 26,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 27,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 28,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 29,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 30,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 31,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 32,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 33,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 34,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 35,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 36,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 37,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 38,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 39,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 40,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 5,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 41,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 42,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 43,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 44,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 45,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 46,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 47,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 48,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 49,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 50,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 6,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 51,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 52,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 53,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 54,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 55,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 56,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 57,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 58,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 59,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 60,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 7,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 61,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 62,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 63,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 64,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 65,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 66,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 67,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 68,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 69,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 70,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 8,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 71,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 72,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 73,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 74,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 75,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 76,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 77,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 78,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 79,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 80,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 9,
+          "open": true,
+          "gap": 0,
+          "passed": 10,
+          "cards": [
+            {
+              "id": 81,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 82,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 83,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 84,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 85,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 86,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 87,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 88,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 89,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 90,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        },
+        {
+          "n": 10,
+          "open": true,
+          "gap": 0,
+          "passed": 9,
+          "cards": [
+            {
+              "id": 91,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 92,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 93,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 94,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 95,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 96,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 97,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 98,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            },
+            {
+              "id": 99,
+              "state": "passed",
+              "enabled": true,
+              "stars": 3,
+              "grade": "S"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "max": 297
+}

@@ -1,0 +1,513 @@
+{
+  "night_rush": {
+    "width": 1640,
+    "height": 1059,
+    "t": 850,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "scan_mystery": {
+    "width": 1640,
+    "height": 1059,
+    "t": 600,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "heavy_express": {
+    "width": 1640,
+    "height": 1059,
+    "t": 850,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "return_storm": {
+    "width": 1640,
+    "height": 1059,
+    "t": 850,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "dual_turbo": {
+    "width": 1640,
+    "height": 1059,
+    "t": 850,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "easy": {
+    "width": 1640,
+    "height": 1059,
+    "t": 850,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "mild": {
+    "width": 1640,
+    "height": 1059,
+    "t": 850,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "brisk": {
+    "width": 1640,
+    "height": 1059,
+    "t": 850,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 1284,
+    "seconds": 21.4,
+    "bytes": 5528895,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "pages": [
+      {
+        "name": "每日无尽    /    来件与归类",
+        "panels": [
+          {
+            "id": "night_rush",
+            "title": "星夜双十一潮"
+          },
+          {
+            "id": "scan_mystery",
+            "title": "盲盒潮玩夜市"
+          },
+          {
+            "id": "dual_turbo",
+            "title": "双带鲜活狂飙夜"
+          }
+        ],
+        "entry": 120,
+        "play": 204,
+        "pause": 0,
+        "frames": 324,
+        "startFrame": 0
+      },
+      {
+        "name": "每日无尽    /    处理特殊件",
+        "panels": [
+          {
+            "id": "return_storm",
+            "title": "电商售后退货潮"
+          },
+          {
+            "id": "heavy_express",
+            "title": "超级云仓年货潮"
+          },
+          {
+            "id": "scan_mystery",
+            "title": "盲盒潮玩夜市"
+          }
+        ],
+        "entry": 120,
+        "play": 204,
+        "pause": 0,
+        "frames": 324,
+        "startFrame": 324
+      },
+      {
+        "name": "解压    /    三档对照",
+        "panels": [
+          {
+            "id": "easy",
+            "title": "悠闲",
+            "next": "mild",
+            "nextTitle": "舒缓"
+          },
+          {
+            "id": "mild",
+            "title": "舒缓",
+            "next": "brisk",
+            "nextTitle": "轻快"
+          },
+          {
+            "id": "brisk",
+            "title": "轻快",
+            "next": "easy",
+            "nextTitle": "悠闲"
+          }
+        ],
+        "entry": 120,
+        "play": 204,
+        "pause": 108,
+        "frames": 432,
+        "startFrame": 648
+      },
+      {
+        "name": "解压    /    换档重开",
+        "panels": [
+          {
+            "id": "mild",
+            "title": "舒缓",
+            "next": "brisk",
+            "nextTitle": "轻快"
+          },
+          {
+            "id": "brisk",
+            "title": "轻快",
+            "next": "easy",
+            "nextTitle": "悠闲"
+          },
+          {
+            "id": "easy",
+            "title": "悠闲",
+            "next": "mild",
+            "nextTitle": "舒缓"
+          }
+        ],
+        "entry": 0,
+        "play": 204,
+        "pause": 0,
+        "frames": 204,
+        "startFrame": 1080
+      }
+    ],
+    "decoded": [
+      {
+        "frame": 24,
+        "lumaMAE": [
+          1.501,
+          1.494,
+          1.499
+        ]
+      },
+      {
+        "frame": 171,
+        "lumaMAE": [
+          1.553,
+          1.544,
+          1.611
+        ]
+      },
+      {
+        "frame": 245,
+        "lumaMAE": [
+          1.565,
+          1.565,
+          1.651
+        ]
+      },
+      {
+        "frame": 348,
+        "lumaMAE": [
+          1.431,
+          1.431,
+          1.41
+        ]
+      },
+      {
+        "frame": 495,
+        "lumaMAE": [
+          1.542,
+          1.547,
+          1.549
+        ]
+      },
+      {
+        "frame": 569,
+        "lumaMAE": [
+          1.566,
+          1.563,
+          1.557
+        ]
+      },
+      {
+        "frame": 672,
+        "lumaMAE": [
+          1.419,
+          1.424,
+          1.4
+        ]
+      },
+      {
+        "frame": 819,
+        "lumaMAE": [
+          1.501,
+          1.531,
+          1.499
+        ]
+      },
+      {
+        "frame": 893,
+        "lumaMAE": [
+          1.546,
+          1.539,
+          1.508
+        ]
+      },
+      {
+        "frame": 1077,
+        "lumaMAE": [
+          1.483,
+          1.476,
+          1.471
+        ]
+      },
+      {
+        "frame": 1080,
+        "lumaMAE": [
+          1.476,
+          1.466,
+          1.463
+        ]
+      },
+      {
+        "frame": 1131,
+        "lumaMAE": [
+          1.534,
+          1.505,
+          1.498
+        ]
+      },
+      {
+        "frame": 1205,
+        "lumaMAE": [
+          1.54,
+          1.511,
+          1.544
+        ]
+      }
+    ],
+    "restartedAtZero": [
+      "mild",
+      "brisk",
+      "easy"
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驿站不慌 · B01 手机校样</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#382b21;background:#e2efeb;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0} main{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:52px;align-items:start;max-width:906px;margin:auto;padding:24px 20px}
+figure{margin:0;max-width:100%;overflow:auto;min-width:0;padding:0 0 10px}
+#screen{margin:0 auto;position:relative;overflow:hidden;background:#ffe6c3;isolation:isolate;user-select:none}
+img,canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+#mask{pointer-events:none}#scene{position:absolute;inset:0}#scene.gray{filter:grayscale(100%)}
+aside{padding-top:16px}h1{font-size:27px;letter-spacing:1px;margin:0 0 16px}
+h2{font-size:14px;font-weight:600;color:#715240;margin:16px 0 8px}
+p{margin:12px 0 0}
+small{display:block;font-size:13px;color:#665342;line-height:1.65;margin:10px 0}
+em{display:block;font-size:13px;color:#116250;font-style:normal;font-weight:bold;letter-spacing:1px}
+label,button,select{font:inherit;font-weight:550;color:inherit;cursor:pointer}
+button,select,label{border:1px solid #d7c8b5;border-radius:13px;background:#fffbf4;min-height:46px;padding:8px}
+button[aria-pressed=true]{color:white;background:#16634f;border-color:#16634f}
+button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #c55936;outline-offset:2px}
+button:active{transform:translateY(1px)}
+nav{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+#checks label{display:flex;align-items:center;gap:6px}
+input{accent-color:#16634f;width:17px;height:17px;margin:0}
+select{width:100%}
+#play{margin-top:8px;width:100%}
+#reset{grid-column:1/-1}
+#note{padding:14px 0;border-top:1px solid #d8c7af;color:#553c2f;font-size:14px;font-variant-numeric:tabular-nums}
+#zoom{font-size:13px;text-align:center;margin-top:8px;color:#755740}
+[hidden]{display:none!important}
+@media(max-width:780px){
+main{display:flex;flex-flow:column;gap:0;padding:0 0 max(22px,env(safe-area-inset-bottom))}
+figure{width:100%;padding-bottom:0}aside{width:min(100%,460px);margin:auto;padding:16px}
+h1{font-size:23px;margin-bottom:4px}h2{margin-top:12px}#zoom{margin:6px 8px}
+}
+#contact{position:absolute;inset:0;pointer-events:none}
+#contact img,#contact button{position:absolute;display:block;margin:0;padding:0;min-width:0;min-height:0;inset:auto;border:0;background:none;border-radius:0;transform:none}
+#contact img{pointer-events:none;user-select:none}
+#contact button{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#contact button:focus-visible{outline:3px solid #115949;outline-offset:-3px}
+#contact i{position:absolute;pointer-events:none;border:2.5px solid #1c5047}
+#notice:not(:empty){position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;padding:9px 15px;background:#144e43;color:white;border-radius:12px;white-space:nowrap;pointer-events:none;z-index:3}
+#plate{pointer-events:none}
+</style>
+<main>
+<figure>
+<div id="screen" role="group" aria-label="驿站不慌手机组合校样">
+  <div id="scene"><canvas id="belt"></canvas></div>
+  <canvas id="mask"></canvas>
+</div>
+<figcaption id="zoom"></figcaption>
+</figure>
+<aside>
+<em>驿站不慌　/　B01　·　v0.0.1</em>
+<h1>手机美术校样</h1>
+<h2>校样窗口</h2>
+<nav id="sizes" aria-label="选择校样尺寸"></nav>
+<h2>画面</h2>
+<nav id="modes" aria-label="选择画面"><button>四件组合</button><button>六列双带</button></nav>
+<div id="motion" hidden>
+<button id="play">暂停来件</button>
+<small>普通箱交替进带，按第 56 关高峰速度匀速演示，单程 4.04 秒。仅供面单试读。</small>
+</div>
+<h2><label for="platform" style="display:inline;padding:0;background:none;border:0">安全区与右上菜单</label></h2>
+<select id="platform"><option value="">隐藏占位</option><option value="wx">微信模拟占位</option><option value="dy">抖音模拟占位</option></select>
+<div id="checks">
+<label><input id="targets" type="checkbox">热区示意</label>
+<label><input id="gray" type="checkbox">灰度试读</label>
+<label><input id="actual" type="checkbox">原大 1×</label>
+<label><input id="low" type="checkbox">低动效</label>
+<button id="reset">恢复默认</button>
+</div>
+<p id="note"></p>
+<small>只展示阿柴、箱体、货架和主按钮。店景、带面及片区字供评审。主按钮可试按，拖出取消，未接入开局。热区只在原大下验收。货架仅作示意。安全区和热区尚待微信、抖音真机核验。</small>
+</aside>
+</main>
+<p id="notice" role="status"></p>
+<script>__CONTACT__</script>
+<script>
+const {home,stress,tags,meta,names,buttons}=__OFFLINE_B01__
+const el=id=>document.getElementById(id)
+const ctx=el('belt').getContext('2d'),mask=el('mask').getContext('2d')
+const plate=new Image()
+plate.id='plate'
+plate.alt='B01 组合效果'
+plate.src=home[1]
+el('scene').prepend(plate)
+const boxes=tags.map(url=>{let img=new Image();img.src=url;return img})
+const defaults=()=>meta.findIndex(o=>o.width===innerWidth&&o.height===innerHeight)
+let idx=defaults()<0?1:defaults(),dense=false,paused=matchMedia('(prefers-reduced-motion:reduce)').matches
+const contact=B01Contact.setup(el('scene'),el('screen'),el('low'),el('notice'),name=>contact.tell(name+' · 仅供试按'))
+el('actual').checked=defaults()>=0
+el('low').onchange=()=>{paused=el('low').checked;animate()}
+let elapsed=0,last=0,handle=0
+function tick(time){
+ const {width:w,dense:d}=meta[idx]
+ if(last&&!paused)elapsed+=time-last
+ last=time
+ ctx.clearRect(0,0,w,meta[idx].height)
+ if(!dense)return
+ const t=.5+elapsed/d.stepMs
+ for(let j=0;j<7;j++){
+ const p=((t%1)+j)/7,n=Math.floor(t)-j
+ const x=(1010-940*p)*w/1080,y=d.ys[Math.abs(n)%2]
+ const b=boxes[[2,0,4,3,1,5][((-n%6)+6)%6]]
+ if(b.naturalWidth)ctx.drawImage(b,x-d.beltBox/2,y-d.beltBox/2,d.beltBox,d.beltBox)
+ }
+ if(!paused)handle=requestAnimationFrame(tick)
+}
+function animate(){
+ cancelAnimationFrame(handle)
+ last=0
+ el('play').textContent=paused?'播放来件':'暂停来件'
+ tick(performance.now())
+}
+function guides(){
+ const c=meta[idx],w=c.width,h=c.height,g=mask
+ g.clearRect(0,0,w,h)
+ const platform=el('platform').value
+ if(platform){
+ g.fillStyle='#8b1f2f66';g.fillRect(0,0,w,c.inset);g.fillRect(0,h-c.bottom,w,c.bottom)
+ const bar=(x,y,b,d,color)=>{g.fillStyle=color;g.beginPath();g.roundRect(x,y,b,d,d/2);g.fill()}
+ bar((w-103)/2,3,103,Math.min(c.inset-5,24),'#201916e0')
+ bar((w-126)/2,h-12,126,5,'#211e1d')
+ const [x,y,b,d]=c[platform]
+ bar(x,y,b,d,'#201916dd')
+ g.fillStyle='#fff';g.font='bold 12px sans-serif';g.textAlign='center';g.textBaseline='middle'
+ g.fillText((platform==='wx'?'微信':'抖音')+'占位',x+b/2,y+d/2)
+ }
+ if(el('targets').checked){
+ const highlight=(rect)=>{
+ g.lineWidth=1.6;g.strokeStyle='#045543';g.fillStyle='#00ffba19'
+ g.fillRect(...rect);g.strokeRect(...rect)
+ g.lineWidth=.65;g.strokeStyle='#f8fffa';g.setLineDash([3,3]);g.strokeRect(...rect);g.setLineDash([])
+ }
+ highlight(c.btn)
+ if(dense)c.dense.cols.forEach(highlight)
+ }
+}
+function resize(){
+ contact.cancel()
+ const c=meta[idx],stage=el('screen'),native=el('actual').checked
+ const scale=native?1:Math.min(1,stage.parentElement.clientWidth/c.width,Math.max(260,innerHeight-(innerWidth<=780?254:82))/c.height)
+ stage.style.width=c.width*scale+'px';stage.style.height=c.height*scale+'px'
+ el('zoom').textContent=names[idx]+'　'+c.width+' × '+c.height+'　/　'+Math.round(scale*100)+'%'+(scale<.999?'　·　缩览':'')
+}
+function refresh(){
+ const c=meta[idx]
+ ;[...el('sizes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===idx))
+ ;[...el('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(dense)))
+ el('plate').src=(dense?stress:home)[idx]
+ contact.install(c,[{name:'开始分拣',rect:c.btn,...buttons[idx]}],plate)
+ el('motion').hidden=!dense
+ for(const g of [ctx,mask]){
+ g.canvas.width=c.width*2;g.canvas.height=c.height*2;g.scale(2,2)
+ }
+ el('scene').classList.toggle('gray',el('gray').checked)
+ el('note').textContent='主按钮热区示意 '+c.btn[2]+' × '+c.btn[3]+'，字号约 '+c.buttonFont+'。'+(dense?'双带箱体约 '+Math.round(c.dense.beltBox)+'，入柜约 '+Math.round(c.dense.gridBox)+'，每列约 '+Math.round(c.dense.cols[0][2])+' 宽。':'三列纸箱约 '+Math.round(c.boxSizes[0])+'，抱箱约 '+Math.round(c.dog.box)+'。')+'以上均为逻辑像素。'
+ resize();guides();animate()
+ if(innerWidth<=780)window.scrollTo(0,0)
+}
+meta.forEach((c,i)=>{
+ const b=document.createElement('button')
+ b.innerText=names[i]+'\n'+c.width+' × '+c.height
+ b.onclick=()=>{idx=i;refresh()}
+ el('sizes').append(b)
+})
+;[...el('modes').children].forEach((b,i)=>b.onclick=()=>{dense=!!i;elapsed=0;refresh()})
+el('play').onclick=()=>{paused=!paused;if(!paused)el("low").checked=false;animate()}
+el('platform').onchange=el('targets').onchange=guides
+el('gray').onchange=()=>el('scene').classList.toggle('gray',el('gray').checked)
+el('actual').onchange=()=>{resize();if(innerWidth<=780)window.scrollTo(0,0)}
+el('reset').onclick=()=>{
+ idx=defaults()<0?1:defaults();dense=false;elapsed=0;paused=matchMedia('(prefers-reduced-motion:reduce)').matches
+ el('platform').value=''
+ contact.defaults()
+ el('actual').checked=defaults()>=0
+ for(const key of ['gray','targets'])el(key).checked=false
+ refresh()
+}
+document.addEventListener('visibilitychange',()=>{last=0})
+window.addEventListener('resize',resize)
+refresh()
+Promise.all(boxes.map(b=>b.decode())).then(animate)
+</script>
+</html>
+

@@ -1,0 +1,544 @@
+{
+  "scope": "offline only, clock vs belt face bounds [-.30,.30] x [-.17,.35] times box width",
+  "totals": {
+    "shown": 4728,
+    "held": 1488,
+    "faces": 23936,
+    "minClearance": 1.08
+  },
+  "screens": [
+    {
+      "id": "360x640",
+      "boxWidth": 35.671,
+      "targetWidth": 55.282,
+      "labels": [
+        {
+          "word": "警报",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 32
+        },
+        {
+          "word": "再漏 1 件就爆仓",
+          "size": 15,
+          "xScale": 0.999,
+          "yScale": 1,
+          "width": 105.65
+        },
+        {
+          "word": "已打包16 · 3连包",
+          "size": 14,
+          "xScale": 0.917,
+          "yScale": 1,
+          "width": 115.09
+        },
+        {
+          "word": "3 连包",
+          "size": 14,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 39.42
+        },
+        {
+          "word": "1s",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "maxWidth": 27,
+          "width": 17.34
+        }
+      ],
+      "clips": [
+        {
+          "id": "rush",
+          "low": false,
+          "stepMs": 8,
+          "endExclusive": 2170,
+          "shown": 272,
+          "held": 88,
+          "faces": 1508,
+          "nearest": 1.08
+        },
+        {
+          "id": "rush",
+          "low": true,
+          "stepMs": 8,
+          "endExclusive": 2170,
+          "shown": 272,
+          "held": 88,
+          "faces": 1508,
+          "nearest": 1.08
+        },
+        {
+          "id": "loss",
+          "low": false,
+          "stepMs": 8,
+          "endExclusive": 1580,
+          "shown": 198,
+          "held": 98,
+          "faces": 884,
+          "nearest": 1.4
+        },
+        {
+          "id": "loss",
+          "low": true,
+          "stepMs": 8,
+          "endExclusive": 1580,
+          "shown": 198,
+          "held": 98,
+          "faces": 884,
+          "nearest": 1.4
+        },
+        {
+          "id": "stop",
+          "low": false,
+          "stepMs": 100,
+          "endExclusive": 12100,
+          "shown": 121,
+          "held": 0,
+          "faces": 600,
+          "nearest": 16.74
+        },
+        {
+          "id": "stop",
+          "low": true,
+          "stepMs": 100,
+          "endExclusive": 12100,
+          "shown": 121,
+          "held": 0,
+          "faces": 600,
+          "nearest": 16.74
+        }
+      ]
+    },
+    {
+      "id": "390x845",
+      "boxWidth": 40.411,
+      "targetWidth": 59.889,
+      "labels": [
+        {
+          "word": "警报",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 32
+        },
+        {
+          "word": "再漏 1 件就爆仓",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 112.69
+        },
+        {
+          "word": "已打包16 · 3连包",
+          "size": 14,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 115.09
+        },
+        {
+          "word": "3 连包",
+          "size": 14,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 39.42
+        },
+        {
+          "word": "1s",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "maxWidth": 27,
+          "width": 17.34
+        }
+      ],
+      "clips": [
+        {
+          "id": "rush",
+          "low": false,
+          "stepMs": 8,
+          "endExclusive": 2170,
+          "shown": 272,
+          "held": 88,
+          "faces": 1508,
+          "nearest": 1.08
+        },
+        {
+          "id": "rush",
+          "low": true,
+          "stepMs": 8,
+          "endExclusive": 2170,
+          "shown": 272,
+          "held": 88,
+          "faces": 1508,
+          "nearest": 1.08
+        },
+        {
+          "id": "loss",
+          "low": false,
+          "stepMs": 8,
+          "endExclusive": 1580,
+          "shown": 198,
+          "held": 98,
+          "faces": 884,
+          "nearest": 11.212
+        },
+        {
+          "id": "loss",
+          "low": true,
+          "stepMs": 8,
+          "endExclusive": 1580,
+          "shown": 198,
+          "held": 98,
+          "faces": 884,
+          "nearest": 10.383
+        },
+        {
+          "id": "stop",
+          "low": false,
+          "stepMs": 100,
+          "endExclusive": 12100,
+          "shown": 121,
+          "held": 0,
+          "faces": 600,
+          "nearest": 20.802
+        },
+        {
+          "id": "stop",
+          "low": true,
+          "stepMs": 100,
+          "endExclusive": 12100,
+          "shown": 121,
+          "held": 0,
+          "faces": 600,
+          "nearest": 20.802
+        }
+      ]
+    },
+    {
+      "id": "430x932",
+      "boxWidth": 46.143,
+      "targetWidth": 66.031,
+      "labels": [
+        {
+          "word": "警报",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 32
+        },
+        {
+          "word": "再漏 1 件就爆仓",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 112.69
+        },
+        {
+          "word": "已打包16 · 3连包",
+          "size": 14,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 115.09
+        },
+        {
+          "word": "3 连包",
+          "size": 14,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 39.42
+        },
+        {
+          "word": "1s",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "maxWidth": 27,
+          "width": 17.34
+        }
+      ],
+      "clips": [
+        {
+          "id": "rush",
+          "low": false,
+          "stepMs": 8,
+          "endExclusive": 2170,
+          "shown": 272,
+          "held": 88,
+          "faces": 1508,
+          "nearest": 1.08
+        },
+        {
+          "id": "rush",
+          "low": true,
+          "stepMs": 8,
+          "endExclusive": 2170,
+          "shown": 272,
+          "held": 88,
+          "faces": 1508,
+          "nearest": 1.08
+        },
+        {
+          "id": "loss",
+          "low": false,
+          "stepMs": 8,
+          "endExclusive": 1580,
+          "shown": 198,
+          "held": 98,
+          "faces": 884,
+          "nearest": 13.438
+        },
+        {
+          "id": "loss",
+          "low": true,
+          "stepMs": 8,
+          "endExclusive": 1580,
+          "shown": 198,
+          "held": 98,
+          "faces": 884,
+          "nearest": 12.512
+        },
+        {
+          "id": "stop",
+          "low": false,
+          "stepMs": 100,
+          "endExclusive": 12100,
+          "shown": 121,
+          "held": 0,
+          "faces": 600,
+          "nearest": 26.217
+        },
+        {
+          "id": "stop",
+          "low": true,
+          "stepMs": 100,
+          "endExclusive": 12100,
+          "shown": 121,
+          "held": 0,
+          "faces": 600,
+          "nearest": 26.217
+        }
+      ]
+    },
+    {
+      "id": "360x840",
+      "boxWidth": 39.657,
+      "targetWidth": 55.282,
+      "labels": [
+        {
+          "word": "警报",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 32
+        },
+        {
+          "word": "再漏 1 件就爆仓",
+          "size": 15,
+          "xScale": 0.999,
+          "yScale": 1,
+          "width": 105.65
+        },
+        {
+          "word": "已打包16 · 3连包",
+          "size": 14,
+          "xScale": 0.917,
+          "yScale": 1,
+          "width": 115.09
+        },
+        {
+          "word": "3 连包",
+          "size": 14,
+          "xScale": 1,
+          "yScale": 1,
+          "width": 39.42
+        },
+        {
+          "word": "1s",
+          "size": 16,
+          "xScale": 1,
+          "yScale": 1,
+          "maxWidth": 27,
+          "width": 17.34
+        }
+      ],
+      "clips": [
+        {
+          "id": "rush",
+          "low": false,
+          "stepMs": 8,
+          "endExclusive": 2170,
+          "shown": 272,
+          "held": 88,
+          "faces": 1508,
+          "nearest": 1.08
+        },
+        {
+          "id": "rush",
+          "low": true,
+          "stepMs": 8,
+          "endExclusive": 2170,
+          "shown": 272,
+          "held": 88,
+          "faces": 1508,
+          "nearest": 1.08
+        },
+        {
+          "id": "loss",
+          "low": false,
+          "stepMs": 8,
+          "endExclusive": 1580,
+          "shown": 198,
+          "held": 98,
+          "faces": 884,
+          "nearest": 8.826
+        },
+        {
+          "id": "loss",
+          "low": true,
+          "stepMs": 8,
+          "endExclusive": 1580,
+          "shown": 198,
+          "held": 98,
+          "faces": 884,
+          "nearest": 7.932
+        },
+        {
+          "id": "stop",
+          "low": false,
+          "stepMs": 100,
+          "endExclusive": 12100,
+          "shown": 121,
+          "held": 0,
+          "faces": 600,
+          "nearest": 16.74
+        },
+        {
+          "id": "stop",
+          "low": true,
+          "stepMs": 100,
+          "endExclusive": 12100,
+          "shown": 121,
+          "held": 0,
+          "faces": 600,
+          "nearest": 16.74
+        }
+      ]
+    }
+  ],
+  "solo": {
+    "total": 4.552,
+    "threshold": 1.5932,
+    "deadlinePairs": 80,
+    "poses": 3112,
+    "expiryFrames": 56,
+    "windows": [
+      {
+        "screen": "360x640",
+        "boxWidth": 41.76,
+        "centerSpacing": 44.76,
+        "badge": [
+          270.2,
+          149.2,
+          32,
+          22.25
+        ],
+        "hudClearance": 1.2
+      },
+      {
+        "screen": "390x845",
+        "boxWidth": 45.24,
+        "centerSpacing": 48.49,
+        "badge": [
+          294.05,
+          209.48,
+          32,
+          22.25
+        ],
+        "hudClearance": 23.48
+      },
+      {
+        "screen": "430x932",
+        "boxWidth": 49.88,
+        "centerSpacing": 53.47,
+        "badge": [
+          325.85,
+          230.74,
+          32,
+          22.25
+        ],
+        "hudClearance": 28.74
+      },
+      {
+        "screen": "360x840",
+        "boxWidth": 41.76,
+        "centerSpacing": 44.76,
+        "badge": [
+          270.2,
+          214.04,
+          32,
+          22.25
+        ],
+        "hudClearance": 46.04
+      }
+    ]
+  },
+  "expanded": [
+    {
+      "width": 352,
+      "height": 252,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 35.67,
+      "targetWidth": 55.28,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 282,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 38.19,
+      "targetWidth": 54.97,
+      "drawer": 0
+    },
+    {
+      "width": 376,
+      "height": 360,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 42.34,
+      "targetWidth": 59.05,
+      "drawer": 0
+    },
+    {
+      "width": 414,
+      "height": 404,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 46.62,
+      "targetWidth": 65.02,
+      "drawer": 0
+    },
+    {
+      "width": 350,
+      "height": 376,
+      "cols": 6,
+      "rows": 6,
+      "boxWidth": 39.39,
+      "targetWidth": 54.97,
+      "drawer": 0
+    }
+  ],
+  "results": {
+    "numberOfLayouts": 48,
+    "labels": 11916,
+    "ratio": 5.0949,
+    "minFont": 12,
+    "minWidth": 103,
+    "minHeight": 48,
+    "minGap": 8
+  }
+}

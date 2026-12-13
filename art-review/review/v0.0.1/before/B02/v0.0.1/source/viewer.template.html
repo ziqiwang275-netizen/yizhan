@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>驿站不慌 · B02 首页校样</title>
+<style>
+:root {
+  color-scheme:dark;
+  --page:#10191b; --box:#1c2b2d; --edge:#354548; --ink:#f8fbfa;
+  --mint:#95e4c6; --soft:#b5c7c6; --deep:#102e25;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink); background:var(--page)
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{padding:20px}
+main{display:grid;grid-template-columns:minmax(0,456px) minmax(340px,375px);grid-template-rows:auto auto 1fr;align-items:start;column-gap:56px;max-width:887px;margin:auto}
+.deck{display:contents}
+header,#controls,footer{grid-column:2;min-width:0}
+header{padding:20px 0 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:27px;font-weight:680;letter-spacing:.04em}
+small{display:block;color:var(--mint);font-size:13px;font-weight:650;margin:0 0 4px}
+#notice{margin-top:7px;color:var(--soft);font-size:14px}
+#notice.active{color:var(--mint)}
+#viewport{position:sticky;grid-column:1;grid-row:1/4;top:20px;height:calc(100vh - 40px);height:calc(100dvh - 40px);min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#screen{position:relative;isolation:isolate;margin:0 auto;overflow:hidden;user-select:none;background:#1c2b2d}
+#screen[data-ready=false]{pointer-events:none}
+#scene,#mask,#hits{position:absolute;inset:0;display:block;width:100%;height:100%}
+#scene.gray{filter:grayscale(1)}
+#mask{pointer-events:none}
+#hits button{position:absolute;border:0;min-height:0;min-width:0;padding:0;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#hits button:focus-visible{outline:3px solid #075446;outline-offset:-3px}
+.panel{padding-top:18px}
+h2{font-weight:550;font-size:14px;color:var(--soft);margin:0 0 8px}
+#zoom{display:inline-block;vertical-align:middle;margin-left:7px;font-size:13px;font-weight:500;color:var(--soft);letter-spacing:0}
+button,label,select{cursor:pointer;font:inherit;line-height:1.35;font-weight:550;white-space:nowrap;color:inherit;border:1px solid var(--edge);background:var(--box);border-radius:12px;min-width:0;min-height:45px;padding:7px 5px;touch-action:manipulation}
+label{display:flex;align-items:center;justify-content:center;gap:6px}
+#one{padding:0 12px}
+input{width:16px;height:16px;accent-color:var(--mint);margin:0}
+select{padding-left:8px}
+button[aria-pressed=true]{background:var(--mint);color:var(--deep);border-color:var(--mint)}
+button:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+.column4,.column3,.column2,.tools{display:grid;gap:7px}
+.column4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.column3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.column2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools{grid-template-columns:1.5fr 1.15fr 1fr 1fr}
+#sizes span{display:block;font-size:12px;letter-spacing:-.02em;font-weight:450;margin-top:3px}
+#samples{margin-top:7px}
+.tools label{gap:4px}
+#tabs,.mobile{display:none}
+#reset{height:44px;min-height:44px;background:none;color:var(--mint);border:0;padding:0 4px}
+footer{margin-top:19px;padding:10px 0;color:var(--soft);border-top:1px solid var(--edge);font-size:13px}
+#guideText{margin-top:4px}
+@media(max-width:780px){
+  body{padding:0}
+  main{display:block;max-width:520px}
+  .deck{display:grid;width:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(180px,1fr) auto auto;align-items:stretch;gap:5px;height:100vh;height:100dvh;padding:max(5px,env(safe-area-inset-top)) env(safe-area-inset-right) max(8px,env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+  header,#viewport,#tabs,#controls,footer{position:static;grid-column:1;grid-row:auto;padding:0 9px;min-width:0}
+  header{position:relative}
+  header .row>div{padding-bottom:17px}
+  #notice{position:absolute;left:9px;bottom:0;margin:0;white-space:nowrap;font-size:12px;line-height:17px;pointer-events:none}
+  .mobile{display:inline}
+  h1{font-size:16px;letter-spacing:0}
+  small,h2,.panel:not(.open){display:none}
+  #viewport{padding:0;height:auto}
+  #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #tabs button{background:none;color:var(--soft);border:0;border-radius:0;border-bottom:2px solid transparent}
+  #tabs button[aria-pressed=true]{color:var(--mint);border-bottom-color:var(--mint)}
+  .panel{padding:0}
+  .tools,.column4,.column3,.column2{gap:5px}
+  button,label,select{font-size:14px;min-height:44px;padding:4px 2px}
+  label{gap:4px}
+  input{width:15px;height:15px}
+  #one{padding:0 8px}
+  select{padding-left:5px}
+  #sizes button{font-size:13px}
+  #sizes span{margin-top:2px;line-height:1.15}
+  #samples{margin-top:5px}
+  footer{margin-top:12px;margin-bottom:12px;grid-row:5;align-self:start}
+}
+@media(max-width:350px){
+  label,button,select{font-size:12px}
+  #sizes span{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="deck">
+  <header>
+    <div class="row">
+      <div>
+        <small>驿站不慌　/　B02 · v0.0.1</small>
+        <h1><span class="mobile">B02 · </span>首页校样<span id="zoom"></span></h1>
+      </div>
+      <label id="one"><input id="actual" type="checkbox">原大 1×</label>
+    </div>
+    <p id="notice" role="status">可点画面内的按钮，仅供离线预览</p>
+  </header>
+  <figure id="viewport" aria-label="驿站不慌首页预览，原大时可滑动">
+    <div id="screen" data-ready="false">
+      <canvas id="scene" aria-label="驿站不慌首页"></canvas>
+      <div id="hits"></div>
+      <canvas id="mask" aria-hidden="true"></canvas>
+    </div>
+  </figure>
+  <nav id="tabs" aria-label="预览选项">
+    <button id="tab-sizes" aria-controls="panel-sizes">屏幕</button>
+    <button id="tab-state" aria-controls="panel-state">首页状态</button>
+    <button id="tab-motion" aria-controls="panel-motion">动效</button>
+    <button id="tab-guides" aria-controls="panel-guides">试读</button>
+  </nav>
+  <div id="controls">
+    <section id="panel-sizes" class="panel open">
+      <h2>手机窗口</h2>
+      <nav class="column4" id="sizes" aria-label="选择手机尺寸"></nav>
+    </section>
+    <section id="panel-state" class="panel">
+      <h2>首页状态</h2>
+      <nav class="column3" id="modes" aria-label="分拣模式">
+        <button id="mode-challenge" data-mode="challenge">挑战模式</button>
+        <button id="mode-daily" data-mode="daily">每日无尽</button>
+        <button id="mode-relax" data-mode="relax">解压模式</button>
+      </nav>
+      <div id="samples" class="column3">
+        <select id="numbers" aria-label="资源栏数值">
+          <option value="normal">常规数值</option>
+          <option value="large">大数试读</option>
+          <option value="zero">零值试读</option>
+        </select>
+        <label><input type="checkbox" id="ranked" checked>今日有成绩</label>
+        <label><input type="checkbox" id="alerts" checked>可领提醒</label>
+      </div>
+    </section>
+    <section id="panel-motion" class="panel">
+      <h2>店铺动效</h2>
+      <div class="column2">
+        <label><input type="checkbox" id="idle" checked>待机播放</label>
+        <label><input type="checkbox" id="leaf" checked>叶影</label>
+      </div>
+    </section>
+    <section id="panel-guides" class="panel">
+      <h2>平台占位与试读</h2>
+      <div class="tools">
+        <select id="platform" aria-label="平台菜单占位">
+          <option value="">无占位</option>
+          <option value="wx">微信占位</option>
+          <option value="dy">抖音占位</option>
+        </select>
+        <label><input id="safe" type="checkbox">安全区</label>
+        <label><input id="targets" type="checkbox">热区</label>
+        <label><input id="gray" type="checkbox">灰度</label>
+      </div>
+    </section>
+  </div>
+  </div>
+  <footer>
+    <div class="row">
+      <p id="dimensions">适应窗口</p>
+      <button id="reset">恢复默认</button>
+    </div>
+    <p>资源、名次和提醒均为演示数据。仅本地预览，未接入游戏。</p>
+    <p id="guideText"></p>
+  </footer>
+</main>
+<script id="data" type="application/json">__HOME_DATA__</script>
+<script>__ACTOR_JS__</script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const {screens,actor} = JSON.parse($('data').textContent)
+const viewport = $('viewport'), frame = $('screen')
+const canvas = $('scene'), ctx = canvas.getContext('2d')
+const ui = document.createElement('canvas')
+const compact = matchMedia('(max-width:780px)')
+const reduced = matchMedia('(prefers-reduced-motion:reduce)')
+const initial = screens.find(item => item.id === '390x845')
+const defaultNotice = $('notice').textContent
+let win = initial, mode = 'challenge', images, dog, generation = 0
+let timer, animation = 0, lastTime = 0, seconds = 0, press = null, offset = 0
+
+async function decode(sources) {
+  return Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key, value]) => {
+    const image = new Image()
+    image.src = value.src || value
+    await image.decode()
+    return [key,image]
+  })))
+}
+const actorReady = decode(actor)
+
+function announce(text) {
+  clearTimeout(timer)
+  $('notice').textContent = text || defaultNotice
+  $('notice').classList.toggle('active',Boolean(text))
+  if (text) timer = setTimeout(() => announce(''),2600)
+}
+function resize() {
+  const scale = $('actual').checked ? 1 : Math.min(1,viewport.clientWidth/win.width,viewport.clientHeight/win.height)
+  frame.style.width = win.width*scale+'px'
+  frame.style.height = win.height*scale+'px'
+  const ratio = Math.round(scale * 100)+'%'
+  $('zoom').textContent = ratio
+  $('dimensions').textContent = win.width+' × '+win.height+'　/　'+ratio
+  $('one').title = '当前 '+ratio+'。原大时可在画面内滑动。'
+}
+function guides() {
+  const {width:w,height:h,targets,inset,bottom} = win
+  const menu = $('platform').value
+  const g = $('mask').getContext('2d')
+  g.clearRect(0,0,w,h)
+  const keys = []
+  const pill = (x,y,b,d) => {
+    g.fillStyle = '#171915ec'
+    g.beginPath()
+    g.roundRect(x,y,b,d,d/2)
+    g.fill()
+  }
+  if ($('safe').checked) {
+    g.fillStyle = '#ac283d4a'
+    g.fillRect(0,0,w,inset)
+    g.fillRect(0,h-bottom,w,bottom)
+    g.fillStyle = '#902e28'
+    g.fillRect(0,inset-1,w,1)
+    g.fillRect(0,h-bottom,w,1)
+    pill((w-103)/2,3,103,Math.min(inset-5,24))
+    pill((w-126)/2,h-12,126,5)
+    keys.push('顶部避让 '+inset+'、底部避让 '+bottom)
+  }
+  if (menu) {
+    const [x,y,b,d] = win[menu]
+    pill(x,y,b,d)
+    const name = menu === 'wx' ? '微信' : '抖音'
+    g.fillStyle = '#fff'
+    g.font = 'bold 12px sans-serif'
+    g.textAlign = 'center'
+    g.textBaseline = 'middle'
+    g.fillText(name+'占位',x+b/2,y+d/2)
+    keys.push(name+'菜单 '+b+' × '+d)
+  }
+  if ($('targets').checked) {
+    g.save()
+    for (const {rect} of targets) {
+      g.fillStyle = '#00f6af20'
+      g.fillRect(...rect)
+      g.strokeStyle = '#004d3c'
+      g.lineWidth = 2
+      g.setLineDash([])
+      g.strokeRect(...rect)
+      g.strokeStyle = '#f4fffd'
+      g.lineWidth = .8
+      g.setLineDash([3,3])
+      g.strokeRect(...rect)
+    }
+    g.restore()
+    keys.push('绿色框共 '+targets.length+' 处热区')
+  }
+  $('guideText').textContent = keys.length ?
+    keys.join('。')+'。标注为逻辑像素，平台遮挡需真机复核。' : '可在试读选项中模拟微信和抖音的菜单占位。'
+}
+
+// Only the character, leaves and button need frame-by-frame composition.
+function paint(now) {
+  animation = 0
+  if (document.hidden || frame.dataset.ready !== 'true') return
+  const idle = $('idle').checked
+  if (idle && lastTime) seconds += Math.max(0,now-lastTime)/1000
+  lastTime = now
+  const {width:w,height:h,frames} = win
+  ctx.clearRect(0,0,w,h)
+  ctx.drawImage(images.back,...frames.back.rect)
+  if ($('leaf').checked) {
+    const [x,y,b,d] = frames.leaf.rect
+    ctx.save()
+    ctx.translate(x+b*.08,y+d*.08)
+    ctx.rotate(1.7 * Math.PI/180 * Math.sin(2*Math.PI*seconds/5.4))
+    ctx.drawImage(images.leaf,-b*.08,-d*.08,b,d)
+    ctx.restore()
+  }
+  AchaiIdle.draw(ctx,dog,...win.actor,seconds,!idle)
+  ctx.drawImage(ui,0,0,w,h)
+  if (press) {
+    const t = Math.min(1,Math.max(0,(now-press.at)/press.duration))
+    offset = press.from+(press.to-press.from)*(1-(1-t)**3)
+    if (t===1) press = press.release ? {from:offset,to:0,at:now,duration:110} : null
+  }
+  const [x,y,b,d] = frames.start.rect
+  ctx.drawImage(images.start,x,y+offset,b,d)
+  if (idle || press) animation = requestAnimationFrame(paint)
+}
+function repaint() {
+  cancelAnimationFrame(animation)
+  paint(performance.now())
+}
+function setPressed(down) {
+  // Very quick taps can end before the next browser frame. Still show contact.
+  if (!down && press?.to) {
+    press.release = true
+    return
+  }
+  press = {from:offset,to:down?1.7:0,at:performance.now(),duration:down?70:110}
+  repaint()
+}
+function update() {
+  const numbers = $('numbers').value
+  const info = mode === 'daily' ? ($('ranked').checked ? 'dailyRank' : 'dailySeed') : mode
+  const alerts = $('alerts').checked ? 'alerts' : 'quiet'
+  Object.assign(frame.dataset,{mode,numbers,info,alerts})
+  for (const button of $('modes').children) {
+    const selected = button.dataset.mode === mode
+    button.setAttribute('aria-pressed',selected)
+    $('hit-'+button.dataset.mode).setAttribute('aria-pressed',selected)
+  }
+  if (frame.dataset.ready !== 'true') return
+  const g = ui.getContext('2d')
+  g.clearRect(0,0,win.width,win.height)
+  for (const key of ['front',numbers,info,alerts]) g.drawImage(images[key],...win.frames[key].rect)
+  repaint()
+}
+function selectMode(id) {
+  mode = id
+  update()
+  announce($('mode-'+mode).textContent+' · 仅供离线预览')
+}
+function installHits() {
+  $('hits').replaceChildren()
+  for (const {id,name,rect:[x,y,w,h]} of win.targets) {
+    const button = document.createElement('button')
+    button.id = 'hit-'+id
+    button.setAttribute('aria-label',name)
+    Object.assign(button.style,{left:x/win.width*100+'%',top:y/win.height*100+'%',
+      width:w/win.width*100+'%',height:h/win.height*100+'%'})
+    if (id==='start') {
+      button.onpointerdown = e => {if (e.isPrimary && e.button===0) setPressed(true)}
+      button.onkeydown = e => {if (!e.repeat && [' ','Enter'].includes(e.key)) setPressed(true)}
+      const release = () => {if (offset || press) setPressed(false)}
+      button.onpointerup = button.onpointercancel = button.onpointerleave = release
+      button.onblur = button.onkeyup = release
+    }
+    button.onclick = () => {
+      if ($('mode-'+id)) selectMode(id)
+      else announce(name+' · 仅供离线预览')
+    }
+    $('hits').append(button)
+  }
+}
+async function show(next) {
+  const requestId = ++generation
+  win = next
+  frame.dataset.ready = 'false'
+  frame.dataset.size = win.id
+  cancelAnimationFrame(animation)
+  lastTime = seconds = offset = 0
+  press = null
+  for (const b of $('sizes').children) b.setAttribute('aria-pressed',b.id==='size-'+win.id)
+  for (const layer of [canvas,ui,$('mask')]) {
+    layer.width = win.width*2
+    layer.height = win.height*2
+    layer.getContext('2d').scale(2,2)
+  }
+  installHits()
+  update()
+  resize()
+  guides()
+  viewport.scrollTop = viewport.scrollLeft = 0
+  if (compact.matches) window.scrollTo(0,0)
+  try {
+    const assets = await Promise.all([decode(next.frames),actorReady])
+    if (requestId !== generation) return
+    images = assets[0]
+    dog = assets[1]
+    frame.dataset.ready = 'true'
+    update()
+  } catch (error) {
+    if (requestId !== generation) return
+    frame.dataset.ready = 'false'
+    clearTimeout(timer)
+    $('notice').textContent = '图片载入失败，请重新打开预览'
+    console.error(error)
+  }
+}
+function tab(id) {
+  for (const button of $('tabs').children) {
+    const active = button.id===id
+    button.setAttribute('aria-pressed',active)
+    $(button.getAttribute('aria-controls')).classList.toggle('open',active)
+  }
+  if (compact.matches) window.scrollTo(0,0)
+}
+for (const item of screens) {
+  const button = document.createElement('button')
+  button.id = 'size-'+item.id
+  const span = document.createElement('span')
+  span.textContent = item.width+' × '+item.height
+  button.append(item.label,span)
+  button.onclick = () => show(item)
+  $('sizes').append(button)
+}
+for (const button of $('tabs').children) button.onclick = () => tab(button.id)
+for (const button of $('modes').children) button.onclick = () => selectMode(button.dataset.mode)
+$('ranked').onchange = () => selectMode('daily')
+$('alerts').onchange = $('numbers').onchange = update
+$('platform').onchange = () => {
+  $('safe').checked = Boolean($('platform').value)
+  guides()
+}
+$('safe').onchange = $('targets').onchange = guides
+$('gray').onchange = () => canvas.classList.toggle('gray',$('gray').checked)
+$('leaf').onchange = repaint
+$('idle').onchange = () => {lastTime = seconds = 0; repaint()}
+$('actual').onchange = () => {
+  viewport.scrollTop = viewport.scrollLeft = 0
+  resize()
+}
+function defaults() {
+  mode = 'challenge'
+  for (const key of ['actual','safe','targets','gray']) $(key).checked = false
+  for (const key of ['ranked','alerts','leaf']) $(key).checked = true
+  $('idle').checked = !reduced.matches
+  $('platform').value = ''
+  $('numbers').value = 'normal'
+  canvas.classList.remove('gray')
+  announce('')
+  tab('tab-sizes')
+  show(initial)
+}
+$('reset').onclick = defaults
+document.addEventListener('visibilitychange',() => {
+  lastTime = offset = 0
+  press = null
+  repaint()
+})
+new ResizeObserver(resize).observe(viewport)
+defaults()
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "levels": {
+    "7": {
+      "duration": 75,
+      "goal": 30500,
+      "at": 30,
+      "travel": 5.528985507246377,
+      "rescue": 3.18
+    },
+    "8": {
+      "duration": 80,
+      "goal": 31600,
+      "at": 24,
+      "travel": 5.376811594202899,
+      "rescue": 3.09
+    },
+    "10": {
+      "duration": 90,
+      "goal": 38500,
+      "at": 31.499999999999996,
+      "travel": 4.929577464788733,
+      "rescue": 2.84
+    },
+    "33": {
+      "duration": 110,
+      "goal": 56400,
+      "at": 33,
+      "travel": 4.8170370370370375,
+      "rescue": 2.83
+    },
+    "42": {
+      "duration": 115,
+      "goal": 60800,
+      "at": 34.5,
+      "travel": 4.542222222222222,
+      "rescue": 2.65
+    }
+  },
+  "vip": [
+    {
+      "score": 451,
+      "combo": 11,
+      "packs": 1,
+      "overflow": 0,
+      "helper": 0,
+      "accepted": true,
+      "placement": 50,
+      "bonus": 134
+    },
+    {
+      "score": 50,
+      "combo": 11,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 0,
+      "accepted": true,
+      "placement": 50,
+      "bonus": 0
+    },
+    {
+      "score": 0,
+      "combo": 10,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 0,
+      "accepted": false,
+      "placement": 0,
+      "bonus": 0
+    },
+    {
+      "score": 50,
+      "combo": 11,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 0,
+      "accepted": true,
+      "placement": 50,
+      "bonus": 0
+    }
+  ],
+  "clear": [
+    {
+      "score": 133,
+      "combo": 3,
+      "packs": 1,
+      "overflow": 0,
+      "helper": 0,
+      "ok": true,
+      "left": 0
+    },
+    {
+      "score": 133,
+      "combo": 3,
+      "packs": 1,
+      "overflow": 0,
+      "helper": 0,
+      "ok": true,
+      "left": 0
+    },
+    {
+      "score": 0,
+      "combo": 3,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 0,
+      "ok": false,
+      "left": 1
+    },
+    {
+      "score": 133,
+      "combo": 3,
+      "packs": 1,
+      "overflow": 0,
+      "helper": 0,
+      "ok": true,
+      "left": 0
+    }
+  ],
+  "group": [
+    {
+      "score": 167,
+      "combo": 3,
+      "packs": 1,
+      "overflow": 0,
+      "helper": 0,
+      "remaining": 0
+    },
+    {
+      "score": 0,
+      "combo": 3,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 0,
+      "remaining": 2
+    },
+    {
+      "score": 0,
+      "combo": 3,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 0,
+      "remaining": 0
+    }
+  ],
+  "crew": [
+    {
+      "score": 10,
+      "combo": 1,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 4,
+      "kind": "obscured",
+      "z": 1
+    },
+    {
+      "score": 20,
+      "combo": 2,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 3,
+      "kind": "overweight",
+      "z": 3
+    },
+    {
+      "score": 30,
+      "combo": 3,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 2,
+      "kind": "return",
+      "z": 0
+    },
+    {
+      "score": 40,
+      "combo": 4,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 1,
+      "kind": "normal",
+      "z": 0
+    },
+    {
+      "score": 55,
+      "combo": 5,
+      "packs": 0,
+      "overflow": 0,
+      "helper": 0,
+      "kind": "normal",
+      "z": 2
+    }
+  ],
+  "breath": {
+    "score": 20,
+    "combo": 1,
+    "packs": 0,
+    "overflow": 0,
+    "helper": 0,
+    "left": 1,
+    "stall": 10,
+    "flow": 6
+  },
+  "clerk": {
+    "score": 10,
+    "combo": 3,
+    "packs": 0,
+    "overflow": 0,
+    "helper": 0
+  },
+  "day": "2026-12-01",
+  "revive": 6
+}

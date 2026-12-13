@@ -1,0 +1,17 @@
+{
+  "browser": "Chrome offline, touch emulation",
+  "clips": 48,
+  "framePairs": 8,
+  "touchEnds": 8,
+  "touchCancels": 8,
+  "pauseConfirm": 16,
+  "pauseCancel": 16,
+  "windows": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "links": 2,
+  "errors": []
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>经营手册 · B08</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#103733;color:#f8f5e3;font:16px/1.5 "Microsoft YaHei",sans-serif}
+main{display:flex;justify-content:center;align-items:center;gap:clamp(24px,5vw,76px);padding:24px 0;min-height:100svh}
+#stage{position:relative;width:min(var(--w),calc((100svh - 48px)*var(--s)));aspect-ratio:var(--s);isolation:isolate}
+canvas{display:block;width:100%;height:100%}
+#stage button{position:absolute;background:transparent;border:0;padding:0;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+#stage button:disabled{cursor:default}
+:focus-visible{outline:3px solid #ffe081;outline-offset:2px}
+#stage button:focus-visible{outline:3px solid #292965;outline-offset:-3px;border-radius:13px}
+aside{width:min(100%,314px);padding:0 12px 12px}
+small{font-size:14px;color:#a3d0c2;font-weight:700}
+h1{margin:6px 0 12px;letter-spacing:.06em;font-size:27px}
+select,#replay{display:block;font:inherit;color:inherit;width:100%;padding:8px 14px;margin:8px 0 16px;border:1px solid #669389;border-radius:9px;background:#174742;min-height:46px}
+#replay{border:0;font-weight:700;background:#bfe9cf;color:#133831;cursor:pointer}
+section{display:flex;gap:2px 0;flex-wrap:wrap}
+section label{display:flex;align-items:center;gap:7px;width:50%;min-height:44px}
+input{accent-color:#b0eec5;width:18px;height:18px;margin:0}
+p{margin:0;color:#c0dfd6;font-size:14px}
+output{display:block;margin-top:12px;color:#ffdb92;min-height:24px}
+@media(max-width:800px){
+main{flex-direction:column-reverse;padding:0;gap:18px;justify-content:flex-end}
+#stage{width:min(100vw,var(--w))}
+aside{width:min(100%,430px);padding:0 18px 32px}
+}
+</style></head>
+<body><main><aside>
+<small>B08　/　驿站不慌</small>
+<h1>经营手册</h1>
+<label>样例<select id="scene"></select></label>
+<label>手机尺寸<select id="size"></select></label>
+<section>
+<label><input type="checkbox" id="low">减弱动效</label>
+<label><input type="checkbox" id="mono">灰度</label>
+<label><input type="checkbox" id="wx">微信胶囊</label>
+<label><input type="checkbox" id="dy">抖音胶囊</label>
+<label><input type="checkbox" id="hit">操作热区</label>
+</section>
+<button id="replay">重置样例</button>
+<p>点按画面中的按钮试用。返回和冲榜仅显示去向。样例不写存档，榜单固定为 2026 年 12 月 12 日。</p>
+<output aria-live="polite" id="status"></output>
+</aside>
+<div id="stage"><canvas id="screen"></canvas></div>
+</main>
+<script>const source=__SOURCE__</script>
+<script>__VIEWER__</script>
+</body></html>

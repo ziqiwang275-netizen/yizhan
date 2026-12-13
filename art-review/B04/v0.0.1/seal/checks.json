@@ -1,0 +1,148 @@
+{
+  "layouts": [
+    {
+      "id": "360x640",
+      "level": 2,
+      "boxes": 3,
+      "scenarios": 5
+    },
+    {
+      "id": "360x640",
+      "level": 56,
+      "boxes": 6,
+      "scenarios": 5
+    },
+    {
+      "id": "360x640",
+      "level": 1,
+      "boxes": 1,
+      "scenarios": 5
+    },
+    {
+      "id": "390x845",
+      "level": 2,
+      "boxes": 3,
+      "scenarios": 5
+    },
+    {
+      "id": "390x845",
+      "level": 56,
+      "boxes": 6,
+      "scenarios": 5
+    },
+    {
+      "id": "390x845",
+      "level": 1,
+      "boxes": 1,
+      "scenarios": 5
+    },
+    {
+      "id": "430x932",
+      "level": 2,
+      "boxes": 3,
+      "scenarios": 5
+    },
+    {
+      "id": "430x932",
+      "level": 56,
+      "boxes": 6,
+      "scenarios": 5
+    },
+    {
+      "id": "430x932",
+      "level": 1,
+      "boxes": 1,
+      "scenarios": 5
+    },
+    {
+      "id": "360x840",
+      "level": 2,
+      "boxes": 3,
+      "scenarios": 5
+    },
+    {
+      "id": "360x840",
+      "level": 56,
+      "boxes": 6,
+      "scenarios": 5
+    },
+    {
+      "id": "360x840",
+      "level": 1,
+      "boxes": 1,
+      "scenarios": 5
+    }
+  ],
+  "samples": 1212,
+  "peakParticles": 14,
+  "contactTests": 12,
+  "parts": {
+    "seal_ledge": {
+      "file": "parts/ledge.png",
+      "width": 352,
+      "height": 91,
+      "bytes": 41187,
+      "rgba8": 128128
+    },
+    "seal_body": {
+      "file": "parts/body.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 171554,
+      "rgba8": 462240
+    },
+    "seal_flap": {
+      "file": "parts/flap.png",
+      "width": 166,
+      "height": 59,
+      "bytes": 11704,
+      "rgba8": 39176
+    },
+    "seal_tape": {
+      "file": "parts/tape.png",
+      "width": 91,
+      "height": 110,
+      "bytes": 16267,
+      "rgba8": 40040
+    },
+    "seal_label": {
+      "file": "parts/label.png",
+      "width": 234,
+      "height": 181,
+      "bytes": 3956,
+      "rgba8": 169416
+    },
+    "seal_handle": {
+      "file": "../../../B03/v0.0.1/actor/stamp_handle.png",
+      "width": 184,
+      "height": 234,
+      "bytes": 55871,
+      "rgba8": 172224
+    },
+    "seal_block": {
+      "file": "../../../B03/v0.0.1/actor/stamp_block.png",
+      "width": 294,
+      "height": 212,
+      "bytes": 94789,
+      "rgba8": 249312
+    },
+    "seal_ink": {
+      "file": "../../../B03/v0.0.1/actor/stamp_imprint.png",
+      "width": 300,
+      "height": 260,
+      "bytes": 19097,
+      "rgba8": 312000
+    },
+    "seal_shadow": {
+      "file": "../../../B03/v0.0.1/actor/stamp_shadow.png",
+      "width": 384,
+      "height": 72,
+      "bytes": 11846,
+      "rgba8": 110592
+    }
+  },
+  "newParts": {
+    "bytes": 244668,
+    "rgba8": 839000
+  }
+}

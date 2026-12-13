@@ -1,0 +1,235 @@
+{
+  "dailyKey": "2026-12-05",
+  "matchesSavedTracks": true,
+  "tickMs": 10,
+  "records": 75,
+  "events": 22,
+  "samples": 4167,
+  "scenarios": {
+    "rush": {
+      "frames": 17,
+      "events": [
+        [
+          850,
+          "leak",
+          0
+        ],
+        [
+          1210,
+          "pack",
+          2480
+        ],
+        [
+          1310,
+          "pack",
+          2440
+        ],
+        [
+          1410,
+          "pack",
+          3240
+        ],
+        [
+          2170,
+          "land",
+          60
+        ],
+        [
+          3180,
+          "land",
+          40
+        ]
+      ],
+      "score": 56890,
+      "combo": 16,
+      "packed": 16,
+      "chain": 3,
+      "counts": [
+        0,
+        0,
+        0,
+        2,
+        4,
+        3
+      ]
+    },
+    "stop": {
+      "frames": 6,
+      "events": [
+        [
+          900,
+          "breath",
+          0
+        ]
+      ],
+      "score": 42160,
+      "combo": 8,
+      "packed": 13,
+      "chain": 0,
+      "counts": [
+        4,
+        1,
+        4,
+        2,
+        3,
+        3
+      ]
+    },
+    "loss": {
+      "frames": 7,
+      "events": [
+        [
+          730,
+          "leak",
+          0
+        ],
+        [
+          1580,
+          "timeout",
+          -50
+        ],
+        [
+          3000,
+          "revived",
+          0
+        ]
+      ],
+      "score": 36500,
+      "combo": 0,
+      "packed": 13,
+      "chain": 0,
+      "counts": [
+        3,
+        2,
+        3,
+        1,
+        4,
+        2
+      ]
+    },
+    "peak": {
+      "frames": 16,
+      "events": [
+        [
+          880,
+          "land",
+          15
+        ],
+        [
+          1800,
+          "land",
+          15
+        ],
+        [
+          2700,
+          "land",
+          20
+        ],
+        [
+          3510,
+          "land",
+          20
+        ]
+      ],
+      "score": 31570,
+      "combo": 11,
+      "packed": 13,
+      "chain": 0,
+      "counts": [
+        3,
+        4,
+        3,
+        4,
+        4,
+        2
+      ]
+    },
+    "wave": {
+      "frames": 16,
+      "events": [
+        [
+          780,
+          "land",
+          15
+        ],
+        [
+          1680,
+          "land",
+          15
+        ],
+        [
+          2590,
+          "land",
+          15
+        ],
+        [
+          3390,
+          "land",
+          15
+        ]
+      ],
+      "score": 14260,
+      "combo": 9,
+      "packed": 13,
+      "chain": 0,
+      "counts": [
+        3,
+        4,
+        4,
+        3
+      ]
+    },
+    "flow": {
+      "frames": 13,
+      "events": [
+        [
+          1000,
+          "land",
+          40
+        ],
+        [
+          3170,
+          "land",
+          40
+        ],
+        [
+          5160,
+          "land",
+          40
+        ],
+        [
+          6540,
+          "pack",
+          440
+        ]
+      ],
+      "score": 2120,
+      "combo": 15,
+      "packed": 2,
+      "chain": 1,
+      "counts": [
+        0,
+        2,
+        1
+      ]
+    }
+  },
+  "evidence": {
+    "threePacks": 8160,
+    "vipIncluded": 800,
+    "breathMs": 10000,
+    "breathFlowMs": 6000,
+    "comboFlowMs": 7000,
+    "reviveStallMs": 6000,
+    "timeoutPenalty": 50,
+    "waveRates": [
+      1.775,
+      1.56
+    ],
+    "peakRates": [
+      1.04,
+      1.4
+    ]
+  },
+  "scope": "Fresh TS output, saved tracks, timeline readout, grouped points and exposure. No browser or device assertion."
+}

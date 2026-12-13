@@ -1,0 +1,509 @@
+{
+  "scope": "Offline silhouette tests at threshold alpha >= 128",
+  "tests": [
+    {
+      "size": 16,
+      "keys": [
+        "lobster",
+        "fish"
+      ],
+      "distinct": 77,
+      "union": 151
+    },
+    {
+      "size": 16,
+      "keys": [
+        "lobster",
+        "steak"
+      ],
+      "distinct": 70,
+      "union": 166
+    },
+    {
+      "size": 16,
+      "keys": [
+        "lobster",
+        "strawberry"
+      ],
+      "distinct": 53,
+      "union": 157
+    },
+    {
+      "size": 16,
+      "keys": [
+        "lobster",
+        "milk_tea"
+      ],
+      "distinct": 46,
+      "union": 151
+    },
+    {
+      "size": 16,
+      "keys": [
+        "lobster",
+        "coffee"
+      ],
+      "distinct": 73,
+      "union": 163
+    },
+    {
+      "size": 16,
+      "keys": [
+        "lobster",
+        "juice"
+      ],
+      "distinct": 59,
+      "union": 165
+    },
+    {
+      "size": 16,
+      "keys": [
+        "lobster",
+        "tea"
+      ],
+      "distinct": 57,
+      "union": 165
+    },
+    {
+      "size": 16,
+      "keys": [
+        "fish",
+        "steak"
+      ],
+      "distinct": 39,
+      "union": 131
+    },
+    {
+      "size": 16,
+      "keys": [
+        "fish",
+        "strawberry"
+      ],
+      "distinct": 56,
+      "union": 139
+    },
+    {
+      "size": 16,
+      "keys": [
+        "fish",
+        "milk_tea"
+      ],
+      "distinct": 67,
+      "union": 142
+    },
+    {
+      "size": 16,
+      "keys": [
+        "fish",
+        "coffee"
+      ],
+      "distinct": 44,
+      "union": 129
+    },
+    {
+      "size": 16,
+      "keys": [
+        "fish",
+        "juice"
+      ],
+      "distinct": 68,
+      "union": 150
+    },
+    {
+      "size": 16,
+      "keys": [
+        "fish",
+        "tea"
+      ],
+      "distinct": 52,
+      "union": 143
+    },
+    {
+      "size": 16,
+      "keys": [
+        "steak",
+        "strawberry"
+      ],
+      "distinct": 43,
+      "union": 151
+    },
+    {
+      "size": 16,
+      "keys": [
+        "steak",
+        "milk_tea"
+      ],
+      "distinct": 50,
+      "union": 152
+    },
+    {
+      "size": 16,
+      "keys": [
+        "steak",
+        "coffee"
+      ],
+      "distinct": 29,
+      "union": 140
+    },
+    {
+      "size": 16,
+      "keys": [
+        "steak",
+        "juice"
+      ],
+      "distinct": 45,
+      "union": 157
+    },
+    {
+      "size": 16,
+      "keys": [
+        "steak",
+        "tea"
+      ],
+      "distinct": 29,
+      "union": 150
+    },
+    {
+      "size": 16,
+      "keys": [
+        "strawberry",
+        "milk_tea"
+      ],
+      "distinct": 27,
+      "union": 140
+    },
+    {
+      "size": 16,
+      "keys": [
+        "strawberry",
+        "coffee"
+      ],
+      "distinct": 38,
+      "union": 144
+    },
+    {
+      "size": 16,
+      "keys": [
+        "strawberry",
+        "juice"
+      ],
+      "distinct": 40,
+      "union": 154
+    },
+    {
+      "size": 16,
+      "keys": [
+        "strawberry",
+        "tea"
+      ],
+      "distinct": 28,
+      "union": 149
+    },
+    {
+      "size": 16,
+      "keys": [
+        "milk_tea",
+        "coffee"
+      ],
+      "distinct": 55,
+      "union": 150
+    },
+    {
+      "size": 16,
+      "keys": [
+        "milk_tea",
+        "juice"
+      ],
+      "distinct": 37,
+      "union": 150
+    },
+    {
+      "size": 16,
+      "keys": [
+        "milk_tea",
+        "tea"
+      ],
+      "distinct": 31,
+      "union": 148
+    },
+    {
+      "size": 16,
+      "keys": [
+        "coffee",
+        "juice"
+      ],
+      "distinct": 60,
+      "union": 160
+    },
+    {
+      "size": 16,
+      "keys": [
+        "coffee",
+        "tea"
+      ],
+      "distinct": 40,
+      "union": 151
+    },
+    {
+      "size": 16,
+      "keys": [
+        "juice",
+        "tea"
+      ],
+      "distinct": 36,
+      "union": 158
+    },
+    {
+      "size": 18,
+      "keys": [
+        "lobster",
+        "fish"
+      ],
+      "distinct": 97,
+      "union": 192
+    },
+    {
+      "size": 18,
+      "keys": [
+        "lobster",
+        "steak"
+      ],
+      "distinct": 90,
+      "union": 212
+    },
+    {
+      "size": 18,
+      "keys": [
+        "lobster",
+        "strawberry"
+      ],
+      "distinct": 72,
+      "union": 200
+    },
+    {
+      "size": 18,
+      "keys": [
+        "lobster",
+        "milk_tea"
+      ],
+      "distinct": 66,
+      "union": 190
+    },
+    {
+      "size": 18,
+      "keys": [
+        "lobster",
+        "coffee"
+      ],
+      "distinct": 90,
+      "union": 204
+    },
+    {
+      "size": 18,
+      "keys": [
+        "lobster",
+        "juice"
+      ],
+      "distinct": 84,
+      "union": 212
+    },
+    {
+      "size": 18,
+      "keys": [
+        "lobster",
+        "tea"
+      ],
+      "distinct": 77,
+      "union": 204
+    },
+    {
+      "size": 18,
+      "keys": [
+        "fish",
+        "steak"
+      ],
+      "distinct": 51,
+      "union": 172
+    },
+    {
+      "size": 18,
+      "keys": [
+        "fish",
+        "strawberry"
+      ],
+      "distinct": 67,
+      "union": 177
+    },
+    {
+      "size": 18,
+      "keys": [
+        "fish",
+        "milk_tea"
+      ],
+      "distinct": 87,
+      "union": 180
+    },
+    {
+      "size": 18,
+      "keys": [
+        "fish",
+        "coffee"
+      ],
+      "distinct": 53,
+      "union": 165
+    },
+    {
+      "size": 18,
+      "keys": [
+        "fish",
+        "juice"
+      ],
+      "distinct": 89,
+      "union": 194
+    },
+    {
+      "size": 18,
+      "keys": [
+        "fish",
+        "tea"
+      ],
+      "distinct": 62,
+      "union": 176
+    },
+    {
+      "size": 18,
+      "keys": [
+        "steak",
+        "strawberry"
+      ],
+      "distinct": 48,
+      "union": 191
+    },
+    {
+      "size": 18,
+      "keys": [
+        "steak",
+        "milk_tea"
+      ],
+      "distinct": 68,
+      "union": 194
+    },
+    {
+      "size": 18,
+      "keys": [
+        "steak",
+        "coffee"
+      ],
+      "distinct": 32,
+      "union": 178
+    },
+    {
+      "size": 18,
+      "keys": [
+        "steak",
+        "juice"
+      ],
+      "distinct": 60,
+      "union": 203
+    },
+    {
+      "size": 18,
+      "keys": [
+        "steak",
+        "tea"
+      ],
+      "distinct": 37,
+      "union": 187
+    },
+    {
+      "size": 18,
+      "keys": [
+        "strawberry",
+        "milk_tea"
+      ],
+      "distinct": 46,
+      "union": 180
+    },
+    {
+      "size": 18,
+      "keys": [
+        "strawberry",
+        "coffee"
+      ],
+      "distinct": 46,
+      "union": 182
+    },
+    {
+      "size": 18,
+      "keys": [
+        "strawberry",
+        "juice"
+      ],
+      "distinct": 50,
+      "union": 195
+    },
+    {
+      "size": 18,
+      "keys": [
+        "strawberry",
+        "tea"
+      ],
+      "distinct": 31,
+      "union": 181
+    },
+    {
+      "size": 18,
+      "keys": [
+        "milk_tea",
+        "coffee"
+      ],
+      "distinct": 72,
+      "union": 188
+    },
+    {
+      "size": 18,
+      "keys": [
+        "milk_tea",
+        "juice"
+      ],
+      "distinct": 50,
+      "union": 188
+    },
+    {
+      "size": 18,
+      "keys": [
+        "milk_tea",
+        "tea"
+      ],
+      "distinct": 49,
+      "union": 183
+    },
+    {
+      "size": 18,
+      "keys": [
+        "coffee",
+        "juice"
+      ],
+      "distinct": 72,
+      "union": 201
+    },
+    {
+      "size": 18,
+      "keys": [
+        "coffee",
+        "tea"
+      ],
+      "distinct": 43,
+      "union": 182
+    },
+    {
+      "size": 18,
+      "keys": [
+        "juice",
+        "tea"
+      ],
+      "distinct": 53,
+      "union": 198
+    }
+  ]
+}

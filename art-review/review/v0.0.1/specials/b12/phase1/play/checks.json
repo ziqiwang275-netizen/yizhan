@@ -1,0 +1,199 @@
+{
+  "periodMs": 10800,
+  "sampleMs": 3600,
+  "maskHz": 60,
+  "windows": [
+    {
+      "id": "360x640",
+      "frames": 648,
+      "visible": 221,
+      "maxArea": 2682,
+      "bounds": [
+        12,
+        7,
+        175,
+        50
+      ],
+      "inset": 28,
+      "sill": 51,
+      "leafBounds": [
+        132,
+        35,
+        151,
+        43
+      ],
+      "leafPixels": 90,
+      "framePairs": [
+        [
+          "idle",
+          0
+        ],
+        [
+          "dispatch",
+          890
+        ],
+        [
+          "dispatch",
+          1500
+        ],
+        [
+          "many",
+          1140
+        ],
+        [
+          "retry",
+          766
+        ],
+        [
+          "cancel",
+          1130
+        ]
+      ],
+      "changedAt2x": 10385
+    },
+    {
+      "id": "390x845",
+      "frames": 648,
+      "visible": 220,
+      "maxArea": 3514,
+      "bounds": [
+        13,
+        7,
+        186,
+        69
+      ],
+      "inset": 48,
+      "sill": 69.33333333333334,
+      "leafBounds": [
+        143,
+        54,
+        164,
+        63
+      ],
+      "leafPixels": 99,
+      "framePairs": [
+        [
+          "idle",
+          0
+        ],
+        [
+          "dispatch",
+          890
+        ],
+        [
+          "dispatch",
+          1500
+        ],
+        [
+          "many",
+          1140
+        ],
+        [
+          "retry",
+          766
+        ],
+        [
+          "cancel",
+          1130
+        ]
+      ],
+      "changedAt2x": 13493
+    },
+    {
+      "id": "430x932",
+      "frames": 648,
+      "visible": 219,
+      "maxArea": 4210,
+      "bounds": [
+        14,
+        8,
+        199,
+        72
+      ],
+      "inset": 54,
+      "sill": 73.11111111111111,
+      "leafBounds": [
+        158,
+        58,
+        181,
+        68
+      ],
+      "leafPixels": 127,
+      "framePairs": [
+        [
+          "idle",
+          0
+        ],
+        [
+          "dispatch",
+          890
+        ],
+        [
+          "dispatch",
+          1500
+        ],
+        [
+          "many",
+          1140
+        ],
+        [
+          "retry",
+          766
+        ],
+        [
+          "cancel",
+          1130
+        ]
+      ],
+      "changedAt2x": 16295
+    },
+    {
+      "id": "360x840",
+      "frames": 648,
+      "visible": 220,
+      "maxArea": 2932,
+      "bounds": [
+        12,
+        7,
+        173,
+        59
+      ],
+      "inset": 37,
+      "sill": 60,
+      "leafBounds": [
+        132,
+        44,
+        151,
+        52
+      ],
+      "leafPixels": 90,
+      "framePairs": [
+        [
+          "idle",
+          0
+        ],
+        [
+          "dispatch",
+          890
+        ],
+        [
+          "dispatch",
+          1500
+        ],
+        [
+          "many",
+          1140
+        ],
+        [
+          "retry",
+          766
+        ],
+        [
+          "cancel",
+          1130
+        ]
+      ],
+      "changedAt2x": 11317
+    }
+  ]
+}

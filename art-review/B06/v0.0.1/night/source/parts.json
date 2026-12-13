@@ -1,0 +1,290 @@
+{
+  "w": 360,
+  "h": 321,
+  "paper": [
+    48,
+    89,
+    264,
+    220
+  ],
+  "symbol": [
+    88,
+    104,
+    184,
+    184
+  ],
+  "aspect": 0.8916666666666667,
+  "beltPivot": [
+    0.5,
+    0.5
+  ],
+  "rackPivot": [
+    0.5,
+    1
+  ],
+  "plaque": [
+    432,
+    180
+  ],
+  "protected": [
+    43,
+    40,
+    43,
+    43
+  ],
+  "plaqueLayers": [
+    "base",
+    "symbol",
+    "name"
+  ],
+  "sources": [
+    {
+      "id": "CAT-01",
+      "key": "beauty",
+      "label": "美妆",
+      "icon": "../goods/png/beauty.png",
+      "base": "../parts/plaque_beauty.png",
+      "paper": "../parts/paper_beauty.png",
+      "tag": "tags/beauty.png"
+    },
+    {
+      "id": "CAT-03",
+      "key": "digital",
+      "label": "数码",
+      "icon": "../goods/png/digital.png",
+      "base": "../parts/plaque_food.png",
+      "paper": "../parts/paper_food.png",
+      "tag": "tags/digital.png"
+    },
+    {
+      "id": "CAT-13",
+      "key": "play",
+      "label": "潮玩",
+      "icon": "signs/png/play.png",
+      "base": "../parts/plaque_digital.png",
+      "paper": "../parts/paper_digital.png",
+      "tag": "tags/play.png"
+    },
+    {
+      "id": "CAT-14",
+      "key": "wear",
+      "label": "穿搭",
+      "icon": "signs/png/wear.png",
+      "base": "../parts/plaque_clothing.png",
+      "paper": "../parts/paper_clothing.png",
+      "tag": "tags/wear.png"
+    },
+    {
+      "id": "CAT-15",
+      "key": "pets",
+      "label": "萌宠",
+      "icon": "signs/png/pets.png",
+      "base": "../parts/plaque_gift.png",
+      "paper": "../parts/paper_gift.png",
+      "tag": "tags/pets.png"
+    },
+    {
+      "id": "CAT-16",
+      "key": "tunes",
+      "label": "影音",
+      "icon": "signs/png/tunes.png",
+      "base": "../fresh/market/parts/plaque_apricot.png",
+      "paper": "../fresh/market/parts/paper_apricot.png",
+      "tag": "tags/tunes.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "ITEM-25",
+      "key": "lipstick",
+      "name": "口红",
+      "zone": 0,
+      "label": "美妆",
+      "dir": "counter"
+    },
+    {
+      "id": "ITEM-26",
+      "key": "nails",
+      "name": "美甲",
+      "zone": 0,
+      "label": "美妆",
+      "dir": "counter"
+    },
+    {
+      "id": "ITEM-27",
+      "key": "lotion",
+      "name": "护肤",
+      "zone": 0,
+      "label": "美妆",
+      "dir": "counter"
+    },
+    {
+      "id": "ITEM-28",
+      "key": "compact",
+      "name": "粉饼",
+      "zone": 0,
+      "label": "美妆",
+      "dir": "counter"
+    },
+    {
+      "id": "ITEM-29",
+      "key": "phone",
+      "name": "手机",
+      "zone": 1,
+      "label": "数码",
+      "dir": "counter"
+    },
+    {
+      "id": "ITEM-30",
+      "key": "headset",
+      "name": "耳机",
+      "zone": 1,
+      "label": "数码",
+      "dir": "counter"
+    },
+    {
+      "id": "ITEM-31",
+      "key": "camera",
+      "name": "相机",
+      "zone": 1,
+      "label": "数码",
+      "dir": "counter"
+    },
+    {
+      "id": "ITEM-32",
+      "key": "laptop",
+      "name": "笔电",
+      "zone": 1,
+      "label": "数码",
+      "dir": "counter"
+    },
+    {
+      "id": "ITEM-33",
+      "key": "gamepad",
+      "name": "手柄",
+      "zone": 2,
+      "label": "潮玩",
+      "dir": "style"
+    },
+    {
+      "id": "ITEM-34",
+      "key": "doll",
+      "name": "玩偶",
+      "zone": 2,
+      "label": "潮玩",
+      "dir": "style"
+    },
+    {
+      "id": "ITEM-35",
+      "key": "blindbox",
+      "name": "盲盒",
+      "zone": 2,
+      "label": "潮玩",
+      "dir": "style"
+    },
+    {
+      "id": "ITEM-36",
+      "key": "robot",
+      "name": "手办",
+      "zone": 2,
+      "label": "潮玩",
+      "dir": "style"
+    },
+    {
+      "id": "ITEM-37",
+      "key": "sneaker",
+      "name": "球鞋",
+      "zone": 3,
+      "label": "穿搭",
+      "dir": "style"
+    },
+    {
+      "id": "ITEM-38",
+      "key": "bag",
+      "name": "潮包",
+      "zone": 3,
+      "label": "穿搭",
+      "dir": "style"
+    },
+    {
+      "id": "ITEM-39",
+      "key": "shades",
+      "name": "墨镜",
+      "zone": 3,
+      "label": "穿搭",
+      "dir": "style"
+    },
+    {
+      "id": "ITEM-40",
+      "key": "cap",
+      "name": "潮帽",
+      "zone": 3,
+      "label": "穿搭",
+      "dir": "style"
+    },
+    {
+      "id": "ITEM-41",
+      "key": "kibble",
+      "name": "狗粮",
+      "zone": 4,
+      "label": "萌宠",
+      "dir": "arcade"
+    },
+    {
+      "id": "ITEM-42",
+      "key": "catcan",
+      "name": "猫罐",
+      "zone": 4,
+      "label": "萌宠",
+      "dir": "arcade"
+    },
+    {
+      "id": "ITEM-43",
+      "key": "yarn",
+      "name": "毛球",
+      "zone": 4,
+      "label": "萌宠",
+      "dir": "arcade"
+    },
+    {
+      "id": "ITEM-44",
+      "key": "bed",
+      "name": "宠窝",
+      "zone": 4,
+      "label": "萌宠",
+      "dir": "arcade"
+    },
+    {
+      "id": "ITEM-45",
+      "key": "guitar",
+      "name": "吉他",
+      "zone": 5,
+      "label": "影音",
+      "dir": "arcade"
+    },
+    {
+      "id": "ITEM-46",
+      "key": "vinyl",
+      "name": "黑胶",
+      "zone": 5,
+      "label": "影音",
+      "dir": "arcade"
+    },
+    {
+      "id": "ITEM-47",
+      "key": "mic",
+      "name": "麦霸",
+      "zone": 5,
+      "label": "影音",
+      "dir": "arcade"
+    },
+    {
+      "id": "ITEM-48",
+      "key": "disc",
+      "name": "影碟",
+      "zone": 5,
+      "label": "影音",
+      "dir": "arcade"
+    }
+  ]
+}

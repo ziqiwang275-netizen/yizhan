@@ -1,0 +1,15 @@
+{
+  "windows": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "tracks": 38,
+  "views": 152,
+  "toggles": 56,
+  "steps": 812,
+  "errors": [],
+  "fitChecks": 4,
+  "served": 0
+}

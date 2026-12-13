@@ -1,0 +1,177 @@
+{
+  "actor": {
+    "bytes": 2224363,
+    "rgbaBytes": 8033568
+  },
+  "props": {
+    "bytes": 403975,
+    "rgbaBytes": 962304
+  },
+  "paddingAlpha": 8,
+  "files": [
+    {
+      "source": "desk.png",
+      "width": 900,
+      "height": 799,
+      "bytes": 756964,
+      "rgbaBytes": 2876400,
+      "padding": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "apron": 774,
+      "paw": 799
+    },
+    {
+      "source": "desk_left.png",
+      "width": 900,
+      "height": 799,
+      "bytes": 760741,
+      "rgbaBytes": 2876400,
+      "padding": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "apron": 774,
+      "paw": 799
+    },
+    {
+      "source": "small.png",
+      "width": 390,
+      "height": 346,
+      "bytes": 187301,
+      "rgbaBytes": 539760,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "apron": 335,
+      "paw": 346
+    },
+    {
+      "source": "small_left.png",
+      "width": 390,
+      "height": 346,
+      "bytes": 187140,
+      "rgbaBytes": 539760,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "apron": 335,
+      "paw": 346
+    },
+    {
+      "source": "avatar.png",
+      "width": 240,
+      "height": 186,
+      "bytes": 75258,
+      "rgbaBytes": 178560,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "avatar_left.png",
+      "width": 240,
+      "height": 186,
+      "bytes": 75356,
+      "rgbaBytes": 178560,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "source": "stamp_handle.png",
+      "width": 184,
+      "height": 234,
+      "bytes": 55871,
+      "rgbaBytes": 172224,
+      "padding": [
+        4,
+        4,
+        6,
+        2
+      ]
+    },
+    {
+      "source": "stamp_block.png",
+      "width": 294,
+      "height": 212,
+      "bytes": 94789,
+      "rgbaBytes": 249312,
+      "padding": [
+        4,
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "source": "stamp_imprint.png",
+      "width": 300,
+      "height": 260,
+      "bytes": 19097,
+      "rgbaBytes": 312000,
+      "padding": [
+        9,
+        11,
+        9,
+        21
+      ]
+    },
+    {
+      "source": "stamp_shadow.png",
+      "width": 384,
+      "height": 72,
+      "bytes": 11846,
+      "rgbaBytes": 110592,
+      "padding": [
+        30,
+        18,
+        13,
+        13
+      ]
+    },
+    {
+      "source": "../props/stamp.png",
+      "width": 294,
+      "height": 424,
+      "bytes": 199360,
+      "rgbaBytes": 498624,
+      "padding": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "source": "../props/sole.png",
+      "width": 336,
+      "height": 345,
+      "bytes": 204615,
+      "rgbaBytes": 463680,
+      "padding": [
+        4,
+        3,
+        4,
+        3
+      ]
+    }
+  ]
+}

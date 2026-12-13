@@ -1,0 +1,149 @@
+{
+  "source": "rules/record.cjs + source/render.cjs",
+  "coreMatch": true,
+  "layouts": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "frames": 584,
+  "reducedFrames": 292,
+  "stampFrames": 32,
+  "maxParticles": 8,
+  "pickTests": 244,
+  "unlockPairs": 56,
+  "minFilmGain": 0.3048,
+  "minBadgePixelsChanged": 446,
+  "clips": {
+    "teach": {
+      "timesMs": [
+        0,
+        640,
+        650,
+        1440,
+        1450,
+        2640,
+        2650,
+        2850,
+        3040,
+        3050,
+        3390,
+        4150
+      ],
+      "unlockMs": 3050,
+      "by": "manual",
+      "finalScore": 146,
+      "packed": true
+    },
+    "manual": {
+      "timesMs": [
+        1440,
+        1450,
+        2650,
+        2850,
+        3040,
+        3050,
+        3287,
+        3288,
+        3390,
+        3454,
+        3455,
+        4150
+      ],
+      "unlockMs": 3050,
+      "by": "manual",
+      "finalScore": 146,
+      "packed": true
+    },
+    "partial": {
+      "timesMs": [
+        1440,
+        1450,
+        2650,
+        2850,
+        3040,
+        3050,
+        3097,
+        3390,
+        4050
+      ],
+      "unlockMs": 3050,
+      "by": "manual",
+      "finalScore": 13,
+      "packed": false
+    },
+    "flow": {
+      "timesMs": [
+        1440,
+        1450,
+        2650,
+        2750,
+        2840,
+        2850,
+        3190,
+        3950
+      ],
+      "unlockMs": 2850,
+      "by": "manual",
+      "finalScore": 583,
+      "packed": true
+    },
+    "auto": {
+      "timesMs": [
+        1440,
+        1450,
+        4530,
+        4540,
+        4740,
+        4930,
+        4940,
+        5280,
+        6040
+      ],
+      "unlockMs": 4940,
+      "by": "auto",
+      "finalScore": 146,
+      "packed": true
+    },
+    "late": {
+      "timesMs": [
+        1440,
+        1450,
+        4780,
+        4790,
+        4840,
+        4930,
+        4940,
+        5280,
+        6040
+      ],
+      "unlockMs": 4940,
+      "by": "auto",
+      "finalScore": 146,
+      "packed": true
+    },
+    "blocked": {
+      "timesMs": [
+        0,
+        1440,
+        1450,
+        1770,
+        2390,
+        2400,
+        2590,
+        2650,
+        2760,
+        2850,
+        3040,
+        3050,
+        3390,
+        4150
+      ],
+      "unlockMs": 3050,
+      "by": "manual",
+      "finalScore": 146,
+      "packed": true
+    }
+  }
+}

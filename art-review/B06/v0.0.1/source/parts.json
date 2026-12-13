@@ -1,0 +1,102 @@
+{
+  "w": 360,
+  "h": 321,
+  "paper": [
+    48,
+    89,
+    264,
+    220
+  ],
+  "symbol": [
+    88,
+    104,
+    184,
+    184
+  ],
+  "aspect": 0.8916666666666667,
+  "beltPivot": [
+    0.5,
+    0.5
+  ],
+  "rackPivot": [
+    0.5,
+    1
+  ],
+  "plaque": [
+    432,
+    180
+  ],
+  "protected": [
+    43,
+    40,
+    43,
+    43
+  ],
+  "plaqueLayers": [
+    "base",
+    "symbol",
+    "name"
+  ],
+  "sources": [
+    {
+      "id": "CAT-01",
+      "zone": 0,
+      "key": "beauty",
+      "label": "美妆",
+      "base": "#FFD4C5",
+      "icon": "goods/png/beauty.png",
+      "plaque": "parts/plaque_beauty.png",
+      "paper": "parts/paper_beauty.png",
+      "testPackage": "packages/beauty.png",
+      "testSign": "tags/beauty.png"
+    },
+    {
+      "id": "CAT-02",
+      "zone": 1,
+      "key": "food",
+      "label": "食品",
+      "base": "#CBE7FB",
+      "icon": "goods/png/food.png",
+      "plaque": "parts/plaque_food.png",
+      "paper": "parts/paper_food.png",
+      "testPackage": "packages/food.png",
+      "testSign": "tags/food.png"
+    },
+    {
+      "id": "CAT-03",
+      "zone": 2,
+      "key": "digital",
+      "label": "数码",
+      "base": "#FBE5A8",
+      "icon": "goods/png/digital.png",
+      "plaque": "parts/plaque_digital.png",
+      "paper": "parts/paper_digital.png",
+      "testPackage": "packages/digital.png",
+      "testSign": "tags/digital.png"
+    },
+    {
+      "id": "CAT-04",
+      "zone": 3,
+      "key": "clothing",
+      "label": "服饰",
+      "base": "#E4D6F5",
+      "icon": "goods/png/clothing.png",
+      "plaque": "parts/plaque_clothing.png",
+      "paper": "parts/paper_clothing.png",
+      "testPackage": "packages/clothing.png",
+      "testSign": "tags/clothing.png"
+    },
+    {
+      "id": "CAT-05",
+      "zone": 4,
+      "key": "gift",
+      "label": "礼盒",
+      "base": "#CDEEDC",
+      "icon": "goods/png/gift.png",
+      "plaque": "parts/plaque_gift.png",
+      "paper": "parts/paper_gift.png",
+      "testPackage": "packages/gift.png",
+      "testSign": "tags/gift.png"
+    }
+  ]
+}

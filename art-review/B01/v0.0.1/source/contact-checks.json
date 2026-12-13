@@ -1,0 +1,146 @@
+{
+  "report": [
+    {
+      "id": "360x640",
+      "group": "core",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 67
+    },
+    {
+      "id": "360x640",
+      "group": "dense",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 67
+    },
+    {
+      "id": "360x640",
+      "group": "task",
+      "confirmed": 3,
+      "cancelled": 6,
+      "minHeight": 48
+    },
+    {
+      "id": "360x640",
+      "group": "play",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 48
+    },
+    {
+      "id": "360x640",
+      "group": "pause",
+      "confirmed": 3,
+      "cancelled": 6,
+      "minHeight": 54
+    },
+    {
+      "id": "390x845",
+      "group": "core",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 78
+    },
+    {
+      "id": "390x845",
+      "group": "dense",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 78
+    },
+    {
+      "id": "390x845",
+      "group": "task",
+      "confirmed": 3,
+      "cancelled": 6,
+      "minHeight": 48
+    },
+    {
+      "id": "390x845",
+      "group": "play",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 52
+    },
+    {
+      "id": "390x845",
+      "group": "pause",
+      "confirmed": 3,
+      "cancelled": 6,
+      "minHeight": 58.5
+    },
+    {
+      "id": "430x932",
+      "group": "core",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 86
+    },
+    {
+      "id": "430x932",
+      "group": "dense",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 86
+    },
+    {
+      "id": "430x932",
+      "group": "task",
+      "confirmed": 3,
+      "cancelled": 6,
+      "minHeight": 48
+    },
+    {
+      "id": "430x932",
+      "group": "play",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 57.333
+    },
+    {
+      "id": "430x932",
+      "group": "pause",
+      "confirmed": 3,
+      "cancelled": 6,
+      "minHeight": 64.5
+    },
+    {
+      "id": "360x840",
+      "group": "core",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 72
+    },
+    {
+      "id": "360x840",
+      "group": "dense",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 72
+    },
+    {
+      "id": "360x840",
+      "group": "task",
+      "confirmed": 3,
+      "cancelled": 6,
+      "minHeight": 48
+    },
+    {
+      "id": "360x840",
+      "group": "play",
+      "confirmed": 1,
+      "cancelled": 2,
+      "minHeight": 48
+    },
+    {
+      "id": "360x840",
+      "group": "pause",
+      "confirmed": 3,
+      "cancelled": 6,
+      "minHeight": 54
+    }
+  ],
+  "desktop": "native, Enter, platforms, gray, targets, second-touch rejection",
+  "errors": []
+}

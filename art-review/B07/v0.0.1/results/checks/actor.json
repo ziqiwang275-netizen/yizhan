@@ -1,0 +1,43 @@
+{
+  "fps": 60,
+  "rigScale": 0.25,
+  "frames": 273,
+  "minimum": {
+    "handOnPaper": 505,
+    "stamp": 373,
+    "supportingPaw": 357,
+    "holdingPaw": 262,
+    "brimWhileTurning": 119
+  },
+  "maximum": {
+    "stampObscured": 0,
+    "eyesObscured": 0,
+    "outside": 0,
+    "bottom": 230,
+    "pawTravelPerFrame": 14.324526096273106
+  },
+  "events": {
+    "contact": {
+      "paperContact": 0,
+      "stamp": 0,
+      "stampObscured": 0,
+      "eyesObscured": 0,
+      "leftBox": 374,
+      "rightBox": 0,
+      "brim": 133,
+      "bottom": 229,
+      "outside": 0
+    },
+    "settled": {
+      "paperContact": 0,
+      "stamp": 0,
+      "stampObscured": 0,
+      "eyesObscured": 0,
+      "leftBox": 374,
+      "rightBox": 0,
+      "brim": 120,
+      "bottom": 229,
+      "outside": 0
+    }
+  }
+}

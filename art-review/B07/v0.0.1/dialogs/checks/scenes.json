@@ -1,0 +1,39 @@
+{
+  "windows": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "cases": 72,
+  "frames": 1212,
+  "targets": 348,
+  "motionPairs": 276,
+  "pressed": 336,
+  "receiptChecks": 60,
+  "minW": 48,
+  "minH": 48,
+  "minGap": 10,
+  "ora": {
+    "slip": {
+      "w": 1264,
+      "h": 1280,
+      "layers": 6,
+      "identical": true
+    },
+    "quiet": {
+      "w": 1048,
+      "h": 208,
+      "layers": 2,
+      "identical": true
+    },
+    "strip": {
+      "w": 1064,
+      "h": 368,
+      "layers": 3,
+      "identical": true
+    }
+  },
+  "videoBranches": 40,
+  "scrimChecks": 32
+}

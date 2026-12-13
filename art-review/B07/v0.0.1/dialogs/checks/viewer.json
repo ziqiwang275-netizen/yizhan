@@ -1,0 +1,594 @@
+{
+  "environment": "Chrome 159.0.8154.59, offline, software 2D Canvas, CDP touch and keyboard emulation",
+  "desktop": {
+    "W": 1280,
+    "H": 960,
+    "low": false,
+    "desktop": true,
+    "open": [
+      "challenge",
+      "easy",
+      "stock",
+      "clear",
+      "revive",
+      "double"
+    ],
+    "records": [],
+    "minWidth": 262,
+    "minHeight": 51.984,
+    "layouts": 10,
+    "touches": 0,
+    "disabled": 0,
+    "cancelledTouches": 0,
+    "slides": 0,
+    "multi": 0,
+    "duplicates": 0,
+    "interrupted": 0,
+    "switches": 0,
+    "videos": 0,
+    "done": 0,
+    "failed": 0,
+    "cancelled": 0,
+    "settles": 0,
+    "reopened": 0,
+    "blurCancelled": 0,
+    "hashes": [
+      "challenge",
+      "easy",
+      "stock",
+      "clear",
+      "revive",
+      "double"
+    ],
+    "keyboard": [
+      "Space",
+      "Enter"
+    ],
+    "controls": {
+      "low": true,
+      "mono": true,
+      "hit": true,
+      "wx": true,
+      "dy": true
+    }
+  },
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "low": false,
+      "desktop": false,
+      "open": [
+        "challenge",
+        "daily",
+        "easy",
+        "mild",
+        "brisk",
+        "stock",
+        "free",
+        "poor",
+        "spent",
+        "doubleEmpty",
+        "limit",
+        "emptyShelf",
+        "noRevive",
+        "clear",
+        "helper",
+        "revive",
+        "dailyRevive",
+        "double"
+      ],
+      "records": [
+        {
+          "scene": "stock",
+          "outcome": "done",
+          "releaseToResultMs": 1225,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "clear",
+          "outcome": "cancelled",
+          "releaseToResultMs": 1277,
+          "granted": "0",
+          "method": "video",
+          "selected": "0"
+        },
+        {
+          "scene": "helper",
+          "outcome": "failed",
+          "releaseToResultMs": 1279,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "revive",
+          "outcome": "done",
+          "releaseToResultMs": 1239,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "dailyRevive",
+          "outcome": "cancelled",
+          "releaseToResultMs": 1235,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "double",
+          "outcome": "failed",
+          "releaseToResultMs": 1265,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "helper",
+          "outcome": "done",
+          "releaseToResultMs": 1252,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1256,
+          "granted": "1",
+          "method": "video",
+          "selected": "0"
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1247,
+          "granted": "1",
+          "method": "video",
+          "selected": "2"
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1249,
+          "granted": "1",
+          "method": "video",
+          "selected": "3"
+        }
+      ],
+      "minWidth": 48,
+      "minHeight": 48,
+      "layouts": 41,
+      "touches": 49,
+      "disabled": 3,
+      "cancelledTouches": 1,
+      "slides": 1,
+      "multi": 1,
+      "duplicates": 10,
+      "interrupted": 1,
+      "switches": 3,
+      "videos": 10,
+      "done": 6,
+      "failed": 2,
+      "cancelled": 2,
+      "settles": 2,
+      "reopened": 1,
+      "blurCancelled": 1,
+      "gate": true,
+      "controls": {
+        "low": true,
+        "mono": true,
+        "hit": true,
+        "wx": true,
+        "dy": true
+      }
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "low": true,
+      "desktop": false,
+      "open": [
+        "challenge",
+        "daily",
+        "easy",
+        "mild",
+        "brisk",
+        "stock",
+        "free",
+        "poor",
+        "spent",
+        "doubleEmpty",
+        "limit",
+        "emptyShelf",
+        "noRevive",
+        "clear",
+        "helper",
+        "revive",
+        "dailyRevive",
+        "double"
+      ],
+      "records": [
+        {
+          "scene": "stock",
+          "outcome": "cancelled",
+          "releaseToResultMs": 1219,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "clear",
+          "outcome": "failed",
+          "releaseToResultMs": 1241,
+          "granted": "0",
+          "method": "video",
+          "selected": "0"
+        },
+        {
+          "scene": "helper",
+          "outcome": "done",
+          "releaseToResultMs": 1245,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "revive",
+          "outcome": "cancelled",
+          "releaseToResultMs": 1229,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "dailyRevive",
+          "outcome": "failed",
+          "releaseToResultMs": 1217,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "double",
+          "outcome": "done",
+          "releaseToResultMs": 1214,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1248,
+          "granted": "1",
+          "method": "video",
+          "selected": "0"
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1244,
+          "granted": "1",
+          "method": "video",
+          "selected": "2"
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1242,
+          "granted": "1",
+          "method": "video",
+          "selected": "3"
+        }
+      ],
+      "minWidth": 48,
+      "minHeight": 48,
+      "layouts": 39,
+      "touches": 48,
+      "disabled": 3,
+      "cancelledTouches": 1,
+      "slides": 1,
+      "multi": 1,
+      "duplicates": 9,
+      "interrupted": 1,
+      "switches": 3,
+      "videos": 9,
+      "done": 5,
+      "failed": 2,
+      "cancelled": 2,
+      "settles": 3,
+      "reopened": 1,
+      "blurCancelled": 1,
+      "gate": true,
+      "controls": {
+        "low": true,
+        "mono": true,
+        "hit": true,
+        "wx": true,
+        "dy": true
+      }
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "low": false,
+      "desktop": false,
+      "open": [
+        "challenge",
+        "daily",
+        "easy",
+        "mild",
+        "brisk",
+        "stock",
+        "free",
+        "poor",
+        "spent",
+        "doubleEmpty",
+        "limit",
+        "emptyShelf",
+        "noRevive",
+        "clear",
+        "helper",
+        "revive",
+        "dailyRevive",
+        "double"
+      ],
+      "records": [
+        {
+          "scene": "stock",
+          "outcome": "failed",
+          "releaseToResultMs": 1267,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1270,
+          "granted": "1",
+          "method": "video",
+          "selected": "0"
+        },
+        {
+          "scene": "helper",
+          "outcome": "cancelled",
+          "releaseToResultMs": 1287,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "revive",
+          "outcome": "failed",
+          "releaseToResultMs": 1273,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "dailyRevive",
+          "outcome": "done",
+          "releaseToResultMs": 1241,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "double",
+          "outcome": "cancelled",
+          "releaseToResultMs": 1279,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "helper",
+          "outcome": "done",
+          "releaseToResultMs": 1296,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1256,
+          "granted": "1",
+          "method": "video",
+          "selected": "2"
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1279,
+          "granted": "1",
+          "method": "video",
+          "selected": "3"
+        }
+      ],
+      "minWidth": 48,
+      "minHeight": 48,
+      "layouts": 38,
+      "touches": 45,
+      "disabled": 3,
+      "cancelledTouches": 1,
+      "slides": 1,
+      "multi": 1,
+      "duplicates": 9,
+      "interrupted": 1,
+      "switches": 3,
+      "videos": 9,
+      "done": 5,
+      "failed": 2,
+      "cancelled": 2,
+      "settles": 2,
+      "reopened": 1,
+      "blurCancelled": 1,
+      "gate": true,
+      "controls": {
+        "low": true,
+        "mono": true,
+        "hit": true,
+        "wx": true,
+        "dy": true
+      }
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "low": true,
+      "desktop": false,
+      "open": [
+        "challenge",
+        "daily",
+        "easy",
+        "mild",
+        "brisk",
+        "stock",
+        "free",
+        "poor",
+        "spent",
+        "doubleEmpty",
+        "limit",
+        "emptyShelf",
+        "noRevive",
+        "clear",
+        "helper",
+        "revive",
+        "dailyRevive",
+        "double"
+      ],
+      "records": [
+        {
+          "scene": "stock",
+          "outcome": "done",
+          "releaseToResultMs": 1221,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "clear",
+          "outcome": "cancelled",
+          "releaseToResultMs": 1235,
+          "granted": "0",
+          "method": "video",
+          "selected": "0"
+        },
+        {
+          "scene": "helper",
+          "outcome": "failed",
+          "releaseToResultMs": 1215,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "revive",
+          "outcome": "done",
+          "releaseToResultMs": 1224,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "dailyRevive",
+          "outcome": "cancelled",
+          "releaseToResultMs": 1220,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "double",
+          "outcome": "failed",
+          "releaseToResultMs": 1223,
+          "granted": "0",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "helper",
+          "outcome": "done",
+          "releaseToResultMs": 1233,
+          "granted": "1",
+          "method": "video",
+          "selected": ""
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1241,
+          "granted": "1",
+          "method": "video",
+          "selected": "0"
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1247,
+          "granted": "1",
+          "method": "video",
+          "selected": "2"
+        },
+        {
+          "scene": "clear",
+          "outcome": "done",
+          "releaseToResultMs": 1249,
+          "granted": "1",
+          "method": "video",
+          "selected": "3"
+        }
+      ],
+      "minWidth": 48,
+      "minHeight": 48,
+      "layouts": 41,
+      "touches": 49,
+      "disabled": 3,
+      "cancelledTouches": 1,
+      "slides": 1,
+      "multi": 1,
+      "duplicates": 10,
+      "interrupted": 1,
+      "switches": 3,
+      "videos": 10,
+      "done": 6,
+      "failed": 2,
+      "cancelled": 2,
+      "settles": 2,
+      "reopened": 1,
+      "blurCancelled": 1,
+      "gate": true,
+      "controls": {
+        "low": true,
+        "mono": true,
+        "hit": true,
+        "wx": true,
+        "dy": true
+      }
+    }
+  ],
+  "layouts": 159,
+  "touches": 191,
+  "disabled": 12,
+  "cancelledTouches": 4,
+  "slides": 4,
+  "multi": 4,
+  "duplicates": 38,
+  "interrupted": 4,
+  "switches": 12,
+  "videos": 38,
+  "done": 22,
+  "failed": 8,
+  "cancelled": 8,
+  "settles": 9,
+  "reopened": 4,
+  "blurCancelled": 4,
+  "errors": []
+}

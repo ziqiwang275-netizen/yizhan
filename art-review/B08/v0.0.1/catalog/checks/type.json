@@ -1,0 +1,2509 @@
+{
+  "measurement": "2x Node canvas, glyph opacity >= 224/255, foreground vs sampled substrate, normal text",
+  "worst": {
+    "id": "430x932",
+    "scene": {
+      "profile": "none",
+      "page": 0,
+      "long": true
+    },
+    "count": 23,
+    "min": 6.162006824505386,
+    "limit": 16,
+    "worst": "包裹图鉴"
+  },
+  "samples": [
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "none",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "none",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "none",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "none",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "none",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "none",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "mixed",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "mixed",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "mixed",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "mixed",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "mixed",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "mixed",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_box"
+      },
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_doc"
+      },
+      "count": 25,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_soft"
+      },
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_shoe"
+      },
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_gift"
+      },
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_book"
+      },
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_cloth"
+      },
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_misc"
+      },
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_furniture"
+      },
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_fresh"
+      },
+      "count": 28,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_china"
+      },
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_pet"
+      },
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_cod"
+      },
+      "count": 28,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_express"
+      },
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_return"
+      },
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_heavy"
+      },
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_blind"
+      },
+      "count": 28,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_med"
+      },
+      "count": 28,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_cake"
+      },
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_luggage"
+      },
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_litter"
+      },
+      "count": 27,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_bacon"
+      },
+      "count": 27,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_fish"
+      },
+      "count": 27,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_dumbbell"
+      },
+      "count": 27,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_keyboard"
+      },
+      "count": 27,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_durian"
+      },
+      "count": 27,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_icecream"
+      },
+      "count": 26,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_letter"
+      },
+      "count": 26,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_boss"
+      },
+      "count": 27,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_mystery"
+      },
+      "count": 27,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "none",
+        "selected": "s_furniture",
+        "detail": true
+      },
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": {
+        "profile": "new",
+        "page": 1,
+        "detail": true,
+        "selected": "w_fish",
+        "reveal": true
+      },
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "none",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "none",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "none",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "none",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "none",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "none",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "mixed",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "mixed",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "mixed",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "mixed",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "mixed",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "none",
+        "selected": "s_furniture",
+        "detail": true
+      },
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "new",
+        "page": 1,
+        "detail": true,
+        "selected": "w_fish",
+        "reveal": true
+      },
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "none",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "none",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "none",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "none",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "none",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "none",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "mixed",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "mixed",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "mixed",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "none",
+        "selected": "s_furniture",
+        "detail": true
+      },
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "mixed",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.220316365889368,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "mixed",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.220316365889368,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "new",
+        "page": 1,
+        "detail": true,
+        "selected": "w_fish",
+        "reveal": true
+      },
+      "count": 30,
+      "min": 6.220316365889368,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "none",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "none",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "none",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "none",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "none",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "none",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "mixed",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "mixed",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "mixed",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "mixed",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "none",
+        "selected": "s_furniture",
+        "detail": true
+      },
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "mixed",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.22851577211682,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "mixed",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_box"
+      },
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_doc"
+      },
+      "count": 25,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_soft"
+      },
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_shoe"
+      },
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_gift"
+      },
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_book"
+      },
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_cloth"
+      },
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_misc"
+      },
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_furniture"
+      },
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_fresh"
+      },
+      "count": 28,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_china"
+      },
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_pet"
+      },
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_cod"
+      },
+      "count": 28,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_express"
+      },
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_return"
+      },
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_heavy"
+      },
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_blind"
+      },
+      "count": 28,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_med"
+      },
+      "count": 28,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_cake"
+      },
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_luggage"
+      },
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_litter"
+      },
+      "count": 27,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_bacon"
+      },
+      "count": 27,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_fish"
+      },
+      "count": 27,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_dumbbell"
+      },
+      "count": 27,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_keyboard"
+      },
+      "count": 27,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_durian"
+      },
+      "count": 27,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_icecream"
+      },
+      "count": 26,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_letter"
+      },
+      "count": 26,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_boss"
+      },
+      "count": 27,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_mystery"
+      },
+      "count": 27,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "new",
+        "page": 1,
+        "detail": true,
+        "selected": "w_fish",
+        "reveal": true
+      },
+      "count": 30,
+      "min": 6.240484816078353,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "mixed",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.275571148676388,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "mixed",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.287591218447334,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_box"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_doc"
+      },
+      "count": 25,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_soft"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_shoe"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_gift"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_book"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_cloth"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_misc"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_furniture"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_fresh"
+      },
+      "count": 28,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_china"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_pet"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_cod"
+      },
+      "count": 28,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_express"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_return"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_heavy"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_blind"
+      },
+      "count": 28,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_med"
+      },
+      "count": 28,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_cake"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_luggage"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_litter"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_bacon"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_fish"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_dumbbell"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_keyboard"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_durian"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_icecream"
+      },
+      "count": 26,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_letter"
+      },
+      "count": 26,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_boss"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_mystery"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "page": 0,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "page": 1,
+        "long": true
+      },
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "page": 2,
+        "long": true
+      },
+      "count": 17,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal"
+      },
+      "count": 18,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special"
+      },
+      "count": 22,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird"
+      },
+      "count": 20,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_box"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_doc"
+      },
+      "count": 25,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_soft"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_shoe"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_gift"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_book"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_cloth"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "normal",
+        "detail": true,
+        "selected": "n_misc"
+      },
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_furniture"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_fresh"
+      },
+      "count": 28,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_china"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_pet"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_cod"
+      },
+      "count": 28,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_express"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_return"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_heavy"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_blind"
+      },
+      "count": 28,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_med"
+      },
+      "count": 28,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_cake"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "special",
+        "detail": true,
+        "selected": "s_luggage"
+      },
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_litter"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_bacon"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_fish"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_dumbbell"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_keyboard"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_durian"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_icecream"
+      },
+      "count": 26,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_letter"
+      },
+      "count": 26,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_boss"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": {
+        "profile": "all",
+        "filter": "weird",
+        "detail": true,
+        "selected": "w_mystery"
+      },
+      "count": 27,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    }
+  ]
+}

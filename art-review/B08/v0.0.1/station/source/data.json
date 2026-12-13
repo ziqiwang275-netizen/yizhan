@@ -1,0 +1,672 @@
+{
+  "facilities": [
+    {
+      "id": "shelf",
+      "name": "货架扩容",
+      "maxLevel": 3,
+      "levels": [
+        {
+          "value": "+0",
+          "cost": 500,
+          "effect": "未扩容（上限 6 格）"
+        },
+        {
+          "value": "+1",
+          "cost": 800,
+          "effect": "每区格数 +1（硬上限 6 格）"
+        },
+        {
+          "value": "+2",
+          "cost": 1280,
+          "effect": "每区格数 +2（硬上限 6 格）"
+        },
+        {
+          "value": "+3",
+          "cost": null,
+          "effect": "每区格数 +3（硬上限 6 格）"
+        }
+      ]
+    },
+    {
+      "id": "conveyor",
+      "name": "传送带改造",
+      "maxLevel": 5,
+      "levels": [
+        {
+          "value": "+0%",
+          "cost": 400,
+          "effect": "标准流速"
+        },
+        {
+          "value": "+5%",
+          "cost": 640,
+          "effect": "到达间隔 +5%（更从容）"
+        },
+        {
+          "value": "+10%",
+          "cost": 1024,
+          "effect": "到达间隔 +10%（更从容）"
+        },
+        {
+          "value": "+15%",
+          "cost": 1638,
+          "effect": "到达间隔 +15%（更从容）"
+        },
+        {
+          "value": "+20%",
+          "cost": 2621,
+          "effect": "到达间隔 +20%（更从容）"
+        },
+        {
+          "value": "+25%",
+          "cost": null,
+          "effect": "到达间隔 +25%（更从容）"
+        }
+      ]
+    },
+    {
+      "id": "scanner",
+      "name": "扫码枪升级",
+      "maxLevel": 5,
+      "levels": [
+        {
+          "value": "0%",
+          "cost": 600,
+          "effect": "需手动点击扫码"
+        },
+        {
+          "value": "15%",
+          "cost": 960,
+          "effect": "遮挡件自动显形 15%"
+        },
+        {
+          "value": "30%",
+          "cost": 1536,
+          "effect": "遮挡件自动显形 30%"
+        },
+        {
+          "value": "45%",
+          "cost": 2458,
+          "effect": "遮挡件自动显形 45%"
+        },
+        {
+          "value": "60%",
+          "cost": 3932,
+          "effect": "遮挡件自动显形 60%"
+        },
+        {
+          "value": "75%",
+          "cost": null,
+          "effect": "遮挡件自动显形 75%"
+        }
+      ]
+    },
+    {
+      "id": "packTable",
+      "name": "打包台",
+      "maxLevel": 3,
+      "levels": [
+        {
+          "value": "0次",
+          "cost": 800,
+          "effect": "大件占 2 格"
+        },
+        {
+          "value": "2次",
+          "cost": 1280,
+          "effect": "大件缩为 1 格，每局 2 次"
+        },
+        {
+          "value": "4次",
+          "cost": 2048,
+          "effect": "大件缩为 1 格，每局 4 次"
+        },
+        {
+          "value": "6次",
+          "cost": null,
+          "effect": "大件缩为 1 格，每局 6 次"
+        }
+      ]
+    },
+    {
+      "id": "clerk",
+      "name": "雇佣店员",
+      "maxLevel": 3,
+      "levels": [
+        {
+          "value": "无",
+          "cost": 2000,
+          "effect": "暂无店员"
+        },
+        {
+          "value": "4秒",
+          "cost": 3200,
+          "effect": "每 4.0s 自动上架 1 件普通件"
+        },
+        {
+          "value": "2.5秒",
+          "cost": 5120,
+          "effect": "每 2.5s 自动上架 1 件普通件"
+        },
+        {
+          "value": "1.8秒",
+          "cost": null,
+          "effect": "每 1.8s 自动上架 1 件普通件"
+        }
+      ]
+    },
+    {
+      "id": "basket",
+      "name": "容错篮",
+      "maxLevel": 2,
+      "levels": [
+        {
+          "value": "3次",
+          "cost": 1500,
+          "effect": "溢出失败上限 3 次（S 级仍需 ≤1）"
+        },
+        {
+          "value": "4次",
+          "cost": 3000,
+          "effect": "溢出失败上限 4 次（S 级仍需 ≤1）"
+        },
+        {
+          "value": "5次",
+          "cost": null,
+          "effect": "溢出失败上限 5 次（S 级仍需 ≤1）"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "runs3",
+      "title": "勤劳分拣员",
+      "desc": "完成 3 局分拣",
+      "target": 3,
+      "rewardCash": 200
+    },
+    {
+      "id": "combo15",
+      "title": "手速起飞",
+      "desc": "单局达成 15 连击",
+      "target": 15,
+      "rewardCash": 200
+    },
+    {
+      "id": "zeroOverflow",
+      "title": "零失误值班",
+      "desc": "单局零溢出通关",
+      "target": 1,
+      "rewardCash": 200
+    }
+  ],
+  "rewards": [
+    {
+      "day": 1,
+      "currency": "cash",
+      "amount": 100,
+      "label": "100 钞票"
+    },
+    {
+      "day": 2,
+      "currency": "cash",
+      "amount": 150,
+      "label": "150 钞票"
+    },
+    {
+      "day": 3,
+      "currency": "cash",
+      "amount": 200,
+      "label": "200 钞票"
+    },
+    {
+      "day": 4,
+      "currency": "cash",
+      "amount": 250,
+      "label": "250 钞票"
+    },
+    {
+      "day": 5,
+      "currency": "cash",
+      "amount": 300,
+      "label": "300 钞票"
+    },
+    {
+      "day": 6,
+      "currency": "cash",
+      "amount": 400,
+      "label": "400 钞票"
+    },
+    {
+      "day": 7,
+      "currency": "praise",
+      "amount": 50,
+      "label": "50 好评"
+    }
+  ],
+  "total": 37337,
+  "theme": "超级云仓年货潮",
+  "sortTheme": "mega",
+  "boards": [
+    {
+      "dateKey": "2026-12-12",
+      "seedTag": "#449F",
+      "rows": [
+        {
+          "name": "铁臂称重王",
+          "score": 293800,
+          "duration": 260,
+          "maxCombo": 281,
+          "isPlayer": false,
+          "rank": 1
+        },
+        {
+          "name": "午夜拆箱猫",
+          "score": 220800,
+          "duration": 237,
+          "maxCombo": 258,
+          "isPlayer": false,
+          "rank": 2
+        },
+        {
+          "name": "老王不爆仓",
+          "score": 154200,
+          "duration": 216,
+          "maxCombo": 219,
+          "isPlayer": false,
+          "rank": 3
+        },
+        {
+          "name": "巷口猫掌柜",
+          "score": 116400,
+          "duration": 183,
+          "maxCombo": 187,
+          "isPlayer": false,
+          "rank": 4
+        },
+        {
+          "name": "泡泡纸大师",
+          "score": 77900,
+          "duration": 163,
+          "maxCombo": 169,
+          "isPlayer": false,
+          "rank": 5
+        },
+        {
+          "name": "双十一战神",
+          "score": 48000,
+          "duration": 135,
+          "maxCombo": 136,
+          "isPlayer": false,
+          "rank": 6
+        },
+        {
+          "name": "无影扫码枪",
+          "score": 24700,
+          "duration": 117,
+          "maxCombo": 103,
+          "isPlayer": false,
+          "rank": 7
+        },
+        {
+          "name": "夜市急送哥",
+          "score": 12100,
+          "duration": 79,
+          "maxCombo": 77,
+          "isPlayer": false,
+          "rank": 8
+        },
+        {
+          "name": "金箱猎人",
+          "score": 5800,
+          "duration": 54,
+          "maxCombo": 43,
+          "isPlayer": false,
+          "rank": 9
+        },
+        {
+          "name": "星夜阿柴",
+          "score": 2500,
+          "duration": 32,
+          "maxCombo": 25,
+          "isPlayer": false,
+          "rank": 10
+        }
+      ],
+      "playerRank": null,
+      "beatPercent": 0,
+      "gapToNext": 2500,
+      "nextRankName": "星夜阿柴",
+      "score": 0,
+      "duration": 0,
+      "combo": 0,
+      "tier": {
+        "id": "bronze",
+        "name": "青铜分拣员",
+        "score": 0
+      }
+    },
+    {
+      "dateKey": "2026-12-12",
+      "seedTag": "#449F",
+      "rows": [
+        {
+          "name": "铁臂称重王",
+          "score": 293800,
+          "duration": 260,
+          "maxCombo": 281,
+          "isPlayer": false,
+          "rank": 1
+        },
+        {
+          "name": "午夜拆箱猫",
+          "score": 220800,
+          "duration": 237,
+          "maxCombo": 258,
+          "isPlayer": false,
+          "rank": 2
+        },
+        {
+          "name": "老王不爆仓",
+          "score": 154200,
+          "duration": 216,
+          "maxCombo": 219,
+          "isPlayer": false,
+          "rank": 3
+        },
+        {
+          "name": "巷口猫掌柜",
+          "score": 116400,
+          "duration": 183,
+          "maxCombo": 187,
+          "isPlayer": false,
+          "rank": 4
+        },
+        {
+          "name": "泡泡纸大师",
+          "score": 77900,
+          "duration": 163,
+          "maxCombo": 169,
+          "isPlayer": false,
+          "rank": 5
+        },
+        {
+          "name": "双十一战神",
+          "score": 48000,
+          "duration": 135,
+          "maxCombo": 136,
+          "isPlayer": false,
+          "rank": 6
+        },
+        {
+          "name": "无影扫码枪",
+          "score": 24700,
+          "duration": 117,
+          "maxCombo": 103,
+          "isPlayer": false,
+          "rank": 7
+        },
+        {
+          "name": "夜市急送哥",
+          "score": 12100,
+          "duration": 79,
+          "maxCombo": 77,
+          "isPlayer": false,
+          "rank": 8
+        },
+        {
+          "name": "金箱猎人",
+          "score": 5800,
+          "duration": 54,
+          "maxCombo": 43,
+          "isPlayer": false,
+          "rank": 9
+        },
+        {
+          "name": "星夜阿柴",
+          "score": 2500,
+          "duration": 32,
+          "maxCombo": 25,
+          "isPlayer": false,
+          "rank": 10
+        }
+      ],
+      "playerRank": 11,
+      "beatPercent": 5,
+      "gapToNext": 2000,
+      "nextRankName": "星夜阿柴",
+      "score": 500,
+      "duration": 26,
+      "combo": 3,
+      "tier": {
+        "id": "bronze",
+        "name": "青铜分拣员",
+        "score": 0
+      }
+    },
+    {
+      "dateKey": "2026-12-12",
+      "seedTag": "#449F",
+      "rows": [
+        {
+          "name": "铁臂称重王",
+          "score": 293800,
+          "duration": 260,
+          "maxCombo": 281,
+          "isPlayer": false,
+          "rank": 1
+        },
+        {
+          "name": "午夜拆箱猫",
+          "score": 220800,
+          "duration": 237,
+          "maxCombo": 258,
+          "isPlayer": false,
+          "rank": 2
+        },
+        {
+          "name": "老王不爆仓",
+          "score": 154200,
+          "duration": 216,
+          "maxCombo": 219,
+          "isPlayer": false,
+          "rank": 3
+        },
+        {
+          "name": "我（本店长）",
+          "score": 120000,
+          "duration": 237,
+          "maxCombo": 34,
+          "isPlayer": true,
+          "rank": 4
+        },
+        {
+          "name": "巷口猫掌柜",
+          "score": 116400,
+          "duration": 183,
+          "maxCombo": 187,
+          "isPlayer": false,
+          "rank": 5
+        },
+        {
+          "name": "泡泡纸大师",
+          "score": 77900,
+          "duration": 163,
+          "maxCombo": 169,
+          "isPlayer": false,
+          "rank": 6
+        },
+        {
+          "name": "双十一战神",
+          "score": 48000,
+          "duration": 135,
+          "maxCombo": 136,
+          "isPlayer": false,
+          "rank": 7
+        },
+        {
+          "name": "无影扫码枪",
+          "score": 24700,
+          "duration": 117,
+          "maxCombo": 103,
+          "isPlayer": false,
+          "rank": 8
+        },
+        {
+          "name": "夜市急送哥",
+          "score": 12100,
+          "duration": 79,
+          "maxCombo": 77,
+          "isPlayer": false,
+          "rank": 9
+        },
+        {
+          "name": "金箱猎人",
+          "score": 5800,
+          "duration": 54,
+          "maxCombo": 43,
+          "isPlayer": false,
+          "rank": 10
+        }
+      ],
+      "playerRank": 4,
+      "beatPercent": 68,
+      "gapToNext": 34200,
+      "nextRankName": "老王不爆仓",
+      "score": 120000,
+      "duration": 237,
+      "combo": 34,
+      "tier": {
+        "id": "platinum",
+        "name": "铂金闪电手",
+        "score": 100000
+      }
+    },
+    {
+      "dateKey": "2026-12-12",
+      "seedTag": "#449F",
+      "rows": [
+        {
+          "name": "我（本店长）",
+          "score": 388000,
+          "duration": 562,
+          "maxCombo": 91,
+          "isPlayer": true,
+          "rank": 1
+        },
+        {
+          "name": "铁臂称重王",
+          "score": 293800,
+          "duration": 260,
+          "maxCombo": 281,
+          "isPlayer": false,
+          "rank": 2
+        },
+        {
+          "name": "午夜拆箱猫",
+          "score": 220800,
+          "duration": 237,
+          "maxCombo": 258,
+          "isPlayer": false,
+          "rank": 3
+        },
+        {
+          "name": "老王不爆仓",
+          "score": 154200,
+          "duration": 216,
+          "maxCombo": 219,
+          "isPlayer": false,
+          "rank": 4
+        },
+        {
+          "name": "巷口猫掌柜",
+          "score": 116400,
+          "duration": 183,
+          "maxCombo": 187,
+          "isPlayer": false,
+          "rank": 5
+        },
+        {
+          "name": "泡泡纸大师",
+          "score": 77900,
+          "duration": 163,
+          "maxCombo": 169,
+          "isPlayer": false,
+          "rank": 6
+        },
+        {
+          "name": "双十一战神",
+          "score": 48000,
+          "duration": 135,
+          "maxCombo": 136,
+          "isPlayer": false,
+          "rank": 7
+        },
+        {
+          "name": "无影扫码枪",
+          "score": 24700,
+          "duration": 117,
+          "maxCombo": 103,
+          "isPlayer": false,
+          "rank": 8
+        },
+        {
+          "name": "夜市急送哥",
+          "score": 12100,
+          "duration": 79,
+          "maxCombo": 77,
+          "isPlayer": false,
+          "rank": 9
+        },
+        {
+          "name": "金箱猎人",
+          "score": 5800,
+          "duration": 54,
+          "maxCombo": 43,
+          "isPlayer": false,
+          "rank": 10
+        }
+      ],
+      "playerRank": 1,
+      "beatPercent": 95,
+      "gapToNext": 0,
+      "nextRankName": null,
+      "score": 388000,
+      "duration": 562,
+      "combo": 91,
+      "tier": {
+        "id": "legend",
+        "name": "传说爆单王",
+        "score": 200000
+      }
+    }
+  ],
+  "tiers": [
+    {
+      "id": "bronze",
+      "name": "青铜分拣员",
+      "score": 0
+    },
+    {
+      "id": "silver",
+      "name": "白银快手",
+      "score": 15000
+    },
+    {
+      "id": "gold",
+      "name": "黄金站长",
+      "score": 45000
+    },
+    {
+      "id": "platinum",
+      "name": "铂金闪电手",
+      "score": 100000
+    },
+    {
+      "id": "legend",
+      "name": "传说爆单王",
+      "score": 200000
+    }
+  ]
+}

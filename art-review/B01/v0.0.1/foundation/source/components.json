@@ -1,0 +1,425 @@
+{
+  "secondary_up": {
+    "group": "05",
+    "description": "抬起，文字及状态标识独立放置",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      94,
+      304
+    ],
+    "slice": [
+      98,
+      84,
+      98,
+      99
+    ]
+  },
+  "secondary_down": {
+    "group": "05",
+    "description": "压下，文字及状态标识独立放置",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      94,
+      304
+    ],
+    "slice": [
+      98,
+      84,
+      98,
+      99
+    ]
+  },
+  "secondary_selected": {
+    "group": "05",
+    "description": "选中，文字及状态标识独立放置",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      94,
+      304
+    ],
+    "slice": [
+      98,
+      84,
+      98,
+      99
+    ]
+  },
+  "secondary_disabled": {
+    "group": "05",
+    "description": "禁用，文字及状态标识独立放置",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      94,
+      304
+    ],
+    "slice": [
+      98,
+      84,
+      98,
+      99
+    ]
+  },
+  "secondary_pending": {
+    "group": "05",
+    "description": "处理中，文字及状态标识独立放置",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      94,
+      304
+    ],
+    "slice": [
+      98,
+      84,
+      98,
+      99
+    ]
+  },
+  "paper": {
+    "group": "06",
+    "description": "纸卡与弹窗底",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      210,
+      407
+    ],
+    "slice": [
+      66,
+      62,
+      66,
+      76
+    ]
+  },
+  "frame": {
+    "group": "06",
+    "description": "薄荷柜边与夹板背板",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      230,
+      414
+    ],
+    "slice": [
+      86,
+      83,
+      86,
+      103
+    ]
+  },
+  "plaque": {
+    "group": "06",
+    "description": "横纹木牌，铆钉另叠",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      105,
+      315
+    ],
+    "slice": [
+      48,
+      44,
+      48,
+      58
+    ]
+  },
+  "pill": {
+    "group": "06",
+    "description": "读数胶囊",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      66,
+      220
+    ],
+    "slice": [
+      64,
+      63,
+      64,
+      72
+    ]
+  },
+  "tag": {
+    "group": "06",
+    "description": "短标签，配深咖字",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      75,
+      205
+    ],
+    "slice": [
+      48,
+      44,
+      48,
+      54
+    ]
+  },
+  "divider": {
+    "group": "06",
+    "description": "横竖分隔，竖用旋转",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      18,
+      380
+    ],
+    "slice": [
+      6,
+      4,
+      6,
+      6
+    ]
+  },
+  "rivet": {
+    "group": "06",
+    "description": "木牌和卡片铆钉",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      7,
+      20
+    ],
+    "slice": null
+  },
+  "card_shadow": {
+    "group": "06",
+    "description": "独立卡片背影，避开其他投影",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      146,
+      462
+    ],
+    "slice": [
+      90,
+      84,
+      90,
+      100
+    ]
+  },
+  "scrim": {
+    "group": "07",
+    "description": "弹窗遮罩，只铺一层",
+    "anchor": [
+      0,
+      0
+    ],
+    "displayWidth": [
+      360,
+      430
+    ],
+    "slice": null
+  },
+  "toast": {
+    "group": "07",
+    "description": "单行消息条",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      134,
+      380
+    ],
+    "slice": [
+      74,
+      66,
+      74,
+      76
+    ]
+  },
+  "bubble": {
+    "group": "07",
+    "description": "说明气泡，尾部可独立定位",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      120,
+      305
+    ],
+    "slice": [
+      68,
+      63,
+      68,
+      73
+    ]
+  },
+  "tail": {
+    "group": "07",
+    "description": "气泡左尾，允许水平翻转",
+    "anchor": [
+      1,
+      0.5
+    ],
+    "displayWidth": [
+      12,
+      28
+    ],
+    "slice": null
+  },
+  "badge": {
+    "group": "07",
+    "description": "数量或倍率角标",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      38,
+      93
+    ],
+    "slice": [
+      40,
+      36,
+      40,
+      43
+    ]
+  },
+  "dot": {
+    "group": "07",
+    "description": "可领提醒点",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      10,
+      19
+    ],
+    "slice": null
+  },
+  "count": {
+    "group": "07",
+    "description": "数量圆标，不含数字",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      22,
+      36
+    ],
+    "slice": null
+  },
+  "progress_track": {
+    "group": "07",
+    "description": "进度槽，左端定位",
+    "anchor": [
+      0,
+      0.5
+    ],
+    "displayWidth": [
+      64,
+      298
+    ],
+    "slice": [
+      24,
+      19,
+      24,
+      23
+    ]
+  },
+  "progress_fill": {
+    "group": "07",
+    "description": "有效进度，零时隐藏，窄值裁剪",
+    "anchor": [
+      0,
+      0.5
+    ],
+    "displayWidth": [
+      8,
+      294
+    ],
+    "slice": [
+      19,
+      16,
+      19,
+      19
+    ]
+  },
+  "parcel_wings": {
+    "group": "10",
+    "description": "店招与标题上方的飞翼包裹，双翼不可裁",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      44,
+      248
+    ],
+    "slice": null
+  },
+  "paw_relief": {
+    "group": "10",
+    "description": "帽徽与围裙的奶油爪印浮雕",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      16,
+      78
+    ],
+    "slice": null
+  },
+  "paw_mask": {
+    "group": "10",
+    "description": "章面用印轮廓，白色透明蒙版",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      18,
+      90
+    ],
+    "slice": null
+  },
+  "paw_stamp": {
+    "group": "10",
+    "description": "发货接触帧专用印记，静态界面不用",
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "displayWidth": [
+      34,
+      90
+    ],
+    "slice": null
+  }
+}

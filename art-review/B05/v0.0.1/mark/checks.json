@@ -1,0 +1,116 @@
+{
+  "sampleMs": 25,
+  "scale": 2,
+  "frames": 820,
+  "hiddenComparisons": 256,
+  "states": [
+    {
+      "step": "large",
+      "screen": "360x640",
+      "frames": 73,
+      "distinctPoses": 46,
+      "beltX": 286.2,
+      "targetRows": 2,
+      "cardBandPx": 57
+    },
+    {
+      "step": "scan",
+      "screen": "360x640",
+      "frames": 59,
+      "distinctPoses": 27,
+      "beltX": 286.2,
+      "targetRows": 0,
+      "cardBandPx": 57
+    },
+    {
+      "step": "reveal",
+      "screen": "360x640",
+      "frames": 73,
+      "distinctPoses": 46,
+      "beltX": 260.45,
+      "targetRows": 1,
+      "cardBandPx": 57
+    },
+    {
+      "step": "large",
+      "screen": "390x845",
+      "frames": 73,
+      "distinctPoses": 46,
+      "beltX": 310.05,
+      "targetRows": 2,
+      "cardBandPx": 82
+    },
+    {
+      "step": "scan",
+      "screen": "390x845",
+      "frames": 59,
+      "distinctPoses": 27,
+      "beltX": 310.05,
+      "targetRows": 0,
+      "cardBandPx": 82
+    },
+    {
+      "step": "reveal",
+      "screen": "390x845",
+      "frames": 73,
+      "distinctPoses": 46,
+      "beltX": 282.15,
+      "targetRows": 1,
+      "cardBandPx": 82
+    },
+    {
+      "step": "large",
+      "screen": "430x932",
+      "frames": 73,
+      "distinctPoses": 46,
+      "beltX": 341.85,
+      "targetRows": 2,
+      "cardBandPx": 91
+    },
+    {
+      "step": "scan",
+      "screen": "430x932",
+      "frames": 59,
+      "distinctPoses": 27,
+      "beltX": 341.85,
+      "targetRows": 0,
+      "cardBandPx": 91
+    },
+    {
+      "step": "reveal",
+      "screen": "430x932",
+      "frames": 73,
+      "distinctPoses": 46,
+      "beltX": 311.09,
+      "targetRows": 1,
+      "cardBandPx": 91
+    },
+    {
+      "step": "large",
+      "screen": "360x840",
+      "frames": 73,
+      "distinctPoses": 46,
+      "beltX": 286.2,
+      "targetRows": 2,
+      "cardBandPx": 89
+    },
+    {
+      "step": "scan",
+      "screen": "360x840",
+      "frames": 59,
+      "distinctPoses": 27,
+      "beltX": 286.2,
+      "targetRows": 0,
+      "cardBandPx": 89
+    },
+    {
+      "step": "reveal",
+      "screen": "360x840",
+      "frames": 73,
+      "distinctPoses": 46,
+      "beltX": 260.45,
+      "targetRows": 1,
+      "cardBandPx": 89
+    }
+  ]
+}

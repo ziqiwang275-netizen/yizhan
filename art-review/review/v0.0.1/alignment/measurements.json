@@ -1,0 +1,16 @@
+{
+  "groups": 15,
+  "layouts": 60,
+  "buttons": 228,
+  "cols": 156,
+  "buttonMin": [
+    48,
+    46
+  ],
+  "gapMin": 9,
+  "minShelf": 35.671,
+  "minColumn": 55.282,
+  "minReferenceColumn": 54.444,
+  "matches": 8,
+  "warnings": []
+}

@@ -1,0 +1,975 @@
+{
+  "scale": 2,
+  "quality": 96,
+  "files": 64,
+  "bytes": 18567404,
+  "cells": 952,
+  "blankMax": 1.08,
+  "occupiedMin": 74.82,
+  "sourceMAEMax": 1.95,
+  "core": [
+    {
+      "start": "burst",
+      "finish": "saved",
+      "score": 29320,
+      "remaining": 6,
+      "counts": [
+        3,
+        2,
+        3,
+        1
+      ],
+      "shortfall": 140
+    },
+    {
+      "start": "dailyBurst",
+      "finish": "dailySaved",
+      "score": 7350,
+      "remaining": 6,
+      "counts": [
+        3,
+        2,
+        1,
+        2
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "start": "burst",
+      "finish": "saved",
+      "id": "360x640",
+      "headersAndCellsMatch": true,
+      "clearLaneMatchesEmpty": true,
+      "minParcelDelta": 50.66
+    },
+    {
+      "start": "dailyBurst",
+      "finish": "dailySaved",
+      "id": "360x640",
+      "headersAndCellsMatch": true,
+      "clearLaneMatchesEmpty": true,
+      "minParcelDelta": 71
+    },
+    {
+      "start": "burst",
+      "finish": "saved",
+      "id": "390x845",
+      "headersAndCellsMatch": true,
+      "clearLaneMatchesEmpty": true,
+      "minParcelDelta": 59.28
+    },
+    {
+      "start": "dailyBurst",
+      "finish": "dailySaved",
+      "id": "390x845",
+      "headersAndCellsMatch": true,
+      "clearLaneMatchesEmpty": true,
+      "minParcelDelta": 78.64
+    },
+    {
+      "start": "burst",
+      "finish": "saved",
+      "id": "430x932",
+      "headersAndCellsMatch": true,
+      "clearLaneMatchesEmpty": true,
+      "minParcelDelta": 58.76
+    },
+    {
+      "start": "dailyBurst",
+      "finish": "dailySaved",
+      "id": "430x932",
+      "headersAndCellsMatch": true,
+      "clearLaneMatchesEmpty": true,
+      "minParcelDelta": 78.61
+    },
+    {
+      "start": "burst",
+      "finish": "saved",
+      "id": "360x840",
+      "headersAndCellsMatch": true,
+      "clearLaneMatchesEmpty": true,
+      "minParcelDelta": 55.67
+    },
+    {
+      "start": "dailyBurst",
+      "finish": "dailySaved",
+      "id": "360x840",
+      "headersAndCellsMatch": true,
+      "clearLaneMatchesEmpty": true,
+      "minParcelDelta": 77.79
+    }
+  ],
+  "receipts": [
+    {
+      "key": "breathUsed",
+      "id": "360x640",
+      "amounts": [
+        1,
+        1,
+        2
+      ],
+      "score": 1260,
+      "packed": 2,
+      "counts": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "prop": "breath",
+      "zone": null,
+      "gain": 0,
+      "count": 0
+    },
+    {
+      "key": "helperUsed",
+      "id": "360x640",
+      "amounts": [
+        2,
+        1,
+        1
+      ],
+      "score": 1260,
+      "packed": 2,
+      "counts": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "prop": "helper",
+      "zone": null,
+      "gain": 0,
+      "count": 0
+    },
+    {
+      "key": "clearUsed0",
+      "id": "360x640",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "prop": "clear",
+      "zone": 0,
+      "gain": 133,
+      "count": 3
+    },
+    {
+      "key": "clearUsed2",
+      "id": "360x640",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "prop": "clear",
+      "zone": 2,
+      "gain": 133,
+      "count": 2
+    },
+    {
+      "key": "clearUsed3",
+      "id": "360x640",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "prop": "clear",
+      "zone": 3,
+      "gain": 133,
+      "count": 1
+    },
+    {
+      "key": "breathUsed",
+      "id": "390x845",
+      "amounts": [
+        1,
+        1,
+        2
+      ],
+      "score": 1260,
+      "packed": 2,
+      "counts": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "prop": "breath",
+      "zone": null,
+      "gain": 0,
+      "count": 0
+    },
+    {
+      "key": "helperUsed",
+      "id": "390x845",
+      "amounts": [
+        2,
+        1,
+        1
+      ],
+      "score": 1260,
+      "packed": 2,
+      "counts": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "prop": "helper",
+      "zone": null,
+      "gain": 0,
+      "count": 0
+    },
+    {
+      "key": "clearUsed0",
+      "id": "390x845",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "prop": "clear",
+      "zone": 0,
+      "gain": 133,
+      "count": 3
+    },
+    {
+      "key": "clearUsed2",
+      "id": "390x845",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "prop": "clear",
+      "zone": 2,
+      "gain": 133,
+      "count": 2
+    },
+    {
+      "key": "clearUsed3",
+      "id": "390x845",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "prop": "clear",
+      "zone": 3,
+      "gain": 133,
+      "count": 1
+    },
+    {
+      "key": "breathUsed",
+      "id": "430x932",
+      "amounts": [
+        1,
+        1,
+        2
+      ],
+      "score": 1260,
+      "packed": 2,
+      "counts": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "prop": "breath",
+      "zone": null,
+      "gain": 0,
+      "count": 0
+    },
+    {
+      "key": "helperUsed",
+      "id": "430x932",
+      "amounts": [
+        2,
+        1,
+        1
+      ],
+      "score": 1260,
+      "packed": 2,
+      "counts": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "prop": "helper",
+      "zone": null,
+      "gain": 0,
+      "count": 0
+    },
+    {
+      "key": "clearUsed0",
+      "id": "430x932",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "prop": "clear",
+      "zone": 0,
+      "gain": 133,
+      "count": 3
+    },
+    {
+      "key": "clearUsed2",
+      "id": "430x932",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "prop": "clear",
+      "zone": 2,
+      "gain": 133,
+      "count": 2
+    },
+    {
+      "key": "clearUsed3",
+      "id": "430x932",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "prop": "clear",
+      "zone": 3,
+      "gain": 133,
+      "count": 1
+    },
+    {
+      "key": "breathUsed",
+      "id": "360x840",
+      "amounts": [
+        1,
+        1,
+        2
+      ],
+      "score": 1260,
+      "packed": 2,
+      "counts": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "prop": "breath",
+      "zone": null,
+      "gain": 0,
+      "count": 0
+    },
+    {
+      "key": "helperUsed",
+      "id": "360x840",
+      "amounts": [
+        2,
+        1,
+        1
+      ],
+      "score": 1260,
+      "packed": 2,
+      "counts": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "prop": "helper",
+      "zone": null,
+      "gain": 0,
+      "count": 0
+    },
+    {
+      "key": "clearUsed0",
+      "id": "360x840",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "prop": "clear",
+      "zone": 0,
+      "gain": 133,
+      "count": 3
+    },
+    {
+      "key": "clearUsed2",
+      "id": "360x840",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        3,
+        0,
+        0,
+        1
+      ],
+      "prop": "clear",
+      "zone": 2,
+      "gain": 133,
+      "count": 2
+    },
+    {
+      "key": "clearUsed3",
+      "id": "360x840",
+      "amounts": [
+        2,
+        0,
+        2
+      ],
+      "score": 1393,
+      "packed": 3,
+      "counts": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "prop": "clear",
+      "zone": 3,
+      "gain": 133,
+      "count": 1
+    }
+  ],
+  "images": [
+    {
+      "rel": "plates/challenge_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 232942,
+      "mae": 1.88
+    },
+    {
+      "rel": "plates/daily_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 230482,
+      "mae": 1.34
+    },
+    {
+      "rel": "plates/easy_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 189710,
+      "mae": 1.05
+    },
+    {
+      "rel": "plates/mild_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 208712,
+      "mae": 1.15
+    },
+    {
+      "rel": "plates/brisk_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 203006,
+      "mae": 1.16
+    },
+    {
+      "rel": "plates/burst_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 236238,
+      "mae": 1.95
+    },
+    {
+      "rel": "plates/saved_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 235456,
+      "mae": 1.79
+    },
+    {
+      "rel": "plates/dailyBurst_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 235560,
+      "mae": 1.43
+    },
+    {
+      "rel": "plates/dailySaved_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 224630,
+      "mae": 1.21
+    },
+    {
+      "rel": "plates/emptyShelf_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 227806,
+      "mae": 1.77
+    },
+    {
+      "rel": "plates/limit_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 237780,
+      "mae": 1.83
+    },
+    {
+      "rel": "plates/breathUsed_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 232858,
+      "mae": 1.88
+    },
+    {
+      "rel": "plates/helperUsed_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 232832,
+      "mae": 1.88
+    },
+    {
+      "rel": "plates/clearUsed0_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 233176,
+      "mae": 1.81
+    },
+    {
+      "rel": "plates/clearUsed2_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 235044,
+      "mae": 1.82
+    },
+    {
+      "rel": "plates/clearUsed3_360x640.webp",
+      "width": 720,
+      "height": 1280,
+      "bytes": 236816,
+      "mae": 1.83
+    },
+    {
+      "rel": "plates/challenge_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 314644,
+      "mae": 1.7
+    },
+    {
+      "rel": "plates/daily_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 301134,
+      "mae": 1.2
+    },
+    {
+      "rel": "plates/easy_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 251060,
+      "mae": 0.97
+    },
+    {
+      "rel": "plates/mild_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 272678,
+      "mae": 1.02
+    },
+    {
+      "rel": "plates/brisk_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 264182,
+      "mae": 1.09
+    },
+    {
+      "rel": "plates/burst_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 317574,
+      "mae": 1.75
+    },
+    {
+      "rel": "plates/saved_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 311770,
+      "mae": 1.65
+    },
+    {
+      "rel": "plates/dailyBurst_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 301986,
+      "mae": 1.28
+    },
+    {
+      "rel": "plates/dailySaved_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 290884,
+      "mae": 1.1
+    },
+    {
+      "rel": "plates/emptyShelf_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 302974,
+      "mae": 1.64
+    },
+    {
+      "rel": "plates/limit_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 313482,
+      "mae": 1.68
+    },
+    {
+      "rel": "plates/breathUsed_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 314534,
+      "mae": 1.7
+    },
+    {
+      "rel": "plates/helperUsed_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 314520,
+      "mae": 1.7
+    },
+    {
+      "rel": "plates/clearUsed0_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 308440,
+      "mae": 1.67
+    },
+    {
+      "rel": "plates/clearUsed2_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 311414,
+      "mae": 1.68
+    },
+    {
+      "rel": "plates/clearUsed3_390x845.webp",
+      "width": 780,
+      "height": 1690,
+      "bytes": 313472,
+      "mae": 1.69
+    },
+    {
+      "rel": "plates/challenge_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 366600,
+      "mae": 1.59
+    },
+    {
+      "rel": "plates/daily_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 352620,
+      "mae": 1.13
+    },
+    {
+      "rel": "plates/easy_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 293664,
+      "mae": 0.85
+    },
+    {
+      "rel": "plates/mild_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 316170,
+      "mae": 0.98
+    },
+    {
+      "rel": "plates/brisk_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 306666,
+      "mae": 0.98
+    },
+    {
+      "rel": "plates/burst_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 368660,
+      "mae": 1.63
+    },
+    {
+      "rel": "plates/saved_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 362350,
+      "mae": 1.55
+    },
+    {
+      "rel": "plates/dailyBurst_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 358150,
+      "mae": 1.19
+    },
+    {
+      "rel": "plates/dailySaved_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 340764,
+      "mae": 1.04
+    },
+    {
+      "rel": "plates/emptyShelf_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 353798,
+      "mae": 1.53
+    },
+    {
+      "rel": "plates/limit_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 366020,
+      "mae": 1.57
+    },
+    {
+      "rel": "plates/breathUsed_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 366464,
+      "mae": 1.59
+    },
+    {
+      "rel": "plates/helperUsed_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 366452,
+      "mae": 1.59
+    },
+    {
+      "rel": "plates/clearUsed0_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 360612,
+      "mae": 1.56
+    },
+    {
+      "rel": "plates/clearUsed2_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 362904,
+      "mae": 1.56
+    },
+    {
+      "rel": "plates/clearUsed3_430x932.webp",
+      "width": 860,
+      "height": 1864,
+      "bytes": 365148,
+      "mae": 1.57
+    },
+    {
+      "rel": "plates/challenge_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 297896,
+      "mae": 1.71
+    },
+    {
+      "rel": "plates/daily_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 276432,
+      "mae": 1.26
+    },
+    {
+      "rel": "plates/easy_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 238864,
+      "mae": 0.95
+    },
+    {
+      "rel": "plates/mild_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 258318,
+      "mae": 1.07
+    },
+    {
+      "rel": "plates/brisk_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 246928,
+      "mae": 1.08
+    },
+    {
+      "rel": "plates/burst_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 293474,
+      "mae": 1.8
+    },
+    {
+      "rel": "plates/saved_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 295170,
+      "mae": 1.68
+    },
+    {
+      "rel": "plates/dailyBurst_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 281576,
+      "mae": 1.33
+    },
+    {
+      "rel": "plates/dailySaved_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 270814,
+      "mae": 1.15
+    },
+    {
+      "rel": "plates/emptyShelf_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 286728,
+      "mae": 1.64
+    },
+    {
+      "rel": "plates/limit_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 297338,
+      "mae": 1.7
+    },
+    {
+      "rel": "plates/breathUsed_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 297810,
+      "mae": 1.71
+    },
+    {
+      "rel": "plates/helperUsed_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 297834,
+      "mae": 1.71
+    },
+    {
+      "rel": "plates/clearUsed0_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 292634,
+      "mae": 1.67
+    },
+    {
+      "rel": "plates/clearUsed2_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 294356,
+      "mae": 1.69
+    },
+    {
+      "rel": "plates/clearUsed3_360x840.webp",
+      "width": 720,
+      "height": 1680,
+      "bytes": 296394,
+      "mae": 1.69
+    }
+  ]
+}

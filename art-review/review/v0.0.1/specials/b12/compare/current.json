@@ -1,0 +1,206 @@
+{
+  "hz": 60,
+  "period": 10800,
+  "rows": [
+    {
+      "win": "360x640",
+      "theme": "community",
+      "peak": 64.303,
+      "average": 8.749,
+      "active": 3.6,
+      "travel": 676.165,
+      "fast": 8.523,
+      "at": 3433
+    },
+    {
+      "win": "360x640",
+      "theme": "promo",
+      "peak": 23.316,
+      "average": 6.049,
+      "active": 4,
+      "travel": 223.835,
+      "fast": 2.511,
+      "at": 1883
+    },
+    {
+      "win": "360x640",
+      "theme": "fresh",
+      "peak": 64.242,
+      "average": 11.067,
+      "active": 3.95,
+      "travel": 259.511,
+      "fast": 3.199,
+      "at": 2700
+    },
+    {
+      "win": "360x640",
+      "theme": "night",
+      "peak": 64.212,
+      "average": 11.108,
+      "active": 5.3,
+      "travel": 418.288,
+      "fast": 5.068,
+      "at": 1583
+    },
+    {
+      "win": "360x640",
+      "theme": "mega",
+      "peak": 37.429,
+      "average": 7.627,
+      "active": 2.983,
+      "travel": 137.38,
+      "fast": 2.658,
+      "at": 2383
+    },
+    {
+      "win": "390x845",
+      "theme": "community",
+      "peak": 65.582,
+      "average": 8.911,
+      "active": 3.633,
+      "travel": 753.376,
+      "fast": 9.329,
+      "at": 3367
+    },
+    {
+      "win": "390x845",
+      "theme": "promo",
+      "peak": 25.178,
+      "average": 6.477,
+      "active": 4,
+      "travel": 252.037,
+      "fast": 2.583,
+      "at": 1900
+    },
+    {
+      "win": "390x845",
+      "theme": "fresh",
+      "peak": 74.683,
+      "average": 12.607,
+      "active": 4.067,
+      "travel": 285.037,
+      "fast": 3.71,
+      "at": 2700
+    },
+    {
+      "win": "390x845",
+      "theme": "night",
+      "peak": 58.964,
+      "average": 8.959,
+      "active": 4.983,
+      "travel": 366.869,
+      "fast": 4.054,
+      "at": 1567
+    },
+    {
+      "win": "390x845",
+      "theme": "mega",
+      "peak": 43.975,
+      "average": 8.96,
+      "active": 3.033,
+      "travel": 167.153,
+      "fast": 2.54,
+      "at": 2417
+    },
+    {
+      "win": "430x932",
+      "theme": "community",
+      "peak": 65.393,
+      "average": 8.88,
+      "active": 3.633,
+      "travel": 747.559,
+      "fast": 9.487,
+      "at": 3350
+    },
+    {
+      "win": "430x932",
+      "theme": "promo",
+      "peak": 25.734,
+      "average": 6.608,
+      "active": 4,
+      "travel": 259.657,
+      "fast": 2.644,
+      "at": 1883
+    },
+    {
+      "win": "430x932",
+      "theme": "fresh",
+      "peak": 73.833,
+      "average": 12.5,
+      "active": 4.067,
+      "travel": 283.565,
+      "fast": 3.241,
+      "at": 2667
+    },
+    {
+      "win": "430x932",
+      "theme": "night",
+      "peak": 60.129,
+      "average": 9.499,
+      "active": 5.017,
+      "travel": 378.786,
+      "fast": 4.843,
+      "at": 1600
+    },
+    {
+      "win": "430x932",
+      "theme": "mega",
+      "peak": 44.006,
+      "average": 9.044,
+      "active": 3.033,
+      "travel": 168.164,
+      "fast": 2.261,
+      "at": 2400
+    },
+    {
+      "win": "360x840",
+      "theme": "community",
+      "peak": 65.797,
+      "average": 8.946,
+      "active": 3.617,
+      "travel": 722.766,
+      "fast": 8.835,
+      "at": 3433
+    },
+    {
+      "win": "360x840",
+      "theme": "promo",
+      "peak": 26.43,
+      "average": 6.849,
+      "active": 4.017,
+      "travel": 261.341,
+      "fast": 2.824,
+      "at": 2000
+    },
+    {
+      "win": "360x840",
+      "theme": "fresh",
+      "peak": 73.056,
+      "average": 12.49,
+      "active": 4,
+      "travel": 283.367,
+      "fast": 3.388,
+      "at": 2700
+    },
+    {
+      "win": "360x840",
+      "theme": "night",
+      "peak": 58.548,
+      "average": 9.161,
+      "active": 4.983,
+      "travel": 372.876,
+      "fast": 4.165,
+      "at": 1600
+    },
+    {
+      "win": "360x840",
+      "theme": "mega",
+      "peak": 46.374,
+      "average": 9.242,
+      "active": 3.017,
+      "travel": 170.167,
+      "fast": 2.65,
+      "at": 3017
+    }
+  ]
+}

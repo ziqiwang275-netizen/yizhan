@@ -1,0 +1,2772 @@
+{
+  "scenes": 20,
+  "frames": 4180,
+  "core": 2800,
+  "low": 2080,
+  "pause": 360,
+  "comparisons": 320,
+  "worstMAE": 2.2889,
+  "worstOver24": 0.00722,
+  "checks": [
+    {
+      "id": "daily_night_rush",
+      "window": "360x640",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4077,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9456,
+          "over24": 0.00371,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9479,
+          "over24": 0.00372,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9244,
+          "over24": 0.00377,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9291,
+          "over24": 0.00376,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.936,
+          "over24": 0.00377,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9296,
+          "over24": 0.00378,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.944,
+          "over24": 0.00383,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9494,
+          "over24": 0.00375,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.9226,
+          "over24": 0.00372,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4077,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4057,
+          "over24": 0.00059,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4078,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3062,
+          "over24": 0.00073,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3066,
+          "over24": 0.00072,
+          "alpha": 0
+        },
+        {
+          "ms": 1630,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9253,
+          "over24": 0.00379,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_night_rush",
+      "window": "390x845",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4241,
+          "over24": 0.00014,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7396,
+          "over24": 0.00259,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7385,
+          "over24": 0.00255,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7244,
+          "over24": 0.00258,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7348,
+          "over24": 0.0026,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7328,
+          "over24": 0.00269,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7241,
+          "over24": 0.00259,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7354,
+          "over24": 0.00261,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7432,
+          "over24": 0.00262,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.7321,
+          "over24": 0.00251,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4241,
+          "over24": 0.00014,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4238,
+          "over24": 0.00014,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4235,
+          "over24": 0.00014,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3249,
+          "over24": 0.00017,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3249,
+          "over24": 0.00018,
+          "alpha": 0
+        },
+        {
+          "ms": 1630,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7309,
+          "over24": 0.00254,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_night_rush",
+      "window": "430x932",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4366,
+          "over24": 0.00045,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7268,
+          "over24": 0.00261,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.728,
+          "over24": 0.00256,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7189,
+          "over24": 0.00263,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7318,
+          "over24": 0.00269,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7287,
+          "over24": 0.00267,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7225,
+          "over24": 0.00269,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7312,
+          "over24": 0.00268,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7387,
+          "over24": 0.00266,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.728,
+          "over24": 0.00269,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4366,
+          "over24": 0.00045,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4356,
+          "over24": 0.0004,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4365,
+          "over24": 0.00044,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3455,
+          "over24": 0.00049,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3458,
+          "over24": 0.0005,
+          "alpha": 0
+        },
+        {
+          "ms": 1630,
+          "low": false,
+          "stage": "play",
+          "mae": 1.725,
+          "over24": 0.00269,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_night_rush",
+      "window": "360x840",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4628,
+          "over24": 0.00033,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.825,
+          "over24": 0.00331,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8277,
+          "over24": 0.00332,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8159,
+          "over24": 0.00335,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8266,
+          "over24": 0.00354,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8208,
+          "over24": 0.00347,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8156,
+          "over24": 0.00348,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8287,
+          "over24": 0.00351,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8324,
+          "over24": 0.00343,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.8213,
+          "over24": 0.00335,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4628,
+          "over24": 0.00033,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4615,
+          "over24": 0.00028,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4629,
+          "over24": 0.00034,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3837,
+          "over24": 0.00039,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3838,
+          "over24": 0.00038,
+          "alpha": 0
+        },
+        {
+          "ms": 1630,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8203,
+          "over24": 0.00335,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_scan_mystery",
+      "window": "360x640",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4017,
+          "over24": 0.00065,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9573,
+          "over24": 0.00381,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9621,
+          "over24": 0.00388,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9286,
+          "over24": 0.0038,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9322,
+          "over24": 0.00386,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9489,
+          "over24": 0.00384,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9473,
+          "over24": 0.00373,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9474,
+          "over24": 0.00386,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9504,
+          "over24": 0.00383,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.93,
+          "over24": 0.00386,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4017,
+          "over24": 0.00065,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.3997,
+          "over24": 0.00059,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4018,
+          "over24": 0.00065,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.2975,
+          "over24": 0.00073,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.2979,
+          "over24": 0.00072,
+          "alpha": 0
+        },
+        {
+          "ms": 615,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9667,
+          "over24": 0.00398,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_scan_mystery",
+      "window": "390x845",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4174,
+          "over24": 0.00015,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.751,
+          "over24": 0.00267,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7506,
+          "over24": 0.00265,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7447,
+          "over24": 0.00288,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7529,
+          "over24": 0.00292,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7493,
+          "over24": 0.00277,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7468,
+          "over24": 0.00283,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7494,
+          "over24": 0.00291,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7547,
+          "over24": 0.00295,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.7452,
+          "over24": 0.00276,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4174,
+          "over24": 0.00015,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4172,
+          "over24": 0.00016,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4169,
+          "over24": 0.00015,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3213,
+          "over24": 0.00018,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3212,
+          "over24": 0.00019,
+          "alpha": 0
+        },
+        {
+          "ms": 615,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7547,
+          "over24": 0.00267,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_scan_mystery",
+      "window": "430x932",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4241,
+          "over24": 0.00045,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7211,
+          "over24": 0.00294,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7272,
+          "over24": 0.00289,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7104,
+          "over24": 0.00292,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7194,
+          "over24": 0.00296,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7245,
+          "over24": 0.00295,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.723,
+          "over24": 0.00296,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7232,
+          "over24": 0.00303,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7269,
+          "over24": 0.00307,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.7155,
+          "over24": 0.00298,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4241,
+          "over24": 0.00045,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.423,
+          "over24": 0.0004,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4239,
+          "over24": 0.00045,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3341,
+          "over24": 0.00049,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3344,
+          "over24": 0.0005,
+          "alpha": 0
+        },
+        {
+          "ms": 615,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7276,
+          "over24": 0.00303,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_scan_mystery",
+      "window": "360x840",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4431,
+          "over24": 0.00032,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8033,
+          "over24": 0.00397,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8059,
+          "over24": 0.00391,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7939,
+          "over24": 0.00411,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7996,
+          "over24": 0.00428,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.805,
+          "over24": 0.00424,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8034,
+          "over24": 0.0042,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8007,
+          "over24": 0.00428,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.802,
+          "over24": 0.00422,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.795,
+          "over24": 0.00419,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4431,
+          "over24": 0.00032,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4419,
+          "over24": 0.00027,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4433,
+          "over24": 0.00033,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3672,
+          "over24": 0.00038,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3673,
+          "over24": 0.00037,
+          "alpha": 0
+        },
+        {
+          "ms": 615,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8116,
+          "over24": 0.00412,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "window": "360x640",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.437,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 2.127,
+          "over24": 0.00714,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 2.1307,
+          "over24": 0.00722,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 2.1084,
+          "over24": 0.00678,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 2.1267,
+          "over24": 0.00712,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.1203,
+          "over24": 0.007,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 2.124,
+          "over24": 0.0071,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.1198,
+          "over24": 0.0072,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 2.1175,
+          "over24": 0.00715,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 2.1262,
+          "over24": 0.00711,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.437,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.435,
+          "over24": 0.00059,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4371,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3149,
+          "over24": 0.00074,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3153,
+          "over24": 0.00072,
+          "alpha": 0
+        },
+        {
+          "ms": 2130,
+          "low": false,
+          "stage": "play",
+          "mae": 2.1227,
+          "over24": 0.00707,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "window": "390x845",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4428,
+          "over24": 0.00015,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8558,
+          "over24": 0.00232,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8538,
+          "over24": 0.00225,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8511,
+          "over24": 0.00249,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8538,
+          "over24": 0.00232,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.853,
+          "over24": 0.00232,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8535,
+          "over24": 0.00231,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8544,
+          "over24": 0.00248,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8572,
+          "over24": 0.00251,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.8563,
+          "over24": 0.00238,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4428,
+          "over24": 0.00015,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4425,
+          "over24": 0.00016,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4422,
+          "over24": 0.00015,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.337,
+          "over24": 0.00018,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3369,
+          "over24": 0.00019,
+          "alpha": 0
+        },
+        {
+          "ms": 2130,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8519,
+          "over24": 0.0023,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "window": "430x932",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4544,
+          "over24": 0.00046,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8652,
+          "over24": 0.00463,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8646,
+          "over24": 0.00471,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8499,
+          "over24": 0.00441,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8619,
+          "over24": 0.00462,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8597,
+          "over24": 0.00461,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8585,
+          "over24": 0.00452,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8584,
+          "over24": 0.00472,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8627,
+          "over24": 0.00469,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.8619,
+          "over24": 0.00458,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4544,
+          "over24": 0.00046,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4534,
+          "over24": 0.00041,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4543,
+          "over24": 0.00046,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3572,
+          "over24": 0.0005,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3575,
+          "over24": 0.00051,
+          "alpha": 0
+        },
+        {
+          "ms": 2130,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8579,
+          "over24": 0.00448,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "window": "360x840",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4829,
+          "over24": 0.00034,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0718,
+          "over24": 0.00555,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0758,
+          "over24": 0.00558,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0595,
+          "over24": 0.00549,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0738,
+          "over24": 0.0056,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0691,
+          "over24": 0.00555,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0706,
+          "over24": 0.00555,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0729,
+          "over24": 0.00587,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0745,
+          "over24": 0.00581,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 2.0747,
+          "over24": 0.0056,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4829,
+          "over24": 0.00034,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4817,
+          "over24": 0.00029,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4831,
+          "over24": 0.00034,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.4027,
+          "over24": 0.0004,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.4028,
+          "over24": 0.00038,
+          "alpha": 0
+        },
+        {
+          "ms": 2130,
+          "low": false,
+          "stage": "play",
+          "mae": 2.069,
+          "over24": 0.00554,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_return_storm",
+      "window": "360x640",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.3919,
+          "over24": 0.00065,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8656,
+          "over24": 0.00336,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8681,
+          "over24": 0.00331,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.857,
+          "over24": 0.00345,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8656,
+          "over24": 0.00337,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8632,
+          "over24": 0.00332,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8547,
+          "over24": 0.00336,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.854,
+          "over24": 0.00328,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8613,
+          "over24": 0.00335,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.8598,
+          "over24": 0.00331,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.3919,
+          "over24": 0.00065,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.3899,
+          "over24": 0.00059,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.392,
+          "over24": 0.00065,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.2847,
+          "over24": 0.00074,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.2851,
+          "over24": 0.00073,
+          "alpha": 0
+        },
+        {
+          "ms": 1470,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8572,
+          "over24": 0.00344,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_return_storm",
+      "window": "390x845",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.3973,
+          "over24": 0.00016,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6656,
+          "over24": 0.00258,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6666,
+          "over24": 0.00261,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.662,
+          "over24": 0.00255,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6637,
+          "over24": 0.00257,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6629,
+          "over24": 0.00254,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6543,
+          "over24": 0.00251,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6529,
+          "over24": 0.00251,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6601,
+          "over24": 0.00252,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.6634,
+          "over24": 0.00254,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.3973,
+          "over24": 0.00016,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.397,
+          "over24": 0.00016,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.3967,
+          "over24": 0.00016,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.313,
+          "over24": 0.00019,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3129,
+          "over24": 0.0002,
+          "alpha": 0
+        },
+        {
+          "ms": 1470,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6625,
+          "over24": 0.0026,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_return_storm",
+      "window": "430x932",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4084,
+          "over24": 0.00045,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6553,
+          "over24": 0.00269,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6564,
+          "over24": 0.0027,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6511,
+          "over24": 0.00265,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6513,
+          "over24": 0.00263,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6513,
+          "over24": 0.00258,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6402,
+          "over24": 0.00258,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6429,
+          "over24": 0.00258,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6486,
+          "over24": 0.00258,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.6493,
+          "over24": 0.0026,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4084,
+          "over24": 0.00045,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4074,
+          "over24": 0.0004,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4083,
+          "over24": 0.00044,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3316,
+          "over24": 0.00049,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3319,
+          "over24": 0.0005,
+          "alpha": 0
+        },
+        {
+          "ms": 1470,
+          "low": false,
+          "stage": "play",
+          "mae": 1.6495,
+          "over24": 0.00263,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_return_storm",
+      "window": "360x840",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4376,
+          "over24": 0.00032,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7606,
+          "over24": 0.00329,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.762,
+          "over24": 0.00325,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.754,
+          "over24": 0.0032,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7569,
+          "over24": 0.00317,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7584,
+          "over24": 0.00321,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.748,
+          "over24": 0.0032,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7475,
+          "over24": 0.00316,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7548,
+          "over24": 0.00321,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.7555,
+          "over24": 0.0032,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4376,
+          "over24": 0.00032,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4364,
+          "over24": 0.00027,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4378,
+          "over24": 0.00033,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3626,
+          "over24": 0.00038,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3627,
+          "over24": 0.00037,
+          "alpha": 0
+        },
+        {
+          "ms": 1470,
+          "low": false,
+          "stage": "play",
+          "mae": 1.7516,
+          "over24": 0.00316,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_dual_turbo",
+      "window": "360x640",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4351,
+          "over24": 0.00105,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2709,
+          "over24": 0.00595,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2848,
+          "over24": 0.00615,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2837,
+          "over24": 0.0064,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2889,
+          "over24": 0.00632,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2879,
+          "over24": 0.00617,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2618,
+          "over24": 0.00585,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2641,
+          "over24": 0.00592,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2709,
+          "over24": 0.0059,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 2.281,
+          "over24": 0.00615,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4351,
+          "over24": 0.00105,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4331,
+          "over24": 0.00099,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4352,
+          "over24": 0.00105,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3105,
+          "over24": 0.00086,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3109,
+          "over24": 0.00084,
+          "alpha": 0
+        },
+        {
+          "ms": 1950,
+          "low": false,
+          "stage": "play",
+          "mae": 2.2582,
+          "over24": 0.006,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_dual_turbo",
+      "window": "390x845",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4483,
+          "over24": 0.00043,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0235,
+          "over24": 0.00622,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0362,
+          "over24": 0.00628,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0245,
+          "over24": 0.00641,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0402,
+          "over24": 0.00658,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0444,
+          "over24": 0.00657,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0214,
+          "over24": 0.00636,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0172,
+          "over24": 0.00616,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 2.023,
+          "over24": 0.00611,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 2.0386,
+          "over24": 0.00652,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4483,
+          "over24": 0.00043,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4481,
+          "over24": 0.00043,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4477,
+          "over24": 0.00043,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3467,
+          "over24": 0.00046,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3466,
+          "over24": 0.00047,
+          "alpha": 0
+        },
+        {
+          "ms": 1950,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0124,
+          "over24": 0.00638,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_dual_turbo",
+      "window": "430x932",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4578,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9017,
+          "over24": 0.00479,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 1.912,
+          "over24": 0.00481,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9058,
+          "over24": 0.00495,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 1.9188,
+          "over24": 0.00495,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.926,
+          "over24": 0.00503,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8816,
+          "over24": 0.00454,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8903,
+          "over24": 0.00468,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8927,
+          "over24": 0.00462,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 1.9159,
+          "over24": 0.00496,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4578,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4568,
+          "over24": 0.00062,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4577,
+          "over24": 0.00066,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.3591,
+          "over24": 0.00071,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.3594,
+          "over24": 0.00072,
+          "alpha": 0
+        },
+        {
+          "ms": 1950,
+          "low": false,
+          "stage": "play",
+          "mae": 1.8803,
+          "over24": 0.00449,
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "id": "daily_dual_turbo",
+      "window": "360x840",
+      "samples": 209,
+      "core": 140,
+      "low": 104,
+      "paused": 18,
+      "measures": [
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.501,
+          "over24": 0.00047,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0548,
+          "over24": 0.00574,
+          "alpha": 0
+        },
+        {
+          "ms": 650,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0632,
+          "over24": 0.00588,
+          "alpha": 0
+        },
+        {
+          "ms": 1450,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0601,
+          "over24": 0.00602,
+          "alpha": 0
+        },
+        {
+          "ms": 1700,
+          "low": false,
+          "stage": "play",
+          "mae": 2.072,
+          "over24": 0.00607,
+          "alpha": 0
+        },
+        {
+          "ms": 1750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0665,
+          "over24": 0.00595,
+          "alpha": 0
+        },
+        {
+          "ms": 2350,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0179,
+          "over24": 0.00555,
+          "alpha": 0
+        },
+        {
+          "ms": 2750,
+          "low": false,
+          "stage": "play",
+          "mae": 2.024,
+          "over24": 0.00564,
+          "alpha": 0
+        },
+        {
+          "ms": 3400,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0297,
+          "over24": 0.00563,
+          "alpha": 0
+        },
+        {
+          "ms": 1650,
+          "low": true,
+          "stage": "play",
+          "mae": 2.0678,
+          "over24": 0.00592,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.501,
+          "over24": 0.00047,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.4998,
+          "over24": 0.00042,
+          "alpha": 0
+        },
+        {
+          "ms": 0,
+          "low": false,
+          "stage": "entry",
+          "mae": 0.5012,
+          "over24": 0.00047,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": false,
+          "stage": "pause",
+          "mae": 0.4062,
+          "over24": 0.00052,
+          "alpha": 0
+        },
+        {
+          "ms": 1400,
+          "low": true,
+          "stage": "pause",
+          "mae": 0.4063,
+          "over24": 0.00051,
+          "alpha": 0
+        },
+        {
+          "ms": 1950,
+          "low": false,
+          "stage": "play",
+          "mae": 2.0214,
+          "over24": 0.00577,
+          "alpha": 0
+        }
+      ]
+    }
+  ]
+}

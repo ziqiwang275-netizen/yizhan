@@ -1,0 +1,269 @@
+{
+  "windows": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "items": {
+    "待评审": 228,
+    "待评审，仅配套件": 2,
+    "美术通过": 2
+  },
+  "flows": {
+    "b03": 16,
+    "b04": 17,
+    "b05": 24,
+    "b06": 90,
+    "b07": 14,
+    "b08": 45
+  },
+  "resolved": {
+    "b03": 12,
+    "b04": 12,
+    "b05": 44,
+    "b06": 44,
+    "b07": 100,
+    "b08": 4
+  },
+  "targets": {
+    "b03": {
+      "tested": 152,
+      "min": 46
+    },
+    "b07": {
+      "tested": 1088,
+      "min": 48
+    },
+    "b08": {
+      "tested": 1492,
+      "min": 46
+    }
+  },
+  "peaks": {
+    "b03": {
+      "360x640": {
+        "id": "L56-moving_0",
+        "key": "独立校样",
+        "total": 12576376,
+        "mib": 11.994
+      },
+      "390x845": {
+        "id": "L56-moving_1",
+        "key": "独立校样",
+        "total": 16081180,
+        "mib": 15.336
+      },
+      "430x932": {
+        "id": "L56-moving_2",
+        "key": "独立校样",
+        "total": 18675600,
+        "mib": 17.81
+      },
+      "360x840": {
+        "id": "L56-moving_3",
+        "key": "独立校样",
+        "total": 14872896,
+        "mib": 14.184
+      }
+    },
+    "b04": {
+      "360x640": {
+        "id": "rush_0",
+        "key": "独立校样",
+        "total": 13515788,
+        "mib": 12.89
+      },
+      "390x845": {
+        "id": "rush_1",
+        "key": "独立校样",
+        "total": 16752520,
+        "mib": 15.976
+      },
+      "430x932": {
+        "id": "rush_2",
+        "key": "独立校样",
+        "total": 19118012,
+        "mib": 18.232
+      },
+      "360x840": {
+        "id": "rush_3",
+        "key": "独立校样",
+        "total": 15693908,
+        "mib": 14.967
+      }
+    },
+    "b05": {
+      "360x640": {
+        "id": "dispatch-helper_0",
+        "key": "独立校样",
+        "total": 15900488,
+        "mib": 15.164
+      },
+      "390x845": {
+        "id": "wrap-teach_1",
+        "key": "独立校样",
+        "total": 18612456,
+        "mib": 17.75
+      },
+      "430x932": {
+        "id": "wrap-teach_2",
+        "key": "独立校样",
+        "total": 20665768,
+        "mib": 19.708
+      },
+      "360x840": {
+        "id": "wrap-teach_3",
+        "key": "独立校样",
+        "total": 17762040,
+        "mib": 16.939
+      }
+    },
+    "b06": {
+      "360x640": {
+        "id": "modes-dual_turbo_0",
+        "key": "pause",
+        "total": 28557688,
+        "mib": 27.235
+      },
+      "390x845": {
+        "id": "modes-dual_turbo_1",
+        "key": "pause",
+        "total": 31441604,
+        "mib": 29.985
+      },
+      "430x932": {
+        "id": "modes-dual_turbo_2",
+        "key": "pause",
+        "total": 33496280,
+        "mib": 31.945
+      },
+      "360x840": {
+        "id": "modes-dual_turbo_3",
+        "key": "pause",
+        "total": 30581364,
+        "mib": 29.165
+      }
+    },
+    "b07": {
+      "360x640": {
+        "id": "27_0",
+        "key": "独立校样",
+        "total": 19420224,
+        "mib": 18.521
+      },
+      "390x845": {
+        "id": "27_1",
+        "key": "独立校样",
+        "total": 22218796,
+        "mib": 21.189
+      },
+      "430x932": {
+        "id": "27_2",
+        "key": "独立校样",
+        "total": 24225984,
+        "mib": 23.104
+      },
+      "360x840": {
+        "id": "27_3",
+        "key": "独立校样",
+        "total": 21400312,
+        "mib": 20.409
+      }
+    },
+    "b08": {
+      "360x640": {
+        "id": "tasks_0",
+        "key": "独立校样",
+        "total": 11812556,
+        "mib": 11.265
+      },
+      "390x845": {
+        "id": "tasks_1",
+        "key": "独立校样",
+        "total": 14362716,
+        "mib": 13.697
+      },
+      "430x932": {
+        "id": "tasks_2",
+        "key": "独立校样",
+        "total": 16192148,
+        "mib": 15.442
+      },
+      "360x840": {
+        "id": "tasks_3",
+        "key": "独立校样",
+        "total": 13533508,
+        "mib": 12.907
+      }
+    }
+  },
+  "packages": {
+    "b03": "d6358c61ce5afb595ba5b012985c773395d901ca00270168346fcc49eb0e6957",
+    "b04": "d5c31751911b5016856c729d09939ad347a63426e8020409d7c881b3dd75e1f4",
+    "b05": "82ba0ea80c1098c8fd022846b6e3a580644a551fce98077cdbeef1a35af2aa32",
+    "b05Preview": "f53556ddfd8ecd9e75efb212bfdb93d096fccbd79857b73ea67d78f05dd89881",
+    "b06": "2bc155fc30d0b5a2f65d4e2f2b88a7ac78c7aea42b8bbeeaee004ee3519f4e43",
+    "b06Preview": "f1ebdcdcabeee0e016107c618e729fb502211e48dc1eab192ab0b43d640b3903",
+    "b07": "50690041410144b765f89773aafa1b3bd8cc77da615ae5ee638fbe02e4454365",
+    "b08": "9fa6fe9fa07d008e15d05b3bb867daa78e37eb258a168b4025b4e04ea723b91c"
+  },
+  "storage": {
+    "input": {
+      "count": 2493,
+      "bytes": 79031020,
+      "decodedSum": 830704808
+    },
+    "paths": {
+      "count": 1648,
+      "bytes": 52525980,
+      "decodedSum": 557602780
+    },
+    "hashes": 1632,
+    "unique": {
+      "count": 1570,
+      "bytes": 48345778,
+      "decodedSum": 532435680
+    },
+    "duplicatePathGroups": 78
+  },
+  "b06Play": [
+    {
+      "id": "modes-dual_turbo_0",
+      "win": "360x640",
+      "total": 21870248,
+      "mib": 20.857
+    },
+    {
+      "id": "modes-scan_mystery_1",
+      "win": "390x845",
+      "total": 24784828,
+      "mib": 23.637
+    },
+    {
+      "id": "modes-scan_mystery_2",
+      "win": "430x932",
+      "total": 26987576,
+      "mib": 25.737
+    },
+    {
+      "id": "modes-dual_turbo_3",
+      "win": "360x840",
+      "total": 23893924,
+      "mib": 22.787
+    }
+  ],
+  "rows": 1468,
+  "transition": [
+    "430x932",
+    "modes-scan_mystery_2",
+    41554748,
+    26987576,
+    14567172
+  ],
+  "archive": {
+    "name": "art-pool-v0.0.1.zip",
+    "bytes": 48987501,
+    "sha256": "b36badd17c6741f532837ab0b4c9095b540d32b68643111c25afee9c904d44f5"
+  }
+}

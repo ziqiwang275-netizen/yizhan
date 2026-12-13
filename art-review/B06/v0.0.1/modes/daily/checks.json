@@ -1,0 +1,664 @@
+{
+  "report": {
+    "phoneCases": 20,
+    "stacks": 5,
+    "layers": 37,
+    "minContrast": 7.81,
+    "minTextPx": 14.5
+  },
+  "masters": [
+    {
+      "id": "night_rush",
+      "title": "星夜双十一潮",
+      "layers": 7,
+      "runtimeRgbaMAE": 0.0215,
+      "recomposed": true
+    },
+    {
+      "id": "scan_mystery",
+      "title": "盲盒潮玩夜市",
+      "layers": 7,
+      "runtimeRgbaMAE": 0.023,
+      "recomposed": true
+    },
+    {
+      "id": "heavy_express",
+      "title": "超级云仓年货潮",
+      "layers": 8,
+      "runtimeRgbaMAE": 0.0266,
+      "recomposed": true
+    },
+    {
+      "id": "return_storm",
+      "title": "电商售后退货潮",
+      "layers": 8,
+      "runtimeRgbaMAE": 0.0275,
+      "recomposed": true
+    },
+    {
+      "id": "dual_turbo",
+      "title": "双带鲜活狂飙夜",
+      "layers": 7,
+      "runtimeRgbaMAE": 0.0372,
+      "recomposed": true
+    }
+  ],
+  "sizes": [
+    {
+      "phone": [
+        360,
+        640
+      ],
+      "id": "night_rush",
+      "badge": "promo",
+      "device": null,
+      "icons": [
+        "large",
+        "fragile"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "星夜双十一潮",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "大件常占两格，易碎件上架后点货架加固",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        390,
+        845
+      ],
+      "id": "night_rush",
+      "badge": "promo",
+      "device": null,
+      "icons": [
+        "large",
+        "fragile"
+      ],
+      "w": 338,
+      "H": 195,
+      "records": [
+        {
+          "word": "星夜双十一潮",
+          "px": 28.17,
+          "contrast": 12.37
+        },
+        {
+          "word": "大件常占两格，易碎件上架后点货架加固",
+          "px": 15.71,
+          "contrast": 10.77
+        }
+      ]
+    },
+    {
+      "phone": [
+        430,
+        932
+      ],
+      "id": "night_rush",
+      "badge": "promo",
+      "device": null,
+      "icons": [
+        "large",
+        "fragile"
+      ],
+      "w": 373,
+      "H": 215,
+      "records": [
+        {
+          "word": "星夜双十一潮",
+          "px": 31.08,
+          "contrast": 12.37
+        },
+        {
+          "word": "大件常占两格，易碎件上架后点货架加固",
+          "px": 17.33,
+          "contrast": 10.87
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        840
+      ],
+      "id": "night_rush",
+      "badge": "promo",
+      "device": null,
+      "icons": [
+        "large",
+        "fragile"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "星夜双十一潮",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "大件常占两格，易碎件上架后点货架加固",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        640
+      ],
+      "id": "scan_mystery",
+      "badge": "night",
+      "device": null,
+      "icons": [
+        "blindbox",
+        "question"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "盲盒潮玩夜市",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "只点带问号的包裹，扫码后按商品归类",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        390,
+        845
+      ],
+      "id": "scan_mystery",
+      "badge": "night",
+      "device": null,
+      "icons": [
+        "blindbox",
+        "question"
+      ],
+      "w": 338,
+      "H": 195,
+      "records": [
+        {
+          "word": "盲盒潮玩夜市",
+          "px": 28.17,
+          "contrast": 12.37
+        },
+        {
+          "word": "只点带问号的包裹，扫码后按商品归类",
+          "px": 15.71,
+          "contrast": 10.77
+        }
+      ]
+    },
+    {
+      "phone": [
+        430,
+        932
+      ],
+      "id": "scan_mystery",
+      "badge": "night",
+      "device": null,
+      "icons": [
+        "blindbox",
+        "question"
+      ],
+      "w": 373,
+      "H": 215,
+      "records": [
+        {
+          "word": "盲盒潮玩夜市",
+          "px": 31.08,
+          "contrast": 12.37
+        },
+        {
+          "word": "只点带问号的包裹，扫码后按商品归类",
+          "px": 17.33,
+          "contrast": 10.87
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        840
+      ],
+      "id": "scan_mystery",
+      "badge": "night",
+      "device": null,
+      "icons": [
+        "blindbox",
+        "question"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "盲盒潮玩夜市",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "只点带问号的包裹，扫码后按商品归类",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        640
+      ],
+      "id": "heavy_express",
+      "badge": "mega",
+      "device": "scale",
+      "icons": [
+        "heavy",
+        "scale"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "磅秤",
+          "px": 17.7,
+          "contrast": 11.68
+        },
+        {
+          "word": "超级云仓年货潮",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "把超重件拖到磅秤上，急件要尽快送达",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        390,
+        845
+      ],
+      "id": "heavy_express",
+      "badge": "mega",
+      "device": "scale",
+      "icons": [
+        "heavy",
+        "scale"
+      ],
+      "w": 338,
+      "H": 195,
+      "records": [
+        {
+          "word": "磅秤",
+          "px": 19.17,
+          "contrast": 11.67
+        },
+        {
+          "word": "超级云仓年货潮",
+          "px": 28.17,
+          "contrast": 12.37
+        },
+        {
+          "word": "把超重件拖到磅秤上，急件要尽快送达",
+          "px": 15.71,
+          "contrast": 10.77
+        }
+      ]
+    },
+    {
+      "phone": [
+        430,
+        932
+      ],
+      "id": "heavy_express",
+      "badge": "mega",
+      "device": "scale",
+      "icons": [
+        "heavy",
+        "scale"
+      ],
+      "w": 373,
+      "H": 215,
+      "records": [
+        {
+          "word": "磅秤",
+          "px": 21.16,
+          "contrast": 11.67
+        },
+        {
+          "word": "超级云仓年货潮",
+          "px": 31.08,
+          "contrast": 12.37
+        },
+        {
+          "word": "把超重件拖到磅秤上，急件要尽快送达",
+          "px": 17.33,
+          "contrast": 10.87
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        840
+      ],
+      "id": "heavy_express",
+      "badge": "mega",
+      "device": "scale",
+      "icons": [
+        "heavy",
+        "scale"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "磅秤",
+          "px": 17.7,
+          "contrast": 11.68
+        },
+        {
+          "word": "超级云仓年货潮",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "把超重件拖到磅秤上，急件要尽快送达",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        640
+      ],
+      "id": "return_storm",
+      "badge": "promo",
+      "device": "bin",
+      "icons": [
+        "mail",
+        "bin"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "异常箱",
+          "px": 16.4,
+          "contrast": 8.57
+        },
+        {
+          "word": "退",
+          "px": 24,
+          "contrast": 12.31
+        },
+        {
+          "word": "电商售后退货潮",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "看到退货袋，直接拖进异常箱",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        390,
+        845
+      ],
+      "id": "return_storm",
+      "badge": "promo",
+      "device": "bin",
+      "icons": [
+        "mail",
+        "bin"
+      ],
+      "w": 338,
+      "H": 195,
+      "records": [
+        {
+          "word": "异常箱",
+          "px": 17.77,
+          "contrast": 7.81
+        },
+        {
+          "word": "退",
+          "px": 26,
+          "contrast": 12.31
+        },
+        {
+          "word": "电商售后退货潮",
+          "px": 28.17,
+          "contrast": 12.37
+        },
+        {
+          "word": "看到退货袋，直接拖进异常箱",
+          "px": 15.71,
+          "contrast": 10.77
+        }
+      ]
+    },
+    {
+      "phone": [
+        430,
+        932
+      ],
+      "id": "return_storm",
+      "badge": "promo",
+      "device": "bin",
+      "icons": [
+        "mail",
+        "bin"
+      ],
+      "w": 373,
+      "H": 215,
+      "records": [
+        {
+          "word": "异常箱",
+          "px": 19.61,
+          "contrast": 7.81
+        },
+        {
+          "word": "退",
+          "px": 28.69,
+          "contrast": 12.31
+        },
+        {
+          "word": "电商售后退货潮",
+          "px": 31.08,
+          "contrast": 12.37
+        },
+        {
+          "word": "看到退货袋，直接拖进异常箱",
+          "px": 17.33,
+          "contrast": 10.87
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        840
+      ],
+      "id": "return_storm",
+      "badge": "promo",
+      "device": "bin",
+      "icons": [
+        "mail",
+        "bin"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "异常箱",
+          "px": 16.4,
+          "contrast": 8.57
+        },
+        {
+          "word": "退",
+          "px": 24,
+          "contrast": 12.31
+        },
+        {
+          "word": "电商售后退货潮",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "看到退货袋，直接拖进异常箱",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        640
+      ],
+      "id": "dual_turbo",
+      "badge": "fresh",
+      "device": null,
+      "icons": [
+        "belt",
+        "fish",
+        "tea",
+        "belt",
+        "rose",
+        "capsule"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "双带鲜活狂飙夜",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "看好上下两条传送带，按商品类别入柜",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    },
+    {
+      "phone": [
+        390,
+        845
+      ],
+      "id": "dual_turbo",
+      "badge": "fresh",
+      "device": null,
+      "icons": [
+        "belt",
+        "fish",
+        "tea",
+        "belt",
+        "rose",
+        "capsule"
+      ],
+      "w": 338,
+      "H": 195,
+      "records": [
+        {
+          "word": "双带鲜活狂飙夜",
+          "px": 28.17,
+          "contrast": 12.37
+        },
+        {
+          "word": "看好上下两条传送带，按商品类别入柜",
+          "px": 15.71,
+          "contrast": 10.77
+        }
+      ]
+    },
+    {
+      "phone": [
+        430,
+        932
+      ],
+      "id": "dual_turbo",
+      "badge": "fresh",
+      "device": null,
+      "icons": [
+        "belt",
+        "fish",
+        "tea",
+        "belt",
+        "rose",
+        "capsule"
+      ],
+      "w": 373,
+      "H": 215,
+      "records": [
+        {
+          "word": "双带鲜活狂飙夜",
+          "px": 31.08,
+          "contrast": 12.37
+        },
+        {
+          "word": "看好上下两条传送带，按商品类别入柜",
+          "px": 17.33,
+          "contrast": 10.87
+        }
+      ]
+    },
+    {
+      "phone": [
+        360,
+        840
+      ],
+      "id": "dual_turbo",
+      "badge": "fresh",
+      "device": null,
+      "icons": [
+        "belt",
+        "fish",
+        "tea",
+        "belt",
+        "rose",
+        "capsule"
+      ],
+      "w": 312,
+      "H": 180,
+      "records": [
+        {
+          "word": "双带鲜活狂飙夜",
+          "px": 26,
+          "contrast": 12.37
+        },
+        {
+          "word": "看好上下两条传送带，按商品类别入柜",
+          "px": 14.5,
+          "contrast": 10.79
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+main 4 sizes, both transitions, manual override and valid retry passed
+lessons 4 sizes, both transitions, manual override and valid retry passed
+special 4 sizes, both transitions, manual override and valid retry passed
+stations 4 sizes, both transitions, manual override and valid retry passed
+dispatch 4 sizes, both transitions, manual override and valid retry passed

@@ -1,0 +1,751 @@
+{
+  "labels": [
+    "美妆",
+    "美食",
+    "数码",
+    "服饰",
+    "文创",
+    "萌宠"
+  ],
+  "stages": [
+    {
+      "level": 81,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 140,
+      "goal": 118200,
+      "travel": 4.97
+    },
+    {
+      "level": 82,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 140,
+      "goal": 123600,
+      "travel": 4.9559999999999995
+    },
+    {
+      "level": 83,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 140,
+      "goal": 123400,
+      "travel": 4.942
+    },
+    {
+      "level": 84,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 140,
+      "goal": 120800,
+      "travel": 4.920999999999999
+    },
+    {
+      "level": 85,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 140,
+      "goal": 127400,
+      "travel": 4.907
+    },
+    {
+      "level": 86,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 140,
+      "goal": 124500,
+      "travel": 4.893
+    },
+    {
+      "level": 87,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 145,
+      "goal": 129200,
+      "travel": 4.879
+    },
+    {
+      "level": 88,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 145,
+      "goal": 131500,
+      "travel": 4.858
+    },
+    {
+      "level": 89,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 145,
+      "goal": 130500,
+      "travel": 4.843999999999999
+    },
+    {
+      "level": 90,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 145,
+      "goal": 129400,
+      "travel": 4.83
+    },
+    {
+      "level": 91,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 145,
+      "goal": 134000,
+      "travel": 4.83
+    },
+    {
+      "level": 92,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 145,
+      "goal": 130100,
+      "travel": 4.8229999999999995
+    },
+    {
+      "level": 93,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 145,
+      "goal": 130400,
+      "travel": 4.816
+    },
+    {
+      "level": 94,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 145,
+      "goal": 131500,
+      "travel": 4.8020000000000005
+    },
+    {
+      "level": 95,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 150,
+      "goal": 136900,
+      "travel": 4.795
+    },
+    {
+      "level": 96,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 150,
+      "goal": 139900,
+      "travel": 4.788
+    },
+    {
+      "level": 97,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 150,
+      "goal": 135200,
+      "travel": 4.774
+    },
+    {
+      "level": 98,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 150,
+      "goal": 133000,
+      "travel": 4.767
+    },
+    {
+      "level": 99,
+      "cols": 6,
+      "rows": 6,
+      "belts": 2,
+      "scale": true,
+      "bin": true,
+      "seconds": 150,
+      "goal": 140500,
+      "travel": 4.760000000000001
+    },
+    {
+      "level": 0,
+      "cols": 3,
+      "rows": 4,
+      "belts": 1,
+      "tier": "轻快",
+      "scale": false,
+      "bin": false,
+      "seconds": 3600,
+      "goal": 0,
+      "travel": 8.924999999999999
+    }
+  ],
+  "receipts": {
+    "arrival": [
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      }
+    ],
+    "finale": [
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 213,
+          "gain": 13,
+          "packed": 1,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 213,
+          "gain": 13,
+          "packed": 1,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 213,
+          "gain": 13,
+          "packed": 1,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 213,
+          "gain": 13,
+          "packed": 1,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      }
+    ],
+    "brisk": [
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      },
+      {
+        "direct": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.32,
+          "fast": true
+        },
+        "back": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 4,
+          "progress": 0.12,
+          "fast": true
+        },
+        "wrongOnly": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.32,
+          "fast": true
+        },
+        "retry": {
+          "score": 13,
+          "gain": 13,
+          "packed": 0,
+          "combo": 1,
+          "progress": 0.12,
+          "fast": true
+        }
+      }
+    ]
+  }
+}

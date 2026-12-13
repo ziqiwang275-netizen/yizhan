@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>驿站不慌 · B04 按钮试读</title>
+<style>
+:root{--mint:#a0edd1;--line:#3a5350;--field:#1d302f;--soft:#bed0cb;--ink:#0a352a;background:#101b1b;color:#f5f8f4;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,figure,h1,h2,p{margin:0}
+body{padding:28px 14px}
+main{display:grid;grid-template-columns:minmax(360px,430px) minmax(320px,375px);grid-template-rows:auto auto 1fr;gap:0 50px;max-width:855px;margin:auto}
+header,footer,section{grid-column:2;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+h1{font-size:27px}
+a{color:var(--mint);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+a:hover{text-decoration:underline}
+p,h2{color:var(--soft);font-size:14px;font-weight:500}
+h2{margin:10px 0}
+#note{color:var(--mint);min-height:32px;font-size:15px}
+figure{grid-column:1;grid-row:1/4;min-width:0}
+#screen{position:relative;margin:0 auto;isolation:isolate;overflow:hidden}
+canvas{display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+button,label,select{color:inherit;font:inherit;min-width:0;min-height:46px;padding:5px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--field);touch-action:manipulation;white-space:nowrap}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--ink);font-weight:650}
+button:focus-visible,select:focus-visible,label:focus-within,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#screen button{position:absolute;background:transparent;border-radius:50px;border:0;min-height:0;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+#screen button[aria-disabled=true]{cursor:default}
+#screen button:focus-visible{outline:3px solid #16504b;outline-offset:-3px}
+#state{padding:4px 0 14px}
+#size{flex:1.55;padding-left:8px}
+label{display:flex;gap:6px;justify-content:center;align-items:center}
+input{width:16px;height:16px;margin:0;accent-color:var(--mint)}
+footer{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
+footer p+p{margin-top:8px}
+@media(max-width:780px){
+ body{padding:max(1px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom))}
+ main{display:flex;flex-direction:column;max-width:460px}
+ header,section,footer{padding:0 10px}
+ header{margin:0}
+ h1{font-size:18px}
+ h2{display:none}
+ #note{font-size:14px;min-height:29px;padding-top:3px}
+ #state{padding:0 0 8px}
+ button,label,select{font-size:14px;min-height:44px;padding:4px}
+ footer{margin-top:12px;padding-top:10px}
+ footer p{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>按钮反馈</h1><a href="../pressure/index.html">返回 B04 ↗</a></header>
+<figure aria-label="首页按钮试读"><div id="screen"><canvas aria-hidden="true"></canvas></div></figure>
+<section aria-label="试读控制">
+<p id="note" role="status">点选模式，再试试长按或向外拖出。</p>
+<h2>模拟状态</h2>
+<div class="row" id="state">
+<button data-state="ready" aria-pressed="true">可用</button>
+<button data-state="disabled" aria-pressed="false">禁用</button>
+<button data-state="pending" aria-pressed="false">等待</button>
+</div>
+<h2>窗口与辅助标记</h2>
+<div class="row">
+<select id="size" aria-label="手机窗口"></select>
+<label><input type="checkbox" id="hits">热区</label>
+<label><input type="checkbox" id="low">低动效</label>
+</div>
+</section>
+<footer>
+<p>按下约 70 ms，松开约 110 ms。拖出热区、触摸取消或按 Esc 都会回位。</p>
+<p>主按钮松开后模拟短暂等待。这里仅试读反馈，模式选择和开放状态均为演示，不会开启对局。</p>
+</footer>
+</main>
+<script id="art" type="application/json">__DATA__</script>
+<script>__CODE__</script>
+</body>
+</html>

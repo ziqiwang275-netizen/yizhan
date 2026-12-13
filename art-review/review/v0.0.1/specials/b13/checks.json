@@ -1,0 +1,19 @@
+{
+  "status": "离线复核通过",
+  "files": 1861,
+  "items": 232,
+  "primary": 314,
+  "alternate": 98,
+  "duplicateGroups": 23,
+  "bitIdenticalGroups": 14,
+  "atlases": 11,
+  "slices": 236,
+  "scenes": 36,
+  "sourceRefs": 1200,
+  "pending": 56,
+  "alphaPairs": 30,
+  "lockBytes": 99905,
+  "lockRGBA8": 2488320,
+  "docs": 6,
+  "links": 441
+}

@@ -1,0 +1,651 @@
+{
+  "environment": "Chrome 159.0.8154.59, offline, CDP touch emulation",
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "low": false,
+      "gestures": 76,
+      "scans": 5,
+      "cancels": 20,
+      "wrong": 20,
+      "success": 25,
+      "jumps": 25,
+      "boundaries": 20,
+      "mediaCancels": 5,
+      "wrongOnly": 5,
+      "details": {
+        "four": {
+          "zone": 0,
+          "firstX": 255.2,
+          "returnX": 317.8666666666667,
+          "retry": {
+            "gain": 146,
+            "combo": 1,
+            "step": "pack"
+          },
+          "ordinary": {
+            "gain": 146,
+            "combo": 4,
+            "step": "pack"
+          },
+          "wrongOnly": {
+            "gain": 146,
+            "combo": 1,
+            "step": "pack"
+          },
+          "wrongX": 255.2,
+          "afterInterrupt": {
+            "gain": 146,
+            "combo": 4,
+            "step": "pack"
+          }
+        },
+        "dense": {
+          "zone": 1,
+          "firstX": 252.06666666666666,
+          "returnX": 314.73333333333335,
+          "retry": {
+            "gain": 19,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 19,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 19,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 252.06666666666666,
+          "afterInterrupt": {
+            "gain": 19,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "five": {
+          "zone": 4,
+          "firstX": 145.53333333333333,
+          "returnX": 208.2,
+          "retry": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 145.53333333333333,
+          "afterInterrupt": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "reveal": {
+          "zone": 2,
+          "firstX": 230.13333333333333,
+          "returnX": 292.8,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 230.13333333333333,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "clothes": {
+          "zone": 3,
+          "firstX": 167.46666666666667,
+          "returnX": 230.13333333333333,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 167.46666666666667,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        }
+      },
+      "controlSize": {
+        "width": 360,
+        "minWidth": 61.265625,
+        "minHeight": 44
+      },
+      "controls": {
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "lowMotion": true,
+        "grayscale": true,
+        "capsules": true
+      }
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "low": true,
+      "gestures": 76,
+      "scans": 5,
+      "cancels": 20,
+      "wrong": 20,
+      "success": 25,
+      "jumps": 25,
+      "boundaries": 20,
+      "mediaCancels": 5,
+      "wrongOnly": 5,
+      "details": {
+        "four": {
+          "zone": 0,
+          "firstX": 276.46666666666664,
+          "returnX": 344.35555555555555,
+          "retry": {
+            "gain": 146,
+            "combo": 1,
+            "step": "pack"
+          },
+          "ordinary": {
+            "gain": 146,
+            "combo": 4,
+            "step": "pack"
+          },
+          "wrongOnly": {
+            "gain": 146,
+            "combo": 1,
+            "step": "pack"
+          },
+          "wrongX": 276.46666666666664,
+          "afterInterrupt": {
+            "gain": 146,
+            "combo": 4,
+            "step": "pack"
+          }
+        },
+        "dense": {
+          "zone": 1,
+          "firstX": 273.0722222222222,
+          "returnX": 340.9611111111111,
+          "retry": {
+            "gain": 19,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 19,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 19,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 273.0722222222222,
+          "afterInterrupt": {
+            "gain": 19,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "five": {
+          "zone": 4,
+          "firstX": 157.6611111111111,
+          "returnX": 225.55,
+          "retry": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 157.6611111111111,
+          "afterInterrupt": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "reveal": {
+          "zone": 2,
+          "firstX": 249.3111111111111,
+          "returnX": 317.2,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 249.3111111111111,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "clothes": {
+          "zone": 3,
+          "firstX": 181.42222222222222,
+          "returnX": 249.31111111111113,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 181.42222222222222,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        }
+      },
+      "controlSize": {
+        "width": 390,
+        "minWidth": 66.90625,
+        "minHeight": 44
+      },
+      "controls": {
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "lowMotion": true,
+        "grayscale": true,
+        "capsules": true
+      }
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "low": false,
+      "gestures": 76,
+      "scans": 5,
+      "cancels": 20,
+      "wrong": 20,
+      "success": 25,
+      "jumps": 25,
+      "boundaries": 20,
+      "mediaCancels": 5,
+      "wrongOnly": 5,
+      "details": {
+        "four": {
+          "zone": 0,
+          "firstX": 304.8222222222222,
+          "returnX": 379.67407407407404,
+          "retry": {
+            "gain": 146,
+            "combo": 1,
+            "step": "pack"
+          },
+          "ordinary": {
+            "gain": 146,
+            "combo": 4,
+            "step": "pack"
+          },
+          "wrongOnly": {
+            "gain": 146,
+            "combo": 1,
+            "step": "pack"
+          },
+          "wrongX": 304.8222222222222,
+          "afterInterrupt": {
+            "gain": 146,
+            "combo": 4,
+            "step": "pack"
+          }
+        },
+        "dense": {
+          "zone": 1,
+          "firstX": 301.0796296296296,
+          "returnX": 375.93148148148146,
+          "retry": {
+            "gain": 19,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 19,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 19,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 301.0796296296296,
+          "afterInterrupt": {
+            "gain": 19,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "five": {
+          "zone": 4,
+          "firstX": 173.8314814814815,
+          "returnX": 248.68333333333334,
+          "retry": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 173.8314814814815,
+          "afterInterrupt": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "reveal": {
+          "zone": 2,
+          "firstX": 274.8814814814815,
+          "returnX": 349.73333333333335,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 274.8814814814815,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "clothes": {
+          "zone": 3,
+          "firstX": 200.02962962962962,
+          "returnX": 274.8814814814815,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 200.02962962962962,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        }
+      },
+      "controlSize": {
+        "width": 430,
+        "minWidth": 74.4375,
+        "minHeight": 44
+      },
+      "controls": {
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "lowMotion": true,
+        "grayscale": true,
+        "capsules": true
+      }
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "low": true,
+      "gestures": 76,
+      "scans": 5,
+      "cancels": 20,
+      "wrong": 20,
+      "success": 25,
+      "jumps": 25,
+      "boundaries": 20,
+      "mediaCancels": 5,
+      "wrongOnly": 5,
+      "details": {
+        "four": {
+          "zone": 0,
+          "firstX": 255.2,
+          "returnX": 317.8666666666667,
+          "retry": {
+            "gain": 146,
+            "combo": 1,
+            "step": "pack"
+          },
+          "ordinary": {
+            "gain": 146,
+            "combo": 4,
+            "step": "pack"
+          },
+          "wrongOnly": {
+            "gain": 146,
+            "combo": 1,
+            "step": "pack"
+          },
+          "wrongX": 255.2,
+          "afterInterrupt": {
+            "gain": 146,
+            "combo": 4,
+            "step": "pack"
+          }
+        },
+        "dense": {
+          "zone": 1,
+          "firstX": 252.06666666666666,
+          "returnX": 314.73333333333335,
+          "retry": {
+            "gain": 19,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 19,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 19,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 252.06666666666666,
+          "afterInterrupt": {
+            "gain": 19,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "five": {
+          "zone": 4,
+          "firstX": 145.53333333333333,
+          "returnX": 208.2,
+          "retry": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 145.53333333333333,
+          "afterInterrupt": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "reveal": {
+          "zone": 2,
+          "firstX": 230.13333333333333,
+          "returnX": 292.8,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 230.13333333333333,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "clothes": {
+          "zone": 3,
+          "firstX": 167.46666666666667,
+          "returnX": 230.13333333333333,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 10,
+            "combo": 4,
+            "step": "land"
+          },
+          "wrongOnly": {
+            "gain": 10,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 167.46666666666667,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        }
+      },
+      "controlSize": {
+        "width": 360,
+        "minWidth": 61.265625,
+        "minHeight": 44
+      },
+      "controls": {
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "lowMotion": true,
+        "grayscale": true,
+        "capsules": true
+      }
+    }
+  ],
+  "gestures": 304,
+  "scans": 20,
+  "cancels": 80,
+  "wrong": 80,
+  "success": 100,
+  "jumps": 100,
+  "boundaries": 80,
+  "mediaCancels": 20,
+  "wrongOnly": 20,
+  "errors": []
+}

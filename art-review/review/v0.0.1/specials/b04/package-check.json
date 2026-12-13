@@ -1,0 +1,22 @@
+{
+  "name": "B04-v0.0.1.zip",
+  "bytes": 38386686,
+  "sha256": "d5c31751911b5016856c729d09939ad347a63426e8020409d7c881b3dd75e1f4",
+  "textures": 203,
+  "crc": true,
+  "run": {
+    "windows": [
+      "360x640",
+      "390x845",
+      "430x932",
+      "360x840"
+    ],
+    "tracks": 13,
+    "views": 52,
+    "toggles": 0,
+    "steps": 0,
+    "errors": [],
+    "fitChecks": 4,
+    "served": 208
+  }
+}

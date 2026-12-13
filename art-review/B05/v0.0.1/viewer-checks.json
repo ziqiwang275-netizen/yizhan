@@ -1,0 +1,69 @@
+{
+  "environment": "Chrome offline · CDP touch",
+  "scenarios": [
+    {
+      "id": "360x640",
+      "reduced": false,
+      "grab": 3066,
+      "score": 159,
+      "early": true
+    },
+    {
+      "id": "390x845",
+      "reduced": true,
+      "grab": 3089,
+      "score": 159,
+      "early": true
+    },
+    {
+      "id": "430x932",
+      "reduced": false,
+      "grab": 4150,
+      "score": 156,
+      "early": false
+    },
+    {
+      "id": "360x840",
+      "reduced": true,
+      "grab": 4150,
+      "score": 156,
+      "early": false
+    }
+  ],
+  "native": [
+    {
+      "id": "360x640",
+      "exit": [
+        64,
+        44
+      ],
+      "wrongThenRetry": 159
+    },
+    {
+      "id": "390x845",
+      "exit": [
+        64,
+        44
+      ],
+      "wrongThenRetry": 159
+    },
+    {
+      "id": "430x932",
+      "exit": [
+        64,
+        44
+      ],
+      "wrongThenRetry": 159
+    },
+    {
+      "id": "360x840",
+      "exit": [
+        64,
+        44
+      ],
+      "wrongThenRetry": 159
+    }
+  ],
+  "jumps": 84,
+  "errors": []
+}

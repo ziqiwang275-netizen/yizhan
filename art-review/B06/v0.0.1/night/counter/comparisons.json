@@ -1,0 +1,510 @@
+{
+  "source": "144 px mobile",
+  "threshold": 128,
+  "comparisons": [
+    {
+      "pair": [
+        "lipstick",
+        "lotion"
+      ],
+      "at16": {
+        "unique": 44,
+        "union": 138,
+        "distinctFraction": 0.319,
+        "grayMAE": 42.223
+      },
+      "at24": {
+        "unique": 107,
+        "union": 316,
+        "distinctFraction": 0.339,
+        "grayMAE": 43.945
+      }
+    },
+    {
+      "pair": [
+        "lipstick",
+        "compact"
+      ],
+      "at16": {
+        "unique": 71,
+        "union": 165,
+        "distinctFraction": 0.43,
+        "grayMAE": 47.267
+      },
+      "at24": {
+        "unique": 167,
+        "union": 376,
+        "distinctFraction": 0.444,
+        "grayMAE": 46.048
+      }
+    },
+    {
+      "pair": [
+        "lotion",
+        "compact"
+      ],
+      "at16": {
+        "unique": 43,
+        "union": 166,
+        "distinctFraction": 0.259,
+        "grayMAE": 38.36
+      },
+      "at24": {
+        "unique": 112,
+        "union": 384,
+        "distinctFraction": 0.292,
+        "grayMAE": 38.214
+      }
+    },
+    {
+      "pair": [
+        "lipstick",
+        "headset"
+      ],
+      "at16": {
+        "unique": 117,
+        "union": 174,
+        "distinctFraction": 0.672,
+        "grayMAE": 70.971
+      },
+      "at24": {
+        "unique": 293,
+        "union": 411,
+        "distinctFraction": 0.713,
+        "grayMAE": 75.115
+      }
+    },
+    {
+      "pair": [
+        "lotion",
+        "headset"
+      ],
+      "at16": {
+        "unique": 111,
+        "union": 186,
+        "distinctFraction": 0.597,
+        "grayMAE": 71.476
+      },
+      "at24": {
+        "unique": 272,
+        "union": 436,
+        "distinctFraction": 0.624,
+        "grayMAE": 74.947
+      }
+    },
+    {
+      "pair": [
+        "compact",
+        "headset"
+      ],
+      "at16": {
+        "unique": 72,
+        "union": 180,
+        "distinctFraction": 0.4,
+        "grayMAE": 66.465
+      },
+      "at24": {
+        "unique": 180,
+        "union": 420,
+        "distinctFraction": 0.429,
+        "grayMAE": 71.544
+      }
+    },
+    {
+      "pair": [
+        "lipstick",
+        "nails"
+      ],
+      "at16": {
+        "unique": 40,
+        "union": 132,
+        "distinctFraction": 0.303,
+        "grayMAE": 42.433
+      },
+      "at24": {
+        "unique": 98,
+        "union": 306,
+        "distinctFraction": 0.32,
+        "grayMAE": 41.264
+      }
+    },
+    {
+      "pair": [
+        "lotion",
+        "nails"
+      ],
+      "at16": {
+        "unique": 48,
+        "union": 151,
+        "distinctFraction": 0.318,
+        "grayMAE": 33.615
+      },
+      "at24": {
+        "unique": 111,
+        "union": 348,
+        "distinctFraction": 0.319,
+        "grayMAE": 32.097
+      }
+    },
+    {
+      "pair": [
+        "compact",
+        "nails"
+      ],
+      "at16": {
+        "unique": 61,
+        "union": 171,
+        "distinctFraction": 0.357,
+        "grayMAE": 37.542
+      },
+      "at24": {
+        "unique": 141,
+        "union": 393,
+        "distinctFraction": 0.359,
+        "grayMAE": 37.614
+      }
+    },
+    {
+      "pair": [
+        "headset",
+        "nails"
+      ],
+      "at16": {
+        "unique": 101,
+        "union": 177,
+        "distinctFraction": 0.571,
+        "grayMAE": 66.571
+      },
+      "at24": {
+        "unique": 249,
+        "union": 419,
+        "distinctFraction": 0.594,
+        "grayMAE": 71.908
+      }
+    },
+    {
+      "pair": [
+        "lipstick",
+        "phone"
+      ],
+      "at16": {
+        "unique": 42,
+        "union": 131,
+        "distinctFraction": 0.321,
+        "grayMAE": 42.541
+      },
+      "at24": {
+        "unique": 97,
+        "union": 297,
+        "distinctFraction": 0.327,
+        "grayMAE": 44.348
+      }
+    },
+    {
+      "pair": [
+        "lotion",
+        "phone"
+      ],
+      "at16": {
+        "unique": 26,
+        "union": 138,
+        "distinctFraction": 0.188,
+        "grayMAE": 36.063
+      },
+      "at24": {
+        "unique": 86,
+        "union": 327,
+        "distinctFraction": 0.263,
+        "grayMAE": 38.205
+      }
+    },
+    {
+      "pair": [
+        "compact",
+        "phone"
+      ],
+      "at16": {
+        "unique": 43,
+        "union": 160,
+        "distinctFraction": 0.269,
+        "grayMAE": 47.308
+      },
+      "at24": {
+        "unique": 102,
+        "union": 365,
+        "distinctFraction": 0.279,
+        "grayMAE": 47.152
+      }
+    },
+    {
+      "pair": [
+        "headset",
+        "phone"
+      ],
+      "at16": {
+        "unique": 107,
+        "union": 178,
+        "distinctFraction": 0.601,
+        "grayMAE": 69.707
+      },
+      "at24": {
+        "unique": 264,
+        "union": 418,
+        "distinctFraction": 0.632,
+        "grayMAE": 73.373
+      }
+    },
+    {
+      "pair": [
+        "nails",
+        "phone"
+      ],
+      "at16": {
+        "unique": 36,
+        "union": 139,
+        "distinctFraction": 0.259,
+        "grayMAE": 38.901
+      },
+      "at24": {
+        "unique": 97,
+        "union": 327,
+        "distinctFraction": 0.297,
+        "grayMAE": 39.965
+      }
+    },
+    {
+      "pair": [
+        "lipstick",
+        "camera"
+      ],
+      "at16": {
+        "unique": 73,
+        "union": 163,
+        "distinctFraction": 0.448,
+        "grayMAE": 57.933
+      },
+      "at24": {
+        "unique": 180,
+        "union": 381,
+        "distinctFraction": 0.472,
+        "grayMAE": 60.731
+      }
+    },
+    {
+      "pair": [
+        "lotion",
+        "camera"
+      ],
+      "at16": {
+        "unique": 73,
+        "union": 178,
+        "distinctFraction": 0.41,
+        "grayMAE": 66.494
+      },
+      "at24": {
+        "unique": 181,
+        "union": 417,
+        "distinctFraction": 0.434,
+        "grayMAE": 68.195
+      }
+    },
+    {
+      "pair": [
+        "compact",
+        "camera"
+      ],
+      "at16": {
+        "unique": 36,
+        "union": 173,
+        "distinctFraction": 0.208,
+        "grayMAE": 64.831
+      },
+      "at24": {
+        "unique": 87,
+        "union": 400,
+        "distinctFraction": 0.217,
+        "grayMAE": 65.623
+      }
+    },
+    {
+      "pair": [
+        "headset",
+        "camera"
+      ],
+      "at16": {
+        "unique": 66,
+        "union": 174,
+        "distinctFraction": 0.379,
+        "grayMAE": 70.204
+      },
+      "at24": {
+        "unique": 159,
+        "union": 408,
+        "distinctFraction": 0.39,
+        "grayMAE": 71.07
+      }
+    },
+    {
+      "pair": [
+        "nails",
+        "camera"
+      ],
+      "at16": {
+        "unique": 59,
+        "union": 167,
+        "distinctFraction": 0.353,
+        "grayMAE": 72.683
+      },
+      "at24": {
+        "unique": 146,
+        "union": 394,
+        "distinctFraction": 0.371,
+        "grayMAE": 75.635
+      }
+    },
+    {
+      "pair": [
+        "phone",
+        "camera"
+      ],
+      "at16": {
+        "unique": 59,
+        "union": 165,
+        "distinctFraction": 0.358,
+        "grayMAE": 59.841
+      },
+      "at24": {
+        "unique": 153,
+        "union": 389,
+        "distinctFraction": 0.393,
+        "grayMAE": 64.647
+      }
+    },
+    {
+      "pair": [
+        "lipstick",
+        "laptop"
+      ],
+      "at16": {
+        "unique": 65,
+        "union": 158,
+        "distinctFraction": 0.411,
+        "grayMAE": 59.04
+      },
+      "at24": {
+        "unique": 155,
+        "union": 361,
+        "distinctFraction": 0.429,
+        "grayMAE": 54.55
+      }
+    },
+    {
+      "pair": [
+        "lotion",
+        "laptop"
+      ],
+      "at16": {
+        "unique": 63,
+        "union": 172,
+        "distinctFraction": 0.366,
+        "grayMAE": 60.881
+      },
+      "at24": {
+        "unique": 154,
+        "union": 396,
+        "distinctFraction": 0.389,
+        "grayMAE": 55.1
+      }
+    },
+    {
+      "pair": [
+        "compact",
+        "laptop"
+      ],
+      "at16": {
+        "unique": 38,
+        "union": 173,
+        "distinctFraction": 0.22,
+        "grayMAE": 64.233
+      },
+      "at24": {
+        "unique": 92,
+        "union": 395,
+        "distinctFraction": 0.233,
+        "grayMAE": 55.954
+      }
+    },
+    {
+      "pair": [
+        "headset",
+        "laptop"
+      ],
+      "at16": {
+        "unique": 72,
+        "union": 176,
+        "distinctFraction": 0.409,
+        "grayMAE": 61.219
+      },
+      "at24": {
+        "unique": 182,
+        "union": 412,
+        "distinctFraction": 0.442,
+        "grayMAE": 65.003
+      }
+    },
+    {
+      "pair": [
+        "nails",
+        "laptop"
+      ],
+      "at16": {
+        "unique": 53,
+        "union": 163,
+        "distinctFraction": 0.325,
+        "grayMAE": 61.278
+      },
+      "at24": {
+        "unique": 129,
+        "union": 378,
+        "distinctFraction": 0.341,
+        "grayMAE": 58.05
+      }
+    },
+    {
+      "pair": [
+        "phone",
+        "laptop"
+      ],
+      "at16": {
+        "unique": 51,
+        "union": 160,
+        "distinctFraction": 0.319,
+        "grayMAE": 57.807
+      },
+      "at24": {
+        "unique": 122,
+        "union": 366,
+        "distinctFraction": 0.333,
+        "grayMAE": 51.152
+      }
+    },
+    {
+      "pair": [
+        "camera",
+        "laptop"
+      ],
+      "at16": {
+        "unique": 26,
+        "union": 164,
+        "distinctFraction": 0.159,
+        "grayMAE": 44.731
+      },
+      "at24": {
+        "unique": 69,
+        "union": 382,
+        "distinctFraction": 0.181,
+        "grayMAE": 47.987
+      }
+    }
+  ]
+}

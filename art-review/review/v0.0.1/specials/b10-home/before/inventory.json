@@ -1,0 +1,450 @@
+{
+  "windows": [
+    {
+      "id": "360x640",
+      "targets": 8,
+      "minWidth": 79,
+      "minHeight": 57,
+      "clearance": 9,
+      "gapToMenu": 4,
+      "frames": 5,
+      "layers": 13
+    },
+    {
+      "id": "390x845",
+      "targets": 8,
+      "minWidth": 85.58,
+      "minHeight": 73.67,
+      "clearance": 9.75,
+      "gapToMenu": 6,
+      "frames": 5,
+      "layers": 13
+    },
+    {
+      "id": "430x932",
+      "targets": 8,
+      "minWidth": 94.36,
+      "minHeight": 81.22,
+      "clearance": 10.75,
+      "gapToMenu": 6,
+      "frames": 5,
+      "layers": 13
+    },
+    {
+      "id": "360x840",
+      "targets": 8,
+      "minWidth": 79,
+      "minHeight": 73.52,
+      "clearance": 9,
+      "gapToMenu": 14.00399999999999,
+      "frames": 5,
+      "layers": 13
+    }
+  ],
+  "ora": {
+    "layers": 28,
+    "visible": 18,
+    "crc": true,
+    "mergedMatches": true
+  },
+  "visiblePixels": {
+    "sign": {
+      "rim": 200831,
+      "yi": 31190,
+      "zhan": 25148,
+      "bu": 18699,
+      "huang": 28690
+    },
+    "van": {
+      "body": 100642,
+      "cargo": 37827,
+      "wheels": 24729,
+      "paw": 5581
+    }
+  },
+  "sizes": {
+    "scene": {
+      "files": 18,
+      "bytes": 6160513,
+      "rgba8": 27827360
+    },
+    "tokens": {
+      "files": 12,
+      "bytes": 1807990,
+      "rgba8": 4137392
+    },
+    "actor": {
+      "files": 9,
+      "bytes": 1442158,
+      "rgba8": 5064844
+    },
+    "example": {
+      "files": 28,
+      "bytes": 7883545,
+      "rgba8": 25597876
+    }
+  },
+  "exampleScene": [
+    "scene/canopy.png",
+    "scene/leaves.png",
+    "scene/sign.png",
+    "scene/stockroom.png",
+    "scene/street.webp",
+    "scene/van_far.png",
+    "scene/vine.png"
+  ],
+  "note": "Source export sizes only. Example includes one assembled sign, far van, street and vegetation, icons and rig. Excludes B01, UI, preview layers, render targets, caches and engine costs.",
+  "files": [
+    {
+      "src": "scene/canopy.png",
+      "width": 1243,
+      "height": 202,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 491766,
+      "rgba8": 1004344
+    },
+    {
+      "src": "scene/leaves.png",
+      "width": 508,
+      "height": 462,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 321065,
+      "rgba8": 938784
+    },
+    {
+      "src": "scene/sign.png",
+      "width": 1075,
+      "height": 305,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 619189,
+      "rgba8": 1311500
+    },
+    {
+      "src": "scene/sign_bu.png",
+      "width": 1075,
+      "height": 305,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 40895,
+      "rgba8": 1311500
+    },
+    {
+      "src": "scene/sign_huang.png",
+      "width": 1075,
+      "height": 305,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 62173,
+      "rgba8": 1311500
+    },
+    {
+      "src": "scene/sign_rim.png",
+      "width": 1075,
+      "height": 305,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 440257,
+      "rgba8": 1311500
+    },
+    {
+      "src": "scene/sign_yi.png",
+      "width": 1075,
+      "height": 305,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 66997,
+      "rgba8": 1311500
+    },
+    {
+      "src": "scene/sign_zhan.png",
+      "width": 1075,
+      "height": 305,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 53381,
+      "rgba8": 1311500
+    },
+    {
+      "src": "scene/stockroom.png",
+      "width": 1489,
+      "height": 961,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 2636726,
+      "rgba8": 5723716
+    },
+    {
+      "src": "scene/street.webp",
+      "width": 1254,
+      "height": 1254,
+      "space": "srgb",
+      "hasAlpha": false,
+      "bytes": 285414,
+      "rgba8": 6290064
+    },
+    {
+      "src": "scene/succulent.png",
+      "width": 397,
+      "height": 405,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 212540,
+      "rgba8": 643140
+    },
+    {
+      "src": "scene/van.png",
+      "width": 483,
+      "height": 438,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 319078,
+      "rgba8": 846216
+    },
+    {
+      "src": "scene/van_body.png",
+      "width": 483,
+      "height": 438,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 193487,
+      "rgba8": 846216
+    },
+    {
+      "src": "scene/van_cargo.png",
+      "width": 483,
+      "height": 438,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 70598,
+      "rgba8": 846216
+    },
+    {
+      "src": "scene/van_far.png",
+      "width": 192,
+      "height": 174,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 81233,
+      "rgba8": 133632
+    },
+    {
+      "src": "scene/van_paw.png",
+      "width": 483,
+      "height": 438,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 13654,
+      "rgba8": 846216
+    },
+    {
+      "src": "scene/van_wheels.png",
+      "width": 483,
+      "height": 438,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 54056,
+      "rgba8": 846216
+    },
+    {
+      "src": "scene/vine.png",
+      "width": 432,
+      "height": 575,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 198004,
+      "rgba8": 993600
+    },
+    {
+      "src": "tokens/png/book.png",
+      "width": 349,
+      "height": 246,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 179655,
+      "rgba8": 343416
+    },
+    {
+      "src": "tokens/png/calendar.png",
+      "width": 299,
+      "height": 296,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 166268,
+      "rgba8": 354016
+    },
+    {
+      "src": "tokens/png/cash.png",
+      "width": 298,
+      "height": 268,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 131280,
+      "rgba8": 319456
+    },
+    {
+      "src": "tokens/png/clock.png",
+      "width": 279,
+      "height": 325,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 163172,
+      "rgba8": 362700
+    },
+    {
+      "src": "tokens/png/cup.png",
+      "width": 314,
+      "height": 341,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 151445,
+      "rgba8": 428296
+    },
+    {
+      "src": "tokens/png/flame.png",
+      "width": 286,
+      "height": 318,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 150215,
+      "rgba8": 363792
+    },
+    {
+      "src": "tokens/png/flowers.png",
+      "width": 282,
+      "height": 325,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 162819,
+      "rgba8": 366600
+    },
+    {
+      "src": "tokens/png/heart.png",
+      "width": 296,
+      "height": 254,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 113768,
+      "rgba8": 300736
+    },
+    {
+      "src": "tokens/png/star.png",
+      "width": 278,
+      "height": 268,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 105479,
+      "rgba8": 298016
+    },
+    {
+      "src": "tokens/png/tape.png",
+      "width": 322,
+      "height": 266,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 154172,
+      "rgba8": 342608
+    },
+    {
+      "src": "tokens/png/task.png",
+      "width": 276,
+      "height": 304,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 165835,
+      "rgba8": 335616
+    },
+    {
+      "src": "tokens/png/upgrade.png",
+      "width": 295,
+      "height": 273,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 163882,
+      "rgba8": 322140
+    },
+    {
+      "src": "actor/parts/ear.png",
+      "width": 235,
+      "height": 285,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 71467,
+      "rgba8": 267900
+    },
+    {
+      "src": "actor/parts/eye_l.png",
+      "width": 98,
+      "height": 90,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 8608,
+      "rgba8": 35280
+    },
+    {
+      "src": "actor/parts/eye_r.png",
+      "width": 98,
+      "height": 90,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 7690,
+      "rgba8": 35280
+    },
+    {
+      "src": "actor/parts/head.png",
+      "width": 699,
+      "height": 629,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 576475,
+      "rgba8": 1758684
+    },
+    {
+      "src": "actor/parts/parcel.png",
+      "width": 610,
+      "height": 610,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 345584,
+      "rgba8": 1488400
+    },
+    {
+      "src": "actor/parts/paw_l.png",
+      "width": 156,
+      "height": 243,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 53098,
+      "rgba8": 151632
+    },
+    {
+      "src": "actor/parts/paw_r.png",
+      "width": 149,
+      "height": 233,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 46815,
+      "rgba8": 138868
+    },
+    {
+      "src": "actor/parts/shadow.png",
+      "width": 518,
+      "height": 55,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 10241,
+      "rgba8": 113960
+    },
+    {
+      "src": "actor/parts/torso.png",
+      "width": 689,
+      "height": 390,
+      "space": "srgb",
+      "hasAlpha": true,
+      "bytes": 322180,
+      "rgba8": 1074840
+    }
+  ]
+}

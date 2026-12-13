@@ -1,0 +1,248 @@
+{
+  "overview": {
+    "width": 1490,
+    "height": 1028,
+    "crops": [
+      {
+        "id": "weigh",
+        "t": 1970,
+        "phase": "weighing",
+        "score": 0,
+        "combo": 0,
+        "overflow": 0
+      },
+      {
+        "id": "lock",
+        "t": 2880,
+        "phase": "locked",
+        "score": 0,
+        "combo": 0,
+        "overflow": 0
+      },
+      {
+        "id": "busy",
+        "t": 1930,
+        "phase": "refused",
+        "score": 30,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "need",
+        "t": 1930,
+        "phase": "refused",
+        "score": 30,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "rush",
+        "t": 220,
+        "phase": "ready",
+        "score": 0,
+        "combo": 0,
+        "overflow": 0
+      },
+      {
+        "id": "delay",
+        "t": 1920,
+        "phase": "drag",
+        "score": 130,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "delay",
+        "t": 2280,
+        "phase": "drag",
+        "score": 130,
+        "combo": 3,
+        "overflow": 0
+      },
+      {
+        "id": "delay",
+        "t": 3800,
+        "phase": "expired",
+        "score": 80,
+        "combo": 0,
+        "overflow": 1
+      },
+      {
+        "id": "returns",
+        "t": 140,
+        "phase": "ready",
+        "score": 0,
+        "combo": 0,
+        "overflow": 0
+      },
+      {
+        "id": "returns",
+        "t": 1660,
+        "phase": "received",
+        "score": 10,
+        "combo": 1,
+        "overflow": 0
+      },
+      {
+        "id": "returns",
+        "t": 1900,
+        "phase": "received",
+        "score": 10,
+        "combo": 1,
+        "overflow": 0
+      },
+      {
+        "id": "reject",
+        "t": 1900,
+        "phase": "refused",
+        "score": 30,
+        "combo": 0,
+        "overflow": 0
+      }
+    ]
+  },
+  "weigh": {
+    "width": 1640,
+    "height": 1052,
+    "t": 200,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 100
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 100
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 100
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 100
+      }
+    ]
+  },
+  "rush": {
+    "width": 1640,
+    "height": 1052,
+    "t": 150,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 100
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 100
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 100
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 100
+      }
+    ]
+  },
+  "returns": {
+    "width": 1640,
+    "height": 1052,
+    "t": 200,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 100
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 100
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 100
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 100
+      }
+    ]
+  },
+  "compare": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 580,
+    "seconds": 9.666667,
+    "bytes": 3021174,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "decodedFrame": 392,
+    "lumaMAE": 1.9,
+    "secondSectionFrame": 287,
+    "panels": [
+      [
+        {
+          "id": "weigh",
+          "duration": 3880
+        },
+        {
+          "id": "lock",
+          "duration": 4780
+        },
+        {
+          "id": "busy",
+          "duration": 2800
+        },
+        {
+          "id": "need",
+          "duration": 2800
+        }
+      ],
+      [
+        {
+          "id": "rush",
+          "duration": 2800
+        },
+        {
+          "id": "delay",
+          "duration": 4880
+        },
+        {
+          "id": "returns",
+          "duration": 2800
+        },
+        {
+          "id": "reject",
+          "duration": 2800
+        }
+      ]
+    ]
+  }
+}

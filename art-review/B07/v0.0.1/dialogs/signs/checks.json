@@ -1,0 +1,604 @@
+{
+  "spec": "v0.0.1",
+  "backings": [
+    "#FFFCF4",
+    "#F47758",
+    "#303654",
+    "#79CDB3"
+  ],
+  "edgeOrder": "left,top,right,bottom",
+  "allLayerStacksMatch": true,
+  "sharedTVLayers": 7,
+  "storedLayers": 39,
+  "mobileBytes": 197384,
+  "simultaneousRGBA8": 737280,
+  "maxMeanError": 2.316,
+  "differences": [
+    {
+      "pair": [
+        "video",
+        "pause"
+      ],
+      "gray24": 56.384
+    },
+    {
+      "pair": [
+        "wait",
+        "pause"
+      ],
+      "gray24": 59.998
+    },
+    {
+      "pair": [
+        "wait",
+        "video"
+      ],
+      "gray24": 14.545
+    },
+    {
+      "pair": [
+        "failed",
+        "pause"
+      ],
+      "gray24": 60.847
+    },
+    {
+      "pair": [
+        "failed",
+        "video"
+      ],
+      "gray24": 12.477
+    },
+    {
+      "pair": [
+        "failed",
+        "wait"
+      ],
+      "gray24": 10.335
+    },
+    {
+      "pair": [
+        "done",
+        "pause"
+      ],
+      "gray24": 55.854
+    },
+    {
+      "pair": [
+        "done",
+        "video"
+      ],
+      "gray24": 14.439
+    },
+    {
+      "pair": [
+        "done",
+        "wait"
+      ],
+      "gray24": 11.543
+    },
+    {
+      "pair": [
+        "done",
+        "failed"
+      ],
+      "gray24": 13.722
+    }
+  ],
+  "records": [
+    {
+      "key": "pause",
+      "master": {
+        "file": "png/pause.png",
+        "n": 512,
+        "padding": [
+          20,
+          18,
+          20,
+          20
+        ],
+        "bytes": 254226
+      },
+      "mobile": {
+        "file": "mobile/pause.png",
+        "n": 192,
+        "padding": [
+          6,
+          5,
+          6,
+          6
+        ],
+        "bytes": 42465
+      },
+      "layers": [
+        "陶扣下沿",
+        "天蓝陶扣",
+        "内圈",
+        "蓝釉凹面",
+        "双柱厚边",
+        "奶油白双柱"
+      ],
+      "tests": [
+        {
+          "n": 24,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.739,
+            1.62,
+            1.502,
+            1.579
+          ]
+        },
+        {
+          "n": 28,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.709,
+            1.571,
+            1.429,
+            1.463
+          ]
+        },
+        {
+          "n": 32,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.661,
+            1.477,
+            1.282,
+            1.387
+          ]
+        },
+        {
+          "n": 38,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.55,
+            1.553,
+            1.518,
+            1.423
+          ]
+        },
+        {
+          "n": 44,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            2.091,
+            2.029,
+            1.954,
+            1.946
+          ]
+        },
+        {
+          "n": 56,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.678,
+            1.564,
+            1.439,
+            1.462
+          ]
+        }
+      ]
+    },
+    {
+      "key": "video",
+      "master": {
+        "file": "png/video.png",
+        "n": 512,
+        "padding": [
+          18,
+          20,
+          18,
+          34
+        ],
+        "bytes": 241758
+      },
+      "mobile": {
+        "file": "mobile/video.png",
+        "n": 192,
+        "padding": [
+          5,
+          6,
+          5,
+          11
+        ],
+        "bytes": 38598
+      },
+      "layers": [
+        "双脚",
+        "天线",
+        "天线圆头",
+        "底壳",
+        "薄荷外壳",
+        "内框",
+        "蓝灰屏",
+        "播放三角"
+      ],
+      "tests": [
+        {
+          "n": 24,
+          "runs": 1,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.865,
+            1.762,
+            1.695,
+            1.748
+          ]
+        },
+        {
+          "n": 28,
+          "runs": 1,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.733,
+            1.456,
+            1.266,
+            1.444
+          ]
+        },
+        {
+          "n": 32,
+          "runs": 1,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.935,
+            1.801,
+            1.738,
+            1.665
+          ]
+        },
+        {
+          "n": 38,
+          "runs": 1,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            2.316,
+            1.875,
+            1.584,
+            1.705
+          ]
+        },
+        {
+          "n": 44,
+          "runs": 1,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.583,
+            1.362,
+            1.212,
+            1.306
+          ]
+        },
+        {
+          "n": 56,
+          "runs": 1,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.946,
+            1.85,
+            1.815,
+            1.694
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wait",
+      "master": {
+        "file": "png/wait.png",
+        "n": 512,
+        "padding": [
+          18,
+          20,
+          18,
+          34
+        ],
+        "bytes": 238499
+      },
+      "mobile": {
+        "file": "mobile/wait.png",
+        "n": 192,
+        "padding": [
+          5,
+          6,
+          5,
+          11
+        ],
+        "bytes": 38681
+      },
+      "layers": [
+        "双脚",
+        "天线",
+        "天线圆头",
+        "底壳",
+        "薄荷外壳",
+        "内框",
+        "蓝灰屏",
+        "等待三点"
+      ],
+      "tests": [
+        {
+          "n": 24,
+          "runs": 3,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.755,
+            1.652,
+            1.585,
+            1.638
+          ]
+        },
+        {
+          "n": 28,
+          "runs": 3,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.761,
+            1.485,
+            1.295,
+            1.473
+          ]
+        },
+        {
+          "n": 32,
+          "runs": 3,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.832,
+            1.699,
+            1.635,
+            1.563
+          ]
+        },
+        {
+          "n": 38,
+          "runs": 3,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            2.263,
+            1.822,
+            1.531,
+            1.652
+          ]
+        },
+        {
+          "n": 44,
+          "runs": 3,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.615,
+            1.394,
+            1.244,
+            1.338
+          ]
+        },
+        {
+          "n": 56,
+          "runs": 3,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            2.009,
+            1.914,
+            1.878,
+            1.757
+          ]
+        }
+      ]
+    },
+    {
+      "key": "failed",
+      "master": {
+        "file": "png/failed.png",
+        "n": 512,
+        "padding": [
+          18,
+          20,
+          18,
+          34
+        ],
+        "bytes": 236501
+      },
+      "mobile": {
+        "file": "mobile/failed.png",
+        "n": 192,
+        "padding": [
+          5,
+          6,
+          5,
+          11
+        ],
+        "bytes": 37758
+      },
+      "layers": [
+        "双脚",
+        "天线",
+        "天线圆头",
+        "底壳",
+        "薄荷外壳",
+        "内框",
+        "蓝灰屏",
+        "警示竖笔",
+        "警示圆点"
+      ],
+      "tests": [
+        {
+          "n": 24,
+          "runs": 2,
+          "axis": "vertical",
+          "meanAbsoluteRGBError": [
+            1.737,
+            1.633,
+            1.567,
+            1.619
+          ]
+        },
+        {
+          "n": 28,
+          "runs": 2,
+          "axis": "vertical",
+          "meanAbsoluteRGBError": [
+            1.71,
+            1.433,
+            1.243,
+            1.421
+          ]
+        },
+        {
+          "n": 32,
+          "runs": 2,
+          "axis": "vertical",
+          "meanAbsoluteRGBError": [
+            1.82,
+            1.686,
+            1.623,
+            1.55
+          ]
+        },
+        {
+          "n": 38,
+          "runs": 2,
+          "axis": "vertical",
+          "meanAbsoluteRGBError": [
+            2.203,
+            1.762,
+            1.471,
+            1.593
+          ]
+        },
+        {
+          "n": 44,
+          "runs": 2,
+          "axis": "vertical",
+          "meanAbsoluteRGBError": [
+            1.582,
+            1.362,
+            1.212,
+            1.306
+          ]
+        },
+        {
+          "n": 56,
+          "runs": 2,
+          "axis": "vertical",
+          "meanAbsoluteRGBError": [
+            1.982,
+            1.886,
+            1.85,
+            1.729
+          ]
+        }
+      ]
+    },
+    {
+      "key": "done",
+      "master": {
+        "file": "png/done.png",
+        "n": 512,
+        "padding": [
+          18,
+          20,
+          18,
+          34
+        ],
+        "bytes": 244584
+      },
+      "mobile": {
+        "file": "mobile/done.png",
+        "n": 192,
+        "padding": [
+          5,
+          6,
+          5,
+          11
+        ],
+        "bytes": 39882
+      },
+      "layers": [
+        "双脚",
+        "天线",
+        "天线圆头",
+        "底壳",
+        "薄荷外壳",
+        "内框",
+        "蓝灰屏",
+        "完成勾"
+      ],
+      "tests": [
+        {
+          "n": 24,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.628,
+            1.524,
+            1.458,
+            1.51
+          ]
+        },
+        {
+          "n": 28,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.7,
+            1.423,
+            1.233,
+            1.412
+          ]
+        },
+        {
+          "n": 32,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.862,
+            1.729,
+            1.665,
+            1.593
+          ]
+        },
+        {
+          "n": 38,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            2.208,
+            1.768,
+            1.476,
+            1.598
+          ]
+        },
+        {
+          "n": 44,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.6,
+            1.379,
+            1.229,
+            1.323
+          ]
+        },
+        {
+          "n": 56,
+          "runs": 2,
+          "axis": "horizontal",
+          "meanAbsoluteRGBError": [
+            1.99,
+            1.894,
+            1.859,
+            1.738
+          ]
+        }
+      ]
+    }
+  ]
+}

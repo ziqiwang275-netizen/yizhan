@@ -1,0 +1,155 @@
+{
+  "items": 232,
+  "states": {
+    "待评审": 230,
+    "美术通过": 2
+  },
+  "batches": {
+    "B01": {
+      "items": 13,
+      "files": 154,
+      "reviewBytes": 133663960,
+      "taggedTextures": 5,
+      "taggedBytes": 3203643,
+      "largestRGBA8": 5733072
+    },
+    "B02": {
+      "items": 13,
+      "files": 163,
+      "reviewBytes": 80070479,
+      "taggedTextures": 28,
+      "taggedBytes": 1994832,
+      "largestRGBA8": 6290064
+    },
+    "B03": {
+      "items": 16,
+      "files": 140,
+      "reviewBytes": 145046205,
+      "taggedTextures": 1,
+      "taggedBytes": 412740,
+      "largestRGBA8": 6905856
+    },
+    "B04": {
+      "items": 17,
+      "files": 134,
+      "reviewBytes": 76651299,
+      "taggedTextures": 0,
+      "taggedBytes": 0,
+      "largestRGBA8": 0
+    },
+    "B05": {
+      "items": 24,
+      "files": 227,
+      "reviewBytes": 105298575,
+      "taggedTextures": 8,
+      "taggedBytes": 136383,
+      "largestRGBA8": 147456
+    },
+    "B06": {
+      "items": 90,
+      "files": 599,
+      "reviewBytes": 259132673,
+      "taggedTextures": 103,
+      "taggedBytes": 5214368,
+      "largestRGBA8": 4194304
+    },
+    "B07": {
+      "items": 14,
+      "files": 237,
+      "reviewBytes": 107028020,
+      "taggedTextures": 29,
+      "taggedBytes": 1868345,
+      "largestRGBA8": 6873600
+    },
+    "B08": {
+      "items": 45,
+      "files": 207,
+      "reviewBytes": 71126481,
+      "taggedTextures": 101,
+      "taggedBytes": 4183518,
+      "largestRGBA8": 409600
+    }
+  },
+  "count": 1861,
+  "ora": 199,
+  "layers": 1715,
+  "video": 29,
+  "videoFrames": 14175,
+  "images": 1633,
+  "spaces": {
+    "srgb": 1633
+  },
+  "atlases": [
+    [
+      "B03",
+      "mobile/atlas.webp",
+      1536,
+      1124
+    ],
+    [
+      "B06",
+      "fresh/market/mobile/fresh.webp",
+      1024,
+      1024
+    ],
+    [
+      "B06",
+      "mega/mobile/mega.webp",
+      1024,
+      1024
+    ],
+    [
+      "B06",
+      "mobile/promo.webp",
+      1024,
+      1024
+    ],
+    [
+      "B06",
+      "modes/daily/mobile/props.webp",
+      772,
+      496
+    ],
+    [
+      "B06",
+      "modes/daily/mobile/windows.webp",
+      564,
+      730
+    ],
+    [
+      "B06",
+      "night/mobile/night.webp",
+      1024,
+      1024
+    ],
+    [
+      "B07",
+      "levels/mobile/360x640.webp",
+      1344,
+      750
+    ],
+    [
+      "B07",
+      "levels/mobile/360x840.webp",
+      1344,
+      976
+    ],
+    [
+      "B07",
+      "levels/mobile/390x845.webp",
+      1456,
+      964
+    ],
+    [
+      "B07",
+      "levels/mobile/430x932.webp",
+      1600,
+      1074
+    ]
+  ],
+  "unnamed": [],
+  "exceptions": [],
+  "documents": 113,
+  "links": 4178,
+  "runtimeImages": 0
+}

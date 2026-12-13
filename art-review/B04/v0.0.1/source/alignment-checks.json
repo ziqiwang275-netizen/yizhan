@@ -1,0 +1,244 @@
+{
+  "browser": "Offline Chrome, CDP touch, CSS pixels",
+  "screens": [
+    {
+      "id": "360x640",
+      "dispatch": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 640
+        },
+        "hud": {
+          "x": 307,
+          "y": 71,
+          "width": 48,
+          "height": 48
+        },
+        "exit": {
+          "x": 10,
+          "y": 28,
+          "width": 64,
+          "height": 44
+        },
+        "face": {
+          "x": 10,
+          "y": 35,
+          "width": 64,
+          "height": 30
+        }
+      },
+      "pressure": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 640
+        },
+        "hud": {
+          "x": 307,
+          "y": 71,
+          "width": 48,
+          "height": 48
+        },
+        "exit": {
+          "x": 10,
+          "y": 28,
+          "width": 64,
+          "height": 44
+        },
+        "face": {
+          "x": 10,
+          "y": 35,
+          "width": 64,
+          "height": 30
+        }
+      },
+      "buttons": {
+        "minWidth": 106,
+        "minHeight": 52
+      }
+    },
+    {
+      "id": "390x845",
+      "dispatch": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 845
+        },
+        "hud": {
+          "x": 337,
+          "y": 96,
+          "width": 48,
+          "height": 48
+        },
+        "exit": {
+          "x": 10,
+          "y": 48,
+          "width": 64,
+          "height": 44
+        },
+        "face": {
+          "x": 10,
+          "y": 55,
+          "width": 64,
+          "height": 30
+        }
+      },
+      "pressure": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 845
+        },
+        "hud": {
+          "x": 337,
+          "y": 96,
+          "width": 48,
+          "height": 48
+        },
+        "exit": {
+          "x": 10,
+          "y": 48,
+          "width": 64,
+          "height": 44
+        },
+        "face": {
+          "x": 10,
+          "y": 55,
+          "width": 64,
+          "height": 30
+        }
+      },
+      "buttons": {
+        "minWidth": 114.828125,
+        "minHeight": 56
+      }
+    },
+    {
+      "id": "430x932",
+      "dispatch": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 430,
+          "height": 932
+        },
+        "hud": {
+          "x": 377,
+          "y": 105,
+          "width": 48,
+          "height": 48
+        },
+        "exit": {
+          "x": 10,
+          "y": 54,
+          "width": 64,
+          "height": 44
+        },
+        "face": {
+          "x": 10,
+          "y": 61,
+          "width": 64,
+          "height": 30
+        }
+      },
+      "pressure": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 430,
+          "height": 932
+        },
+        "hud": {
+          "x": 377,
+          "y": 105,
+          "width": 48,
+          "height": 48
+        },
+        "exit": {
+          "x": 10,
+          "y": 54,
+          "width": 64,
+          "height": 44
+        },
+        "face": {
+          "x": 10,
+          "y": 61,
+          "width": 64,
+          "height": 30
+        }
+      },
+      "buttons": {
+        "minWidth": 126.609375,
+        "minHeight": 62
+      }
+    },
+    {
+      "id": "360x840",
+      "dispatch": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 840
+        },
+        "hud": {
+          "x": 307,
+          "y": 83,
+          "width": 48,
+          "height": 48
+        },
+        "exit": {
+          "x": 10,
+          "y": 37,
+          "width": 64,
+          "height": 44
+        },
+        "face": {
+          "x": 10,
+          "y": 44,
+          "width": 64,
+          "height": 30
+        }
+      },
+      "pressure": {
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 840
+        },
+        "hud": {
+          "x": 307,
+          "y": 83,
+          "width": 48,
+          "height": 48
+        },
+        "exit": {
+          "x": 10,
+          "y": 37,
+          "width": 64,
+          "height": 44
+        },
+        "face": {
+          "x": 10,
+          "y": 44,
+          "width": 64,
+          "height": 30
+        }
+      },
+      "buttons": {
+        "minWidth": 106,
+        "minHeight": 52
+      }
+    }
+  ],
+  "multi": 28,
+  "cancel": 56,
+  "errors": []
+}

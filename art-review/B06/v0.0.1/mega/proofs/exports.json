@@ -1,0 +1,352 @@
+{
+  "arrival": {
+    "width": 1640,
+    "height": 1059,
+    "t": 800,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "finale": {
+    "width": 1640,
+    "height": 1059,
+    "t": 800,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "brisk": {
+    "width": 1640,
+    "height": 1059,
+    "t": 800,
+    "screens": [
+      {
+        "width": 360,
+        "height": 640,
+        "x": 20,
+        "y": 107,
+        "pixels": 230400
+      },
+      {
+        "width": 390,
+        "height": 845,
+        "x": 400,
+        "y": 107,
+        "pixels": 329550
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "x": 810,
+        "y": 107,
+        "pixels": 400760
+      },
+      {
+        "width": 360,
+        "height": 840,
+        "x": 1260,
+        "y": 107,
+        "pixels": 302400
+      }
+    ],
+    "exactPixels": true
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "frames": 384,
+    "seconds": 6.4,
+    "bytes": 2657126,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "pages": [
+      {
+        "panels": [
+          {
+            "id": "arrival",
+            "level": 81,
+            "item": 7,
+            "name": "奶茶",
+            "label": "美食",
+            "zone": 1,
+            "lane": 1,
+            "start": 860,
+            "land": 1760,
+            "duration": 3200,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 0
+              },
+              {
+                "step": "drag",
+                "frame": 52
+              },
+              {
+                "step": "land",
+                "frame": 106
+              }
+            ]
+          },
+          {
+            "id": "finale",
+            "level": 99,
+            "item": 10,
+            "name": "手柄",
+            "label": "数码",
+            "zone": 2,
+            "lane": 0,
+            "start": 860,
+            "land": 1760,
+            "duration": 3200,
+            "packed": true,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 0
+              },
+              {
+                "step": "drag",
+                "frame": 52
+              },
+              {
+                "step": "pack",
+                "frame": 106
+              }
+            ]
+          },
+          {
+            "id": "brisk",
+            "level": 0,
+            "item": 4,
+            "name": "汉堡",
+            "label": "美食",
+            "zone": 1,
+            "lane": 0,
+            "start": 860,
+            "land": 1760,
+            "duration": 3200,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 0
+              },
+              {
+                "step": "drag",
+                "frame": 52
+              },
+              {
+                "step": "land",
+                "frame": 106
+              }
+            ]
+          }
+        ],
+        "frames": 192,
+        "startFrame": 0
+      },
+      {
+        "panels": [
+          {
+            "id": "arrival",
+            "level": 81,
+            "item": 17,
+            "name": "颜料",
+            "label": "文创",
+            "zone": 4,
+            "lane": 1,
+            "start": 860,
+            "land": 1760,
+            "duration": 3200,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 192
+              },
+              {
+                "step": "drag",
+                "frame": 244
+              },
+              {
+                "step": "land",
+                "frame": 298
+              }
+            ]
+          },
+          {
+            "id": "finale",
+            "level": 99,
+            "item": 23,
+            "name": "鱼缸",
+            "label": "萌宠",
+            "zone": 5,
+            "lane": 0,
+            "start": 860,
+            "land": 1760,
+            "duration": 3200,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 192
+              },
+              {
+                "step": "drag",
+                "frame": 244
+              },
+              {
+                "step": "land",
+                "frame": 298
+              }
+            ]
+          },
+          {
+            "id": "brisk",
+            "level": 0,
+            "item": 5,
+            "name": "蛋糕",
+            "label": "美食",
+            "zone": 1,
+            "lane": 0,
+            "start": 860,
+            "land": 1760,
+            "duration": 3200,
+            "packed": false,
+            "steps": [
+              {
+                "step": "ready",
+                "frame": 192
+              },
+              {
+                "step": "drag",
+                "frame": 244
+              },
+              {
+                "step": "land",
+                "frame": 298
+              }
+            ]
+          }
+        ],
+        "frames": 192,
+        "startFrame": 192
+      }
+    ],
+    "decoded": [
+      {
+        "frame": 48,
+        "lumaMAE": [
+          1.676,
+          1.693,
+          1.556,
+          2.1
+        ]
+      },
+      {
+        "frame": 79,
+        "lumaMAE": [
+          1.724,
+          1.727,
+          1.579,
+          2.099
+        ]
+      },
+      {
+        "frame": 117,
+        "lumaMAE": [
+          1.68,
+          1.697,
+          1.564,
+          2.099
+        ]
+      },
+      {
+        "frame": 240,
+        "lumaMAE": [
+          1.707,
+          1.722,
+          1.572,
+          2.099
+        ]
+      },
+      {
+        "frame": 271,
+        "lumaMAE": [
+          1.631,
+          1.62,
+          1.516,
+          2.046
+        ]
+      },
+      {
+        "frame": 309,
+        "lumaMAE": [
+          1.619,
+          1.624,
+          1.517,
+          2.046
+        ]
+      }
+    ]
+  }
+}

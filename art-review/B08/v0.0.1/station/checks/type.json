@@ -1,0 +1,765 @@
+{
+  "measurement": "2x Node canvas, glyph opacity >= 224/255, foreground vs sampled substrate, normal text",
+  "worst": {
+    "id": "360x640",
+    "scene": "checkin",
+    "count": 26,
+    "min": 4.647733217646997,
+    "limit": 14,
+    "worst": "签到领 200 钞票"
+  },
+  "samples": [
+    {
+      "id": "360x640",
+      "scene": "checkin",
+      "count": 26,
+      "min": 4.647733217646997,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "360x640",
+      "scene": "cycle",
+      "count": 26,
+      "min": 4.647733217646997,
+      "limit": 14,
+      "worst": "签到领 100 钞票"
+    },
+    {
+      "id": "360x840",
+      "scene": "checkin",
+      "count": 26,
+      "min": 4.647733217646997,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "360x840",
+      "scene": "cycle",
+      "count": 26,
+      "min": 4.647733217646997,
+      "limit": 14,
+      "worst": "签到领 100 钞票"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasks",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "claim",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "claimed",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasks",
+      "act": "claim0",
+      "count": 23,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasks",
+      "act": "claim0",
+      "pressed": true,
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventh",
+      "act": "sign",
+      "pressed": true,
+      "count": 26,
+      "min": 4.71173287166912,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventh",
+      "count": 26,
+      "min": 4.739423957620312,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventh",
+      "count": 26,
+      "min": 4.739423957620312,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "390x845",
+      "scene": "dailyBoard",
+      "count": 54,
+      "min": 4.7411916502542315,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "390x845",
+      "scene": "first",
+      "count": 54,
+      "min": 4.7411916502542315,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "390x845",
+      "scene": "outside",
+      "count": 54,
+      "min": 4.7411916502542315,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "dailyBoard",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "first",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "outside",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x840",
+      "scene": "dailyBoard",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x840",
+      "scene": "first",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x840",
+      "scene": "outside",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "390x845",
+      "scene": "checkin",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventh",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "430x932",
+      "scene": "dailyBoard",
+      "count": 54,
+      "min": 4.746842456335936,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "430x932",
+      "scene": "first",
+      "count": 54,
+      "min": 4.746842456335936,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "430x932",
+      "scene": "outside",
+      "count": 54,
+      "min": 4.746842456335936,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "checkin",
+      "act": "sign",
+      "pressed": true,
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventh",
+      "act": "sign",
+      "pressed": true,
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "390x845",
+      "scene": "checkin",
+      "act": "sign",
+      "pressed": true,
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventh",
+      "act": "sign",
+      "pressed": true,
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x840",
+      "scene": "checkin",
+      "act": "sign",
+      "pressed": true,
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventh",
+      "act": "sign",
+      "pressed": true,
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventh",
+      "count": 26,
+      "min": 4.767469852339741,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasks",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "claim",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "claimed",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasks",
+      "act": "claim0",
+      "count": 23,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasks",
+      "act": "claim0",
+      "pressed": true,
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasks",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "claim",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "claimed",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasks",
+      "act": "claim0",
+      "count": 23,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasks",
+      "act": "claim0",
+      "pressed": true,
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "checkin",
+      "act": "sign",
+      "pressed": true,
+      "count": 26,
+      "min": 4.7690984088260375,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "360x640",
+      "scene": "unplayed",
+      "count": 54,
+      "min": 4.771191837523845,
+      "limit": 13,
+      "worst": "立即冲榜"
+    },
+    {
+      "id": "360x840",
+      "scene": "unplayed",
+      "count": 54,
+      "min": 4.771191837523845,
+      "limit": 13,
+      "worst": "立即冲榜"
+    },
+    {
+      "id": "430x932",
+      "scene": "checkin",
+      "count": 26,
+      "min": 4.784868633968576,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "430x932",
+      "scene": "cycle",
+      "count": 26,
+      "min": 4.784868633968576,
+      "limit": 14,
+      "worst": "签到领 100 钞票"
+    },
+    {
+      "id": "390x845",
+      "scene": "cycle",
+      "count": 26,
+      "min": 4.794356505970668,
+      "limit": 14,
+      "worst": "签到领 100 钞票"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasks",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "claim",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "claimed",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasks",
+      "act": "claim0",
+      "count": 23,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasks",
+      "act": "claim0",
+      "pressed": true,
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "unplayed",
+      "count": 54,
+      "min": 4.824631276781366,
+      "limit": 13,
+      "worst": "立即冲榜"
+    },
+    {
+      "id": "430x932",
+      "scene": "unplayed",
+      "count": 54,
+      "min": 4.848481691198356,
+      "limit": 13,
+      "worst": "立即冲榜"
+    },
+    {
+      "id": "360x640",
+      "scene": "checkin",
+      "act": "sign",
+      "count": 27,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventh",
+      "act": "sign",
+      "count": 27,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "checkin",
+      "act": "sign",
+      "count": 27,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventh",
+      "act": "sign",
+      "count": 27,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "checkin",
+      "act": "sign",
+      "count": 27,
+      "min": 5.4897059017903596,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventh",
+      "act": "sign",
+      "count": 27,
+      "min": 5.4897059017903596,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "poor",
+      "count": 34,
+      "min": 5.539167031496807,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "390x845",
+      "scene": "upgrades",
+      "act": "shelf",
+      "count": 33,
+      "min": 5.539167031496807,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "upgrades",
+      "count": 32,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "poor",
+      "count": 34,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "upgrades",
+      "act": "shelf",
+      "count": 33,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "upgrades",
+      "act": "shelf",
+      "pressed": true,
+      "count": 32,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "360x640",
+      "scene": "upgrades",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "start",
+      "count": 34,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "poor",
+      "count": 34,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "full",
+      "count": 28,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "upgrades",
+      "act": "shelf",
+      "count": 33,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "upgrades",
+      "act": "shelf",
+      "pressed": true,
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "upgrades",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "start",
+      "count": 34,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "poor",
+      "count": 34,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "full",
+      "count": 28,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "upgrades",
+      "act": "shelf",
+      "count": 33,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "upgrades",
+      "act": "shelf",
+      "pressed": true,
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "upgrades",
+      "count": 32,
+      "min": 5.596657663204138,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "390x845",
+      "scene": "upgrades",
+      "act": "shelf",
+      "pressed": true,
+      "count": 32,
+      "min": 5.596657663204138,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "390x845",
+      "scene": "checkin",
+      "act": "sign",
+      "count": 27,
+      "min": 5.637282408174035,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventh",
+      "act": "sign",
+      "count": 27,
+      "min": 5.637282408174035,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "start",
+      "count": 34,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "full",
+      "count": 28,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "start",
+      "count": 34,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "full",
+      "count": 28,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    }
+  ]
+}

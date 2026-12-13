@@ -1,0 +1,48 @@
+{
+  "offline": true,
+  "devices": [
+    {
+      "win": "1500x912",
+      "modes": 4,
+      "slots": 20
+    },
+    {
+      "win": "360x640",
+      "modes": 4,
+      "slots": 20
+    },
+    {
+      "win": "390x845",
+      "modes": 4,
+      "slots": 20
+    },
+    {
+      "win": "430x932",
+      "modes": 4,
+      "slots": 20
+    },
+    {
+      "win": "360x840",
+      "modes": 4,
+      "slots": 20
+    }
+  ],
+  "errors": [],
+  "interrupted": [
+    {
+      "id": "play",
+      "score": "1560",
+      "resize": "cancel"
+    },
+    {
+      "id": "five",
+      "score": "1260",
+      "resize": "cancel"
+    },
+    {
+      "id": "arrival",
+      "score": "1260",
+      "resize": "cancel"
+    }
+  ]
+}

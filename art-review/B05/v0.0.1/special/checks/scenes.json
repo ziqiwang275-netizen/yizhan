@@ -1,0 +1,35 @@
+{
+  "scope": "offline Canvas",
+  "frames": 744,
+  "hidden": 96,
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "beltWidth": 41.760000000000005,
+      "largeWidth": 46.15594397540452,
+      "scanWidth": 46.1526782510219
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "beltWidth": 45.24,
+      "largeWidth": 58.55498185569654,
+      "scanWidth": 60.153406992114284
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "beltWidth": 49.88,
+      "largeWidth": 65.89500737855316,
+      "scanWidth": 67.80919037909207
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "beltWidth": 41.760000000000005,
+      "largeWidth": 59.529936349969766,
+      "scanWidth": 60.32912
+    }
+  ]
+}

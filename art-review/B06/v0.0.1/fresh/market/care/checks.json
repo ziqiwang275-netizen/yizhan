@@ -1,0 +1,771 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B06b, offline, standalone",
+  "mobileBytes": 133795,
+  "simultaneousRGBA8": 497664,
+  "layers": 44,
+  "maxMeanError": 3.684,
+  "allLayerStacksMatch": true,
+  "edgeOrder": "left, top, right, bottom",
+  "comparisonBackings": [
+    "#fffcf4",
+    "#303654",
+    "column tint"
+  ],
+  "samples16": [
+    {
+      "keys": [
+        "bandage",
+        "thermometer"
+      ],
+      "gray": 46.525,
+      "silhouette": 83.689
+    },
+    {
+      "keys": [
+        "bandage",
+        "potion"
+      ],
+      "gray": 55.607,
+      "silhouette": 75.409
+    },
+    {
+      "keys": [
+        "thermometer",
+        "potion"
+      ],
+      "gray": 46.954,
+      "silhouette": 52.327
+    },
+    {
+      "keys": [
+        "bandage",
+        "rose"
+      ],
+      "gray": 58.913,
+      "silhouette": 50.776
+    },
+    {
+      "keys": [
+        "thermometer",
+        "rose"
+      ],
+      "gray": 58.177,
+      "silhouette": 64.928
+    },
+    {
+      "keys": [
+        "potion",
+        "rose"
+      ],
+      "gray": 59.486,
+      "silhouette": 54.797
+    },
+    {
+      "keys": [
+        "bandage",
+        "sunflower"
+      ],
+      "gray": 46.044,
+      "silhouette": 46.793
+    },
+    {
+      "keys": [
+        "thermometer",
+        "sunflower"
+      ],
+      "gray": 44.507,
+      "silhouette": 65.583
+    },
+    {
+      "keys": [
+        "potion",
+        "sunflower"
+      ],
+      "gray": 50.229,
+      "silhouette": 48.783
+    },
+    {
+      "keys": [
+        "rose",
+        "sunflower"
+      ],
+      "gray": 34.884,
+      "silhouette": 22.241
+    },
+    {
+      "keys": [
+        "bandage",
+        "tulip"
+      ],
+      "gray": 47.574,
+      "silhouette": 54.837
+    },
+    {
+      "keys": [
+        "thermometer",
+        "tulip"
+      ],
+      "gray": 46.482,
+      "silhouette": 57.422
+    },
+    {
+      "keys": [
+        "potion",
+        "tulip"
+      ],
+      "gray": 44.772,
+      "silhouette": 55.413
+    },
+    {
+      "keys": [
+        "rose",
+        "tulip"
+      ],
+      "gray": 40.443,
+      "silhouette": 31.733
+    },
+    {
+      "keys": [
+        "sunflower",
+        "tulip"
+      ],
+      "gray": 29.447,
+      "silhouette": 22.482
+    }
+  ],
+  "records": [
+    {
+      "key": "bandage",
+      "id": "ITEM-10",
+      "title": "创可贴",
+      "category": "医药",
+      "layers": [
+        "贴布底边",
+        "柔软贴布",
+        "透气孔",
+        "棉垫围边",
+        "中央棉垫",
+        "纱布折边"
+      ],
+      "master": {
+        "file": "png/bandage.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 174234,
+        "edge": {
+          "padding": [
+            18,
+            87,
+            16,
+            82
+          ],
+          "count": 112604,
+          "extentPercent": 93.36
+        },
+        "signal": {
+          "padding": [
+            20,
+            89,
+            18,
+            83
+          ],
+          "count": 110306,
+          "extentPercent": 92.58
+        }
+      },
+      "mobile": {
+        "file": "mobile/bandage.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 19195,
+        "edge": {
+          "padding": [
+            3,
+            22,
+            2,
+            21
+          ],
+          "count": 9321,
+          "extentPercent": 96.53
+        },
+        "signal": {
+          "padding": [
+            6,
+            25,
+            5,
+            23
+          ],
+          "count": 8726,
+          "extentPercent": 92.36
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 106,
+          "meanAbsoluteRGBError": [
+            1.237,
+            1.156,
+            1.105
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 137,
+          "meanAbsoluteRGBError": [
+            1.686,
+            1.342,
+            1.542
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 184,
+          "meanAbsoluteRGBError": [
+            1.684,
+            1.452,
+            1.54
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 430,
+          "meanAbsoluteRGBError": [
+            1.435,
+            1.293,
+            1.291
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thermometer",
+      "id": "ITEM-11",
+      "title": "体温计",
+      "category": "医药",
+      "layers": [
+        "冷青外壳",
+        "圆形表头",
+        "乳白玻璃管",
+        "红刻线",
+        "红线和球泡",
+        "球面高光"
+      ],
+      "master": {
+        "file": "png/thermometer.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 176601,
+        "edge": {
+          "padding": [
+            55,
+            18,
+            47,
+            25
+          ],
+          "count": 101825,
+          "extentPercent": 91.6
+        },
+        "signal": {
+          "padding": [
+            57,
+            20,
+            49,
+            26
+          ],
+          "count": 99452,
+          "extentPercent": 91.02
+        }
+      },
+      "mobile": {
+        "file": "mobile/thermometer.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 20474,
+        "edge": {
+          "padding": [
+            13,
+            3,
+            11,
+            5
+          ],
+          "count": 8443,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            16,
+            6,
+            14,
+            7
+          ],
+          "count": 7862,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 95,
+          "meanAbsoluteRGBError": [
+            1.63,
+            1.15,
+            1.503
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 122,
+          "meanAbsoluteRGBError": [
+            2.581,
+            2.182,
+            2.423
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 171,
+          "meanAbsoluteRGBError": [
+            1.704,
+            1.304,
+            1.575
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 386,
+          "meanAbsoluteRGBError": [
+            1.824,
+            1.36,
+            1.677
+          ]
+        }
+      ]
+    },
+    {
+      "key": "potion",
+      "id": "ITEM-12",
+      "title": "药剂",
+      "category": "医药",
+      "layers": [
+        "细颈瓶",
+        "瓶盖下沿",
+        "蓝色螺纹盖",
+        "瓶肩反光",
+        "浅色标贴",
+        "水滴",
+        "透明量杯",
+        "琥珀色液面",
+        "量杯口",
+        "刻度"
+      ],
+      "master": {
+        "file": "png/potion.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 224354,
+        "edge": {
+          "padding": [
+            40,
+            16,
+            18,
+            26
+          ],
+          "count": 150232,
+          "extentPercent": 91.8
+        },
+        "signal": {
+          "padding": [
+            42,
+            18,
+            20,
+            28
+          ],
+          "count": 146858,
+          "extentPercent": 91.02
+        }
+      },
+      "mobile": {
+        "file": "mobile/potion.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 20798,
+        "edge": {
+          "padding": [
+            9,
+            2,
+            3,
+            5
+          ],
+          "count": 12471,
+          "extentPercent": 95.14
+        },
+        "signal": {
+          "padding": [
+            12,
+            5,
+            6,
+            8
+          ],
+          "count": 11607,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 140,
+          "meanAbsoluteRGBError": [
+            1.757,
+            1.5,
+            1.669
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 183,
+          "meanAbsoluteRGBError": [
+            3.684,
+            2.995,
+            3.377
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 248,
+          "meanAbsoluteRGBError": [
+            2.776,
+            1.791,
+            2.488
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 571,
+          "meanAbsoluteRGBError": [
+            2.162,
+            1.71,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rose",
+      "id": "ITEM-13",
+      "title": "玫瑰",
+      "category": "鲜花",
+      "layers": [
+        "枝梗",
+        "舒展的叶片",
+        "花萼",
+        "后瓣",
+        "卷瓣内沿",
+        "内瓣暗面",
+        "螺旋花心",
+        "右侧卷瓣",
+        "前侧卷瓣"
+      ],
+      "master": {
+        "file": "png/rose.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 231292,
+        "edge": {
+          "padding": [
+            26,
+            21,
+            40,
+            24
+          ],
+          "count": 149864,
+          "extentPercent": 91.21
+        },
+        "signal": {
+          "padding": [
+            27,
+            23,
+            41,
+            26
+          ],
+          "count": 146370,
+          "extentPercent": 90.43
+        }
+      },
+      "mobile": {
+        "file": "mobile/rose.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 25173,
+        "edge": {
+          "padding": [
+            5,
+            4,
+            9,
+            5
+          ],
+          "count": 12398,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            8,
+            6,
+            12,
+            7
+          ],
+          "count": 11569,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 143,
+          "meanAbsoluteRGBError": [
+            1.582,
+            1.201,
+            1.501
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 180,
+          "meanAbsoluteRGBError": [
+            2.153,
+            1.396,
+            2.025
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 247,
+          "meanAbsoluteRGBError": [
+            2.023,
+            1.271,
+            1.898
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 573,
+          "meanAbsoluteRGBError": [
+            2.166,
+            1.245,
+            2.001
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sunflower",
+      "id": "ITEM-14",
+      "title": "向日葵",
+      "category": "鲜花",
+      "layers": [
+        "花托",
+        "内排花瓣",
+        "长瓣底层",
+        "长瓣面层",
+        "花心边",
+        "深棕花盘",
+        "葵籽"
+      ],
+      "master": {
+        "file": "png/sunflower.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 238023,
+        "edge": {
+          "padding": [
+            26,
+            16,
+            26,
+            18
+          ],
+          "count": 148309,
+          "extentPercent": 93.36
+        },
+        "signal": {
+          "padding": [
+            28,
+            18,
+            28,
+            20
+          ],
+          "count": 144958,
+          "extentPercent": 92.58
+        }
+      },
+      "mobile": {
+        "file": "mobile/sunflower.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 25369,
+        "edge": {
+          "padding": [
+            5,
+            2,
+            5,
+            3
+          ],
+          "count": 12289,
+          "extentPercent": 96.53
+        },
+        "signal": {
+          "padding": [
+            8,
+            5,
+            8,
+            6
+          ],
+          "count": 11481,
+          "extentPercent": 92.36
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 144,
+          "meanAbsoluteRGBError": [
+            1.495,
+            1.391,
+            1.422
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 180,
+          "meanAbsoluteRGBError": [
+            1.824,
+            1.707,
+            1.702
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 253,
+          "meanAbsoluteRGBError": [
+            1.701,
+            1.642,
+            1.608
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 563,
+          "meanAbsoluteRGBError": [
+            1.809,
+            1.728,
+            1.698
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tulip",
+      "id": "ITEM-15",
+      "title": "郁金香",
+      "category": "鲜花",
+      "layers": [
+        "直花茎",
+        "长叶左",
+        "长叶右",
+        "花冠中央瓣",
+        "左侧杯瓣",
+        "右侧杯瓣"
+      ],
+      "master": {
+        "file": "png/tulip.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 203646,
+        "edge": {
+          "padding": [
+            51,
+            18,
+            53,
+            28
+          ],
+          "count": 129146,
+          "extentPercent": 91.02
+        },
+        "signal": {
+          "padding": [
+            53,
+            20,
+            55,
+            30
+          ],
+          "count": 125366,
+          "extentPercent": 90.23
+        }
+      },
+      "mobile": {
+        "file": "mobile/tulip.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 22786,
+        "edge": {
+          "padding": [
+            12,
+            3,
+            13,
+            6
+          ],
+          "count": 10817,
+          "extentPercent": 93.75
+        },
+        "signal": {
+          "padding": [
+            15,
+            6,
+            16,
+            8
+          ],
+          "count": 9905,
+          "extentPercent": 90.28
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 125,
+          "meanAbsoluteRGBError": [
+            1.646,
+            1.28,
+            1.491
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 153,
+          "meanAbsoluteRGBError": [
+            1.83,
+            1.26,
+            1.64
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 212,
+          "meanAbsoluteRGBError": [
+            1.924,
+            1.277,
+            1.735
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 492,
+          "meanAbsoluteRGBError": [
+            1.727,
+            1.138,
+            1.575
+          ]
+        }
+      ]
+    }
+  ]
+}

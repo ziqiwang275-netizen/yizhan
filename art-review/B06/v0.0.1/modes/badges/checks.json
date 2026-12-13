@@ -1,0 +1,793 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B06e ENV-05, offline, standalone",
+  "mobileBytes": 126511,
+  "simultaneousRGBA8": 414720,
+  "layers": 47,
+  "maxMeanError": 4.036,
+  "allLayerStacksMatch": true,
+  "edgeOrder": "left, top, right, bottom",
+  "comparisonBackings": [
+    "#fffcf4",
+    "#303654",
+    "#79cdb3"
+  ],
+  "samples24": [
+    {
+      "keys": [
+        "region",
+        "promo"
+      ],
+      "color": 54.668,
+      "gray": 46.615,
+      "silhouette": 52.175
+    },
+    {
+      "keys": [
+        "region",
+        "fresh"
+      ],
+      "color": 63.778,
+      "gray": 49.116,
+      "silhouette": 40.995
+    },
+    {
+      "keys": [
+        "region",
+        "night"
+      ],
+      "color": 64.633,
+      "gray": 59.273,
+      "silhouette": 52.477
+    },
+    {
+      "keys": [
+        "region",
+        "mega"
+      ],
+      "color": 55.855,
+      "gray": 46.828,
+      "silhouette": 36.335
+    },
+    {
+      "keys": [
+        "promo",
+        "fresh"
+      ],
+      "color": 65.332,
+      "gray": 38.933,
+      "silhouette": 25.488
+    },
+    {
+      "keys": [
+        "promo",
+        "night"
+      ],
+      "color": 58.786,
+      "gray": 54.886,
+      "silhouette": 47.075
+    },
+    {
+      "keys": [
+        "promo",
+        "mega"
+      ],
+      "color": 55.95,
+      "gray": 39.038,
+      "silhouette": 28.362
+    },
+    {
+      "keys": [
+        "fresh",
+        "night"
+      ],
+      "color": 54.727,
+      "gray": 48.3,
+      "silhouette": 40.365
+    },
+    {
+      "keys": [
+        "fresh",
+        "mega"
+      ],
+      "color": 50.187,
+      "gray": 36.137,
+      "silhouette": 20.707
+    },
+    {
+      "keys": [
+        "night",
+        "mega"
+      ],
+      "color": 53.078,
+      "gray": 47.182,
+      "silhouette": 34.271
+    }
+  ],
+  "records": [
+    {
+      "key": "region",
+      "id": "ENV-05",
+      "title": "社区片区",
+      "layers": [
+        "短圆底边",
+        "底面弧光",
+        "定位针厚边",
+        "蜂蜜橙定位针",
+        "奶白屋身",
+        "门洞",
+        "深松绿屋顶"
+      ],
+      "master": {
+        "file": "png/region.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 213877,
+        "edge": {
+          "padding": [
+            66,
+            21,
+            66,
+            22
+          ],
+          "count": 140242,
+          "extentPercent": 91.6
+        },
+        "signal": {
+          "padding": [
+            68,
+            23,
+            68,
+            24
+          ],
+          "count": 137132,
+          "extentPercent": 90.82
+        }
+      },
+      "mobile": {
+        "file": "mobile/region.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 22545,
+        "edge": {
+          "padding": [
+            16,
+            4,
+            16,
+            4
+          ],
+          "count": 11601,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            19,
+            6,
+            19,
+            7
+          ],
+          "count": 10836,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 24,
+          "opaquePixels": 303,
+          "meanAbsoluteRGBError": [
+            2.213,
+            1.744,
+            1.95
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 537,
+          "meanAbsoluteRGBError": [
+            2.008,
+            1.564,
+            1.663
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1208,
+          "meanAbsoluteRGBError": [
+            1.752,
+            1.365,
+            1.509
+          ]
+        },
+        {
+          "size": 72,
+          "opaquePixels": 2726,
+          "meanAbsoluteRGBError": [
+            2.62,
+            1.827,
+            2.176
+          ]
+        }
+      ]
+    },
+    {
+      "key": "promo",
+      "id": "ENV-05",
+      "title": "电商大促",
+      "layers": [
+        "短圆底边",
+        "底面弧光",
+        "箱体侧沿",
+        "纸箱",
+        "扣盖",
+        "封箱带",
+        "吊牌厚边",
+        "珊瑚折扣牌",
+        "穿绳孔",
+        "白色折扣纹"
+      ],
+      "master": {
+        "file": "png/promo.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 254313,
+        "edge": {
+          "padding": [
+            20,
+            28,
+            20,
+            22
+          ],
+          "count": 168464,
+          "extentPercent": 92.19
+        },
+        "signal": {
+          "padding": [
+            22,
+            30,
+            22,
+            24
+          ],
+          "count": 164973,
+          "extentPercent": 91.41
+        }
+      },
+      "mobile": {
+        "file": "mobile/promo.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 24743,
+        "edge": {
+          "padding": [
+            4,
+            6,
+            4,
+            4
+          ],
+          "count": 13906,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            6,
+            8,
+            6,
+            7
+          ],
+          "count": 13043,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 24,
+          "opaquePixels": 363,
+          "meanAbsoluteRGBError": [
+            2.227,
+            1.884,
+            2.067
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 638,
+          "meanAbsoluteRGBError": [
+            2.287,
+            1.66,
+            1.945
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1461,
+          "meanAbsoluteRGBError": [
+            1.86,
+            1.677,
+            1.708
+          ]
+        },
+        {
+          "size": 72,
+          "opaquePixels": 3300,
+          "meanAbsoluteRGBError": [
+            2.976,
+            2.261,
+            2.559
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fresh",
+      "id": "ENV-05",
+      "title": "同城鲜活",
+      "layers": [
+        "短圆底边",
+        "底面弧光",
+        "叶片",
+        "叶脉",
+        "保温箱",
+        "密封边",
+        "薄荷箱盖",
+        "压扣",
+        "六瓣雪花"
+      ],
+      "master": {
+        "file": "png/fresh.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 261250,
+        "edge": {
+          "padding": [
+            24,
+            20,
+            24,
+            22
+          ],
+          "count": 169248,
+          "extentPercent": 91.8
+        },
+        "signal": {
+          "padding": [
+            26,
+            22,
+            26,
+            24
+          ],
+          "count": 165582,
+          "extentPercent": 91.02
+        }
+      },
+      "mobile": {
+        "file": "mobile/fresh.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 26359,
+        "edge": {
+          "padding": [
+            5,
+            3,
+            5,
+            4
+          ],
+          "count": 13957,
+          "extentPercent": 95.14
+        },
+        "signal": {
+          "padding": [
+            7,
+            6,
+            7,
+            7
+          ],
+          "count": 13103,
+          "extentPercent": 90.97
+        }
+      },
+      "samples": [
+        {
+          "size": 24,
+          "opaquePixels": 364,
+          "meanAbsoluteRGBError": [
+            3.752,
+            3.729,
+            3.445
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 634,
+          "meanAbsoluteRGBError": [
+            2.621,
+            1.879,
+            2.048
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1468,
+          "meanAbsoluteRGBError": [
+            2.431,
+            1.909,
+            1.97
+          ]
+        },
+        {
+          "size": 72,
+          "opaquePixels": 3275,
+          "meanAbsoluteRGBError": [
+            3.82,
+            2.903,
+            3.116
+          ]
+        }
+      ]
+    },
+    {
+      "key": "night",
+      "id": "ENV-05",
+      "title": "夜市潮玩",
+      "layers": [
+        "短圆底边",
+        "底面弧光",
+        "月牙侧缘",
+        "靛蓝月牙",
+        "轮架",
+        "轮辐",
+        "金色轮缘",
+        "观景舱",
+        "舱窗",
+        "轮心"
+      ],
+      "master": {
+        "file": "png/night.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 253974,
+        "edge": {
+          "padding": [
+            28,
+            22,
+            26,
+            22
+          ],
+          "count": 158606,
+          "extentPercent": 91.41
+        },
+        "signal": {
+          "padding": [
+            29,
+            24,
+            27,
+            24
+          ],
+          "count": 152408,
+          "extentPercent": 90.63
+        }
+      },
+      "mobile": {
+        "file": "mobile/night.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 28999,
+        "edge": {
+          "padding": [
+            6,
+            4,
+            5,
+            4
+          ],
+          "count": 13451,
+          "extentPercent": 94.44
+        },
+        "signal": {
+          "padding": [
+            8,
+            7,
+            8,
+            7
+          ],
+          "count": 12054,
+          "extentPercent": 90.28
+        }
+      },
+      "samples": [
+        {
+          "size": 24,
+          "opaquePixels": 334,
+          "meanAbsoluteRGBError": [
+            2.983,
+            2.368,
+            2.507
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 592,
+          "meanAbsoluteRGBError": [
+            3.046,
+            2.197,
+            2.536
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1339,
+          "meanAbsoluteRGBError": [
+            2.54,
+            1.901,
+            2.166
+          ]
+        },
+        {
+          "size": 72,
+          "opaquePixels": 3031,
+          "meanAbsoluteRGBError": [
+            3.594,
+            2.362,
+            2.901
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mega",
+      "id": "ENV-05",
+      "title": "超级云仓",
+      "layers": [
+        "短圆底边",
+        "底面弧光",
+        "浅蓝仓库",
+        "卸货门",
+        "仓顶侧沿",
+        "天空蓝屋顶",
+        "卷帘门",
+        "门帘横槽",
+        "周转筐",
+        "筐沿",
+        "提手槽"
+      ],
+      "master": {
+        "file": "png/mega.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 260177,
+        "edge": {
+          "padding": [
+            20,
+            15,
+            20,
+            22
+          ],
+          "count": 176244,
+          "extentPercent": 92.77
+        },
+        "signal": {
+          "padding": [
+            22,
+            17,
+            22,
+            24
+          ],
+          "count": 173152,
+          "extentPercent": 91.99
+        }
+      },
+      "mobile": {
+        "file": "mobile/mega.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 23865,
+        "edge": {
+          "padding": [
+            4,
+            2,
+            4,
+            4
+          ],
+          "count": 14486,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            6,
+            5,
+            6,
+            7
+          ],
+          "count": 13650,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 24,
+          "opaquePixels": 378,
+          "meanAbsoluteRGBError": [
+            3.449,
+            3.219,
+            3.095
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 658,
+          "meanAbsoluteRGBError": [
+            2.727,
+            2.145,
+            2.28
+          ]
+        },
+        {
+          "size": 48,
+          "opaquePixels": 1540,
+          "meanAbsoluteRGBError": [
+            2.299,
+            1.932,
+            1.994
+          ]
+        },
+        {
+          "size": 72,
+          "opaquePixels": 3434,
+          "meanAbsoluteRGBError": [
+            4.036,
+            3.253,
+            3.474
+          ]
+        }
+      ]
+    }
+  ],
+  "contexts": [
+    {
+      "key": "region",
+      "level": 1,
+      "entry": "挑战模式",
+      "heading": "社区片区",
+      "selection": [
+        250,
+        167,
+        24,
+        24
+      ],
+      "headingIcon": [
+        461,
+        155,
+        48,
+        48
+      ],
+      "pauseVicinity": [
+        787,
+        163,
+        32,
+        32
+      ],
+      "reservedPauseArea": [
+        932,
+        157,
+        48,
+        48
+      ]
+    },
+    {
+      "key": "promo",
+      "level": 21,
+      "entry": "每日无尽",
+      "heading": "星夜双十一潮",
+      "selection": [
+        250,
+        273,
+        24,
+        24
+      ],
+      "headingIcon": [
+        461,
+        261,
+        48,
+        48
+      ],
+      "pauseVicinity": [
+        787,
+        269,
+        32,
+        32
+      ],
+      "reservedPauseArea": [
+        932,
+        263,
+        48,
+        48
+      ]
+    },
+    {
+      "key": "fresh",
+      "level": 41,
+      "entry": "每日无尽",
+      "heading": "双带鲜活狂飙夜",
+      "selection": [
+        250,
+        379,
+        24,
+        24
+      ],
+      "headingIcon": [
+        461,
+        367,
+        48,
+        48
+      ],
+      "pauseVicinity": [
+        787,
+        375,
+        32,
+        32
+      ],
+      "reservedPauseArea": [
+        932,
+        369,
+        48,
+        48
+      ]
+    },
+    {
+      "key": "night",
+      "level": 61,
+      "entry": "每日无尽",
+      "heading": "盲盒潮玩夜市",
+      "selection": [
+        250,
+        485,
+        24,
+        24
+      ],
+      "headingIcon": [
+        461,
+        473,
+        48,
+        48
+      ],
+      "pauseVicinity": [
+        787,
+        481,
+        32,
+        32
+      ],
+      "reservedPauseArea": [
+        932,
+        475,
+        48,
+        48
+      ]
+    },
+    {
+      "key": "mega",
+      "level": 81,
+      "entry": "每日无尽",
+      "heading": "超级云仓年货潮",
+      "selection": [
+        250,
+        591,
+        24,
+        24
+      ],
+      "headingIcon": [
+        461,
+        579,
+        48,
+        48
+      ],
+      "pauseVicinity": [
+        787,
+        587,
+        32,
+        32
+      ],
+      "reservedPauseArea": [
+        932,
+        581,
+        48,
+        48
+      ]
+    }
+  ]
+}

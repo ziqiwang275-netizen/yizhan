@@ -1,0 +1,687 @@
+{
+  "environment": "Chrome 159.0.8154.59, offline, CDP touch emulation",
+  "sizes": [
+    {
+      "W": 360,
+      "H": 640,
+      "low": false,
+      "details": {
+        "open": {
+          "level": 61,
+          "first": 10,
+          "zone": 2,
+          "firstX": 236.40000000000003,
+          "returnX": 299.0666666666667,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "recovered": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "byZone": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distinctCrops": 24,
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 236.40000000000003,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "scan": {
+          "level": 70,
+          "first": 10,
+          "zone": 2,
+          "firstX": 236.40000000000003,
+          "returnX": 299.0666666666667,
+          "retry": {
+            "gain": 213,
+            "combo": 1,
+            "step": "pack"
+          },
+          "recovered": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          },
+          "ordinary": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          },
+          "byZone": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distinctCrops": 0,
+          "wrongOnly": {
+            "gain": 213,
+            "combo": 1,
+            "step": "pack"
+          },
+          "wrongX": 236.40000000000003,
+          "afterInterrupt": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          }
+        },
+        "rush": {
+          "level": 80,
+          "first": 23,
+          "zone": 5,
+          "firstX": 236.40000000000003,
+          "returnX": 299.0666666666667,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "recovered": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "byZone": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distinctCrops": 24,
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 236.40000000000003,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        }
+      },
+      "gestures": 108,
+      "cancels": 16,
+      "wrong": 12,
+      "success": 64,
+      "picks": 48,
+      "jumps": 15,
+      "boundaries": 16,
+      "otherBelt": 3,
+      "scans": 7,
+      "masked": 19,
+      "escape": 1,
+      "mediaCancels": 3,
+      "wrongOnly": 3,
+      "controlSize": {
+        "width": 360,
+        "minWidth": 61.265625,
+        "minHeight": 44
+      },
+      "reveal": {
+        "maskedUntil": 919,
+        "shownAt": 920,
+        "movingPickup": true,
+        "noEarlyLabels": true
+      },
+      "controls": {
+        "keys": true,
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "lowMotion": true,
+        "grayscale": true,
+        "capsules": true,
+        "hits": true
+      }
+    },
+    {
+      "W": 390,
+      "H": 845,
+      "low": true,
+      "details": {
+        "open": {
+          "level": 61,
+          "first": 10,
+          "zone": 2,
+          "firstX": 256.1,
+          "returnX": 323.98888888888894,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "recovered": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "byZone": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distinctCrops": 24,
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 256.1,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "scan": {
+          "level": 70,
+          "first": 10,
+          "zone": 2,
+          "firstX": 256.1,
+          "returnX": 323.98888888888894,
+          "retry": {
+            "gain": 213,
+            "combo": 1,
+            "step": "pack"
+          },
+          "recovered": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          },
+          "ordinary": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          },
+          "byZone": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distinctCrops": 0,
+          "wrongOnly": {
+            "gain": 213,
+            "combo": 1,
+            "step": "pack"
+          },
+          "wrongX": 256.1,
+          "afterInterrupt": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          }
+        },
+        "rush": {
+          "level": 80,
+          "first": 23,
+          "zone": 5,
+          "firstX": 256.1,
+          "returnX": 323.98888888888894,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "recovered": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "byZone": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distinctCrops": 24,
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 256.1,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        }
+      },
+      "gestures": 108,
+      "cancels": 16,
+      "wrong": 12,
+      "success": 64,
+      "picks": 48,
+      "jumps": 15,
+      "boundaries": 16,
+      "otherBelt": 3,
+      "scans": 7,
+      "masked": 19,
+      "escape": 1,
+      "mediaCancels": 3,
+      "wrongOnly": 3,
+      "controlSize": {
+        "width": 390,
+        "minWidth": 66.90625,
+        "minHeight": 44
+      },
+      "reveal": {
+        "maskedUntil": 919,
+        "shownAt": 920,
+        "movingPickup": true,
+        "noEarlyLabels": true
+      },
+      "controls": {
+        "keys": true,
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "lowMotion": true,
+        "grayscale": true,
+        "capsules": true,
+        "hits": true
+      }
+    },
+    {
+      "W": 430,
+      "H": 932,
+      "low": false,
+      "details": {
+        "open": {
+          "level": 61,
+          "first": 10,
+          "zone": 2,
+          "firstX": 282.3666666666667,
+          "returnX": 357.2185185185185,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "recovered": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "byZone": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distinctCrops": 24,
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 282.3666666666667,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "scan": {
+          "level": 70,
+          "first": 10,
+          "zone": 2,
+          "firstX": 282.3666666666667,
+          "returnX": 357.2185185185185,
+          "retry": {
+            "gain": 213,
+            "combo": 1,
+            "step": "pack"
+          },
+          "recovered": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          },
+          "ordinary": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          },
+          "byZone": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distinctCrops": 0,
+          "wrongOnly": {
+            "gain": 213,
+            "combo": 1,
+            "step": "pack"
+          },
+          "wrongX": 282.3666666666667,
+          "afterInterrupt": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          }
+        },
+        "rush": {
+          "level": 80,
+          "first": 23,
+          "zone": 5,
+          "firstX": 282.3666666666667,
+          "returnX": 357.2185185185185,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "recovered": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "byZone": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distinctCrops": 24,
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 282.3666666666667,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        }
+      },
+      "gestures": 108,
+      "cancels": 16,
+      "wrong": 12,
+      "success": 64,
+      "picks": 48,
+      "jumps": 15,
+      "boundaries": 16,
+      "otherBelt": 3,
+      "scans": 7,
+      "masked": 19,
+      "escape": 1,
+      "mediaCancels": 3,
+      "wrongOnly": 3,
+      "controlSize": {
+        "width": 430,
+        "minWidth": 74.4375,
+        "minHeight": 44
+      },
+      "reveal": {
+        "maskedUntil": 919,
+        "shownAt": 920,
+        "movingPickup": true,
+        "noEarlyLabels": true
+      },
+      "controls": {
+        "keys": true,
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "lowMotion": true,
+        "grayscale": true,
+        "capsules": true,
+        "hits": true
+      }
+    },
+    {
+      "W": 360,
+      "H": 840,
+      "low": true,
+      "details": {
+        "open": {
+          "level": 61,
+          "first": 10,
+          "zone": 2,
+          "firstX": 236.40000000000003,
+          "returnX": 299.0666666666667,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "recovered": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "byZone": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distinctCrops": 24,
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 236.40000000000003,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        },
+        "scan": {
+          "level": 70,
+          "first": 10,
+          "zone": 2,
+          "firstX": 236.40000000000003,
+          "returnX": 299.0666666666667,
+          "retry": {
+            "gain": 213,
+            "combo": 1,
+            "step": "pack"
+          },
+          "recovered": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          },
+          "ordinary": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          },
+          "byZone": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "distinctCrops": 0,
+          "wrongOnly": {
+            "gain": 213,
+            "combo": 1,
+            "step": "pack"
+          },
+          "wrongX": 236.40000000000003,
+          "afterInterrupt": {
+            "gain": 213,
+            "combo": 4,
+            "step": "pack"
+          }
+        },
+        "rush": {
+          "level": 80,
+          "first": 23,
+          "zone": 5,
+          "firstX": 236.40000000000003,
+          "returnX": 299.0666666666667,
+          "retry": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "recovered": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "ordinary": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          },
+          "byZone": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "distinctCrops": 24,
+          "wrongOnly": {
+            "gain": 13,
+            "combo": 1,
+            "step": "land"
+          },
+          "wrongX": 236.40000000000003,
+          "afterInterrupt": {
+            "gain": 13,
+            "combo": 4,
+            "step": "land"
+          }
+        }
+      },
+      "gestures": 108,
+      "cancels": 16,
+      "wrong": 12,
+      "success": 64,
+      "picks": 48,
+      "jumps": 15,
+      "boundaries": 16,
+      "otherBelt": 3,
+      "scans": 7,
+      "masked": 19,
+      "escape": 1,
+      "mediaCancels": 3,
+      "wrongOnly": 3,
+      "controlSize": {
+        "width": 360,
+        "minWidth": 61.265625,
+        "minHeight": 44
+      },
+      "reveal": {
+        "maskedUntil": 919,
+        "shownAt": 920,
+        "movingPickup": true,
+        "noEarlyLabels": true
+      },
+      "controls": {
+        "keys": true,
+        "pause": true,
+        "compact": true,
+        "playback": true,
+        "lowMotion": true,
+        "grayscale": true,
+        "capsules": true,
+        "hits": true
+      }
+    }
+  ],
+  "gestures": 432,
+  "cancels": 64,
+  "wrong": 48,
+  "success": 256,
+  "picks": 192,
+  "jumps": 60,
+  "boundaries": 64,
+  "otherBelt": 12,
+  "scans": 28,
+  "masked": 76,
+  "escape": 4,
+  "mediaCancels": 12,
+  "wrongOnly": 12,
+  "errors": []
+}

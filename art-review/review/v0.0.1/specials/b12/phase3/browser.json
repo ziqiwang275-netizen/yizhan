@@ -1,0 +1,376 @@
+{
+  "offline": true,
+  "groups": 8,
+  "scenes": 64,
+  "errors": [],
+  "rows": [
+    {
+      "win": "360x640",
+      "reduced": false,
+      "scenes": [
+        {
+          "id": "open",
+          "score": 1273
+        },
+        {
+          "id": "scan",
+          "score": 1473
+        },
+        {
+          "id": "rush",
+          "score": 1273
+        },
+        {
+          "id": "scan_mystery",
+          "score": 1270
+        },
+        {
+          "id": "arrival",
+          "score": 1273
+        },
+        {
+          "id": "finale",
+          "score": 1473
+        },
+        {
+          "id": "brisk",
+          "score": 1273
+        },
+        {
+          "id": "heavy_express",
+          "score": 1270
+        }
+      ],
+      "drags": [
+        "盲盒错列重试",
+        "问号移出取消、触摸中断、扫码揭面、潮玩满列",
+        "警报下影碟重抓",
+        "奶茶偏好中断与投放",
+        "临界手柄满列",
+        "轻快汉堡"
+      ]
+    },
+    {
+      "win": "360x640",
+      "reduced": true,
+      "scenes": [
+        {
+          "id": "open",
+          "score": 1273
+        },
+        {
+          "id": "scan",
+          "score": 1473
+        },
+        {
+          "id": "rush",
+          "score": 1273
+        },
+        {
+          "id": "scan_mystery",
+          "score": 1270
+        },
+        {
+          "id": "arrival",
+          "score": 1273
+        },
+        {
+          "id": "finale",
+          "score": 1473
+        },
+        {
+          "id": "brisk",
+          "score": 1273
+        },
+        {
+          "id": "heavy_express",
+          "score": 1270
+        }
+      ],
+      "drags": [
+        "盲盒错列重试",
+        "问号移出取消、触摸中断、扫码揭面、潮玩满列",
+        "警报下影碟重抓",
+        "奶茶偏好中断与投放",
+        "临界手柄满列",
+        "轻快汉堡"
+      ]
+    },
+    {
+      "win": "390x845",
+      "reduced": false,
+      "scenes": [
+        {
+          "id": "open",
+          "score": 1273
+        },
+        {
+          "id": "scan",
+          "score": 1473
+        },
+        {
+          "id": "rush",
+          "score": 1273
+        },
+        {
+          "id": "scan_mystery",
+          "score": 1270
+        },
+        {
+          "id": "arrival",
+          "score": 1273
+        },
+        {
+          "id": "finale",
+          "score": 1473
+        },
+        {
+          "id": "brisk",
+          "score": 1273
+        },
+        {
+          "id": "heavy_express",
+          "score": 1270
+        }
+      ],
+      "drags": [
+        "盲盒错列重试",
+        "问号移出取消、触摸中断、扫码揭面、潮玩满列",
+        "警报下影碟重抓",
+        "奶茶偏好中断与投放",
+        "临界手柄满列",
+        "轻快汉堡"
+      ]
+    },
+    {
+      "win": "390x845",
+      "reduced": true,
+      "scenes": [
+        {
+          "id": "open",
+          "score": 1273
+        },
+        {
+          "id": "scan",
+          "score": 1473
+        },
+        {
+          "id": "rush",
+          "score": 1273
+        },
+        {
+          "id": "scan_mystery",
+          "score": 1270
+        },
+        {
+          "id": "arrival",
+          "score": 1273
+        },
+        {
+          "id": "finale",
+          "score": 1473
+        },
+        {
+          "id": "brisk",
+          "score": 1273
+        },
+        {
+          "id": "heavy_express",
+          "score": 1270
+        }
+      ],
+      "drags": [
+        "盲盒错列重试",
+        "问号移出取消、触摸中断、扫码揭面、潮玩满列",
+        "警报下影碟重抓",
+        "奶茶偏好中断与投放",
+        "临界手柄满列",
+        "轻快汉堡"
+      ]
+    },
+    {
+      "win": "430x932",
+      "reduced": false,
+      "scenes": [
+        {
+          "id": "open",
+          "score": 1273
+        },
+        {
+          "id": "scan",
+          "score": 1473
+        },
+        {
+          "id": "rush",
+          "score": 1273
+        },
+        {
+          "id": "scan_mystery",
+          "score": 1270
+        },
+        {
+          "id": "arrival",
+          "score": 1273
+        },
+        {
+          "id": "finale",
+          "score": 1473
+        },
+        {
+          "id": "brisk",
+          "score": 1273
+        },
+        {
+          "id": "heavy_express",
+          "score": 1270
+        }
+      ],
+      "drags": [
+        "盲盒错列重试",
+        "问号移出取消、触摸中断、扫码揭面、潮玩满列",
+        "警报下影碟重抓",
+        "奶茶偏好中断与投放",
+        "临界手柄满列",
+        "轻快汉堡"
+      ]
+    },
+    {
+      "win": "430x932",
+      "reduced": true,
+      "scenes": [
+        {
+          "id": "open",
+          "score": 1273
+        },
+        {
+          "id": "scan",
+          "score": 1473
+        },
+        {
+          "id": "rush",
+          "score": 1273
+        },
+        {
+          "id": "scan_mystery",
+          "score": 1270
+        },
+        {
+          "id": "arrival",
+          "score": 1273
+        },
+        {
+          "id": "finale",
+          "score": 1473
+        },
+        {
+          "id": "brisk",
+          "score": 1273
+        },
+        {
+          "id": "heavy_express",
+          "score": 1270
+        }
+      ],
+      "drags": [
+        "盲盒错列重试",
+        "问号移出取消、触摸中断、扫码揭面、潮玩满列",
+        "警报下影碟重抓",
+        "奶茶偏好中断与投放",
+        "临界手柄满列",
+        "轻快汉堡"
+      ]
+    },
+    {
+      "win": "360x840",
+      "reduced": false,
+      "scenes": [
+        {
+          "id": "open",
+          "score": 1273
+        },
+        {
+          "id": "scan",
+          "score": 1473
+        },
+        {
+          "id": "rush",
+          "score": 1273
+        },
+        {
+          "id": "scan_mystery",
+          "score": 1270
+        },
+        {
+          "id": "arrival",
+          "score": 1273
+        },
+        {
+          "id": "finale",
+          "score": 1473
+        },
+        {
+          "id": "brisk",
+          "score": 1273
+        },
+        {
+          "id": "heavy_express",
+          "score": 1270
+        }
+      ],
+      "drags": [
+        "盲盒错列重试",
+        "问号移出取消、触摸中断、扫码揭面、潮玩满列",
+        "警报下影碟重抓",
+        "奶茶偏好中断与投放",
+        "临界手柄满列",
+        "轻快汉堡"
+      ]
+    },
+    {
+      "win": "360x840",
+      "reduced": true,
+      "scenes": [
+        {
+          "id": "open",
+          "score": 1273
+        },
+        {
+          "id": "scan",
+          "score": 1473
+        },
+        {
+          "id": "rush",
+          "score": 1273
+        },
+        {
+          "id": "scan_mystery",
+          "score": 1270
+        },
+        {
+          "id": "arrival",
+          "score": 1273
+        },
+        {
+          "id": "finale",
+          "score": 1473
+        },
+        {
+          "id": "brisk",
+          "score": 1273
+        },
+        {
+          "id": "heavy_express",
+          "score": 1270
+        }
+      ],
+      "drags": [
+        "盲盒错列重试",
+        "问号移出取消、触摸中断、扫码揭面、潮玩满列",
+        "警报下影碟重抓",
+        "奶茶偏好中断与投放",
+        "临界手柄满列",
+        "轻快汉堡"
+      ]
+    }
+  ]
+}

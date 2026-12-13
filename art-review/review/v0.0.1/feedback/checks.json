@@ -1,0 +1,13 @@
+{
+  "screens": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "protectedHud": 32,
+  "names": 72,
+  "correctiveLabels": 8,
+  "deadlines": 28,
+  "merged": 16
+}

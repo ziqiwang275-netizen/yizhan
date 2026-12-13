@@ -1,0 +1,2410 @@
+{
+  "version": "v0.0.1",
+  "padding": 2,
+  "origin": "top-left",
+  "dstScale": 2,
+  "entries": [
+    {
+      "source": "art-review/B04/v0.0.1/pressure/plates/six-360x640.webp",
+      "window": "360x640",
+      "id": "six",
+      "also": [
+        "peak"
+      ],
+      "width": 720,
+      "height": 1280,
+      "beforeBytes": 201924,
+      "beforeRGBA8": 3686400,
+      "beforeSHA256": "4a6f51c5508f9fb404443a5b351b63dfd78fa202efc1a1f629ed29e4189c6d12",
+      "parts": [
+        {
+          "role": "window",
+          "name": "室内与窗景",
+          "file": "assets/360x640/six_window.webp",
+          "src": [
+            2,
+            2,
+            450,
+            321
+          ],
+          "dst": [
+            0,
+            0,
+            720,
+            514
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/360x640/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            720,
+            156
+          ],
+          "dst": [
+            0,
+            270,
+            720,
+            156
+          ],
+          "clip": [
+            0,
+            0,
+            720,
+            514
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/360x640/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            720,
+            156
+          ],
+          "dst": [
+            0,
+            378,
+            720,
+            156
+          ],
+          "clip": [
+            0,
+            0,
+            720,
+            514
+          ]
+        },
+        {
+          "role": "signs",
+          "name": "六列挂牌",
+          "file": "assets/360x640/six_signs.webp",
+          "src": [
+            2,
+            2,
+            720,
+            170
+          ],
+          "dst": [
+            0,
+            514,
+            720,
+            170
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x640/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            72
+          ],
+          "dst": [
+            0,
+            684,
+            720,
+            72
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x640/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            72
+          ],
+          "dst": [
+            0,
+            756,
+            720,
+            72
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x640/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            72
+          ],
+          "dst": [
+            0,
+            828,
+            720,
+            72
+          ]
+        },
+        {
+          "role": "foot",
+          "name": "货架底框",
+          "file": "assets/360x640/shared_foot.webp",
+          "src": [
+            2,
+            2,
+            720,
+            118
+          ],
+          "dst": [
+            0,
+            900,
+            720,
+            118
+          ]
+        },
+        {
+          "role": "station",
+          "name": "柜台与工位",
+          "file": "assets/360x640/six_station.webp",
+          "src": [
+            2,
+            2,
+            720,
+            126
+          ],
+          "dst": [
+            0,
+            1018,
+            720,
+            126
+          ]
+        },
+        {
+          "role": "board",
+          "name": "柜台下方木纹",
+          "file": "assets/360x640/six_board.webp",
+          "src": [
+            2,
+            2,
+            270,
+            51
+          ],
+          "dst": [
+            0,
+            1144,
+            720,
+            136
+          ]
+        },
+        {
+          "role": "dock",
+          "name": "道具栏",
+          "file": "assets/360x640/shared_dock.webp",
+          "src": [
+            2,
+            2,
+            720,
+            154
+          ],
+          "dst": [
+            0,
+            1108,
+            720,
+            154
+          ]
+        }
+      ],
+      "bytes": 165222,
+      "rgba8": 3025200,
+      "drawCalls": 11
+    },
+    {
+      "source": "art-review/B04/v0.0.1/pressure/plates/six-390x845.webp",
+      "window": "390x845",
+      "id": "six",
+      "also": [
+        "peak"
+      ],
+      "width": 780,
+      "height": 1690,
+      "beforeBytes": 262038,
+      "beforeRGBA8": 5272800,
+      "beforeSHA256": "b265adf1e57b13c21883747606e858812e48a97bd20f0fc4b0235aa633053ac6",
+      "parts": [
+        {
+          "role": "window",
+          "name": "室内与窗景",
+          "file": "assets/390x845/six_window.webp",
+          "src": [
+            2,
+            2,
+            488,
+            440
+          ],
+          "dst": [
+            0,
+            0,
+            780,
+            704
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/390x845/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            780,
+            216
+          ],
+          "dst": [
+            0,
+            362,
+            780,
+            216
+          ],
+          "clip": [
+            0,
+            0,
+            780,
+            704
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/390x845/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            780,
+            216
+          ],
+          "dst": [
+            0,
+            511,
+            780,
+            216
+          ],
+          "clip": [
+            0,
+            0,
+            780,
+            704
+          ]
+        },
+        {
+          "role": "signs",
+          "name": "六列挂牌",
+          "file": "assets/390x845/six_signs.webp",
+          "src": [
+            2,
+            2,
+            780,
+            196
+          ],
+          "dst": [
+            0,
+            704,
+            780,
+            196
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/390x845/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            780,
+            86
+          ],
+          "dst": [
+            0,
+            900,
+            780,
+            84
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/390x845/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            780,
+            86
+          ],
+          "dst": [
+            0,
+            984,
+            780,
+            86
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/390x845/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            780,
+            86
+          ],
+          "dst": [
+            0,
+            1070,
+            780,
+            84
+          ]
+        },
+        {
+          "role": "foot",
+          "name": "货架底框",
+          "file": "assets/390x845/shared_foot.webp",
+          "src": [
+            2,
+            2,
+            780,
+            144
+          ],
+          "dst": [
+            0,
+            1154,
+            780,
+            144
+          ]
+        },
+        {
+          "role": "station",
+          "name": "柜台与工位",
+          "file": "assets/390x845/six_station.webp",
+          "src": [
+            2,
+            2,
+            780,
+            166
+          ],
+          "dst": [
+            0,
+            1298,
+            780,
+            166
+          ]
+        },
+        {
+          "role": "board",
+          "name": "柜台下方木纹",
+          "file": "assets/390x845/six_board.webp",
+          "src": [
+            2,
+            2,
+            293,
+            85
+          ],
+          "dst": [
+            0,
+            1464,
+            780,
+            226
+          ]
+        },
+        {
+          "role": "dock",
+          "name": "道具栏",
+          "file": "assets/390x845/shared_dock.webp",
+          "src": [
+            2,
+            2,
+            780,
+            222
+          ],
+          "dst": [
+            0,
+            1424,
+            780,
+            222
+          ]
+        }
+      ],
+      "bytes": 207156,
+      "rgba8": 4284868,
+      "drawCalls": 11
+    },
+    {
+      "source": "art-review/B04/v0.0.1/pressure/plates/six-430x932.webp",
+      "window": "430x932",
+      "id": "six",
+      "also": [
+        "peak"
+      ],
+      "width": 860,
+      "height": 1864,
+      "beforeBytes": 296110,
+      "beforeRGBA8": 6412160,
+      "beforeSHA256": "2a134a858e8349aa2bbd6a59285b46055fd94bf42e97587085ecc760006d7d3c",
+      "parts": [
+        {
+          "role": "window",
+          "name": "室内与窗景",
+          "file": "assets/430x932/six_window.webp",
+          "src": [
+            2,
+            2,
+            538,
+            481
+          ],
+          "dst": [
+            0,
+            0,
+            860,
+            770
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/430x932/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            860,
+            236
+          ],
+          "dst": [
+            0,
+            394,
+            860,
+            236
+          ],
+          "clip": [
+            0,
+            0,
+            860,
+            770
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/430x932/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            860,
+            236
+          ],
+          "dst": [
+            0,
+            559,
+            860,
+            236
+          ],
+          "clip": [
+            0,
+            0,
+            860,
+            770
+          ]
+        },
+        {
+          "role": "signs",
+          "name": "六列挂牌",
+          "file": "assets/430x932/six_signs.webp",
+          "src": [
+            2,
+            2,
+            860,
+            216
+          ],
+          "dst": [
+            0,
+            770,
+            860,
+            216
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/430x932/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            860,
+            98
+          ],
+          "dst": [
+            0,
+            986,
+            860,
+            96
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/430x932/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            860,
+            98
+          ],
+          "dst": [
+            0,
+            1082,
+            860,
+            98
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/430x932/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            860,
+            98
+          ],
+          "dst": [
+            0,
+            1180,
+            860,
+            96
+          ]
+        },
+        {
+          "role": "foot",
+          "name": "货架底框",
+          "file": "assets/430x932/shared_foot.webp",
+          "src": [
+            2,
+            2,
+            860,
+            164
+          ],
+          "dst": [
+            0,
+            1276,
+            860,
+            164
+          ]
+        },
+        {
+          "role": "station",
+          "name": "柜台与工位",
+          "file": "assets/430x932/six_station.webp",
+          "src": [
+            2,
+            2,
+            860,
+            182
+          ],
+          "dst": [
+            0,
+            1440,
+            860,
+            182
+          ]
+        },
+        {
+          "role": "board",
+          "name": "柜台下方木纹",
+          "file": "assets/430x932/six_board.webp",
+          "src": [
+            2,
+            2,
+            323,
+            91
+          ],
+          "dst": [
+            0,
+            1622,
+            860,
+            242
+          ]
+        },
+        {
+          "role": "dock",
+          "name": "道具栏",
+          "file": "assets/430x932/shared_dock.webp",
+          "src": [
+            2,
+            2,
+            860,
+            244
+          ],
+          "dst": [
+            0,
+            1578,
+            860,
+            244
+          ]
+        }
+      ],
+      "bytes": 236878,
+      "rgba8": 5198524,
+      "drawCalls": 11
+    },
+    {
+      "source": "art-review/B04/v0.0.1/pressure/plates/six-360x840.webp",
+      "window": "360x840",
+      "id": "six",
+      "also": [
+        "peak"
+      ],
+      "width": 720,
+      "height": 1680,
+      "beforeBytes": 245654,
+      "beforeRGBA8": 4838400,
+      "beforeSHA256": "357626b1628c1a36181b570c472bc02252141857a37b8b3aea4772ce5f76ce9e",
+      "parts": [
+        {
+          "role": "window",
+          "name": "室内与窗景",
+          "file": "assets/360x840/six_window.webp",
+          "src": [
+            2,
+            2,
+            450,
+            401
+          ],
+          "dst": [
+            0,
+            0,
+            720,
+            642
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/360x840/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            720,
+            196
+          ],
+          "dst": [
+            0,
+            328,
+            720,
+            196
+          ],
+          "clip": [
+            0,
+            0,
+            720,
+            642
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/360x840/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            720,
+            196
+          ],
+          "dst": [
+            0,
+            466,
+            720,
+            196
+          ],
+          "clip": [
+            0,
+            0,
+            720,
+            642
+          ]
+        },
+        {
+          "role": "signs",
+          "name": "六列挂牌",
+          "file": "assets/360x840/six_signs.webp",
+          "src": [
+            2,
+            2,
+            720,
+            220
+          ],
+          "dst": [
+            0,
+            642,
+            720,
+            220
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x840/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            100
+          ],
+          "dst": [
+            0,
+            862,
+            720,
+            98
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x840/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            100
+          ],
+          "dst": [
+            0,
+            960,
+            720,
+            100
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x840/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            100
+          ],
+          "dst": [
+            0,
+            1060,
+            720,
+            100
+          ]
+        },
+        {
+          "role": "foot",
+          "name": "货架底框",
+          "file": "assets/360x840/shared_foot.webp",
+          "src": [
+            2,
+            2,
+            720,
+            166
+          ],
+          "dst": [
+            0,
+            1160,
+            720,
+            166
+          ]
+        },
+        {
+          "role": "station",
+          "name": "柜台与工位",
+          "file": "assets/360x840/six_station.webp",
+          "src": [
+            2,
+            2,
+            720,
+            152
+          ],
+          "dst": [
+            0,
+            1326,
+            720,
+            152
+          ]
+        },
+        {
+          "role": "board",
+          "name": "柜台下方木纹",
+          "file": "assets/360x840/six_board.webp",
+          "src": [
+            2,
+            2,
+            270,
+            76
+          ],
+          "dst": [
+            0,
+            1478,
+            720,
+            202
+          ]
+        },
+        {
+          "role": "dock",
+          "name": "道具栏",
+          "file": "assets/360x840/shared_dock.webp",
+          "src": [
+            2,
+            2,
+            720,
+            204
+          ],
+          "dst": [
+            0,
+            1442,
+            720,
+            204
+          ]
+        }
+      ],
+      "bytes": 198104,
+      "rgba8": 3898712,
+      "drawCalls": 11
+    },
+    {
+      "source": "art-review/B06/v0.0.1/night/plates/night_360x640.webp",
+      "window": "360x640",
+      "id": "night",
+      "also": [],
+      "width": 720,
+      "height": 1280,
+      "beforeBytes": 206434,
+      "beforeRGBA8": 3686400,
+      "beforeSHA256": "55730ae230387e6bdcff39e64f4b38b38c9537296bb1567ff47aec52926f345c",
+      "parts": [
+        {
+          "role": "window",
+          "name": "室内与窗景",
+          "file": "assets/360x640/night_window.webp",
+          "src": [
+            2,
+            2,
+            450,
+            321
+          ],
+          "dst": [
+            0,
+            0,
+            720,
+            514
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/360x640/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            720,
+            156
+          ],
+          "dst": [
+            0,
+            270,
+            720,
+            156
+          ],
+          "clip": [
+            0,
+            0,
+            720,
+            514
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/360x640/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            720,
+            156
+          ],
+          "dst": [
+            0,
+            378,
+            720,
+            156
+          ],
+          "clip": [
+            0,
+            0,
+            720,
+            514
+          ]
+        },
+        {
+          "role": "signs",
+          "name": "六列挂牌",
+          "file": "assets/360x640/night_signs.webp",
+          "src": [
+            2,
+            2,
+            720,
+            170
+          ],
+          "dst": [
+            0,
+            514,
+            720,
+            170
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x640/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            72
+          ],
+          "dst": [
+            0,
+            684,
+            720,
+            72
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x640/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            72
+          ],
+          "dst": [
+            0,
+            756,
+            720,
+            72
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x640/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            72
+          ],
+          "dst": [
+            0,
+            828,
+            720,
+            72
+          ]
+        },
+        {
+          "role": "foot",
+          "name": "货架底框",
+          "file": "assets/360x640/shared_foot.webp",
+          "src": [
+            2,
+            2,
+            720,
+            118
+          ],
+          "dst": [
+            0,
+            900,
+            720,
+            118
+          ]
+        },
+        {
+          "role": "station",
+          "name": "柜台与工位",
+          "file": "assets/360x640/night_station.webp",
+          "src": [
+            2,
+            2,
+            450,
+            79
+          ],
+          "dst": [
+            0,
+            1018,
+            720,
+            126
+          ]
+        },
+        {
+          "role": "board",
+          "name": "柜台下方木纹",
+          "file": "assets/360x640/night_board.webp",
+          "src": [
+            2,
+            2,
+            270,
+            51
+          ],
+          "dst": [
+            0,
+            1144,
+            720,
+            136
+          ]
+        },
+        {
+          "role": "dock",
+          "name": "道具栏",
+          "file": "assets/360x640/shared_dock.webp",
+          "src": [
+            2,
+            2,
+            720,
+            154
+          ],
+          "dst": [
+            0,
+            1108,
+            720,
+            154
+          ]
+        }
+      ],
+      "bytes": 127040,
+      "rgba8": 2799448,
+      "drawCalls": 11
+    },
+    {
+      "source": "art-review/B06/v0.0.1/night/plates/night_390x845.webp",
+      "window": "390x845",
+      "id": "night",
+      "also": [],
+      "width": 780,
+      "height": 1690,
+      "beforeBytes": 269174,
+      "beforeRGBA8": 5272800,
+      "beforeSHA256": "53554ff4c0d7ee942889c6fcf9631c2566bafb93f5b84cc3a067151d23847490",
+      "parts": [
+        {
+          "role": "window",
+          "name": "室内与窗景",
+          "file": "assets/390x845/night_window.webp",
+          "src": [
+            2,
+            2,
+            488,
+            440
+          ],
+          "dst": [
+            0,
+            0,
+            780,
+            704
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/390x845/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            780,
+            216
+          ],
+          "dst": [
+            0,
+            362,
+            780,
+            216
+          ],
+          "clip": [
+            0,
+            0,
+            780,
+            704
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/390x845/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            780,
+            216
+          ],
+          "dst": [
+            0,
+            511,
+            780,
+            216
+          ],
+          "clip": [
+            0,
+            0,
+            780,
+            704
+          ]
+        },
+        {
+          "role": "signs",
+          "name": "六列挂牌",
+          "file": "assets/390x845/night_signs.webp",
+          "src": [
+            2,
+            2,
+            780,
+            196
+          ],
+          "dst": [
+            0,
+            704,
+            780,
+            196
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/390x845/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            780,
+            86
+          ],
+          "dst": [
+            0,
+            900,
+            780,
+            84
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/390x845/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            780,
+            86
+          ],
+          "dst": [
+            0,
+            984,
+            780,
+            86
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/390x845/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            780,
+            86
+          ],
+          "dst": [
+            0,
+            1070,
+            780,
+            84
+          ]
+        },
+        {
+          "role": "foot",
+          "name": "货架底框",
+          "file": "assets/390x845/shared_foot.webp",
+          "src": [
+            2,
+            2,
+            780,
+            144
+          ],
+          "dst": [
+            0,
+            1154,
+            780,
+            144
+          ]
+        },
+        {
+          "role": "station",
+          "name": "柜台与工位",
+          "file": "assets/390x845/night_station.webp",
+          "src": [
+            2,
+            2,
+            488,
+            104
+          ],
+          "dst": [
+            0,
+            1298,
+            780,
+            166
+          ]
+        },
+        {
+          "role": "board",
+          "name": "柜台下方木纹",
+          "file": "assets/390x845/night_board.webp",
+          "src": [
+            2,
+            2,
+            293,
+            85
+          ],
+          "dst": [
+            0,
+            1464,
+            780,
+            226
+          ]
+        },
+        {
+          "role": "dock",
+          "name": "道具栏",
+          "file": "assets/390x845/shared_dock.webp",
+          "src": [
+            2,
+            2,
+            780,
+            222
+          ],
+          "dst": [
+            0,
+            1424,
+            780,
+            222
+          ]
+        }
+      ],
+      "bytes": 155096,
+      "rgba8": 3964292,
+      "drawCalls": 11
+    },
+    {
+      "source": "art-review/B06/v0.0.1/night/plates/night_430x932.webp",
+      "window": "430x932",
+      "id": "night",
+      "also": [],
+      "width": 860,
+      "height": 1864,
+      "beforeBytes": 302644,
+      "beforeRGBA8": 6412160,
+      "beforeSHA256": "abf4c9142d508c311ad5da7402846132133403ad9f675f628355e1a7bfb9f9bd",
+      "parts": [
+        {
+          "role": "window",
+          "name": "室内与窗景",
+          "file": "assets/430x932/night_window.webp",
+          "src": [
+            2,
+            2,
+            538,
+            481
+          ],
+          "dst": [
+            0,
+            0,
+            860,
+            770
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/430x932/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            860,
+            236
+          ],
+          "dst": [
+            0,
+            394,
+            860,
+            236
+          ],
+          "clip": [
+            0,
+            0,
+            860,
+            770
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/430x932/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            860,
+            236
+          ],
+          "dst": [
+            0,
+            559,
+            860,
+            236
+          ],
+          "clip": [
+            0,
+            0,
+            860,
+            770
+          ]
+        },
+        {
+          "role": "signs",
+          "name": "六列挂牌",
+          "file": "assets/430x932/night_signs.webp",
+          "src": [
+            2,
+            2,
+            860,
+            216
+          ],
+          "dst": [
+            0,
+            770,
+            860,
+            216
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/430x932/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            860,
+            98
+          ],
+          "dst": [
+            0,
+            986,
+            860,
+            96
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/430x932/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            860,
+            98
+          ],
+          "dst": [
+            0,
+            1082,
+            860,
+            98
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/430x932/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            860,
+            98
+          ],
+          "dst": [
+            0,
+            1180,
+            860,
+            96
+          ]
+        },
+        {
+          "role": "foot",
+          "name": "货架底框",
+          "file": "assets/430x932/shared_foot.webp",
+          "src": [
+            2,
+            2,
+            860,
+            164
+          ],
+          "dst": [
+            0,
+            1276,
+            860,
+            164
+          ]
+        },
+        {
+          "role": "station",
+          "name": "柜台与工位",
+          "file": "assets/430x932/night_station.webp",
+          "src": [
+            2,
+            2,
+            538,
+            114
+          ],
+          "dst": [
+            0,
+            1440,
+            860,
+            182
+          ]
+        },
+        {
+          "role": "board",
+          "name": "柜台下方木纹",
+          "file": "assets/430x932/night_board.webp",
+          "src": [
+            2,
+            2,
+            323,
+            91
+          ],
+          "dst": [
+            0,
+            1622,
+            860,
+            242
+          ]
+        },
+        {
+          "role": "dock",
+          "name": "道具栏",
+          "file": "assets/430x932/shared_dock.webp",
+          "src": [
+            2,
+            2,
+            860,
+            244
+          ],
+          "dst": [
+            0,
+            1578,
+            860,
+            244
+          ]
+        }
+      ],
+      "bytes": 178934,
+      "rgba8": 4811532,
+      "drawCalls": 11
+    },
+    {
+      "source": "art-review/B06/v0.0.1/night/plates/night_360x840.webp",
+      "window": "360x840",
+      "id": "night",
+      "also": [],
+      "width": 720,
+      "height": 1680,
+      "beforeBytes": 257998,
+      "beforeRGBA8": 4838400,
+      "beforeSHA256": "4d708b62054f83285ce3600403ea3d5095ce0b2b555f00b7e6510657ec58709e",
+      "parts": [
+        {
+          "role": "window",
+          "name": "室内与窗景",
+          "file": "assets/360x840/night_window.webp",
+          "src": [
+            2,
+            2,
+            450,
+            401
+          ],
+          "dst": [
+            0,
+            0,
+            720,
+            642
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/360x840/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            720,
+            196
+          ],
+          "dst": [
+            0,
+            328,
+            720,
+            196
+          ],
+          "clip": [
+            0,
+            0,
+            720,
+            642
+          ]
+        },
+        {
+          "role": "rail",
+          "name": "传送带",
+          "file": "assets/360x840/shared_rail.webp",
+          "src": [
+            2,
+            2,
+            720,
+            196
+          ],
+          "dst": [
+            0,
+            466,
+            720,
+            196
+          ],
+          "clip": [
+            0,
+            0,
+            720,
+            642
+          ]
+        },
+        {
+          "role": "signs",
+          "name": "六列挂牌",
+          "file": "assets/360x840/night_signs.webp",
+          "src": [
+            2,
+            2,
+            720,
+            220
+          ],
+          "dst": [
+            0,
+            642,
+            720,
+            220
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x840/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            100
+          ],
+          "dst": [
+            0,
+            862,
+            720,
+            98
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x840/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            100
+          ],
+          "dst": [
+            0,
+            960,
+            720,
+            100
+          ]
+        },
+        {
+          "role": "tier",
+          "name": "重复货架单层",
+          "file": "assets/360x840/shared_tier.webp",
+          "src": [
+            2,
+            2,
+            720,
+            100
+          ],
+          "dst": [
+            0,
+            1060,
+            720,
+            100
+          ]
+        },
+        {
+          "role": "foot",
+          "name": "货架底框",
+          "file": "assets/360x840/shared_foot.webp",
+          "src": [
+            2,
+            2,
+            720,
+            166
+          ],
+          "dst": [
+            0,
+            1160,
+            720,
+            166
+          ]
+        },
+        {
+          "role": "station",
+          "name": "柜台与工位",
+          "file": "assets/360x840/night_station.webp",
+          "src": [
+            2,
+            2,
+            450,
+            95
+          ],
+          "dst": [
+            0,
+            1326,
+            720,
+            152
+          ]
+        },
+        {
+          "role": "board",
+          "name": "柜台下方木纹",
+          "file": "assets/360x840/night_board.webp",
+          "src": [
+            2,
+            2,
+            270,
+            76
+          ],
+          "dst": [
+            0,
+            1478,
+            720,
+            202
+          ]
+        },
+        {
+          "role": "dock",
+          "name": "道具栏",
+          "file": "assets/360x840/shared_dock.webp",
+          "src": [
+            2,
+            2,
+            720,
+            204
+          ],
+          "dst": [
+            0,
+            1442,
+            720,
+            204
+          ]
+        }
+      ],
+      "bytes": 153990,
+      "rgba8": 3626720,
+      "drawCalls": 11
+    }
+  ],
+  "files": {
+    "assets/360x640/six_window.webp": {
+      "file": "assets/360x640/six_window.webp",
+      "src": [
+        2,
+        2,
+        450,
+        321
+      ],
+      "width": 454,
+      "height": 325,
+      "bytes": 25528,
+      "rgba8": 590200,
+      "sha256": "a5a940439f0c8747f02d233615c3a75ac9519db67c5e3c1c52a084205f279ad2"
+    },
+    "assets/360x640/shared_rail.webp": {
+      "file": "assets/360x640/shared_rail.webp",
+      "src": [
+        2,
+        2,
+        720,
+        156
+      ],
+      "width": 724,
+      "height": 160,
+      "bytes": 18646,
+      "rgba8": 463360,
+      "sha256": "639af241b7174b9c23829a7427d7661359f2d4d91885d077e67db8c1b576c86b"
+    },
+    "assets/360x640/six_signs.webp": {
+      "file": "assets/360x640/six_signs.webp",
+      "src": [
+        2,
+        2,
+        720,
+        170
+      ],
+      "width": 724,
+      "height": 174,
+      "bytes": 36052,
+      "rgba8": 503904,
+      "sha256": "1eab7ca553f8d35ac4f15ebf88f4b6a964e7d0f6743ad0a66977186d969f7c87"
+    },
+    "assets/360x640/shared_tier.webp": {
+      "file": "assets/360x640/shared_tier.webp",
+      "src": [
+        2,
+        2,
+        720,
+        72
+      ],
+      "width": 724,
+      "height": 76,
+      "bytes": 11546,
+      "rgba8": 220096,
+      "sha256": "452db51fb9ad10d0456e0be641221eb34e4b5bf93d553756497906466dce1ada"
+    },
+    "assets/360x640/shared_foot.webp": {
+      "file": "assets/360x640/shared_foot.webp",
+      "src": [
+        2,
+        2,
+        720,
+        118
+      ],
+      "width": 724,
+      "height": 122,
+      "bytes": 17464,
+      "rgba8": 353312,
+      "sha256": "e38faccca258d4b4291cd3e4731b12c393dda086dee5bafd0628844f267493c6"
+    },
+    "assets/360x640/six_station.webp": {
+      "file": "assets/360x640/six_station.webp",
+      "src": [
+        2,
+        2,
+        720,
+        126
+      ],
+      "width": 724,
+      "height": 130,
+      "bytes": 24572,
+      "rgba8": 376480,
+      "sha256": "1b8a43c1c24d06d930c3f5d5816b2992dc66fc449ca2b9d844af52010d2e0832"
+    },
+    "assets/360x640/six_board.webp": {
+      "file": "assets/360x640/six_board.webp",
+      "src": [
+        2,
+        2,
+        270,
+        51
+      ],
+      "width": 274,
+      "height": 55,
+      "bytes": 600,
+      "rgba8": 60280,
+      "sha256": "9f10727b5a0b4360f12f114d53dff001d604363f9b20846477f7db6fa3ac931c"
+    },
+    "assets/360x640/shared_dock.webp": {
+      "file": "assets/360x640/shared_dock.webp",
+      "src": [
+        2,
+        2,
+        720,
+        154
+      ],
+      "width": 724,
+      "height": 158,
+      "bytes": 30814,
+      "rgba8": 457568,
+      "sha256": "5a038117ac9f7cbb5d526c8939b26710c9c53446ef3e2c92b7baf5d4787786cf"
+    },
+    "assets/390x845/six_window.webp": {
+      "file": "assets/390x845/six_window.webp",
+      "src": [
+        2,
+        2,
+        488,
+        440
+      ],
+      "width": 492,
+      "height": 444,
+      "bytes": 35798,
+      "rgba8": 873792,
+      "sha256": "6628efdbdac3721a2d71853115ca08d0185448b3e6efc22870ccd1d178dad8f2"
+    },
+    "assets/390x845/shared_rail.webp": {
+      "file": "assets/390x845/shared_rail.webp",
+      "src": [
+        2,
+        2,
+        780,
+        216
+      ],
+      "width": 784,
+      "height": 220,
+      "bytes": 20752,
+      "rgba8": 689920,
+      "sha256": "0d9ef8c418a803db183f6422f625b8e0ef8ba9388a6378eb3f88bef290017b0a"
+    },
+    "assets/390x845/six_signs.webp": {
+      "file": "assets/390x845/six_signs.webp",
+      "src": [
+        2,
+        2,
+        780,
+        196
+      ],
+      "width": 784,
+      "height": 200,
+      "bytes": 43224,
+      "rgba8": 627200,
+      "sha256": "8906ab1c3ee1c1be75c4dfa23a8ce6fb6dd10b66ad17cf85f276d67177346a6b"
+    },
+    "assets/390x845/shared_tier.webp": {
+      "file": "assets/390x845/shared_tier.webp",
+      "src": [
+        2,
+        2,
+        780,
+        86
+      ],
+      "width": 784,
+      "height": 90,
+      "bytes": 13966,
+      "rgba8": 282240,
+      "sha256": "54b4e39f42a2762161ed3e5cee820793f51f4a0d9166d5aba87969c29315365b"
+    },
+    "assets/390x845/shared_foot.webp": {
+      "file": "assets/390x845/shared_foot.webp",
+      "src": [
+        2,
+        2,
+        780,
+        144
+      ],
+      "width": 784,
+      "height": 148,
+      "bytes": 21018,
+      "rgba8": 464128,
+      "sha256": "e1327c695d5f4d726be262db6807bd2304ce64241ec449c6be8374ad07924ece"
+    },
+    "assets/390x845/six_station.webp": {
+      "file": "assets/390x845/six_station.webp",
+      "src": [
+        2,
+        2,
+        780,
+        166
+      ],
+      "width": 784,
+      "height": 170,
+      "bytes": 29802,
+      "rgba8": 533120,
+      "sha256": "3c464abb46dfbb4b57fa31eaab7634a2268a881b32468cddfce78db4a242a8ca"
+    },
+    "assets/390x845/six_board.webp": {
+      "file": "assets/390x845/six_board.webp",
+      "src": [
+        2,
+        2,
+        293,
+        85
+      ],
+      "width": 297,
+      "height": 89,
+      "bytes": 792,
+      "rgba8": 105732,
+      "sha256": "d30b4bbdb2120445b069dfbafb4c0e3ab0e5c34118da07aaac90a4e7ad8cc1bb"
+    },
+    "assets/390x845/shared_dock.webp": {
+      "file": "assets/390x845/shared_dock.webp",
+      "src": [
+        2,
+        2,
+        780,
+        222
+      ],
+      "width": 784,
+      "height": 226,
+      "bytes": 41804,
+      "rgba8": 708736,
+      "sha256": "7bc3914e47f9776d48b6ce1c585a39c9e8ed25cc9e7303e1fc7ca653410bafc8"
+    },
+    "assets/430x932/six_window.webp": {
+      "file": "assets/430x932/six_window.webp",
+      "src": [
+        2,
+        2,
+        538,
+        481
+      ],
+      "width": 542,
+      "height": 485,
+      "bytes": 40410,
+      "rgba8": 1051480,
+      "sha256": "6db1a6da25e1670c76c9824e893c8b350f3625672709f9bb4b6e6dd8d8b752b6"
+    },
+    "assets/430x932/shared_rail.webp": {
+      "file": "assets/430x932/shared_rail.webp",
+      "src": [
+        2,
+        2,
+        860,
+        236
+      ],
+      "width": 864,
+      "height": 240,
+      "bytes": 23138,
+      "rgba8": 829440,
+      "sha256": "8b529b24e9cdfcffde11f422495e6142e62c877bec5c29418aba7d72f2c8f2e5"
+    },
+    "assets/430x932/six_signs.webp": {
+      "file": "assets/430x932/six_signs.webp",
+      "src": [
+        2,
+        2,
+        860,
+        216
+      ],
+      "width": 864,
+      "height": 220,
+      "bytes": 47682,
+      "rgba8": 760320,
+      "sha256": "df3987f622f4920a6df09ae6de41f845d0e75bd173c785a7234237cf8fd4f84f"
+    },
+    "assets/430x932/shared_tier.webp": {
+      "file": "assets/430x932/shared_tier.webp",
+      "src": [
+        2,
+        2,
+        860,
+        98
+      ],
+      "width": 864,
+      "height": 102,
+      "bytes": 16048,
+      "rgba8": 352512,
+      "sha256": "4ec8a83ea20e221955e92348c1ba285a4154cdf049c0e121ec1bb4bc8a24e142"
+    },
+    "assets/430x932/shared_foot.webp": {
+      "file": "assets/430x932/shared_foot.webp",
+      "src": [
+        2,
+        2,
+        860,
+        164
+      ],
+      "width": 864,
+      "height": 168,
+      "bytes": 25276,
+      "rgba8": 580608,
+      "sha256": "6fe15b60f1b668dab48eba49b62a2419fb379b0278dd73d92088568c81fc8763"
+    },
+    "assets/430x932/six_station.webp": {
+      "file": "assets/430x932/six_station.webp",
+      "src": [
+        2,
+        2,
+        860,
+        182
+      ],
+      "width": 864,
+      "height": 186,
+      "bytes": 34158,
+      "rgba8": 642816,
+      "sha256": "567e6331592bc00a8fd24369ac75643cea9b05446f7c1ab31ef761b5619da8f7"
+    },
+    "assets/430x932/six_board.webp": {
+      "file": "assets/430x932/six_board.webp",
+      "src": [
+        2,
+        2,
+        323,
+        91
+      ],
+      "width": 327,
+      "height": 95,
+      "bytes": 802,
+      "rgba8": 124260,
+      "sha256": "b475edc6d786885977635f149e609bfd325f542ae8a216148b7674ab6ab135a2"
+    },
+    "assets/430x932/shared_dock.webp": {
+      "file": "assets/430x932/shared_dock.webp",
+      "src": [
+        2,
+        2,
+        860,
+        244
+      ],
+      "width": 864,
+      "height": 248,
+      "bytes": 49364,
+      "rgba8": 857088,
+      "sha256": "81879e24b68763a878fb54362d747294dd405b21c271874ee39405a91f165ddc"
+    },
+    "assets/360x840/six_window.webp": {
+      "file": "assets/360x840/six_window.webp",
+      "src": [
+        2,
+        2,
+        450,
+        401
+      ],
+      "width": 454,
+      "height": 405,
+      "bytes": 30688,
+      "rgba8": 735480,
+      "sha256": "5ecae628163c848d2683413a392e90c03b404bbfa16fd4c77720ffbae367fc1c"
+    },
+    "assets/360x840/shared_rail.webp": {
+      "file": "assets/360x840/shared_rail.webp",
+      "src": [
+        2,
+        2,
+        720,
+        196
+      ],
+      "width": 724,
+      "height": 200,
+      "bytes": 21030,
+      "rgba8": 579200,
+      "sha256": "a3c3554097b2a43438913fba1e30ebcccbda92a3ad7bbec227fb65459943ff67"
+    },
+    "assets/360x840/six_signs.webp": {
+      "file": "assets/360x840/six_signs.webp",
+      "src": [
+        2,
+        2,
+        720,
+        220
+      ],
+      "width": 724,
+      "height": 224,
+      "bytes": 41956,
+      "rgba8": 648704,
+      "sha256": "c2eefb9b5d381113e59219141704fd24482df0dfabb9b2223436109f36d5a1ba"
+    },
+    "assets/360x840/shared_tier.webp": {
+      "file": "assets/360x840/shared_tier.webp",
+      "src": [
+        2,
+        2,
+        720,
+        100
+      ],
+      "width": 724,
+      "height": 104,
+      "bytes": 14416,
+      "rgba8": 301184,
+      "sha256": "73461ff3bda7a17ab6c7c07ee72a7c9fced5904668535526a6d0915046b5efce"
+    },
+    "assets/360x840/shared_foot.webp": {
+      "file": "assets/360x840/shared_foot.webp",
+      "src": [
+        2,
+        2,
+        720,
+        166
+      ],
+      "width": 724,
+      "height": 170,
+      "bytes": 21572,
+      "rgba8": 492320,
+      "sha256": "11509feb5fcee4feeb842bcfe4f19312371aa7646bec1d2518bc817cccb4a787"
+    },
+    "assets/360x840/six_station.webp": {
+      "file": "assets/360x840/six_station.webp",
+      "src": [
+        2,
+        2,
+        720,
+        152
+      ],
+      "width": 724,
+      "height": 156,
+      "bytes": 25950,
+      "rgba8": 451776,
+      "sha256": "9548e00e518c52fa0749106d04d333e7418c98fe8cf3b3bb3537964a8f1d2c3e"
+    },
+    "assets/360x840/six_board.webp": {
+      "file": "assets/360x840/six_board.webp",
+      "src": [
+        2,
+        2,
+        270,
+        76
+      ],
+      "width": 274,
+      "height": 80,
+      "bytes": 656,
+      "rgba8": 87680,
+      "sha256": "4a1c72b6efdc0ce45c236c7b55e384ffdd6434c698b20d3a3cee611bf4f6aa0b"
+    },
+    "assets/360x840/shared_dock.webp": {
+      "file": "assets/360x840/shared_dock.webp",
+      "src": [
+        2,
+        2,
+        720,
+        204
+      ],
+      "width": 724,
+      "height": 208,
+      "bytes": 41836,
+      "rgba8": 602368,
+      "sha256": "7afcaf0f6d95cd6e51d650a2aa4d702d5bcc31dee96b609cc48d05d6cd07bfec"
+    },
+    "assets/360x640/night_window.webp": {
+      "file": "assets/360x640/night_window.webp",
+      "src": [
+        2,
+        2,
+        450,
+        321
+      ],
+      "width": 454,
+      "height": 325,
+      "bytes": 18212,
+      "rgba8": 590200,
+      "sha256": "79c2d70e86d52018e765a6fbfc3d3afc04a0991ac6dc2cfe48e54c4628913e8f"
+    },
+    "assets/360x640/night_signs.webp": {
+      "file": "assets/360x640/night_signs.webp",
+      "src": [
+        2,
+        2,
+        720,
+        170
+      ],
+      "width": 724,
+      "height": 174,
+      "bytes": 26858,
+      "rgba8": 503904,
+      "sha256": "5972adab217400be37d39dc00edcc71f12b94bac7440459763610faf71f9e01a"
+    },
+    "assets/360x640/night_station.webp": {
+      "file": "assets/360x640/night_station.webp",
+      "src": [
+        2,
+        2,
+        450,
+        79
+      ],
+      "width": 454,
+      "height": 83,
+      "bytes": 3040,
+      "rgba8": 150728,
+      "sha256": "d73c8bbc363219ae0c33c7b46062a70a96fa8e4dd8a5e8d6383f0ca7db5d3af2"
+    },
+    "assets/360x640/night_board.webp": {
+      "file": "assets/360x640/night_board.webp",
+      "src": [
+        2,
+        2,
+        270,
+        51
+      ],
+      "width": 274,
+      "height": 55,
+      "bytes": 460,
+      "rgba8": 60280,
+      "sha256": "0dcfb8181a2837184c8df9ed4d77a321eb4e6bfe1594afd5b0f0d66c50b8967e"
+    },
+    "assets/390x845/night_window.webp": {
+      "file": "assets/390x845/night_window.webp",
+      "src": [
+        2,
+        2,
+        488,
+        440
+      ],
+      "width": 492,
+      "height": 444,
+      "bytes": 20650,
+      "rgba8": 873792,
+      "sha256": "8261cbf054e9e5a5adcbc68482aef4c104f25880a41b0f9f89c572287250f409"
+    },
+    "assets/390x845/night_signs.webp": {
+      "file": "assets/390x845/night_signs.webp",
+      "src": [
+        2,
+        2,
+        780,
+        196
+      ],
+      "width": 784,
+      "height": 200,
+      "bytes": 32798,
+      "rgba8": 627200,
+      "sha256": "5e00d3b3881db02ef1c23e5df0ff4d0ce49ef6be9fc8b6abee1f5639cf3311f3"
+    },
+    "assets/390x845/night_station.webp": {
+      "file": "assets/390x845/night_station.webp",
+      "src": [
+        2,
+        2,
+        488,
+        104
+      ],
+      "width": 492,
+      "height": 108,
+      "bytes": 3482,
+      "rgba8": 212544,
+      "sha256": "9ef145427599c405fe3d7e946fc7faf566771d2db5f2e434672e32495fc6e7b6"
+    },
+    "assets/390x845/night_board.webp": {
+      "file": "assets/390x845/night_board.webp",
+      "src": [
+        2,
+        2,
+        293,
+        85
+      ],
+      "width": 297,
+      "height": 89,
+      "bytes": 626,
+      "rgba8": 105732,
+      "sha256": "aeb3fd0f18d517d797753200891b4f9c2f2bd943be8d3698d06c4ec23ea568d3"
+    },
+    "assets/430x932/night_window.webp": {
+      "file": "assets/430x932/night_window.webp",
+      "src": [
+        2,
+        2,
+        538,
+        481
+      ],
+      "width": 542,
+      "height": 485,
+      "bytes": 23248,
+      "rgba8": 1051480,
+      "sha256": "b715981aab67be9081f3f28f60684b0ec2bbb4a1aa544ebbe781fd8aef784e22"
+    },
+    "assets/430x932/night_signs.webp": {
+      "file": "assets/430x932/night_signs.webp",
+      "src": [
+        2,
+        2,
+        860,
+        216
+      ],
+      "width": 864,
+      "height": 220,
+      "bytes": 36940,
+      "rgba8": 760320,
+      "sha256": "867b21698ab510e557987cf0252b68c29a0975e0a3306b40f607b9868e4d7bc3"
+    },
+    "assets/430x932/night_station.webp": {
+      "file": "assets/430x932/night_station.webp",
+      "src": [
+        2,
+        2,
+        538,
+        114
+      ],
+      "width": 542,
+      "height": 118,
+      "bytes": 4280,
+      "rgba8": 255824,
+      "sha256": "62a5f7ac2371ed8b50a2c4aea92f6a12fb5033664f4298d9cfb0379729e8c709"
+    },
+    "assets/430x932/night_board.webp": {
+      "file": "assets/430x932/night_board.webp",
+      "src": [
+        2,
+        2,
+        323,
+        91
+      ],
+      "width": 327,
+      "height": 95,
+      "bytes": 640,
+      "rgba8": 124260,
+      "sha256": "d6bfbe747aaa7eea5aa3121d8831616da1073192f5cb6769705c48a60ef98b2c"
+    },
+    "assets/360x840/night_window.webp": {
+      "file": "assets/360x840/night_window.webp",
+      "src": [
+        2,
+        2,
+        450,
+        401
+      ],
+      "width": 454,
+      "height": 405,
+      "bytes": 18642,
+      "rgba8": 735480,
+      "sha256": "0c31c0f08c3ae18a54f516a4a7b1007756fb60ced5c21288935f4c8291c07293"
+    },
+    "assets/360x840/night_signs.webp": {
+      "file": "assets/360x840/night_signs.webp",
+      "src": [
+        2,
+        2,
+        720,
+        220
+      ],
+      "width": 724,
+      "height": 224,
+      "bytes": 32758,
+      "rgba8": 648704,
+      "sha256": "a808e792acf457eff283d998cf5eb583b3b1506cfea3f121a5251e91d41cfcb4"
+    },
+    "assets/360x840/night_station.webp": {
+      "file": "assets/360x840/night_station.webp",
+      "src": [
+        2,
+        2,
+        450,
+        95
+      ],
+      "width": 454,
+      "height": 99,
+      "bytes": 3186,
+      "rgba8": 179784,
+      "sha256": "f8596e889948a49db5755ec79d7282cba24878d984e99c207eb1dc1111e4de71"
+    },
+    "assets/360x840/night_board.webp": {
+      "file": "assets/360x840/night_board.webp",
+      "src": [
+        2,
+        2,
+        270,
+        76
+      ],
+      "width": 274,
+      "height": 80,
+      "bytes": 550,
+      "rgba8": 87680,
+      "sha256": "d4b86e3dcf9bf5923f2c9679d4eb2be9cd8feb424e1bd3bdfb0acf2d6fb447f7"
+    }
+  }
+}

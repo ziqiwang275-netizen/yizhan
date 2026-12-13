@@ -1,0 +1,123 @@
+[
+  {
+    "id": "360x640",
+    "before": {
+      "top": 71,
+      "height": 27,
+      "wxGap": 5,
+      "dyGap": 4,
+      "gapToSignPlate": 17
+    },
+    "after": {
+      "top": 75,
+      "height": 25,
+      "wxGap": 9,
+      "dyGap": 8,
+      "gapToSignPlate": 15
+    },
+    "unchangedTargets": 8,
+    "changedRows": {
+      "normal": [
+        69,
+        105
+      ],
+      "large.png": [
+        69,
+        105
+      ],
+      "zero.png": [
+        69,
+        105
+      ]
+    },
+    "minDigitVerticalClearance": {
+      "normal": 4.67,
+      "zero": 4.67,
+      "large": 4.67
+    }
+  },
+  {
+    "id": "390x845",
+    "before": {
+      "top": 93,
+      "height": 34.67,
+      "wxGap": 7,
+      "dyGap": 6,
+      "gapToSignPlate": 24.92
+    },
+    "after": {
+      "top": 95,
+      "height": 34.67,
+      "wxGap": 9,
+      "dyGap": 8,
+      "gapToSignPlate": 22.92
+    },
+    "unchangedTargets": 8,
+    "changedRows": {
+      "normal": [
+        90,
+        136
+      ]
+    },
+    "minDigitVerticalClearance": {
+      "normal": 7.67,
+      "zero": 7.67,
+      "large": 7.67
+    }
+  },
+  {
+    "id": "430x932",
+    "before": {
+      "top": 99,
+      "height": 38.22,
+      "wxGap": 7,
+      "dyGap": 6,
+      "gapToSignPlate": 27.47
+    },
+    "after": {
+      "top": 101,
+      "height": 38.22,
+      "wxGap": 9,
+      "dyGap": 8,
+      "gapToSignPlate": 25.47
+    },
+    "unchangedTargets": 8,
+    "changedRows": {
+      "normal": [
+        96,
+        146
+      ]
+    },
+    "minDigitVerticalClearance": {
+      "normal": 9.67,
+      "zero": 9.67,
+      "large": 9.67
+    }
+  },
+  {
+    "id": "360x840",
+    "before": {
+      "top": 90,
+      "height": 32,
+      "wxGap": 15,
+      "dyGap": 14,
+      "gapToSignPlate": 37.08
+    },
+    "after": {
+      "top": 90,
+      "height": 32,
+      "wxGap": 15,
+      "dyGap": 14,
+      "gapToSignPlate": 37.08
+    },
+    "unchangedTargets": 8,
+    "changedRows": {
+      "normal": []
+    },
+    "minDigitVerticalClearance": {
+      "normal": 8,
+      "zero": 8,
+      "large": 8
+    }
+  }
+]

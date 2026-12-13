@@ -1,0 +1,3791 @@
+{
+  "measurement": "2x Node canvas, glyph opacity >= 224/255, foreground vs sampled substrate, normal text",
+  "worst": {
+    "id": "360x640",
+    "scene": "checkin",
+    "count": 26,
+    "min": 4.647733217646997,
+    "limit": 14,
+    "worst": "签到领 200 钞票"
+  },
+  "limit": 13,
+  "count": 13676,
+  "samples": [
+    {
+      "id": "360x640",
+      "scene": "checkin",
+      "count": 26,
+      "min": 4.647733217646997,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "360x640",
+      "scene": "cycle",
+      "count": 26,
+      "min": 4.647733217646997,
+      "limit": 14,
+      "worst": "签到领 100 钞票"
+    },
+    {
+      "id": "360x840",
+      "scene": "checkin",
+      "count": 26,
+      "min": 4.647733217646997,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "360x840",
+      "scene": "cycle",
+      "count": 26,
+      "min": 4.647733217646997,
+      "limit": 14,
+      "worst": "签到领 100 钞票"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasks",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "claim",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "claimed",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasksHold",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasksLow",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasksGain",
+      "count": 23,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasksDone",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "claim1",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "claim2",
+      "count": 22,
+      "min": 4.690530728669417,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventhHold",
+      "count": 26,
+      "min": 4.71173287166912,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventh",
+      "count": 26,
+      "min": 4.739423957620312,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventhLow",
+      "count": 26,
+      "min": 4.739423957620312,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventh",
+      "count": 26,
+      "min": 4.739423957620312,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventhLow",
+      "count": 26,
+      "min": 4.739423957620312,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "390x845",
+      "scene": "dailyBoard",
+      "count": 54,
+      "min": 4.7411916502542315,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "390x845",
+      "scene": "first",
+      "count": 54,
+      "min": 4.7411916502542315,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "390x845",
+      "scene": "outside",
+      "count": 54,
+      "min": 4.7411916502542315,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "390x845",
+      "scene": "dailyBoardLow",
+      "count": 54,
+      "min": 4.7411916502542315,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "dailyBoard",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "first",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "outside",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "dailyBoardLow",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x840",
+      "scene": "dailyBoard",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x840",
+      "scene": "first",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x840",
+      "scene": "outside",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x840",
+      "scene": "dailyBoardLow",
+      "count": 54,
+      "min": 4.742211755195112,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "390x845",
+      "scene": "checkin",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventh",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventhLow",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "390x845",
+      "scene": "checkinWait",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "390x845",
+      "scene": "checkinQuiet",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventhWait",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventhQuiet",
+      "count": 26,
+      "min": 4.742426650081563,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "390x845",
+      "scene": "dailyBoardHold",
+      "count": 54,
+      "min": 4.743727109039214,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "430x932",
+      "scene": "dailyBoard",
+      "count": 54,
+      "min": 4.746842456335936,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "430x932",
+      "scene": "first",
+      "count": 54,
+      "min": 4.746842456335936,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "430x932",
+      "scene": "outside",
+      "count": 54,
+      "min": 4.746842456335936,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "430x932",
+      "scene": "dailyBoardLow",
+      "count": 54,
+      "min": 4.746842456335936,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventhHold",
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventhHold",
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventhHold",
+      "count": 26,
+      "min": 4.747720138787799,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventh",
+      "count": 26,
+      "min": 4.767469852339741,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventhLow",
+      "count": 26,
+      "min": 4.767469852339741,
+      "limit": 14,
+      "worst": "签到领 50 好评"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasks",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "claim",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "claimed",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasksHold",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasksLow",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasksGain",
+      "count": 23,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasksDone",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "claim1",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "claim2",
+      "count": 22,
+      "min": 4.76761107020889,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasks",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "claim",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "claimed",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasksHold",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasksLow",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasksGain",
+      "count": 23,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasksDone",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "claim1",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "claim2",
+      "count": 22,
+      "min": 4.768985206183843,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "dailyBoardHold",
+      "count": 54,
+      "min": 4.77061376267014,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "430x932",
+      "scene": "dailyBoardHold",
+      "count": 54,
+      "min": 4.77061376267014,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x840",
+      "scene": "dailyBoardHold",
+      "count": 54,
+      "min": 4.77061376267014,
+      "limit": 13,
+      "worst": "再战今日爆单"
+    },
+    {
+      "id": "360x640",
+      "scene": "unplayed",
+      "count": 54,
+      "min": 4.771191837523845,
+      "limit": 13,
+      "worst": "立即冲榜"
+    },
+    {
+      "id": "360x840",
+      "scene": "unplayed",
+      "count": 54,
+      "min": 4.771191837523845,
+      "limit": 13,
+      "worst": "立即冲榜"
+    },
+    {
+      "id": "430x932",
+      "scene": "checkin",
+      "count": 26,
+      "min": 4.784868633968576,
+      "limit": 14,
+      "worst": "签到领 200 钞票"
+    },
+    {
+      "id": "430x932",
+      "scene": "cycle",
+      "count": 26,
+      "min": 4.784868633968576,
+      "limit": 14,
+      "worst": "签到领 100 钞票"
+    },
+    {
+      "id": "390x845",
+      "scene": "cycle",
+      "count": 26,
+      "min": 4.794356505970668,
+      "limit": 14,
+      "worst": "签到领 100 钞票"
+    },
+    {
+      "id": "360x640",
+      "scene": "checkinWait",
+      "count": 26,
+      "min": 4.79587185981477,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "360x640",
+      "scene": "checkinQuiet",
+      "count": 26,
+      "min": 4.79587185981477,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventhWait",
+      "count": 26,
+      "min": 4.79587185981477,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventhQuiet",
+      "count": 26,
+      "min": 4.79587185981477,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "360x840",
+      "scene": "checkinWait",
+      "count": 26,
+      "min": 4.79587185981477,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "360x840",
+      "scene": "checkinQuiet",
+      "count": 26,
+      "min": 4.79587185981477,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventhWait",
+      "count": 26,
+      "min": 4.79587185981477,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventhQuiet",
+      "count": 26,
+      "min": 4.79587185981477,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "430x932",
+      "scene": "checkinWait",
+      "count": 26,
+      "min": 4.797415377660145,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "430x932",
+      "scene": "checkinQuiet",
+      "count": 26,
+      "min": 4.797415377660145,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventhWait",
+      "count": 26,
+      "min": 4.797415377660145,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventhQuiet",
+      "count": 26,
+      "min": 4.797415377660145,
+      "limit": 14,
+      "worst": "签到中"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasks",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "claim",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "claimed",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasksHold",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasksLow",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasksGain",
+      "count": 23,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasksDone",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "claim1",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "claim2",
+      "count": 22,
+      "min": 4.823087758935991,
+      "limit": 14,
+      "worst": "去签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "unplayed",
+      "count": 54,
+      "min": 4.824631276781366,
+      "limit": 13,
+      "worst": "立即冲榜"
+    },
+    {
+      "id": "430x932",
+      "scene": "unplayed",
+      "count": 54,
+      "min": 4.848481691198356,
+      "limit": 13,
+      "worst": "立即冲榜"
+    },
+    {
+      "id": "360x640",
+      "scene": "checkinGain",
+      "count": 27,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "checkinDone",
+      "count": 26,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventhGain",
+      "count": 27,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x640",
+      "scene": "seventhDone",
+      "count": 26,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "checkinGain",
+      "count": 27,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "checkinDone",
+      "count": 26,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventhGain",
+      "count": 27,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "360x840",
+      "scene": "seventhDone",
+      "count": 26,
+      "min": 5.419524118388069,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "checkinGain",
+      "count": 27,
+      "min": 5.4897059017903596,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "checkinDone",
+      "count": 26,
+      "min": 5.4897059017903596,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventhGain",
+      "count": 27,
+      "min": 5.4897059017903596,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "430x932",
+      "scene": "seventhDone",
+      "count": 26,
+      "min": 5.4897059017903596,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "poor",
+      "count": 34,
+      "min": 5.539167031496807,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "390x845",
+      "scene": "shelfAfter",
+      "count": 32,
+      "min": 5.539167031496807,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "390x845",
+      "scene": "shelfGain",
+      "count": 33,
+      "min": 5.539167031496807,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "upgrades",
+      "count": 32,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "poor",
+      "count": 34,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "shelfAfter",
+      "count": 32,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "shelfGain",
+      "count": 33,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "upgradesHold",
+      "count": 32,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "430x932",
+      "scene": "upgradesLow",
+      "count": 32,
+      "min": 5.542628108004878,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "360x640",
+      "scene": "upgrades",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "start",
+      "count": 34,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "poor",
+      "count": 34,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "full",
+      "count": 28,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "gain-shelf",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "gain-conveyor",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "gain-scanner",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "gain-packTable",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "gain-clerk",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "gain-basket",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "shelfAfter",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "shelfGain",
+      "count": 33,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "cashLong",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "upgradesHold",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "upgradesLow",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasksWait",
+      "count": 22,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "每日任务"
+    },
+    {
+      "id": "360x640",
+      "scene": "tasksQuiet",
+      "count": 22,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "每日任务"
+    },
+    {
+      "id": "360x840",
+      "scene": "upgrades",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "start",
+      "count": 34,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "poor",
+      "count": 34,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "full",
+      "count": 28,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "gain-shelf",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "gain-conveyor",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "gain-scanner",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "gain-packTable",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "gain-clerk",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "gain-basket",
+      "count": 35,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "shelfAfter",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "shelfGain",
+      "count": 33,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "cashLong",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "upgradesHold",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "upgradesLow",
+      "count": 32,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasksWait",
+      "count": 22,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "每日任务"
+    },
+    {
+      "id": "360x840",
+      "scene": "tasksQuiet",
+      "count": 22,
+      "min": 5.595644090888681,
+      "limit": 14,
+      "worst": "每日任务"
+    },
+    {
+      "id": "390x845",
+      "scene": "upgrades",
+      "count": 32,
+      "min": 5.596657663204138,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "390x845",
+      "scene": "upgradesHold",
+      "count": 32,
+      "min": 5.596657663204138,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "390x845",
+      "scene": "upgradesLow",
+      "count": 32,
+      "min": 5.596657663204138,
+      "limit": 14,
+      "worst": "余额不足"
+    },
+    {
+      "id": "390x845",
+      "scene": "checkinGain",
+      "count": 27,
+      "min": 5.637282408174035,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "checkinDone",
+      "count": 26,
+      "min": 5.637282408174035,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventhGain",
+      "count": 27,
+      "min": 5.637282408174035,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "seventhDone",
+      "count": 26,
+      "min": 5.637282408174035,
+      "limit": 14,
+      "worst": "七日签到"
+    },
+    {
+      "id": "390x845",
+      "scene": "turn",
+      "count": 23,
+      "min": 5.726284220807428,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "430x932",
+      "scene": "turn",
+      "count": 23,
+      "min": 5.726284220807428,
+      "limit": 16,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "turn",
+      "count": 23,
+      "min": 5.780358285200227,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "turn",
+      "count": 23,
+      "min": 5.784493738426799,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "430x932",
+      "scene": "start",
+      "count": 34,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "full",
+      "count": 28,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "gain-shelf",
+      "count": 35,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "gain-conveyor",
+      "count": 35,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "gain-scanner",
+      "count": 35,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "gain-packTable",
+      "count": 35,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "gain-clerk",
+      "count": 35,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "gain-basket",
+      "count": 35,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "cashLong",
+      "count": 32,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasksWait",
+      "count": 22,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "每日任务"
+    },
+    {
+      "id": "430x932",
+      "scene": "tasksQuiet",
+      "count": 22,
+      "min": 5.83896490275253,
+      "limit": 14,
+      "worst": "每日任务"
+    },
+    {
+      "id": "390x845",
+      "scene": "start",
+      "count": 34,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "full",
+      "count": 28,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "gain-shelf",
+      "count": 35,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "gain-conveyor",
+      "count": 35,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "gain-scanner",
+      "count": 35,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "gain-packTable",
+      "count": 35,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "gain-clerk",
+      "count": 35,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "gain-basket",
+      "count": 35,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "390x845",
+      "scene": "cashLong",
+      "count": 32,
+      "min": 5.96844477646379,
+      "limit": 14,
+      "worst": "设施升级"
+    },
+    {
+      "id": "430x932",
+      "scene": "mixed",
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "middle",
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "last",
+      "count": 17,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "none",
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "all",
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "normal",
+      "count": 18,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "special",
+      "count": 22,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "weird",
+      "count": 20,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "reveal",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "still",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "cardHold",
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "cardLow",
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 16,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-n_box",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-n_box",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-n_doc",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-n_doc",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-n_soft",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-n_soft",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-n_shoe",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-n_shoe",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-n_gift",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-n_gift",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-n_book",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-n_book",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-n_cloth",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-n_cloth",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-n_misc",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-n_misc",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_furniture",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_furniture",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_fresh",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_fresh",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_china",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_china",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_pet",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_pet",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_cod",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_cod",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_express",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_express",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_return",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_return",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_heavy",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_heavy",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_blind",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_blind",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_med",
+      "count": 29,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_med",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_cake",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_cake",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-s_luggage",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-s_luggage",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_litter",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_litter",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_bacon",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_bacon",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_fish",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_fish",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_dumbbell",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_dumbbell",
+      "count": 30,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_keyboard",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_keyboard",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_durian",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_durian",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_icecream",
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_icecream",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_letter",
+      "count": 23,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_letter",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_boss",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_boss",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "open-w_mystery",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "430x932",
+      "scene": "lock-w_mystery",
+      "count": 24,
+      "min": 6.162006824505386,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasksWait",
+      "count": 22,
+      "min": 6.207047104586631,
+      "limit": 14,
+      "worst": "每日任务"
+    },
+    {
+      "id": "390x845",
+      "scene": "tasksQuiet",
+      "count": 22,
+      "min": 6.207047104586631,
+      "limit": 14,
+      "worst": "每日任务"
+    },
+    {
+      "id": "360x640",
+      "scene": "mixed",
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "none",
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "reveal",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "still",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "cardHold",
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "cardLow",
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-n_box",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-n_doc",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-n_soft",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-n_shoe",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-n_gift",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-n_book",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-n_cloth",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-n_misc",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_furniture",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_fresh",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_china",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_pet",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_cod",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_express",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_return",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_heavy",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_blind",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_med",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_cake",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-s_luggage",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_litter",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_bacon",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_fish",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_dumbbell",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_keyboard",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_durian",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_icecream",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_letter",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_boss",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "lock-w_mystery",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "none",
+      "count": 23,
+      "min": 6.214286114071033,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-n_box",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-n_doc",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-n_soft",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-n_shoe",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-n_gift",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-n_book",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-n_cloth",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-n_misc",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_furniture",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_fresh",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_china",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_pet",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_cod",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_express",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_return",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_heavy",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_blind",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_med",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_cake",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-s_luggage",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_litter",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_bacon",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_fish",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_dumbbell",
+      "count": 30,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_keyboard",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_durian",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_icecream",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_letter",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_boss",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "lock-w_mystery",
+      "count": 24,
+      "min": 6.214286114071033,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "mixed",
+      "count": 23,
+      "min": 6.220316365889368,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "reveal",
+      "count": 30,
+      "min": 6.220316365889368,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "still",
+      "count": 30,
+      "min": 6.220316365889368,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "cardHold",
+      "count": 23,
+      "min": 6.220316365889368,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "cardLow",
+      "count": 23,
+      "min": 6.220316365889368,
+      "limit": 15.166666666666666,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "mixed",
+      "count": 23,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "none",
+      "count": 23,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "cardHold",
+      "count": 23,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "cardLow",
+      "count": 23,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-n_box",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-n_doc",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-n_soft",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-n_shoe",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-n_gift",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-n_book",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-n_cloth",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-n_misc",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_furniture",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_fresh",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_china",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_pet",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_cod",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_express",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_return",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_heavy",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_blind",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_med",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_cake",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-s_luggage",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_litter",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_bacon",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_fish",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_dumbbell",
+      "count": 30,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_keyboard",
+      "count": 24,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_durian",
+      "count": 24,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_icecream",
+      "count": 24,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_letter",
+      "count": 24,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_boss",
+      "count": 24,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "lock-w_mystery",
+      "count": 24,
+      "min": 6.226227813572194,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "390x845",
+      "scene": "middle",
+      "count": 23,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "last",
+      "count": 17,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "all",
+      "count": 23,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "normal",
+      "count": 18,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "special",
+      "count": 22,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "weird",
+      "count": 20,
+      "min": 6.234808229865372,
+      "limit": 15.166666666666666,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-n_box",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-n_doc",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-n_soft",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-n_shoe",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-n_gift",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-n_book",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-n_cloth",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-n_misc",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_furniture",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_fresh",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_china",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_pet",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_cod",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_express",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_return",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_heavy",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_blind",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_med",
+      "count": 29,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_cake",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-s_luggage",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_litter",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_bacon",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_fish",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_dumbbell",
+      "count": 30,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_keyboard",
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_durian",
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_icecream",
+      "count": 23,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_letter",
+      "count": 23,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_boss",
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "390x845",
+      "scene": "open-w_mystery",
+      "count": 24,
+      "min": 6.234808229865372,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "reveal",
+      "count": 30,
+      "min": 6.240484816078353,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x840",
+      "scene": "still",
+      "count": 30,
+      "min": 6.240484816078353,
+      "limit": 14,
+      "worst": "未收集"
+    },
+    {
+      "id": "360x640",
+      "scene": "middle",
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "last",
+      "count": 17,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "all",
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "normal",
+      "count": 18,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "special",
+      "count": 22,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "weird",
+      "count": 20,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-n_box",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-n_doc",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-n_soft",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-n_shoe",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-n_gift",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-n_book",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-n_cloth",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-n_misc",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_furniture",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_fresh",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_china",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_pet",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_cod",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_express",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_return",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_heavy",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_blind",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_med",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_cake",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-s_luggage",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_litter",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_bacon",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_fish",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_dumbbell",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_keyboard",
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_durian",
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_icecream",
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_letter",
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_boss",
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x640",
+      "scene": "open-w_mystery",
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "middle",
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "last",
+      "count": 17,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "all",
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "normal",
+      "count": 18,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "special",
+      "count": 22,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "weird",
+      "count": 20,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-n_box",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-n_doc",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-n_soft",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-n_shoe",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-n_gift",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-n_book",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-n_cloth",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-n_misc",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_furniture",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_fresh",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_china",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_pet",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_cod",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_express",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_return",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_heavy",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_blind",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_med",
+      "count": 29,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_cake",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-s_luggage",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_litter",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_bacon",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_fish",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_dumbbell",
+      "count": 30,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_keyboard",
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_durian",
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_icecream",
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_letter",
+      "count": 23,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_boss",
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    },
+    {
+      "id": "360x840",
+      "scene": "open-w_mystery",
+      "count": 24,
+      "min": 6.298023217124565,
+      "limit": 14,
+      "worst": "包裹图鉴"
+    }
+  ]
+}

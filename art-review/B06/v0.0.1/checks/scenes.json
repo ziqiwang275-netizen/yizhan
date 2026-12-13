@@ -1,0 +1,200 @@
+{
+  "scope": "B06a offline art only",
+  "frames": 1808,
+  "pairs": 904,
+  "hidden": 64,
+  "clock": 248,
+  "windows": [
+    {
+      "id": "four",
+      "viewport": "360x640",
+      "frames": 90,
+      "tagText": 18.37036,
+      "minTagIcon": 23.731360000000002,
+      "belt": 46.666666666666664,
+      "shelf": 46.1526782510219
+    },
+    {
+      "id": "four",
+      "viewport": "390x845",
+      "frames": 90,
+      "tagText": 19.922640000000005,
+      "minTagIcon": 25.736640000000005,
+      "belt": 50.55555555555555,
+      "shelf": 60.153406992114284
+    },
+    {
+      "id": "four",
+      "viewport": "430x932",
+      "frames": 90,
+      "tagText": 21.878124444444445,
+      "minTagIcon": 28.262791111111113,
+      "belt": 55.74074074074074,
+      "shelf": 67.80919037909207
+    },
+    {
+      "id": "four",
+      "viewport": "360x840",
+      "frames": 90,
+      "tagText": 18.37036,
+      "minTagIcon": 23.731360000000002,
+      "belt": 46.666666666666664,
+      "shelf": 60.32912
+    },
+    {
+      "id": "dense",
+      "viewport": "360x640",
+      "frames": 90,
+      "tagText": 18.37036,
+      "minTagIcon": 23.731360000000002,
+      "belt": 41.760000000000005,
+      "shelf": 37.548534355666895
+    },
+    {
+      "id": "dense",
+      "viewport": "390x845",
+      "frames": 90,
+      "tagText": 19.922640000000005,
+      "minTagIcon": 25.736640000000005,
+      "belt": 45.24,
+      "shelf": 49.008932285798544
+    },
+    {
+      "id": "dense",
+      "viewport": "430x932",
+      "frames": 90,
+      "tagText": 21.878124444444445,
+      "minTagIcon": 28.262791111111113,
+      "belt": 49.88,
+      "shelf": 55.052462318911196
+    },
+    {
+      "id": "dense",
+      "viewport": "360x840",
+      "frames": 90,
+      "tagText": 18.37036,
+      "minTagIcon": 23.731360000000002,
+      "belt": 41.760000000000005,
+      "shelf": 50.285808754884975
+    },
+    {
+      "id": "five",
+      "viewport": "360x640",
+      "frames": 90,
+      "tagText": 14.61062133333333,
+      "minTagIcon": 18.87442133333333,
+      "belt": 46.666666666666664,
+      "shelf": 38.82387562327204
+    },
+    {
+      "id": "five",
+      "viewport": "390x845",
+      "frames": 90,
+      "tagText": 15.835311999999997,
+      "minTagIcon": 20.456511999999996,
+      "belt": 50.55555555555555,
+      "shelf": 47.666666666666664
+    },
+    {
+      "id": "five",
+      "viewport": "430x932",
+      "frames": 90,
+      "tagText": 17.382566222222223,
+      "minTagIcon": 22.45529955555556,
+      "belt": 55.74074074074074,
+      "shelf": 52.55555555555556
+    },
+    {
+      "id": "five",
+      "viewport": "360x840",
+      "frames": 90,
+      "tagText": 14.61062133333333,
+      "minTagIcon": 18.87442133333333,
+      "belt": 46.666666666666664,
+      "shelf": 44
+    },
+    {
+      "id": "reveal",
+      "viewport": "360x640",
+      "frames": 92,
+      "tagText": 14.61062133333333,
+      "minTagIcon": 18.87442133333333,
+      "belt": 46.666666666666664,
+      "shelf": 38.82387562327204
+    },
+    {
+      "id": "reveal",
+      "viewport": "390x845",
+      "frames": 92,
+      "tagText": 15.835311999999997,
+      "minTagIcon": 20.456511999999996,
+      "belt": 50.55555555555555,
+      "shelf": 47.666666666666664
+    },
+    {
+      "id": "reveal",
+      "viewport": "430x932",
+      "frames": 92,
+      "tagText": 17.382566222222223,
+      "minTagIcon": 22.45529955555556,
+      "belt": 55.74074074074074,
+      "shelf": 52.55555555555556
+    },
+    {
+      "id": "reveal",
+      "viewport": "360x840",
+      "frames": 92,
+      "tagText": 14.61062133333333,
+      "minTagIcon": 18.87442133333333,
+      "belt": 46.666666666666664,
+      "shelf": 44
+    },
+    {
+      "id": "clothes",
+      "viewport": "360x640",
+      "frames": 90,
+      "tagText": 14.61062133333333,
+      "minTagIcon": 18.87442133333333,
+      "belt": 46.666666666666664,
+      "shelf": 38.82387562327204
+    },
+    {
+      "id": "clothes",
+      "viewport": "390x845",
+      "frames": 90,
+      "tagText": 15.835311999999997,
+      "minTagIcon": 20.456511999999996,
+      "belt": 50.55555555555555,
+      "shelf": 47.666666666666664
+    },
+    {
+      "id": "clothes",
+      "viewport": "430x932",
+      "frames": 90,
+      "tagText": 17.382566222222223,
+      "minTagIcon": 22.45529955555556,
+      "belt": 55.74074074074074,
+      "shelf": 52.55555555555556
+    },
+    {
+      "id": "clothes",
+      "viewport": "360x840",
+      "frames": 90,
+      "tagText": 14.61062133333333,
+      "minTagIcon": 18.87442133333333,
+      "belt": 46.666666666666664,
+      "shelf": 44
+    }
+  ],
+  "atlas": {
+    "size": [
+      1024,
+      1024
+    ],
+    "bytes": 457344,
+    "rgba8": 4194304,
+    "entries": 21,
+    "edges": 28824,
+    "layers": 30
+  }
+}

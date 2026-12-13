@@ -1,0 +1,25 @@
+{
+  "name": "B06-v0.0.1.zip",
+  "bytes": 190209657,
+  "sha256": "2bc155fc30d0b5a2f65d4e2f2b88a7ac78c7aea42b8bbeeaee004ee3519f4e43",
+  "textures": 468,
+  "crc": true,
+  "run": {
+    "windows": [
+      "360x640",
+      "390x845",
+      "430x932",
+      "360x840"
+    ],
+    "tracks": 22,
+    "views": 88,
+    "toggles": 176,
+    "steps": 0,
+    "items": 0,
+    "cards": 96,
+    "profiles": 216,
+    "errors": [],
+    "fitChecks": 4,
+    "served": 473
+  }
+}

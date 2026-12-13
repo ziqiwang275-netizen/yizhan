@@ -1,0 +1,127 @@
+{
+  "windows": [
+    {
+      "window": [
+        360,
+        640
+      ],
+      "belt": 41.760000000000005,
+      "rack": 46.1526782510219
+    },
+    {
+      "window": [
+        390,
+        845
+      ],
+      "belt": 45.24,
+      "rack": 60.153406992114284
+    },
+    {
+      "window": [
+        430,
+        932
+      ],
+      "belt": 49.88,
+      "rack": 67.80919037909207
+    },
+    {
+      "window": [
+        360,
+        840
+      ],
+      "belt": 41.760000000000005,
+      "rack": 60.32912
+    }
+  ],
+  "radians": [
+    0,
+    -0.18,
+    0.155
+  ],
+  "parts": {
+    "scanZone0": {
+      "path": "../../../B03/v0.0.1/packages/region_0.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 162002,
+      "decoded": 462240
+    },
+    "scanZone1": {
+      "path": "../../../B03/v0.0.1/packages/region_1.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 157284,
+      "decoded": 462240
+    },
+    "scanZone2": {
+      "path": "../../../B03/v0.0.1/packages/region_2.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 160351,
+      "decoded": 462240
+    },
+    "scanZone3": {
+      "path": "png/region_3.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 162082,
+      "decoded": 462240
+    },
+    "scanBase": {
+      "path": "parts/neutral.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 174649,
+      "decoded": 462240
+    },
+    "scanCover": {
+      "path": "parts/sticker.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 77186,
+      "decoded": 462240
+    },
+    "scanFinder": {
+      "path": "parts/finder.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 20867,
+      "decoded": 462240
+    },
+    "scanMark": {
+      "path": "parts/question.png",
+      "width": 360,
+      "height": 321,
+      "bytes": 24312,
+      "decoded": 462240
+    },
+    "scanBeam": {
+      "path": "parts/beam.png",
+      "width": 236,
+      "height": 48,
+      "bytes": 1652,
+      "decoded": 45312
+    },
+    "scanRoll": {
+      "path": "parts/curl.png",
+      "width": 254,
+      "height": 40,
+      "bytes": 2467,
+      "decoded": 40640
+    }
+  },
+  "hiddenComparisons": 14448,
+  "faceChecks": 1092,
+  "autoChecks": 1728,
+  "lowChecks": 2884,
+  "ora": {
+    "layers": 6,
+    "hidden": 2,
+    "mergedMatches": true
+  },
+  "local": {
+    "count": 7,
+    "bytes": 463215,
+    "decoded": 2397152
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "total": 1861,
+  "counts": {
+    "png": 1356,
+    "svg": 2,
+    "ora": 199,
+    "mp4": 29,
+    "webp": 275
+  },
+  "screens": 260,
+  "large": [
+    "B01/png/button.png"
+  ],
+  "empty": [
+    "B02/layers/360x640/quiet.png",
+    "B02/layers/360x840/quiet.png",
+    "B02/layers/390x845/quiet.png",
+    "B02/layers/430x932/quiet.png"
+  ]
+}

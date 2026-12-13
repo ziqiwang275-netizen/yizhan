@@ -1,0 +1,248 @@
+{
+  "sourceChecks": 34,
+  "draws": 672,
+  "guideFrames": 600,
+  "chains": 8,
+  "scenes": [
+    {
+      "id": "first",
+      "screen": "360x640",
+      "level": 1,
+      "zone": 1,
+      "lane": 0,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 26.702
+    },
+    {
+      "id": "first",
+      "screen": "390x845",
+      "level": 1,
+      "zone": 1,
+      "lane": 0,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 26.702
+    },
+    {
+      "id": "first",
+      "screen": "430x932",
+      "level": 1,
+      "zone": 1,
+      "lane": 0,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 26.702
+    },
+    {
+      "id": "first",
+      "screen": "360x840",
+      "level": 1,
+      "zone": 1,
+      "lane": 0,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 26.702
+    },
+    {
+      "id": "full",
+      "screen": "360x640",
+      "level": 1,
+      "zone": 0,
+      "lane": 0,
+      "pack": true,
+      "total": 113,
+      "openingSeconds": 26.702
+    },
+    {
+      "id": "full",
+      "screen": "390x845",
+      "level": 1,
+      "zone": 0,
+      "lane": 0,
+      "pack": true,
+      "total": 113,
+      "openingSeconds": 26.702
+    },
+    {
+      "id": "full",
+      "screen": "430x932",
+      "level": 1,
+      "zone": 0,
+      "lane": 0,
+      "pack": true,
+      "total": 113,
+      "openingSeconds": 26.702
+    },
+    {
+      "id": "full",
+      "screen": "360x840",
+      "level": 1,
+      "zone": 0,
+      "lane": 0,
+      "pack": true,
+      "total": 113,
+      "openingSeconds": 26.702
+    },
+    {
+      "id": "pack",
+      "screen": "360x640",
+      "level": 2,
+      "zone": 0,
+      "lane": 0,
+      "pack": true,
+      "total": 113,
+      "openingSeconds": 42.234
+    },
+    {
+      "id": "pack",
+      "screen": "390x845",
+      "level": 2,
+      "zone": 0,
+      "lane": 0,
+      "pack": true,
+      "total": 113,
+      "openingSeconds": 42.234
+    },
+    {
+      "id": "pack",
+      "screen": "430x932",
+      "level": 2,
+      "zone": 0,
+      "lane": 0,
+      "pack": true,
+      "total": 113,
+      "openingSeconds": 42.234
+    },
+    {
+      "id": "pack",
+      "screen": "360x840",
+      "level": 2,
+      "zone": 0,
+      "lane": 0,
+      "pack": true,
+      "total": 113,
+      "openingSeconds": 42.234
+    },
+    {
+      "id": "south",
+      "screen": "360x640",
+      "level": 2,
+      "zone": 2,
+      "lane": 0,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 42.234
+    },
+    {
+      "id": "south",
+      "screen": "390x845",
+      "level": 2,
+      "zone": 2,
+      "lane": 0,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 42.234
+    },
+    {
+      "id": "south",
+      "screen": "430x932",
+      "level": 2,
+      "zone": 2,
+      "lane": 0,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 42.234
+    },
+    {
+      "id": "south",
+      "screen": "360x840",
+      "level": 2,
+      "zone": 2,
+      "lane": 0,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 42.234
+    },
+    {
+      "id": "lower",
+      "screen": "360x640",
+      "level": 51,
+      "zone": 1,
+      "lane": 1,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 117.404
+    },
+    {
+      "id": "lower",
+      "screen": "390x845",
+      "level": 51,
+      "zone": 1,
+      "lane": 1,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 117.404
+    },
+    {
+      "id": "lower",
+      "screen": "430x932",
+      "level": 51,
+      "zone": 1,
+      "lane": 1,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 117.404
+    },
+    {
+      "id": "lower",
+      "screen": "360x840",
+      "level": 51,
+      "zone": 1,
+      "lane": 1,
+      "pack": false,
+      "total": 13,
+      "openingSeconds": 117.404
+    },
+    {
+      "id": "upper",
+      "screen": "360x640",
+      "level": 51,
+      "zone": 3,
+      "lane": 0,
+      "pack": false,
+      "total": 23,
+      "openingSeconds": 116.744
+    },
+    {
+      "id": "upper",
+      "screen": "390x845",
+      "level": 51,
+      "zone": 3,
+      "lane": 0,
+      "pack": false,
+      "total": 23,
+      "openingSeconds": 116.744
+    },
+    {
+      "id": "upper",
+      "screen": "430x932",
+      "level": 51,
+      "zone": 3,
+      "lane": 0,
+      "pack": false,
+      "total": 23,
+      "openingSeconds": 116.744
+    },
+    {
+      "id": "upper",
+      "screen": "360x840",
+      "level": 51,
+      "zone": 3,
+      "lane": 0,
+      "pack": false,
+      "total": 23,
+      "openingSeconds": 116.744
+    }
+  ]
+}

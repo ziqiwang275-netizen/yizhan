@@ -1,0 +1,364 @@
+{
+  "spec": "v0.0.1",
+  "scope": "B07, offline, standalone",
+  "mobileBytes": 60277,
+  "simultaneousRGBA8": 248832,
+  "layers": 27,
+  "maxMeanError": 2.577,
+  "allLayerStacksMatch": true,
+  "edgeOrder": "left, top, right, bottom",
+  "comparisonBackings": [
+    "#fffcf4",
+    "#303654",
+    "column tint"
+  ],
+  "samples16": [
+    {
+      "keys": [
+        "flag",
+        "lock"
+      ],
+      "gray": 67.872,
+      "silhouette": 84.368
+    },
+    {
+      "keys": [
+        "flag",
+        "crown"
+      ],
+      "gray": 62.048,
+      "silhouette": 76.898
+    },
+    {
+      "keys": [
+        "lock",
+        "crown"
+      ],
+      "gray": 47.176,
+      "silhouette": 49.837
+    }
+  ],
+  "records": [
+    {
+      "key": "flag",
+      "id": "FLOW-02",
+      "title": "当前关",
+      "category": "当前",
+      "layers": [
+        "木脚底沿",
+        "短木脚",
+        "木旗杆",
+        "铜脚箍",
+        "旗背",
+        "飘角",
+        "迎风旗面",
+        "旗套",
+        "上沿包边",
+        "杆头"
+      ],
+      "master": {
+        "file": "png/flag.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 182696,
+        "edge": {
+          "padding": [
+            18,
+            16,
+            22,
+            20
+          ],
+          "count": 114024,
+          "extentPercent": 92.97
+        },
+        "signal": {
+          "padding": [
+            20,
+            18,
+            24,
+            22
+          ],
+          "count": 110573,
+          "extentPercent": 92.19
+        }
+      },
+      "mobile": {
+        "file": "mobile/flag.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 17931,
+        "edge": {
+          "padding": [
+            3,
+            2,
+            4,
+            4
+          ],
+          "count": 9633,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            6,
+            5,
+            7,
+            6
+          ],
+          "count": 8763,
+          "extentPercent": 92.36
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 100,
+          "meanAbsoluteRGBError": [
+            1.311,
+            1.083,
+            1.151
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 130,
+          "meanAbsoluteRGBError": [
+            1.904,
+            1.42,
+            1.663
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 186,
+          "meanAbsoluteRGBError": [
+            1.306,
+            0.937,
+            1.206
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 439,
+          "meanAbsoluteRGBError": [
+            1.71,
+            1.056,
+            1.548
+          ]
+        }
+      ]
+    },
+    {
+      "key": "lock",
+      "id": "FLOW-02",
+      "title": "逐关锁定",
+      "category": "锁定",
+      "layers": [
+        "锁梁暗边",
+        "磨砂锁梁",
+        "锁体底沿",
+        "锁体正面",
+        "面板上沿",
+        "锁眼倒角",
+        "锁眼深槽"
+      ],
+      "master": {
+        "file": "png/lock.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 208605,
+        "edge": {
+          "padding": [
+            52,
+            15,
+            52,
+            22
+          ],
+          "count": 153355,
+          "extentPercent": 92.77
+        },
+        "signal": {
+          "padding": [
+            54,
+            17,
+            54,
+            24
+          ],
+          "count": 149601,
+          "extentPercent": 91.99
+        }
+      },
+      "mobile": {
+        "file": "mobile/lock.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 20935,
+        "edge": {
+          "padding": [
+            12,
+            2,
+            12,
+            4
+          ],
+          "count": 12776,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            15,
+            5,
+            15,
+            7
+          ],
+          "count": 11832,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 136,
+          "meanAbsoluteRGBError": [
+            1.299,
+            0.947,
+            1.219
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 178,
+          "meanAbsoluteRGBError": [
+            1.793,
+            1.433,
+            1.699
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 249,
+          "meanAbsoluteRGBError": [
+            2.114,
+            1.491,
+            2.02
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 582,
+          "meanAbsoluteRGBError": [
+            2.577,
+            1.237,
+            2.363
+          ]
+        }
+      ]
+    },
+    {
+      "key": "crown",
+      "id": "FLOW-02",
+      "title": "终章王冠",
+      "category": "终章",
+      "layers": [
+        "冠体底边",
+        "金冠正面",
+        "冠珠左",
+        "冠珠右",
+        "主冠珠",
+        "底座暗边",
+        "底座金条",
+        "玉托",
+        "菱形榴石",
+        "宝石亮面"
+      ],
+      "master": {
+        "file": "png/crown.png",
+        "width": 512,
+        "height": 512,
+        "bytes": 205028,
+        "edge": {
+          "padding": [
+            18,
+            24,
+            18,
+            50
+          ],
+          "count": 130849,
+          "extentPercent": 92.97
+        },
+        "signal": {
+          "padding": [
+            20,
+            26,
+            20,
+            52
+          ],
+          "count": 127357,
+          "extentPercent": 92.19
+        }
+      },
+      "mobile": {
+        "file": "mobile/crown.png",
+        "width": 144,
+        "height": 144,
+        "bytes": 21411,
+        "edge": {
+          "padding": [
+            3,
+            5,
+            3,
+            12
+          ],
+          "count": 10917,
+          "extentPercent": 95.83
+        },
+        "signal": {
+          "padding": [
+            6,
+            7,
+            6,
+            15
+          ],
+          "count": 10051,
+          "extentPercent": 91.67
+        }
+      },
+      "samples": [
+        {
+          "size": 16,
+          "opaquePixels": 122,
+          "meanAbsoluteRGBError": [
+            1.561,
+            1.099,
+            1.358
+          ]
+        },
+        {
+          "size": 18,
+          "opaquePixels": 152,
+          "meanAbsoluteRGBError": [
+            1.719,
+            1.634,
+            1.491
+          ]
+        },
+        {
+          "size": 21,
+          "opaquePixels": 216,
+          "meanAbsoluteRGBError": [
+            1.566,
+            1.514,
+            1.335
+          ]
+        },
+        {
+          "size": 32,
+          "opaquePixels": 502,
+          "meanAbsoluteRGBError": [
+            1.391,
+            1.362,
+            1.259
+          ]
+        }
+      ]
+    }
+  ]
+}

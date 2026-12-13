@@ -1,0 +1,80 @@
+{
+  "version": "v0.0.1",
+  "status": "离线复核通过",
+  "inventory": {
+    "original": 1861,
+    "physical": 756,
+    "primary": 707,
+    "aliases": 38,
+    "oldGroups": 23,
+    "samples": 21,
+    "ambient": 28,
+    "items": 232
+  },
+  "atlas": {
+    "pages": 16,
+    "slots": 206,
+    "requests": 236,
+    "samples": 923198,
+    "perScale": [
+      {
+        "scale": 0.5,
+        "tested": 92804,
+        "errors": 0
+      },
+      {
+        "scale": 0.75,
+        "tested": 138778,
+        "errors": 0
+      },
+      {
+        "scale": 1,
+        "tested": 184574,
+        "errors": 0
+      },
+      {
+        "scale": 1.25,
+        "tested": 230608,
+        "errors": 0
+      },
+      {
+        "scale": 1.5,
+        "tested": 276434,
+        "errors": 0
+      }
+    ]
+  },
+  "budgets": {
+    "scenes": 36,
+    "pauses": 20,
+    "overlays": 24,
+    "home": 96,
+    "transitions": 32,
+    "replay": {
+      "frames": 160,
+      "exact": 160,
+      "copies": 3455616,
+      "kept": 3455616,
+      "peak": 4397568,
+      "directChanged": 160,
+      "max": 106,
+      "maxMean": 0.046884920634920633,
+      "used": 33,
+      "pages": 4,
+      "maxRuns": 51,
+      "maxDraws": 162
+    }
+  },
+  "fingerprints": {
+    "art-review/review/v0.0.1/specials/b11/phase1/checks.json": "f890c27151a13346bf7bcad64186c808c9dcabe2c1791c30f492745c7f61a798",
+    "art-review/review/v0.0.1/specials/b11/phase2/checks.json": "75cf80dcee594d7c4661d567fc61512c102e43bb08cb3b3da833f2f83e1b8751",
+    "art-review/review/v0.0.1/specials/b12/rhythm.js": "dcc994bfdbcd784055bbe1f658788d34b00f534989b4088595ac8511c8a631fa",
+    "art-review/review/v0.0.1/specials/b12/compare/current.json": "daace31a9875cd6354e7598f1d73e909ca7138b0c8f8fb3d9e541ce90aeb515f",
+    "art-review/review/v0.0.1/specials/b12/compare/checks.json": "d42734dbbb698cbf08488c47283ce936e985ff1323b4b08d67f2adee3062f14d",
+    "art-review/review/v0.0.1/specials/b12/phase2/under/anchors.json": "f4ccc9e26bdb5365e0d4249fd1439e7a73b8bb9d1bdc858923cba2a2e0d23528",
+    "art-review/review/v0.0.1/specials/b12/phase3/under/anchors.json": "bfc1b371763f0f4073d6a532894a2ca456fe5a1c7378e9ada4c968e4c3760b31",
+    "art-review/review/v0.0.1/specials/b13/phase2/report.json": "a90239da470d3ee2c201ac798bbdf43e60ab116166b0e540688abe78126d927d",
+    "art-review/review/v0.0.1/specials/b13/atlas/atlases.json": "d0f8616601d5a5f8d55f04e8d609f2a90c0d3adcef5d310258ff1a1581682464",
+    "art-review/review/v0.0.1/specials/b13/files.csv": "4ed837656f1a94e93e4a82ad66a58ef1d801eac2fdcc29aeaaa3e89c6eb92223"
+  }
+}
