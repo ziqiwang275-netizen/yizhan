@@ -1,0 +1,19 @@
+{
+  "name": "opening-preview-v0.0.1.zip",
+  "files": 487,
+  "textures": 477,
+  "bytes": 11410455,
+  "sha256": "ce7605b3dcd081d95573e65df251b835bade8af65b95cf9053cba13358c589f6",
+  "samples": [
+    "L41",
+    "L42",
+    "L4/0",
+    "L73/1",
+    "L73/2",
+    "L73/3",
+    "L83/3",
+    "dual_turbo",
+    "brisk"
+  ],
+  "errors": []
+}

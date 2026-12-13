@@ -1,0 +1,3869 @@
+{
+  "summary": {
+    "routes": 428,
+    "pairedFrames": 428,
+    "tipSamples": 21760,
+    "motionSamples": 47556,
+    "oldOverlaps": 96,
+    "oldMisplacedTimers": 6,
+    "teaching": 36,
+    "tipReleases": 328,
+    "alarms": 108,
+    "urgent": 6168,
+    "errors": []
+  },
+  "levels": [
+    {
+      "key": "L1",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 2,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L2",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 2,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L3",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L4",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L5",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L6",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L7",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L8",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L9",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L10",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L11",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L12",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L13",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L14",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L15",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L16",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L17",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L18",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L19",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L20",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L21",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L22",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L23",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L24",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L25",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L26",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L27",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L28",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L29",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L30",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L31",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L32",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L33",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L34",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L35",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L36",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L37",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L38",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": true
+    },
+    {
+      "key": "L39",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L40",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L41",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L42",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": true,
+      "oldTimer": true
+    },
+    {
+      "key": "L43",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": true
+    },
+    {
+      "key": "L44",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L45",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L46",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L47",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": true
+    },
+    {
+      "key": "L48",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L49",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L50",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": true
+    },
+    {
+      "key": "L51",
+      "win": "360x640",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L52",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L53",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L54",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L55",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L56",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L57",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L58",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L59",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L60",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L61",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L62",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L63",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L64",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L65",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L66",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L67",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L68",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L69",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L70",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L71",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L72",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L73",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L74",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L75",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L76",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L77",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L78",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L79",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L80",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L81",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L82",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L83",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L84",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L85",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L86",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L87",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L88",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L89",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L90",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L91",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L92",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L93",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L94",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L95",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L96",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L97",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L98",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L99",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "night_rush",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "scan_mystery",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "heavy_express",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": true
+    },
+    {
+      "key": "return_storm",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "dual_turbo",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "easy",
+      "win": "360x640",
+      "at": 3350,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "mild",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 0,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "brisk",
+      "win": "360x640",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L1",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 2,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L2",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 2,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L3",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L4",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L5",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L6",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L7",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L8",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L9",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L10",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L11",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L12",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L13",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L14",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L15",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L16",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L17",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L18",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L19",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L20",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L21",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L22",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L23",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L24",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L25",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L26",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L27",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L28",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L29",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L30",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L31",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L32",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L33",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L34",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L35",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L36",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L37",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L38",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L39",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L40",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L41",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L42",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L43",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L44",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L45",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L46",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L47",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L48",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L49",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L50",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L51",
+      "win": "390x845",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L52",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L53",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L54",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L55",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L56",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L57",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L58",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L59",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L60",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L61",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L62",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L63",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L64",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L65",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L66",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L67",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L68",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L69",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L70",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L71",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L72",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L73",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L74",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L75",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L76",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L77",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L78",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L79",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L80",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L81",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L82",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L83",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L84",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L85",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L86",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L87",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L88",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L89",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L90",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L91",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L92",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L93",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L94",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L95",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L96",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L97",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L98",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L99",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "night_rush",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "scan_mystery",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "heavy_express",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "return_storm",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "dual_turbo",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "easy",
+      "win": "390x845",
+      "at": 3350,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "mild",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 0,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "brisk",
+      "win": "390x845",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L1",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 2,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L2",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 2,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L3",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L4",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L5",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L6",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L7",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L8",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L9",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L10",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L11",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L12",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L13",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L14",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L15",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L16",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L17",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L18",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L19",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L20",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L21",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L22",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L23",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L24",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L25",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L26",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L27",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L28",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L29",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L30",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L31",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L32",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L33",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L34",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L35",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L36",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L37",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L38",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L39",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L40",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L41",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L42",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L43",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L44",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L45",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L46",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L47",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L48",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L49",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L50",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L51",
+      "win": "430x932",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L52",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L53",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L54",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L55",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L56",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L57",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L58",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L59",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L60",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L61",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L62",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L63",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L64",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L65",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L66",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L67",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L68",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L69",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L70",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L71",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L72",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L73",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L74",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L75",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L76",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L77",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L78",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L79",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L80",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L81",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L82",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L83",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L84",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L85",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L86",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L87",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L88",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L89",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L90",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L91",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L92",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L93",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L94",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L95",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L96",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L97",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L98",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L99",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "night_rush",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "scan_mystery",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "heavy_express",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "return_storm",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "dual_turbo",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "easy",
+      "win": "430x932",
+      "at": 3350,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "mild",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 0,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "brisk",
+      "win": "430x932",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L1",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 2,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L2",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 2,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L3",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L4",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L5",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L6",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L7",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L8",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L9",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L10",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L11",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L12",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L13",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L14",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L15",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L16",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L17",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L18",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L19",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L20",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 3,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L21",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L22",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L23",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L24",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L25",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L26",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L27",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L28",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L29",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L30",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L31",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L32",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L33",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L34",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L35",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L36",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L37",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L38",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L39",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L40",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L41",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L42",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L43",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L44",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L45",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L46",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L47",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L48",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L49",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L50",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "L51",
+      "win": "360x840",
+      "at": 4000,
+      "boxes": 3,
+      "paused": true,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L52",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L53",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L54",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L55",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L56",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L57",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L58",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L59",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L60",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L61",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L62",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L63",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L64",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L65",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L66",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L67",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L68",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L69",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L70",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L71",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L72",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L73",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L74",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L75",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L76",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L77",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L78",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L79",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L80",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L81",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L82",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L83",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L84",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L85",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L86",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L87",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L88",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L89",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L90",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L91",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L92",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L93",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L94",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L95",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L96",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L97",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L98",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "L99",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 2,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "night_rush",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "scan_mystery",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "heavy_express",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "return_storm",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "dual_turbo",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "easy",
+      "win": "360x840",
+      "at": 3350,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": false,
+      "oldTimer": false
+    },
+    {
+      "key": "mild",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 0,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    },
+    {
+      "key": "brisk",
+      "win": "360x840",
+      "at": 1500,
+      "boxes": 1,
+      "paused": false,
+      "oldOverlap": true,
+      "oldTimer": false
+    }
+  ]
+}

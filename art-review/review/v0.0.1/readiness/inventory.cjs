@@ -76,6 +76,7 @@ async function main(){
  docs.push('art-review/review/v0.0.1/specials/b05/README.md')
  docs.push('art-review/review/v0.0.1/specials/b06/README.md')
  docs.push('art-review/review/v0.0.1/specials/cross/README.md')
+ docs.push('art-review/review/v0.0.1/specials/opening/README.md')
  for(const b of batches)for(const name of fs.readdirSync(folder(b),{recursive:true}))if(/README\.md$/i.test(name))docs.push(path.relative(root,path.join(folder(b),name)))
  for(const name of docs){
   const f=path.join(root,name)

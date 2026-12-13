@@ -1,6 +1,8 @@
 # 《驿站不慌》美术专项评审
 
-2026-12-13 · 规范 v0.0.1 · 美术专线 · 离线校样待评审
+2026-12-14 · 规范 v0.0.1 · 美术专线 · 离线校样待评审
+
+[主线玩法与美术校对](opening/README.md)覆盖 107 个开场和 316 个局内事件样本。[交互校样](opening/index.html) · [修前修后](opening/proof/fix.png) · [换速同刻](opening/proof/events.png) · [普通与低动效](opening/proof/opening.mp4) · [离线包](opening/opening-preview-v0.0.1.zip)。
 
 [全项目分层后交叉评审](cross/README.md)复核五景、反馈、四档画幅、216 份参考和跨批次纹理。先看[五景短屏](cross/proof/360x640.png)、[大促扫码修订](cross/proof/scan.png)、[共享纹理库](cross/art-pool-v0.0.1.zip)及[各状态预算](cross/budget.csv)。原 B11–B13 终审和本轮分层复核分别保留。
 

@@ -1,0 +1,35 @@
+{
+  "engine": "159.0.8154.59",
+  "checks": [
+    {
+      "win": "360x640",
+      "n": 107,
+      "tips": 82,
+      "paused": 9,
+      "events": 316
+    },
+    {
+      "win": "390x845",
+      "n": 107,
+      "tips": 82,
+      "paused": 9,
+      "events": 316
+    },
+    {
+      "win": "430x932",
+      "n": 107,
+      "tips": 82,
+      "paused": 9,
+      "events": 316
+    },
+    {
+      "win": "360x840",
+      "n": 107,
+      "tips": 82,
+      "paused": 9,
+      "events": 316
+    }
+  ],
+  "textures": 477,
+  "errors": []
+}

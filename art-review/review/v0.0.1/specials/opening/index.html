@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驿站不慌 · 开场与局内事件</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b2926;color:#f2faf6;font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+main{display:grid;grid-template-columns:minmax(360px,450px) minmax(355px,478px);justify-content:center;align-items:start;gap:5vw;padding:3vh 20px}
+figure{position:sticky;top:3vh;margin:0;display:flex;justify-content:center;align-items:center;height:94vh}
+canvas{max-height:94vh;max-width:100%;box-shadow:0 14px 38px #00141199;cursor:pointer}
+section{padding:2vh 0;min-width:0}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header,footer,a{color:#a6e2cc}header{font-weight:700;letter-spacing:.04em}
+h1{margin:10px 0 6px;font-size:29px}h2{font-size:15px;margin:0;color:#a6e2cc}
+p{margin:4px 0 12px;color:#cae3da}
+button,select{font:inherit;cursor:pointer;min-height:44px;min-width:44px;border-radius:10px;background:#16433d;color:inherit;border:1px solid #3d6b60;padding:6px 11px}
+select{flex:1;min-width:0}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #f9c476;outline-offset:2px}
+button:disabled{opacity:.55}button:hover{border-color:#bfe8d7}
+button[aria-pressed=true]{background:#9ee5c7;color:#092f28;border-color:#a5efd2}
+#play{min-width:76px;background:#ffca79;color:#412b18;font-weight:800;border-color:#fff0bb;box-shadow:inset 0 -3px #bf7533}
+#play:active{transform:translateY(1px)}
+output{color:#ffdd96;min-width:68px;font:600 15px/1 monospace;text-align:right}
+input{accent-color:#a6ebc6;flex:1;min-width:60px;height:44px;margin:0}
+.line{margin:10px 0}.line[hidden]{display:none}
+#jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+#jump button{font-size:14px;padding:6px 0}
+#group{flex:1.25}#win{max-width:144px}#status{color:#ffdb96;letter-spacing:0}
+#detail{font-size:14px;line-height:1.7}
+hr{height:1px;border:0;background:#32574e;margin:18px 0}
+footer{font-size:13px;padding:12px 0}a{text-underline-offset:4px}
+#fit{display:none}
+@media(max-width:820px){
+ main{display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 0 24px}
+ figure{position:static;height:auto;width:100%}
+ canvas{width:min(100%,var(--w));height:auto;max-height:none}
+ canvas.small{width:auto;max-width:min(100%,var(--w));max-height:62svh}
+ #fit{display:block}section{padding:0 12px;width:min(100%,480px)}
+ header{font-size:13px}h1{font-size:21px}button,select{padding:5px 6px}
+ .line{gap:6px}#play{min-width:56px}#group{flex:1}
+}
+</style>
+<main>
+<figure><canvas id="phone" tabindex="0" role="button" aria-label="校样动画，点按播放或暂停"></canvas></figure>
+<section>
+<header><span>驿站不慌　/　美术校样</span><span id="status" role="status">载入中</span><button id="fit" aria-pressed="false">缩览</button></header>
+<h1 id="title">开场四秒</h1>
+<div class="line"><select id="group" aria-label="章节或模式"></select><select id="stage" aria-label="关卡或主题"></select></div>
+<div class="line"><select id="cut" aria-label="开场或事件校样"></select></div>
+<div class="line"><button id="prev" aria-label="上一场">←</button><button id="play" disabled>播放</button><button id="next" aria-label="下一场">→</button><select id="win" aria-label="校样尺寸"></select></div>
+<div class="line"><input id="time" type="range" min="0" max="4000" step="10" aria-label="回放时间"><output id="clock" for="time"></output></div>
+<div class="line"><button id="low" aria-pressed="false">低动效</button><button id="tip" aria-pressed="true">提示层</button><button id="start">起点</button><button id="cue">首件</button></div>
+<hr>
+<h2>校对说明</h2>
+<p id="detail"></p>
+<h2>关键关卡</h2>
+<div id="jump"></div>
+<footer><a href="levels.csv">107 场配置</a><a href="timing.csv">事件时刻表</a><a href="README.md">交付说明</a></footer>
+</section></main>
+<script src="painters.js"></script><script src="gallery.js"></script><script src="opening.js"></script><script src="viewer.js"></script>
+</html>

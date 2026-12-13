@@ -1,0 +1,114 @@
+{
+  "baseline": "a2b6cb1ab568f30b0de59abab3117f25053be47d",
+  "events": {
+    "urge": 67,
+    "group": 62,
+    "stall": 63,
+    "changes": 291,
+    "same": [
+      4,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "packed": 62,
+    "skipped": 124,
+    "variants": 316,
+    "packageRefs": 499,
+    "vipStep": 10,
+    "flowStep": 12,
+    "dailyWaveSeconds": 30
+  },
+  "challenge": 99,
+  "chapters": 10,
+  "daily": 5,
+  "relax": 3,
+  "frames": 92,
+  "themeTips": 82,
+  "tutorials": [
+    [
+      "L1",
+      "drag",
+      3280
+    ],
+    [
+      "L2",
+      "pack",
+      2750
+    ],
+    [
+      "L3",
+      "large",
+      3800
+    ],
+    [
+      "L4",
+      "fragile",
+      3680
+    ],
+    [
+      "L14",
+      "obscured",
+      3250
+    ],
+    [
+      "L24",
+      "overweight",
+      3070
+    ],
+    [
+      "L33",
+      "urgent",
+      2900
+    ],
+    [
+      "L42",
+      "return",
+      2740
+    ],
+    [
+      "L51",
+      "dual_belt",
+      2580
+    ]
+  ],
+  "counts": {
+    "normal": 191,
+    "large": 69,
+    "fragile": 45,
+    "obscured": 49,
+    "overweight": 22,
+    "urgent": 33,
+    "return": 26
+  },
+  "goods": 72,
+  "uniqueGoods": 66,
+  "files": 477,
+  "bytes": 11149146
+}
