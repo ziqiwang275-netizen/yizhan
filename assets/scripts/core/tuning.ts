@@ -25,8 +25,8 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.59
   },
   "4": {
-    "targetScore": 17500,
-    "clearRate": 0.53
+    "targetScore": 20600,
+    "clearRate": 0.52
   },
   "5": {
     "targetScore": 22900,
@@ -41,7 +41,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.31
   },
   "8": {
-    "targetScore": 31600,
+    "targetScore": 36200,
     "clearRate": 0.26
   },
   "9": {
@@ -49,7 +49,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.25
   },
   "10": {
-    "targetScore": 38500,
+    "targetScore": 36600,
     "clearRate": 0.25
   },
   "11": {
@@ -69,7 +69,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.25
   },
   "15": {
-    "targetScore": 45000,
+    "targetScore": 53200,
     "clearRate": 0.25
   },
   "16": {
@@ -89,7 +89,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.25
   },
   "20": {
-    "targetScore": 48700,
+    "targetScore": 49200,
     "clearRate": 0.25
   },
   "21": {
@@ -109,7 +109,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.25
   },
   "25": {
-    "targetScore": 50800,
+    "targetScore": 58900,
     "clearRate": 0.25
   },
   "26": {
@@ -129,7 +129,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.25
   },
   "30": {
-    "targetScore": 50700,
+    "targetScore": 51200,
     "clearRate": 0.25
   },
   "31": {
@@ -149,7 +149,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.25
   },
   "35": {
-    "targetScore": 56700,
+    "targetScore": 65600,
     "clearRate": 0.25
   },
   "36": {
@@ -169,7 +169,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.25
   },
   "40": {
-    "targetScore": 60800,
+    "targetScore": 61700,
     "clearRate": 0.25
   },
   "41": {
@@ -189,8 +189,8 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.24
   },
   "45": {
-    "targetScore": 62100,
-    "clearRate": 0.23
+    "targetScore": 71200,
+    "clearRate": 0.24
   },
   "46": {
     "targetScore": 58900,
@@ -209,8 +209,8 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.18
   },
   "50": {
-    "targetScore": 83700,
-    "clearRate": 0.14
+    "targetScore": 65700,
+    "clearRate": 0.21
   },
   "51": {
     "targetScore": 88700,
@@ -229,7 +229,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.07
   },
   "55": {
-    "targetScore": 90700,
+    "targetScore": 103100,
     "clearRate": 0.06
   },
   "56": {
@@ -249,7 +249,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.05
   },
   "60": {
-    "targetScore": 90200,
+    "targetScore": 91400,
     "clearRate": 0.05
   },
   "61": {
@@ -269,7 +269,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.05
   },
   "65": {
-    "targetScore": 98800,
+    "targetScore": 109200,
     "clearRate": 0.05
   },
   "66": {
@@ -289,7 +289,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.05
   },
   "70": {
-    "targetScore": 101400,
+    "targetScore": 101600,
     "clearRate": 0.05
   },
   "71": {
@@ -297,11 +297,11 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.05
   },
   "72": {
-    "targetScore": 106600,
+    "targetScore": 105800,
     "clearRate": 0.05
   },
   "73": {
-    "targetScore": 113100,
+    "targetScore": 113400,
     "clearRate": 0.05
   },
   "74": {
@@ -309,11 +309,11 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.05
   },
   "75": {
-    "targetScore": 107500,
+    "targetScore": 121000,
     "clearRate": 0.05
   },
   "76": {
-    "targetScore": 113100,
+    "targetScore": 113800,
     "clearRate": 0.05
   },
   "77": {
@@ -321,23 +321,23 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.05
   },
   "78": {
-    "targetScore": 109100,
+    "targetScore": 109400,
     "clearRate": 0.05
   },
   "79": {
-    "targetScore": 120100,
+    "targetScore": 119700,
     "clearRate": 0.05
   },
   "80": {
-    "targetScore": 117500,
+    "targetScore": 118700,
     "clearRate": 0.05
   },
   "81": {
-    "targetScore": 118200,
+    "targetScore": 119400,
     "clearRate": 0.05
   },
   "82": {
-    "targetScore": 123600,
+    "targetScore": 124400,
     "clearRate": 0.05
   },
   "83": {
@@ -345,11 +345,11 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.05
   },
   "84": {
-    "targetScore": 120800,
+    "targetScore": 121500,
     "clearRate": 0.05
   },
   "85": {
-    "targetScore": 127400,
+    "targetScore": 139400,
     "clearRate": 0.05
   },
   "86": {
@@ -357,11 +357,11 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.05
   },
   "87": {
-    "targetScore": 129200,
+    "targetScore": 127800,
     "clearRate": 0.05
   },
   "88": {
-    "targetScore": 131500,
+    "targetScore": 131800,
     "clearRate": 0.04
   },
   "89": {
@@ -369,11 +369,11 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.04
   },
   "90": {
-    "targetScore": 129400,
+    "targetScore": 130800,
     "clearRate": 0.05
   },
   "91": {
-    "targetScore": 134000,
+    "targetScore": 133100,
     "clearRate": 0.04
   },
   "92": {
@@ -381,23 +381,23 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.04
   },
   "93": {
-    "targetScore": 130400,
+    "targetScore": 130100,
     "clearRate": 0.05
   },
   "94": {
-    "targetScore": 131500,
+    "targetScore": 131800,
     "clearRate": 0.03
   },
   "95": {
-    "targetScore": 136900,
-    "clearRate": 0.02
+    "targetScore": 158600,
+    "clearRate": 0.03
   },
   "96": {
-    "targetScore": 139900,
+    "targetScore": 140900,
     "clearRate": 0.04
   },
   "97": {
-    "targetScore": 135200,
+    "targetScore": 135600,
     "clearRate": 0.02
   },
   "98": {
@@ -405,7 +405,7 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.01
   },
   "99": {
-    "targetScore": 140500,
+    "targetScore": 141800,
     "clearRate": 0.04
   }
 };

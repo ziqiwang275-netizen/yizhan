@@ -12,15 +12,21 @@ import {
   claimFreeBreath,
   consumeBreath,
   grantChapterPraise,
+  hasAffordableFacilityUpgrade,
+  hasSeenTutorial,
+  highestUnlockedLevel,
   isChapterUnlocked,
   isUnlocked,
   loadSave,
+  markTutorialSeen,
   recordResult,
+  resetTutorialsSeen,
   setStorageBackend,
   todayKey,
   totalStars,
   type SaveData,
 } from '../assets/scripts/platform/storage';
+import { FACILITIES } from '../assets/scripts/core/meta';
 
 /** 用内存版 localStorage 支撑 writeSave（测试环境无 DOM）。 */
 const store = new Map<string, string>();
@@ -160,4 +166,67 @@ test('10 章 99 关扩展：10 章星章门槛严格递增，且第 10 章 Boss�
   assert.equal(grantChapterPraise(d, 100), 1, '通关第 99 关应发放第 10 章首通好评');
   assert.deepEqual(d.praiseChapters, [10]);
   assert.equal(d.praise, 100);
+});
+
+test('教学完成持久化：记录/去重/跨重载保持/重置及旧存档兼容', () => {
+  const d = fresh();
+  assert.equal(hasSeenTutorial(d, 'drag'), false);
+  markTutorialSeen(d, 'drag');
+  markTutorialSeen(d, 'drag');
+  markTutorialSeen(d, 'fragile');
+  assert.equal(hasSeenTutorial(d, 'drag'), true);
+  assert.equal(hasSeenTutorial(d, 'fragile'), true);
+  assert.equal(d.tutorialsSeen.length, 2, '重复标记不应产生重复项');
+
+  // 重新读取存档仍保持已看状态
+  const reloaded = loadSave();
+  assert.equal(hasSeenTutorial(reloaded, 'drag'), true);
+  assert.equal(hasSeenTutorial(reloaded, 'fragile'), true);
+
+  // 重置教学记录
+  resetTutorialsSeen(reloaded);
+  assert.equal(hasSeenTutorial(reloaded, 'drag'), false);
+  assert.deepEqual(reloaded.tutorialsSeen, []);
+});
+
+test('最新已解锁关 highestUnlockedLevel 正确处理线性解锁与章节星章门槛', () => {
+  const d = fresh();
+  assert.equal(highestUnlockedLevel(d), 1);
+
+  recordResult(d, 1, 'B', 1, 500);
+  assert.equal(highestUnlockedLevel(d), 2);
+
+  // 通关第 1 章 1~10 关各 1 星（共 10 星 < 第 2 章门槛 12 星）
+  for (let id = 1; id <= 10; id++) recordResult(d, id, 'B', 1, 1000);
+  assert.equal(highestUnlockedLevel(d), 10, '第 2 章星章不足时最新可玩关停在 L10');
+
+  // 把 L1/L2 刷到 2 星（总星 12），第 2 章解锁 → 自动指向 L11
+  recordResult(d, 1, 'A', 2, 1500);
+  recordResult(d, 2, 'A', 2, 1500);
+  assert.equal(highestUnlockedLevel(d), 11, '第 2 章解锁后应指向 L11');
+});
+
+test('设施升级红点与最便宜可升项检测 hasAffordableFacilityUpgrade', () => {
+  const d = fresh();
+  assert.equal(hasAffordableFacilityUpgrade(d).affordable, false);
+
+  const cheapestBase = Math.min(...FACILITIES.map((f) => f.baseCost));
+  d.cash = cheapestBase - 1;
+  assert.equal(hasAffordableFacilityUpgrade(d).affordable, false);
+
+  d.cash = cheapestBase;
+  const info = hasAffordableFacilityUpgrade(d);
+  assert.equal(info.affordable, true);
+  assert.equal(info.cheapestCost, cheapestBase);
+  assert.ok(info.count >= 1 && info.cheapestId && info.cheapestName);
+
+  // 全部满级后即使钞票很多也不应提示可升级
+  d.cash = 999999;
+  for (const f of FACILITIES) {
+    d.facilities[f.id] = f.maxLevel;
+  }
+  const maxed = hasAffordableFacilityUpgrade(d);
+  assert.equal(maxed.affordable, false);
+  assert.equal(maxed.count, 0);
+  assert.equal(maxed.cheapestId, null);
 });

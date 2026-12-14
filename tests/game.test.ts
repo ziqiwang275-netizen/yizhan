@@ -41,6 +41,7 @@ import {
   PROP_LIMIT,
   RELAX_TIERS,
   REVIVE_BREATH_DURATION,
+  RUSH_VIP_COMBO_STEP,
   SCAN_DURATION,
   SCALE_DURATION,
   TOTAL_LEVELS,
@@ -1097,4 +1098,46 @@ test('分章主题品类化（Ch3+ 品类分拣、Ch5+ 单品归类）与每日�
   // 4. 每日无尽全部主题均为非片区品类主题，玩家首日即可玩到品类/单品归类
   const bundle = buildDailyLevel('2026-12-11');
   assert.notEqual(bundle.level.sortTheme, 'region');
+});
+
+test('冲分关专属机制：Rush 关每 6 连击触发金色 VIP 万能件（普通关为 10 连击）', () => {
+  const normalLv = getLevel(11)!;
+  const rushLv = getLevel(15)!;
+  assert.equal(normalLv.type, 'normal');
+  assert.equal(rushLv.type, 'rush');
+
+  const gNormal = new Game(normalLv, 19);
+  const gRush = new Game(rushLv, 19);
+  assert.equal(gNormal.vipComboStep, VIP_COMBO_STEP);
+  assert.equal(gRush.vipComboStep, RUSH_VIP_COMBO_STEP);
+  assert.equal(RUSH_VIP_COMBO_STEP, 6);
+
+  // Rush 关连续上架 6 件后立即预约下一件为金色 VIP
+  for (let i = 0; i < RUSH_VIP_COMBO_STEP; i++) {
+    const z = i % rushLv.zones;
+    assert.equal(gRush.place(inject(gRush, 'normal', z, 0.5).id, z).accepted, true);
+  }
+  assert.equal(gRush.combo, RUSH_VIP_COMBO_STEP);
+  for (let i = 0; i < 40 && gRush.vipSpawned === 0; i++) {
+    gRush.update(0.05);
+  }
+  assert.equal(gRush.vipSpawned, 1, 'Rush 关达成 6 连击后应刷出金色 VIP 万能件');
+});
+
+test('Boss 关三波高潮结构与 L99 终极总 Boss 双列预填机制', () => {
+  for (let ch = 1; ch <= CHAPTER_COUNT; ch++) {
+    const boss = getLevel(chapterBossLevelId(ch))!;
+    assert.equal(boss.type, 'boss');
+    assert.equal(boss.waves.length, 6, `第 ${ch} 章 Boss（L${boss.id}）应具备三波递增高潮（6 个波次段）`);
+  }
+
+  // L99 终极总 Boss：双列预填差 1 件开局爽爆 + 末段团购
+  const l99 = getLevel(TOTAL_LEVELS)!;
+  assert.equal(l99.id, 99);
+  assert.ok((l99.prefill?.length ?? 0) >= 2, 'L99 应预填 2 列');
+  assert.ok(l99.events.some((e) => e.kind === 'group' && e.at >= 0.8), 'L99 应在终盘配置团购狂欢事件');
+
+  const g99 = new Game(l99, 77);
+  assert.equal(g99.zones[0].items.length, l99.slotsPerZone - 1, 'L99 0 号列开局应差 1 件满');
+  assert.equal(g99.zones[1].items.length, l99.slotsPerZone - 1, 'L99 1 号列开局应差 1 件满');
 });

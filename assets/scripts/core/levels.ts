@@ -110,8 +110,11 @@ export const RUSH_WAVE_THRESHOLD = 1.35;
 /** 爆仓复活赠送的紧急喘息时长（秒）。 */
 export const REVIVE_BREATH_DURATION = 6;
 
-/** 高连击触发金色「VIP 万能包裹」的连击步长（每满 10 连击奖励 1 件 VIP 万能件）。 */
+/** 高连击触发金色「VIP 万能包裹」的连击步长（常规关每 10 连击奖励 1 件）。 */
 export const VIP_COMBO_STEP = 10;
+
+/** 冲分关（rush）专属高频 VIP 步长（每 6 连击即送 1 件金色 VIP 万能包裹，爽刷高分）。 */
+export const RUSH_VIP_COMBO_STEP = 6;
 
 /** 金色 VIP 万能包裹放置分倍率（×2.0）。 */
 export const VIP_PLACE_MULT = 2.0;
@@ -248,6 +251,15 @@ const WAVES_145: Wave[] = [
   { at: 0.54, rate: 1.05 },
   { at: 0.72, rate: 1.48 },
 ];
+/** 第 1 章 Boss 关专属三波压轴高峰。 */
+const WAVES_BOSS_CH1: Wave[] = [
+  { at: 0, rate: 1.0 },
+  { at: 0.22, rate: 1.35 },
+  { at: 0.44, rate: 1.02 },
+  { at: 0.56, rate: 1.40 },
+  { at: 0.72, rate: 1.04 },
+  { at: 0.80, rate: 1.46 },
+];
 
 /** 占位事件：第 8 关起启用，每局 0–2 次。审计 P1-7 待校准。 */
 const EVENTS_L8: LevelEvent[] = [{ at: 0.4, kind: 'urge', zone: 1 }];
@@ -348,7 +360,7 @@ const CH1_RAW: Omit<LevelConfig, 'rescueInterval'>[] = [
   {
     id: 10, chapter: 1, type: 'boss', duration: 90,
     zones: 4, slotsPerZone: 5, spawnInterval: 1.0,
-    targetScore: 0, packageMix: CH1_MIX, waves: WAVES_145, events: EVENTS_L10,
+    targetScore: 0, packageMix: CH1_MIX, waves: WAVES_BOSS_CH1, events: EVENTS_L10,
     prefill: prefillOne(5),
   },
 ];
@@ -476,17 +488,32 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
   };
   const belts: 1 | 2 = n >= 51 ? 2 : 1;
 
-  // 双爆单高峰波次：中段 + 终盘冲刺，制造「险象环生 → 道具救场 → 连锁翻盘」节奏。
+  const type: LevelConfig['type'] =
+    n === TOTAL_LEVELS || inChapter === 10 ? 'boss' : inChapter === 5 ? 'rush' : 'normal';
+
+  // 波次结构差异化：
+  // - Boss 关（每章第 10 关与第 99 关）：三波压轴阶梯爆单潮，节奏张力更强
+  // - 常规 / 冲分关：双爆单高峰波次，制造「险象环生 → 道具救场 → 连锁翻盘」节奏
   const peak = Number(lerp(1.36, 1.44, t).toFixed(2));
   const midPeak = Number(Math.max(1.35, peak * 0.96).toFixed(2));
-  const waves: Wave[] = [
-    { at: 0, rate: 1.0 },
-    { at: 0.28, rate: midPeak },
-    { at: 0.55, rate: 1.04 },
-    { at: 0.72, rate: peak },
-  ];
+  const waves: Wave[] =
+    type === 'boss'
+      ? [
+          { at: 0, rate: 1.0 },
+          { at: 0.22, rate: Number(Math.max(1.35, peak * 0.92).toFixed(2)) },
+          { at: 0.44, rate: 1.02 },
+          { at: 0.56, rate: midPeak },
+          { at: 0.72, rate: 1.04 },
+          { at: 0.80, rate: peak },
+        ]
+      : [
+          { at: 0, rate: 1.0 },
+          { at: 0.28, rate: midPeak },
+          { at: 0.55, rate: 1.04 },
+          { at: 0.72, rate: peak },
+        ];
 
-  // 事件：前 14 关无，15–30 关 1 次，31–70 关 2 次，71–99 关 3 次
+  // 事件：前 14 关无，15–30 关 1 次，31–70 关 2 次，71–99 关 3 次；终极总 Boss L99 终盘追加正面团购爆发
   const events: LevelEvent[] = [];
   if (n >= 15) {
     const kinds: EventKind[] = ['urge', 'stall', 'group'];
@@ -498,11 +525,11 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
   }
   if (n >= 71) {
     const kinds: EventKind[] = ['group', 'urge', 'stall'];
-    events.push({ at: 0.8, kind: kinds[(n + 2) % 3], zone: (n + 4) % zones });
+    events.push({ at: 0.78, kind: kinds[(n + 2) % 3], zone: (n + 4) % zones });
   }
-
-  const type: LevelConfig['type'] =
-    n === TOTAL_LEVELS || inChapter === 10 ? 'boss' : inChapter === 5 ? 'rush' : 'normal';
+  if (n === TOTAL_LEVELS) {
+    events.push({ at: 0.86, kind: 'group', zone: 0 });
+  }
 
   const tutorial: LevelConfig['tutorial'] =
     n === 14 ? 'obscured'
@@ -511,6 +538,15 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
     : n === 42 ? 'return'
     : n === 51 ? 'dual_belt'
     : undefined;
+
+  // 终极总 Boss（L99）开局双列差 1 件满，开局 3 秒即享 DOUBLE! 双连开场高燃仪式感
+  const prefill =
+    n === TOTAL_LEVELS
+      ? [
+          { zone: 0, kinds: new Array<PackageKind>(Math.max(1, slotsPerZone - 1)).fill('normal') },
+          { zone: 1, kinds: new Array<PackageKind>(Math.max(1, slotsPerZone - 1)).fill('normal') },
+        ]
+      : prefillOne(slotsPerZone);
 
   return {
     id: n,
@@ -526,7 +562,7 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
     waves,
     events,
     ...(tutorial ? { tutorial } : {}),
-    prefill: prefillOne(slotsPerZone),
+    prefill,
   };
 }
 

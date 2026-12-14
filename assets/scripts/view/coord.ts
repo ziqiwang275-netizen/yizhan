@@ -290,3 +290,77 @@ export function comboPulseScale(age: number, duration = 0.28): number {
   const t = age / duration;
   return 1 + Math.sin(t * Math.PI) * (1 - t * 0.35) * 0.42;
 }
+
+export type PropBadgeMode = 'direct_stock' | 'direct_free' | 'ad' | 'empty';
+
+export interface PropBadgeInfo {
+  text: string;
+  mode: PropBadgeMode;
+  color: string;
+}
+
+/**
+ * 道具角标认知与一键直放判定（纯函数，可直接单测）：
+ * - 剩余次数为 0：显示 '0' 并置灰
+ * - 喘息有库存：显示 '×N'，点击一键直放
+ * - 喘息无库存但今日免费未领：显示 '免'，点击一键领免并直放
+ * - 其余无库存道具（喘息/清仓/帮手）：角标显示 '📺' 明确引导激励广告/兑换弹窗
+ */
+export function propBadgeInfo(
+  kind: 'breath' | 'clear' | 'helper',
+  leftInRun: number,
+  breathStock: number,
+  canFreeBreathToday: boolean,
+): PropBadgeInfo {
+  if (leftInRun <= 0) {
+    return { text: '0', mode: 'empty', color: '#555C8A' };
+  }
+  if (kind === 'breath') {
+    if (breathStock > 0) {
+      return { text: `×${breathStock}`, mode: 'direct_stock', color: '#18C9D4' };
+    }
+    if (canFreeBreathToday) {
+      return { text: '免', mode: 'direct_free', color: '#1FD6A8' };
+    }
+  }
+  return { text: '📺', mode: 'ad', color: '#FF5C77' };
+}
+
+/** 冲分关（rush）与 Boss 关（boss / L99 终极总 Boss）开场街机大字呼号。 */
+export function stageIntroCallout(
+  levelId: number,
+  chapter: number,
+  type: 'tutorial' | 'normal' | 'rush' | 'boss',
+): ArcadeCallout | null {
+  if (type === 'boss') {
+    if (levelId >= 99) {
+      return {
+        headline: 'FINAL BOSS!',
+        sub: '👑 驿站之巅总决战 · 双列开场 · 三波压轴狂潮！',
+        color: '#FFE875',
+        accent: '#FF3E5E',
+        band: '#B8143C',
+        tier: 4,
+      };
+    }
+    return {
+      headline: 'BOSS STAGE!',
+      sub: `👑 第 ${chapter} 章压轴战 · 三波爆单高峰来袭！`,
+      color: '#FFE875',
+      accent: '#FF5C77',
+      band: '#C91E48',
+      tier: 3,
+    };
+  }
+  if (type === 'rush') {
+    return {
+      headline: 'RUSH HOUR!',
+      sub: '⚡ 冲分狂欢 · 每 6 连击送金色 VIP 万能件！',
+      color: '#6BFFEA',
+      accent: '#A46BFF',
+      band: '#5D2BD1',
+      tier: 2,
+    };
+  }
+  return null;
+}
