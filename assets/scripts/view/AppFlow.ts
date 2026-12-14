@@ -31,7 +31,9 @@ import {
   grantBonusCash,
   grantChapterPraise,
   grantRunMetaRewards,
+  hasAffordableFacilityUpgrade,
   hasClaimableDailyTask,
+  highestUnlockedLevel,
   isChapterUnlocked,
   isUnlocked,
   loadSave,
@@ -140,6 +142,7 @@ export class AppFlow extends Component {
     this.appRoot = appRoot;
     this.save = loadSave();
     this.relaxTier = this.save.relax.lastTier || 'easy';
+    this.chapter = Math.min(CHAPTER_COUNT, Math.ceil(highestUnlockedLevel(this.save) / 10));
     this.showHome();
   }
 
@@ -227,6 +230,8 @@ export class AppFlow extends Component {
     const dailyBadge = dailyBoard.playerRank
       ? `今日第 ${dailyBoard.playerRank} 名`
       : `种子 ${dailyBundle.seedTag}`;
+    const latestId = highestUnlockedLevel(this.save);
+    const upgradeInfo = hasAffordableFacilityUpgrade(this.save);
 
     const modes: Array<{
       m: Mode;
@@ -285,6 +290,7 @@ export class AppFlow extends Component {
             this.showDailyBoard();
           } else {
             this.mode = 'challenge';
+            this.chapter = Math.min(CHAPTER_COUNT, Math.ceil(latestId / 10));
             this.showLevels();
           }
         },
@@ -293,19 +299,27 @@ export class AppFlow extends Component {
 
     const startRect: Rect2D = { x: 240, y: 1516, w: 600, h: 120 };
     drawButtonPanel(g, startRect.x, startRect.y, startRect.w, startRect.h, 'primary');
-    makeLabel(root, '开始分拣', DESIGN_W / 2, startRect.y + 60, 42, PAL.white, { lw: 9 });
+    const startText =
+      this.mode === 'relax'
+        ? '☕ 开始解压分拣'
+        : this.mode === 'daily'
+          ? '🔥 进入今日爆单'
+          : latestId > 1 || Boolean(this.save.records[1])
+            ? `▶ 继续第 ${latestId} 关`
+            : '▶ 开始第 1 关';
+    makeLabel(root, startText, DESIGN_W / 2, startRect.y + 60, 42, PAL.white, { lw: 9 });
     buttons.push({
       rect: startRect,
       action: () => {
         if (this.mode === 'relax') this.startRelax();
         else if (this.mode === 'daily') this.showDailyBoard();
-        else this.showLevels();
+        else this.startLevel(latestId);
       },
     });
 
     // 底部局外循环导航栏（升级 / 图鉴 / 任务 / 签到）
     const dockItems: Array<{ icon: string; label: string; redDot?: boolean; act: () => void }> = [
-      { icon: '🔧', label: '驿站升级', act: () => this.showUpgrades() },
+      { icon: '🔧', label: '驿站升级', redDot: upgradeInfo.affordable, act: () => this.showUpgrades() },
       { icon: '📖', label: '包裹图鉴', act: () => this.showCodex() },
       { icon: '📋', label: '每日任务', redDot: hasClaimableDailyTask(this.save), act: () => this.showTasks() },
       { icon: '📅', label: '每日签到', redDot: canCheckInToday(this.save), act: () => this.showCheckIn() },
@@ -443,7 +457,7 @@ export class AppFlow extends Component {
     this.bindMenuTap(root, buttons);
   }
 
-  // ---------- 2. 关卡选择（6 章 60 关） ----------
+  // ---------- 2. 关卡选择（10 章 99 关） ----------
 
   private showLevels(): void {
     this.current = 'levels';
@@ -795,9 +809,12 @@ export class AppFlow extends Component {
       ['道具使用', `喘息 ${s.propsUsed.breath} · 清仓 ${s.propsUsed.clear} · 帮手 ${s.propsUsed.helper}`],
       ['用时', `${s.duration.toFixed(1)}s`],
     ];
-    const panelY = relax ? 290 : 940;
-    const rowH = 54;
-    panel(g, 140, panelY, DESIGN_W - 280, rows.length * rowH + 56, {
+    const upgradeInfo = !relax ? hasAffordableFacilityUpgrade(this.save) : null;
+    const compactSettle = Boolean(upgradeInfo?.affordable);
+    const panelY = relax ? 290 : compactSettle ? 936 : 940;
+    const rowH = compactSettle ? 46 : 54;
+    const panelPad = compactSettle ? 44 : 56;
+    panel(g, 140, panelY, DESIGN_W - 280, rows.length * rowH + panelPad, {
       fill: PAL.paper,
       shade: '#F0E8FA',
       r: 26,
@@ -805,10 +822,11 @@ export class AppFlow extends Component {
       shadow: 10,
       lo: 0.05,
     });
-    let y = panelY + 52;
+    let y = panelY + (compactSettle ? 42 : 52);
+    const rowFont = compactSettle ? 28 : 30;
     for (const [k, v] of rows) {
-      makeLabel(root, k, 200, y, 30, PAL.inkSoft, { align: 'left' });
-      makeLabel(root, v, DESIGN_W - 200, y, 30, INK, { align: 'right' });
+      makeLabel(root, k, 200, y, rowFont, PAL.inkSoft, { align: 'left' });
+      makeLabel(root, v, DESIGN_W - 200, y, rowFont, INK, { align: 'right' });
       y += rowH;
     }
 
@@ -823,6 +841,7 @@ export class AppFlow extends Component {
       !this.lastDoubleClaimed &&
       Boolean(this.lastAdQuota?.canUse('double'));
 
+    const hintY = compactSettle ? 1516 : 1598;
     if (nextChapterLocked && nextLevel) {
       const needStars = CHAPTER_STARS[nextLevel.chapter - 1] ?? 0;
       const gapStars = Math.max(1, needStars - totalStars(this.save));
@@ -830,7 +849,7 @@ export class AppFlow extends Component {
         root,
         `⭐ 再攒 ${gapStars} 颗星章即可解锁第 ${nextLevel.chapter} 章！`,
         DESIGN_W / 2,
-        1598,
+        hintY,
         25,
         PAL.gold,
         { lw: 7 },
@@ -840,7 +859,7 @@ export class AppFlow extends Component {
         root,
         '🎉 恭喜通关全部 99 关！去每日无尽爆单榜冲击巅峰吧！',
         DESIGN_W / 2,
-        1598,
+        hintY,
         25,
         PAL.gold,
         { lw: 7 },
@@ -852,6 +871,7 @@ export class AppFlow extends Component {
       y: number;
       variant: 'primary' | 'secondary' | 'accent';
       h: number;
+      fontSize?: number;
       act: () => void;
     }> = [];
 
@@ -859,14 +879,17 @@ export class AppFlow extends Component {
       btnDefs.push({ label: '再来一次', y: 1680, variant: 'primary', h: 116, act: () => this.startRelax() });
       btnDefs.push({ label: '返回主界面', y: 1830, variant: 'secondary', h: 104, act: () => this.showHome() });
     } else {
-      let btnY = 1624;
+      let btnY = compactSettle ? 1546 : 1624;
+      const gap = compactSettle ? 14 : 16;
       if (canDouble && this.lastMetaReward) {
         const bonus = this.lastMetaReward.cashEarned;
+        const h = compactSettle ? 96 : 108;
         btnDefs.push({
           label: `📺 看广告钞票 ×2（再领 +${bonus} 💵）`,
           y: btnY,
           variant: 'accent',
-          h: 108,
+          h,
+          fontSize: 31,
           act: () => {
             const adRes = this.lastAdQuota?.consume('double');
             if (adRes?.ok) {
@@ -878,40 +901,58 @@ export class AppFlow extends Component {
             }
           },
         });
-        btnY += 126;
+        btnY += h + gap;
       }
       if (canNext) {
+        const h = compactSettle ? 98 : 112;
         btnDefs.push({
           label: `下一关（第 ${nextId} 关）`,
           y: btnY,
           variant: 'primary',
-          h: 112,
+          h,
           act: () => this.startLevel(nextId),
         });
-        btnY += 128;
+        btnY += h + gap;
       } else if (finishedAllCampaign) {
+        const h = compactSettle ? 98 : 112;
         btnDefs.push({
           label: '🔥 前往每日无尽爆单榜',
           y: btnY,
           variant: 'primary',
-          h: 112,
+          h,
           act: () => this.showDailyBoard(),
         });
-        btnY += 128;
+        btnY += h + gap;
       }
+      if (upgradeInfo?.affordable && upgradeInfo.cheapestName) {
+        const h = 92;
+        btnDefs.push({
+          label: `🔧 够升「${upgradeInfo.cheapestName}」💵${upgradeInfo.cheapestCost} · 去强化 ›`,
+          y: btnY,
+          variant: 'accent',
+          h,
+          fontSize: 29,
+          act: () => {
+            this.metaToast = null;
+            this.showUpgrades();
+          },
+        });
+        btnY += h + gap;
+      }
+      const replayH = compactSettle ? 88 : 102;
       btnDefs.push({
         label: '重玩本关',
         y: btnY,
         variant: !canNext && !finishedAllCampaign ? 'primary' : 'secondary',
-        h: 102,
+        h: replayH,
         act: () => this.startLevel(this.lastLevelId),
       });
-      btnY += 118;
+      btnY += replayH + gap;
       btnDefs.push({
         label: '返回关卡列表',
         y: btnY,
         variant: 'secondary',
-        h: 96,
+        h: compactSettle ? 84 : 96,
         act: () => this.showLevels(),
       });
     }
@@ -920,7 +961,8 @@ export class AppFlow extends Component {
       const rect: Rect2D = { x: 200, y: b.y, w: 680, h: b.h };
       drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, b.variant);
       const isFilled = b.variant !== 'secondary';
-      makeLabel(root, b.label, DESIGN_W / 2, rect.y + rect.h / 2, isFilled ? 35 : 34, isFilled ? PAL.white : INK, {
+      const fs = b.fontSize ?? (isFilled ? 35 : 34);
+      makeLabel(root, b.label, DESIGN_W / 2, rect.y + rect.h / 2, fs, isFilled ? PAL.white : INK, {
         lw: isFilled ? 8 : 0,
       });
       buttons.push({ rect, action: b.act });
@@ -1047,22 +1089,28 @@ export class AppFlow extends Component {
 
     const canDouble =
       ds.cashEarned > 0 && !this.lastDoubleClaimed && Boolean(this.lastAdQuota?.canUse('double'));
+    const upgradeInfo = hasAffordableFacilityUpgrade(this.save);
+    const compactDaily = upgradeInfo.affordable;
     const btnDefs: Array<{
       label: string;
       y: number;
       variant: 'primary' | 'secondary' | 'accent';
       h: number;
+      fontSize?: number;
       act: () => void;
     }> = [];
 
-    let btnY = 1360;
+    let btnY = compactDaily ? 1344 : 1360;
+    const gap = compactDaily ? 16 : 20;
     if (canDouble) {
       const bonus = ds.cashEarned;
+      const h = compactDaily ? 104 : 112;
       btnDefs.push({
         label: `📺 看广告钞票 ×2（再领 +${bonus} 💵）`,
         y: btnY,
         variant: 'accent',
-        h: 112,
+        h,
+        fontSize: 32,
         act: () => {
           const adRes = this.lastAdQuota?.consume('double');
           if (adRes?.ok) {
@@ -1074,32 +1122,50 @@ export class AppFlow extends Component {
           }
         },
       });
-      btnY += 134;
+      btnY += h + gap;
     }
 
+    const againH = compactDaily ? 110 : 120;
     btnDefs.push({
       label: '🔥 再战今日（同种子冲榜）',
       y: btnY,
       variant: 'primary',
-      h: 120,
+      h: againH,
       act: () => this.startDaily(),
     });
-    btnY += 140;
+    btnY += againH + gap;
 
+    if (upgradeInfo.affordable && upgradeInfo.cheapestName) {
+      const h = 96;
+      btnDefs.push({
+        label: `🔧 够升「${upgradeInfo.cheapestName}」💵${upgradeInfo.cheapestCost} · 去强化 ›`,
+        y: btnY,
+        variant: 'accent',
+        h,
+        fontSize: 30,
+        act: () => {
+          this.metaToast = null;
+          this.showUpgrades();
+        },
+      });
+      btnY += h + gap;
+    }
+
+    const boardH = compactDaily ? 98 : 108;
     btnDefs.push({
       label: '🏆 查看今日完整爆单榜',
       y: btnY,
       variant: 'secondary',
-      h: 108,
+      h: boardH,
       act: () => this.showDailyBoard(),
     });
-    btnY += 126;
+    btnY += boardH + gap;
 
     btnDefs.push({
       label: '返回主界面',
       y: btnY,
       variant: 'secondary',
-      h: 102,
+      h: compactDaily ? 94 : 102,
       act: () => this.showHome(),
     });
 
@@ -1107,7 +1173,8 @@ export class AppFlow extends Component {
       const rect: Rect2D = { x: 180, y: b.y, w: 720, h: b.h };
       drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, b.variant);
       const isFilled = b.variant !== 'secondary';
-      makeLabel(root, b.label, DESIGN_W / 2, rect.y + rect.h / 2, isFilled ? 36 : 34, isFilled ? PAL.white : INK, {
+      const fs = b.fontSize ?? (isFilled ? 36 : 34);
+      makeLabel(root, b.label, DESIGN_W / 2, rect.y + rect.h / 2, fs, isFilled ? PAL.white : INK, {
         lw: isFilled ? 8 : 0,
       });
       buttons.push({ rect, action: b.act });

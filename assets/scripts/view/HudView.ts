@@ -136,8 +136,18 @@ export class HudView {
         ? '解压 · 不计时不失败'
         : game.mode === 'daily'
           ? `🔥 无尽 · 第 ${game.dailyWave} 波`
-          : `目标 ${game.level.targetScore}`;
-    this.targetText = makeLabel(this.root, tag, 179, 138, 24, game.mode === 'daily' ? PAL.gold : PAL.white, {
+          : game.level.type === 'boss'
+            ? `👑 Boss · 目标 ${game.level.targetScore}`
+            : game.level.type === 'rush'
+              ? `⚡ 冲分 · 目标 ${game.level.targetScore}`
+              : `目标 ${game.level.targetScore}`;
+    const tagColor =
+      game.mode === 'daily' || game.level.type === 'boss'
+        ? PAL.gold
+        : game.level.type === 'rush'
+          ? '#6BFFEA'
+          : PAL.white;
+    this.targetText = makeLabel(this.root, tag, 179, 138, 24, tagColor, {
       name: 'target',
       lw: 7,
     });

@@ -5,11 +5,12 @@
  * Cocos 侧启动时注入 `sys.localStorage`，单元测试注入内存实现。
  */
 
-import { CHAPTER_COUNT, chapterBossLevelId } from '../core/levels';
+import { CHAPTER_COUNT, TOTAL_LEVELS, chapterBossLevelId } from '../core/levels';
 import {
   CHECK_IN_REWARDS,
   CODEX_ENTRIES,
   DAILY_TASKS,
+  FACILITIES,
   calcRunCash,
   emptyFacilities,
   getFacilityDef,
@@ -20,7 +21,7 @@ import {
   type FacilityId,
   type FacilityLevels,
 } from '../core/meta';
-import type { Grade, PackageKind, Settlement } from '../core/types';
+import type { Grade, PackageKind, Settlement, TutorialKind } from '../core/types';
 
 /** 键值存储后端。 */
 export interface KVBackend {
@@ -110,6 +111,8 @@ export interface SaveData {
   codexUnlocked: string[];
   /** 每日固定种子无尽爆单纪录（跨日刷新今日最佳，同时保留历史最高）。 */
   dailyEndless: DailyEndlessState;
+  /** 已完成过的新手/新装置时停教学类型（避免重玩关卡反复时停打断手感）。 */
+  tutorialsSeen: TutorialKind[];
 }
 
 const KEY = 'yizhan-buhuang-save-v1';
@@ -152,6 +155,7 @@ function emptySave(): SaveData {
       today: emptyDailyEndlessToday(),
       allTime: { bestScore: 0, date: '', duration: 0 },
     },
+    tutorialsSeen: [],
   };
 }
 
@@ -194,6 +198,7 @@ export function loadSave(): SaveData {
           ...(parsed.dailyEndless?.allTime ?? {}),
         },
       },
+      tutorialsSeen: Array.isArray(parsed.tutorialsSeen) ? parsed.tutorialsSeen : [],
     };
   } catch {
     return emptySave();
@@ -252,6 +257,70 @@ export function isUnlocked(data: SaveData, levelId: number): boolean {
   if (!isChapterUnlocked(data, chapter)) return false;
   const prev = data.records[levelId - 1];
   return !!prev && prev.stars >= 1;
+}
+
+/**
+ * 返回玩家当前主线应继续推进的最新关卡（1..TOTAL_LEVELS）：
+ * 优先返回已解锁的最高关（若全 99 关均已解锁通关则返回 99）。
+ */
+export function highestUnlockedLevel(data: SaveData, totalLevels = TOTAL_LEVELS): number {
+  let latest = 1;
+  for (let id = 1; id <= totalLevels; id++) {
+    if (isUnlocked(data, id)) latest = id;
+  }
+  return latest;
+}
+
+/** 教学时停记录：避免重玩关卡或已看过教学时再次打断节奏。 */
+export function hasSeenTutorial(data: SaveData, kind: TutorialKind): boolean {
+  return data.tutorialsSeen.includes(kind);
+}
+
+export function markTutorialSeen(data: SaveData, kind: TutorialKind): void {
+  if (data.tutorialsSeen.includes(kind)) return;
+  data.tutorialsSeen.push(kind);
+  writeSave(data);
+}
+
+export function resetTutorialsSeen(data: SaveData): void {
+  if (data.tutorialsSeen.length === 0) return;
+  data.tutorialsSeen = [];
+  writeSave(data);
+}
+
+export interface AffordableUpgradeInfo {
+  affordable: boolean;
+  count: number;
+  cheapestId: FacilityId | null;
+  cheapestName: string | null;
+  cheapestCost: number | null;
+}
+
+/** 检测当前钞票是否已足够升级任意未满级驿站设施（用于红点与结算快捷条）。 */
+export function hasAffordableFacilityUpgrade(data: SaveData): AffordableUpgradeInfo {
+  let count = 0;
+  let cheapestId: FacilityId | null = null;
+  let cheapestName: string | null = null;
+  let cheapestCost: number | null = null;
+
+  for (const def of FACILITIES) {
+    const lv = data.facilities[def.id] ?? 0;
+    const cost = upgradeCost(def.id, lv);
+    if (cost === null || data.cash < cost) continue;
+    count += 1;
+    if (cheapestCost === null || cost < cheapestCost) {
+      cheapestCost = cost;
+      cheapestId = def.id;
+      cheapestName = def.name;
+    }
+  }
+  return {
+    affordable: count > 0,
+    count,
+    cheapestId,
+    cheapestName,
+    cheapestCost,
+  };
 }
 
 /** 发放额外钞票（例如结算看广告双倍钞票）并立即落盘。 */

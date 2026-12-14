@@ -21,6 +21,7 @@ import {
   PROP_LIMIT,
   RELAX_INTERVAL_RATE,
   REVIVE_BREATH_DURATION,
+  RUSH_VIP_COMBO_STEP,
   RUSH_WAVE_THRESHOLD,
   SCAN_DURATION,
   SCALE_DURATION,
@@ -288,6 +289,11 @@ export class Game {
   /** 顺手（充能）状态剩余时间。 */
   get flowLeftTime(): number {
     return Math.max(0, this.flowLeft);
+  }
+
+  /** 触发金色 VIP 万能包裹所需的连击步长（冲分关每 6 连击，其余每 10 连击）。 */
+  get vipComboStep(): number {
+    return this.mode === 'challenge' && this.level.type === 'rush' ? RUSH_VIP_COMBO_STEP : VIP_COMBO_STEP;
   }
 
   /** 是否处于顺手狂热状态。 */
@@ -882,7 +888,7 @@ export class Game {
   private grantPlaceScore(isUrgent: boolean, isFast = false, isVip = false): number {
     this.combo += 1;
     if (this.combo > this.maxCombo) this.maxCombo = this.combo;
-    if (this.combo % VIP_COMBO_STEP === 0) {
+    if (this.combo % this.vipComboStep === 0) {
       const hasVipOnBelt = this.belt.some((p) => p.kind === 'vip');
       if (!hasVipOnBelt && this.pendingVip < 1) {
         this.pendingVip += 1;

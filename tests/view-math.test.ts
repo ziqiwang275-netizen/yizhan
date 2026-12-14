@@ -8,8 +8,10 @@ import {
   comboPulseScale,
   grabPopScale,
   inRect,
+  propBadgeInfo,
   slamBannerCurve,
   squashStretchScale,
+  stageIntroCallout,
   toLocalPoint,
   toLocalRect,
   uiLocationToDesign,
@@ -188,5 +190,43 @@ describe('街机连包大字呼号与连击里程碑斩击（view/coord.ts）', 
     // HUD 连击脉冲
     assert.ok(comboPulseScale(0.12, 0.28) > 1.25, '中段脉冲应明显放大');
     assert.equal(comboPulseScale(0.35, 0.28), 1);
+  });
+});
+
+describe('道具角标一键直放状态与 Rush/Boss 开场横幅（view/coord.ts）', () => {
+  it('propBadgeInfo 准确区分库存直放、今日免费直放、看广告与次数用尽', () => {
+    const stock = propBadgeInfo('breath', 2, 3, true);
+    assert.equal(stock.mode, 'direct_stock');
+    assert.equal(stock.text, '×3');
+
+    const free = propBadgeInfo('breath', 2, 0, true);
+    assert.equal(free.mode, 'direct_free');
+    assert.equal(free.text, '免');
+
+    const adBreath = propBadgeInfo('breath', 1, 0, false);
+    assert.equal(adBreath.mode, 'ad');
+    assert.equal(adBreath.text, '📺');
+
+    const adClear = propBadgeInfo('clear', 1, 5, true);
+    assert.equal(adClear.mode, 'ad');
+    assert.equal(adClear.text, '📺');
+
+    const empty = propBadgeInfo('helper', 0, 5, true);
+    assert.equal(empty.mode, 'empty');
+    assert.equal(empty.text, '0');
+  });
+
+  it('stageIntroCallout 为 Rush / Boss / Final Boss 返回专属开场横幅，普通关与教学关返回 null', () => {
+    assert.equal(stageIntroCallout(1, 1, 'tutorial'), null);
+    assert.equal(stageIntroCallout(11, 2, 'normal'), null);
+
+    const rush = stageIntroCallout(15, 2, 'rush');
+    assert.equal(rush?.headline, 'RUSH HOUR!');
+
+    const boss = stageIntroCallout(20, 2, 'boss');
+    assert.equal(boss?.headline, 'BOSS STAGE!');
+
+    const finalBoss = stageIntroCallout(99, 10, 'boss');
+    assert.equal(finalBoss?.headline, 'FINAL BOSS!');
   });
 });
