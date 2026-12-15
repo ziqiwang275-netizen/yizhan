@@ -1,0 +1,68 @@
+{
+  "errors": [],
+  "cases": [
+    {
+      "win": "360x640",
+      "low": false,
+      "loaded": 54,
+      "digitWidth": 58.899993896484375
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "loaded": 54,
+      "digitWidth": 58.899993896484375
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "loaded": 54,
+      "digitWidth": 58.899993896484375
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "loaded": 54,
+      "digitWidth": 58.899993896484375
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "loaded": 54,
+      "digitWidth": 58.899993896484375
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "loaded": 54,
+      "digitWidth": 58.899993896484375
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "loaded": 54,
+      "digitWidth": 58.899993896484375
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "loaded": 54,
+      "digitWidth": 58.899993896484375
+    }
+  ],
+  "flows": [
+    "home / daily / pause",
+    "home / relax / result",
+    "levels / locked / selected / return / next chapter",
+    "lesson retry / drop / overview",
+    "props cancel / stock / empty / clear",
+    "revive / saved",
+    "result details / double once / next",
+    "tasks / checkin / upgrade",
+    "book / detail / category / locked",
+    "day 7 praise"
+  ],
+  "views": 432,
+  "presses": 336,
+  "chrome": "159.0.8154.59"
+}

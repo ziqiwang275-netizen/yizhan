@@ -18,6 +18,7 @@
    const why=state==='chapter'?'还差 '+m.page.gap+' 星章':'请先通过第 '+(item.id-1)+' 关'
    add(v,act,r,'第 '+item.id+' 关 · '+(locked?why:'目标 '+item.targetScore),enabled,why)
    g.save();g.translate(x+W/2,y+H/2+1.7*s*d);g.scale(s*(1-d*.012),s*(1-d*.025));g.translate(-w/2,-h/2)
+   v.ui20?.apply(g,v,'ticket',Math.floor((item.id-1)%10/2))
    const seam=wide?w-77:w-59,cx=(w+seam)*.5
    round(g,0,3,w,h-2,13,'#603e2e52')
    if(locked){
@@ -28,7 +29,8 @@
     Clay.tile(g,v.parts,current?'oat':'cream',0,0,w,h)
     round(g,3,3,seam-4,h-10,10,current?'#ffedb8':'#fffae8')
    }
-   if(current||v.depths.get(act))edge(g,1,1,w-2,h-3,12,current?'#a6441b':green,2.4)
+   if(current&&v.ui20)round(g,seam,2,w-seam-2,h-7,10,green)
+   if(current||v.depths.get(act))edge(g,1,1,w-2,h-3,12,current&&!v.ui20?'#a6441b':green,2.4)
    const main=locked?'#2f4e51':ink,gray=locked?'#375658':muted
    const tag=ChapterArt.types[item.type]
    const [bg,fg]=locked?['#c2dad4',main]:({normal:['#f0dfbf',muted],rush:['#166653',light],boss:['#8b2535',light],tutorial:['#cae6fc','#254856']})[item.type]
@@ -57,7 +59,7 @@
    if(state==='passed')ChapterArt.grade(g,im,item.grade,item.stars,cx,h*.30,h*.732,Math.min(36,h*.45),wide?19:16)
    else if(current){
     icon(g,im.flag,cx,h*.292,Math.min(36,h*.46))
-    text(g,'当前',cx,h*.74,14,51,'#842c18','center',.34)
+    text(g,'当前',cx,h*.74,14,51,v.ui20?light:'#842c18','center',.34)
    }else{
     icon(g,im.lock,cx,h*.32,Math.min(26,h*.37))
     text(g,state==='chapter'?'章未开':'先过'+(item.id-1)+'关',cx,h*.72,12,54,gray)
@@ -73,7 +75,7 @@
    add(v,'pause',a.b.pause,'暂停')
    return
   }
-  const m=v.base.render(g,{hide:{controls:true}}).info
+  const m=v.ui20?v.ui20.dialog(g,v):v.base.render(g,{hide:{controls:true}}).info
   for(const t of m.targets){
    const style=!t.enabled?'off':t.style==='main'?'coral':t.style==='mint'?'mint':t.act==='giveup'?'quiet':'cream'
    const title=t.act==='giveup'?'放弃复活，进入结算':t.label
@@ -98,18 +100,21 @@
   g.save();g.scale(s,s)
   const head=relax?'本次整理':daily?'本次得分':'本局得分'
   const high=d.newBest?'个人新高':d.newToday?'今日新高':''
+  if(v.ui20)v.ui20.score(g,v,top,h,head,high,relax?a.placed+' 件':a.score)
+  else{
   text(g,head,42,top+h*.2,16,80,muted,'left')
   if(high){
    round(g,42,top+h*.2+14,69,20,9,green)
    text(g,high,76,top+h*.2+24,13,66,light)
   }
   text(g,relax?a.placed+' 件':a.score,317,top+h*.22,Math.min(43,h*.226),192,relax?green:'#872f16','right',1)
+  }
   round(g,38,mid-h*.064,284,h*.334,11,'#fae9c8')
   if(daily){row(85,'今日最佳',d.today);row(180,'历史最佳',d.best);row(275,'存活时间',a.duration+' 秒')}
   else{row(85,'打包',a.packs+' 次');row(180,'最高连包',a.maxChain+' 次');row(275,'最高连击',a.maxCombo+' 次')}
   for(const x of [132,228])round(g,x,mid+h*.006,1.4,h*.20,1,'#dcbd8e')
   const y=l.rewardY,H=l.rewardH
-  round(g,28,y,304,H,12,relax?'#d9eeda':'#ffe7b0')
+  round(g,28,y,304,H,12,relax||v.ui20&&claim==='claimed'?'#d9eeda':'#ffe7b0')
   if(relax){
    icon(g,im.star,62,y+H/2,37)
    text(g,'累计打包 '+d.totalPacks+' 次',95,y+H*.34,17,220,green,'left')

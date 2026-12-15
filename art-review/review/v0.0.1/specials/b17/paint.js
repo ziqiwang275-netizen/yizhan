@@ -14,19 +14,22 @@
  function pause(g,v){
   const {o,art:{r},trial:a}=v,{W,H,s}=o
   v.targets=[];veil(g,v)
-  const y=(H+o.inset+43-o.bottom-334*s)/2
-  panel(g,v,[W/2-156*s,y,312*s,334*s])
+  const height=v.practice?394:334
+  const y=(H+o.inset+43-o.bottom-height*s)/2
+  panel(g,v,[W/2-156*s,y,312*s,height*s])
+  if(v.ui20)round(g,W/2-137*s,y+62*s,274*s,60*s,13*s,'#daecda')
   text(g,'分拣暂停',W/2,y+43*s,24*s,235*s,ink,'center',.62)
   const name=r.mode==='challenge'?'第 '+r.level+' 关 · '+r.title:r.name
   text(g,name,W/2,y+79*s,17*s,270*s,green)
   const easy=r.mode==='relax',daily=r.mode==='daily'
   const next=({easy:'舒缓',mild:'轻快',brisk:'悠闲'})[v.u.tier]
-  const state=v.scene.motion?SortMotion.frame(v.art,v.time,v.low):null
+  const state=v.practice?.frame??(v.scene.motion?SortMotion.frame(v.art,v.time,v.low):null)
   const sec=state?.seconds??r.seconds-((v.scene.trial?0:min(v.time,r.lesson?.ms??v.time))+(a?.elapsed||0))/1000
   const note=easy?'换档后会重新开始整理':daily?'重开沿用今天的题目':'当前 '+(state?.score??a?.score??0)+' 分    ·    剩余 '+ceil(sec)+' 秒'
   text(g,note,W/2,y+107*s,14*s,274*s,muted)
   const restart=easy?'切换到'+next:daily?'重开今日':v.scene.trial?'复位样本':'重开本关'
   const options=[['resume','继续分拣','coral'],[easy?'switch':'retry',restart,'mint'],['back',easy?'结束整理':daily?'返回今日榜':'返回选关','cream']]
+  if(v.practice)options.splice(2,0,['tryProps','道具试按 · 独立样本','cream'])
   options.forEach(([id,label,style],i)=>drawKey(g,v,id,[W/2-122*s,y+(134+i*60)*s,244*s,50*s],label,style,i?17:20))
  }
  function claim(g,v){
@@ -35,6 +38,7 @@
   const more=k==='breath',h=more?362:304,y=(H+v.o.inset+43-v.o.bottom-h*s)*.5
   v.targets=[];veil(g,v)
   panel(g,v,[W/2-156*s,y,312*s,h*s])
+  if(v.ui20)round(g,W/2-137*s,y+76*s,274*s,57*s,13*s,'#daecda')
   Clay.tile(g,v.parts,'oat',W/2-33*s,y-34*s,66*s,66*s)
   icon(g,v.game.materials[k],W/2,y-3*s,48*s)
   text(g,name+' · 获取方式',W/2,y+57*s,22*s,262*s,ink,'center',.52)
@@ -138,5 +142,5 @@
    return state
   }finally{ctx.restore()}
  }
- Object.assign(U,{game,paint})
+ Object.assign(U,{game,paint,pause})
 })(UI17)

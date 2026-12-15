@@ -22,6 +22,7 @@
    text(g,value,(cx+13)*s,cy-1,18*s,(w-37)*s,ink,'center',.28)
   }
   const unlocked=M.catalog.profiles[u.profile].ids.length
+  if(v.ui20)return v.ui20.modes(g,v,unlocked)
   for(const [i,t] of targets.entries()){
    const {id,name,rect:r}=t,[x,y,w,h]=r,c=x+w*.5,mid=y+h*.5
    const d=depths.get(id)||0,press=v.low?0:d
@@ -73,6 +74,7 @@
   const pending=!!v.pending
   const title=group==='upgrades'?'驿站升级':StationDesk.labels[group]
   StationChrome.draw(g,im,{...o,cash:u.cash,praise:u.praise,title})
+  v.ui20?.apply(g,v,'station')
   const key=(id,r,name,style,px,en=true,why='',paint)=>drawKey(g,v,id,scaled(s,...r),name,style,px,en&&!pending,why,paint)
   const board=group==='dailyBoard'
   const label=(str,x,y,size,w,col=ink,align='left',b=0)=>text(g,str,x,y,size,w,col,align,b)
@@ -97,11 +99,12 @@
    D.tasks.forEach((r,i)=>{
     const y=top+i*(gap+h),t=u.tasks[i],done=t.progress>=r.target
     paper(14,y,332,h)
+    if(v.ui20&&done&&!t.claimed)round(g,21,y+14,4,h-31,2,green)
     icon(g,im[['task','flame','cup'][i]],46,y+h*.385,46)
     label(r.title,75,y+h*.234,18,146,ink,'left',.35)
     label(r.desc,75,y+h*.493,14,151,muted)
     round(g,31,y+h*.755-5,121,10,5,'#d5b98a')
-    if(t.progress)round(g,31,y+h*.755-5,121*t.progress/r.target,10,5,done?'#24755c':'#99572f')
+    if(t.progress)round(g,31,y+h*.755-5,121*min(1,t.progress/r.target),10,5,done?'#24755c':'#99572f')
     label(t.progress+' / '+r.target,213,y+h*.755,15,57,green,'right')
     icon(g,im.stCash,254,y+h*.214,24)
     label('+'+r.rewardCash,272,y+h*.215,17,60)
@@ -178,6 +181,7 @@
  function catalog(g,v){
   const {o,u,im}=v,{s}=o,press=Array.from(v.depths.keys()).at(-1)
   const view={...v.view,low:v.low,press,push:v.depths.get(press)||0}
+  if(v.ui20?.active&&v.ui20.name==='catalog')Object.assign(view,{ms:v.ui20.age,turn:u.detail?0:u.page?-1:1})
   // Keep the room, 30 illustrations, silhouettes and reveal masks from B08.
   const skin={...im,hide:{wallet:true,title:true,counts:true},paintRoom:ctx=>{
    StationChrome.draw(ctx,im,{...o,title:'包裹图鉴',cash:u.cash,praise:u.praise})

@@ -39,12 +39,13 @@
   return {y,h,header,intro,rewardY,rewardH,gridY,rowH,footer,offer,acts}
  }
  function copy(d){
+  if(d.mode==='daily'&&d.rank==null)return ['今日暂未上榜','获得分数后可查看今日排名']
   if(d.mode==='daily')return [
    d.rank===1?'今日榜首   ·   超越 '+d.beat+'% 店长':'今日第 '+d.rank+' 名   ·   超越 '+d.beat+'% 店长',
    d.rank===1?'已登顶今日爆单榜':'距上一名「'+d.ahead+'」还差 '+d.gap+' 分']
   if(d.mode==='relax')return ['本轮整理了 '+d.s.placed+' 件包裹','今日收工，辛苦啦']
   const a=d.s
-  const note=d.last?'全部 99 关已通关':d.gap?'再攒 '+d.gap+' 颗星章解锁第 2 章':
+  const note=d.last?'全部 99 关已通关':d.gap?'再攒 '+d.gap+' 颗星章解锁第 '+(Math.floor(d.level/10)+1)+' 章':
    a.cleared?'可以挑战第 '+(d.level+1)+' 关了':a.failed?'溢出满格   ·   剩 '+d.remain+' 秒，距 B 线 '+a.shortfall+' 分':
     '未达 B 线   ·   还差 '+a.shortfall+' 分，约 '+a.packsNeeded+' 次打包'
   return [note,'B 线 '+round(d.goal*.6)+'    目标 '+d.goal+'    S 线 '+round(d.goal*1.5)]
@@ -128,7 +129,7 @@
    }else text(challenge?'未通关':daily?d.tier:'打包 '+a.packs+' 次',169,y+h*.764,17,130,challenge?red:jade)
   }
   const actorW=min(118,h*1.17)
-  if(!hide.actor)root.AchaiResult.draw(g,p.im,d.pose,m.t,282-actorW/2,y+h-actorW*.799,actorW,live.low)
+  if(!hide.actor)root.AchaiResult.draw(g,p.im,d.pose,live.actorTime??m.t,282-actorW/2,y+h-actorW*.799,actorW,live.low)
   if(hide.header)return
   g.save();g.translate(180,y+h+(l.intro-2)/2)
   g.scale(1,max(.08,m.flip));g.translate(0,-(l.intro-2)/2)

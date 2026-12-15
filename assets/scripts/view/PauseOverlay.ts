@@ -1,3 +1,4 @@
+import { icon } from './clay';
 /**
  * 局内暂停弹窗（支持挑战模式 / 解压模式差异化操作）。
  *
@@ -8,16 +9,14 @@
 import { Node } from 'cc';
 import type { Mode } from '../core/types';
 import { inRect, type Point2D, type Rect2D } from './coord';
-import { DESIGN_H, DESIGN_W } from './layout';
+import { DESIGN_W } from './layout';
 import {
   INK,
   PAL,
-  addGraphics,
+  modalCard,
   drawButtonPanel,
-  fillRect,
   makeLabel,
   makeNode,
-  panel,
 } from './style';
 
 export interface PauseCallbacks {
@@ -53,20 +52,12 @@ export class PauseOverlay {
     this.isOpen = true;
     this.root.active = true;
 
-    const gNode = makeNode('pauseBg', this.root);
-    const g = addGraphics(gNode, DESIGN_W, DESIGN_H);
 
     // 半透明遮罩 + 居中木牌
-    fillRect(g, 0, 0, DESIGN_W, DESIGN_H, '#2B1C12', 165);
-    panel(g, 190, 680, 700, 790, {
-      fill: PAL.cream,
-      shade: '#EEDCC6',
-      r: 32,
-      lw: 7,
-      shadow: 12,
-    });
+    const { card, g } = modalCard(this.root, 'pauseBg', 190, 680, 700, 790);
 
-    makeLabel(this.root, '已暂停', DESIGN_W / 2, 790, 82, PAL.primary, { lw: 14 });
+    icon(card, 'meterPause', 394, 795, 84);
+    makeLabel(card, '已暂停', DESIGN_W / 2 + 56, 790, 72, PAL.primary, { lw: 12 });
 
     const defs: Array<{ label: string; primary?: boolean; accent?: boolean; action: () => void }> = [
       { label: '继续分拣', primary: true, action: cb.onResume },
@@ -87,8 +78,7 @@ export class PauseOverlay {
       const rect: Rect2D = { x: 290, y: 920 + i * 165, w: 500, h: 124 };
       const variant = item.primary ? 'primary' : item.accent ? 'accent' : 'secondary';
       drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, variant);
-      makeLabel(
-        this.root,
+      makeLabel(card,
         item.label,
         rect.x + rect.w / 2,
         rect.y + rect.h / 2,
@@ -107,15 +97,9 @@ export class PauseOverlay {
     this.buttons = [];
   }
 
-  /** 消费弹窗内点击；弹窗打开时恒返回 true 阻止穿透到局内。 */
-  handleTap(p: Point2D): boolean {
-    if (!this.isOpen) return false;
-    for (const b of this.buttons) {
-      if (inRect(p, b.rect)) {
-        b.action();
-        return true;
-      }
-    }
-    return true;
+  /** 由 GameView 在同一按钮内松手后确认，弹窗空白区域不穿透。 */
+  buttonAt(p: Point2D): OverlayButton | undefined {
+    if (!this.isOpen) return undefined;
+    return this.buttons.find(b => inRect(p, b.rect));
   }
 }

@@ -1,0 +1,767 @@
+[
+ {
+  "id": "home",
+  "title": "驿站首页",
+  "group": "首页与选关",
+  "note": "点选模式后看主按钮变化。挑战模式从当前进度开始，首件教学可从下方直接进入。",
+  "kind": "home",
+  "controls": [
+   "challenge",
+   "daily",
+   "relax",
+   "start",
+   "upgrade",
+   "book",
+   "task",
+   "checkin"
+  ],
+  "modes": {
+   "challenge": [
+    "挑战模式",
+    "每日无尽",
+    "解压模式",
+    "选关分拣",
+    "驿站升级",
+    "包裹图鉴",
+    "每日任务",
+    "每日签到"
+   ],
+   "daily": [
+    "挑战模式",
+    "每日无尽",
+    "解压模式",
+    "查看今日榜",
+    "驿站升级",
+    "包裹图鉴",
+    "每日任务",
+    "每日签到"
+   ],
+   "relax": [
+    "挑战模式",
+    "每日无尽",
+    "解压模式",
+    "开始解压",
+    "驿站升级",
+    "包裹图鉴",
+    "每日任务",
+    "每日签到"
+   ]
+  }
+ },
+ {
+  "id": "levels",
+  "title": "章节选关",
+  "group": "首页与选关",
+  "note": "深绿票根标记当前关。点灰色票查看解锁条件，也可以翻章查看其他关卡。",
+  "kind": "levels",
+  "controls": [
+   "prev",
+   "next",
+   "back",
+   "lv21",
+   "lv22",
+   "lv23",
+   "lv24",
+   "lv25",
+   "lv26",
+   "lv27",
+   "lv28",
+   "lv29",
+   "lv30"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "gate",
+  "title": "章节门槛",
+  "group": "首页与选关",
+  "note": "区分星章不足与前一关未通过。",
+  "kind": "levels",
+  "controls": [
+   "prev",
+   "next",
+   "back",
+   "lv11",
+   "lv12",
+   "lv13",
+   "lv14",
+   "lv15",
+   "lv16",
+   "lv17",
+   "lv18",
+   "lv19",
+   "lv20"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "end",
+  "title": "第 99 关",
+  "group": "首页与选关",
+  "note": "通栏显示皇冠、目标和时长，不挤压星章。",
+  "kind": "levels",
+  "controls": [
+   "prev",
+   "next",
+   "back",
+   "lv91",
+   "lv92",
+   "lv93",
+   "lv94",
+   "lv95",
+   "lv96",
+   "lv97",
+   "lv98",
+   "lv99"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "daily",
+  "title": "每日爆单榜",
+  "group": "首页与选关",
+  "note": "个人成绩与追赶目标在榜单之前，分数沿右边对齐。",
+  "kind": "station",
+  "controls": [
+   "challenge",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "outside",
+  "title": "榜外成绩",
+  "group": "首页与选关",
+  "note": "突出个人记录，保留前十名与今日挑战入口。",
+  "kind": "station",
+  "controls": [
+   "challenge",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "lesson",
+  "title": "首关引导",
+  "group": "分拣台",
+  "note": "从带上的箱子拖向同字货架，松手看落点反馈。这里只演示引导。",
+  "kind": "game",
+  "controls": [
+   "parcel",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "rack",
+  "title": "六列高峰",
+  "group": "分拣台",
+  "note": "点击传送带重放三连包。道具仅作回放，试按请选「道具按压」。",
+  "kind": "game",
+  "controls": [
+   "replay",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "rush",
+  "title": "冲分关",
+  "group": "分拣台",
+  "note": "计时保持固定，闪电牌只占空列。",
+  "kind": "game",
+  "controls": [
+   "pause",
+   "demo-breath",
+   "demo-clear",
+   "demo-helper"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "boss",
+  "title": "章节 Boss",
+  "group": "分拣台",
+  "note": "查看英文标题、数字和中文副标题。",
+  "kind": "game",
+  "controls": [
+   "pause",
+   "demo-breath",
+   "demo-clear",
+   "demo-helper"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "final",
+  "title": "终章 Boss",
+  "group": "分拣台",
+  "note": "检查双列十件与六位目标分。点击暂停可继续。",
+  "kind": "game",
+  "controls": [
+   "pause",
+   "demo-breath",
+   "demo-clear",
+   "demo-helper"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "tournament",
+  "title": "每日无尽",
+  "group": "分拣台",
+  "note": "显示波次和已坚持时长。暂停面板沿用当前主题。",
+  "kind": "game",
+  "controls": [
+   "pause",
+   "demo-breath",
+   "demo-clear",
+   "demo-helper"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "relax",
+  "title": "解压分拣",
+  "group": "分拣台",
+  "note": "隐藏限时和道具催促。可在暂停面板切换节奏。",
+  "kind": "game",
+  "controls": [
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "props",
+  "title": "道具按压",
+  "group": "弹窗与反馈",
+  "note": "库存、免费和获取分开提示。道具只改变当前校样。",
+  "kind": "game",
+  "controls": [
+   "pause",
+   "breath",
+   "clear",
+   "helper"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "breath",
+  "title": "喘息领取",
+  "group": "弹窗与反馈",
+  "note": "先看效果和代价，再试取消、好评或模拟广告。",
+  "kind": "game",
+  "controls": [
+   "ad",
+   "praise",
+   "cancel"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "clear",
+  "title": "清仓选列",
+  "group": "弹窗与反馈",
+  "note": "先选模拟广告，再点有货列。空列和柜外取消，额度不变。",
+  "kind": "game",
+  "controls": [
+   "ad",
+   "cancel"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "helper",
+  "title": "帮手领取",
+  "group": "弹窗与反馈",
+  "note": "看剩余处理量与确认反馈。",
+  "kind": "game",
+  "controls": [
+   "ad",
+   "cancel"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "pause",
+  "title": "挑战暂停",
+  "group": "弹窗与反馈",
+  "note": "主操作继续，重开和退出分开。",
+  "kind": "dialogs",
+  "controls": [
+   "resume",
+   "retry",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "dailyPause",
+  "title": "每日暂停",
+  "group": "弹窗与反馈",
+  "note": "今日种子对齐，重开保留题目。",
+  "kind": "dialogs",
+  "controls": [
+   "resume",
+   "retry",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "softPause",
+  "title": "解压暂停",
+  "group": "弹窗与反馈",
+  "note": "明确提示换档将重开。",
+  "kind": "dialogs",
+  "controls": [
+   "resume",
+   "switch",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "revive",
+  "title": "爆仓复活",
+  "group": "弹窗与反馈",
+  "note": "看清保留项、重置项和放弃后果，试按模拟视频。",
+  "kind": "dialogs",
+  "controls": [
+   "video",
+   "giveup"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "dailyRevive",
+  "title": "每日复活",
+  "group": "弹窗与反馈",
+  "note": "对照挑战复活与今日榜成绩。",
+  "kind": "dialogs",
+  "controls": [
+   "video",
+   "giveup"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "saved",
+  "title": "挑战复活回执",
+  "group": "弹窗与反馈",
+  "note": "复活后清空积压、溢出归零，显示紧急停带提示。",
+  "kind": "dialogs",
+  "controls": [],
+  "modes": {}
+ },
+ {
+  "id": "savedDaily",
+  "title": "每日复活回执",
+  "group": "弹窗与反馈",
+  "note": "复活成功后仍显示每日波次。",
+  "kind": "dialogs",
+  "controls": [],
+  "modes": {}
+ },
+ {
+  "id": "double",
+  "title": "奖励翻倍",
+  "group": "弹窗与反馈",
+  "note": "分开本次金额和翻倍后金额，仅作演示。",
+  "kind": "dialogs",
+  "controls": [
+   "video",
+   "cancel"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "wait",
+  "title": "视频等待",
+  "group": "弹窗与反馈",
+  "note": "回执前禁用重复操作。此页停在等待帧。",
+  "kind": "dialogs",
+  "controls": [],
+  "modes": {}
+ },
+ {
+  "id": "failed",
+  "title": "视频失败",
+  "group": "弹窗与反馈",
+  "note": "写明未扣次数，提供返回选项。",
+  "kind": "dialogs",
+  "controls": [
+   "again",
+   "cancel"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "cancel",
+  "title": "视频取消",
+  "group": "弹窗与反馈",
+  "note": "取消后再次查看可用选项。",
+  "kind": "dialogs",
+  "controls": [
+   "again",
+   "cancel"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "win",
+  "title": "顺利通关",
+  "group": "结算单",
+  "note": "先看本局结果和奖励。点「查看明细」再看全部统计，合上后主操作仍在原位。",
+  "kind": "results",
+  "controls": [
+   "stats",
+   "double",
+   "next",
+   "retry",
+   "levels"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "stars",
+  "title": "星章不足",
+  "group": "结算单",
+  "note": "先看本局结果和奖励。点「查看明细」再看全部统计，合上后主操作仍在原位。",
+  "kind": "results",
+  "controls": [
+   "stats",
+   "double",
+   "retry",
+   "levels"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "loss",
+  "title": "爆仓结算",
+  "group": "结算单",
+  "note": "先看本局结果和奖励。点「查看明细」再看全部统计，合上后主操作仍在原位。",
+  "kind": "results",
+  "controls": [
+   "stats",
+   "double",
+   "retry",
+   "levels"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "timeout",
+  "title": "时间用尽",
+  "group": "结算单",
+  "note": "先看本局结果和奖励。点「查看明细」再看全部统计，合上后主操作仍在原位。",
+  "kind": "results",
+  "controls": [
+   "stats",
+   "double",
+   "retry",
+   "levels"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "finale",
+  "title": "终章通关",
+  "group": "结算单",
+  "note": "先看本局结果和奖励。点「查看明细」再看全部统计，合上后主操作仍在原位。",
+  "kind": "results",
+  "controls": [
+   "stats",
+   "double",
+   "board",
+   "retry",
+   "levels"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "ranking",
+  "title": "每日成绩",
+  "group": "结算单",
+  "note": "先看本局结果和奖励。点「查看明细」再看全部统计，合上后主操作仍在原位。",
+  "kind": "results",
+  "controls": [
+   "stats",
+   "double",
+   "daily",
+   "board",
+   "home"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "best",
+  "title": "每日榜首",
+  "group": "结算单",
+  "note": "先看本局结果和奖励。点「查看明细」再看全部统计，合上后主操作仍在原位。",
+  "kind": "results",
+  "controls": [
+   "stats",
+   "double",
+   "daily",
+   "board",
+   "home"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "done",
+  "title": "解压收工",
+  "group": "结算单",
+  "note": "先看本局结果和奖励。点「查看明细」再看全部统计，合上后主操作仍在原位。",
+  "kind": "results",
+  "controls": [
+   "stats",
+   "again",
+   "home"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "upgrades",
+  "title": "驿站升级",
+  "group": "经营与收藏",
+  "note": "能升级、缺钞票、已满级分开表达。试按升级观察余额。",
+  "kind": "station",
+  "controls": [
+   "shelf",
+   "conveyor",
+   "scanner",
+   "packTable",
+   "clerk",
+   "basket",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "poor",
+  "title": "余额不足",
+  "group": "经营与收藏",
+  "note": "直接显示差额，保留价格。",
+  "kind": "station",
+  "controls": [
+   "shelf",
+   "conveyor",
+   "scanner",
+   "packTable",
+   "clerk",
+   "basket",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "tasks",
+  "title": "每日任务",
+  "group": "经营与收藏",
+  "note": "领取优先于签到入口，等待期间防止重复领取。",
+  "kind": "station",
+  "controls": [
+   "claim0",
+   "checkin",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "checkin",
+  "title": "七日签到",
+  "group": "经营与收藏",
+  "note": "区分已签、今日与未来。试领第三天奖励。",
+  "kind": "station",
+  "controls": [
+   "sign",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "seventh",
+  "title": "第七日大奖",
+  "group": "经营与收藏",
+  "note": "最后一天只增加好评，保留钞票余额。",
+  "kind": "station",
+  "controls": [
+   "sign",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "book",
+  "title": "包裹图鉴",
+  "group": "经营与收藏",
+  "note": "切换分类、翻页、点开彩卡和剪影。",
+  "kind": "catalog",
+  "controls": [
+   "tab-all",
+   "tab-normal",
+   "tab-special",
+   "tab-weird",
+   "n_box",
+   "n_doc",
+   "n_soft",
+   "n_shoe",
+   "n_gift",
+   "n_book",
+   "n_cloth",
+   "n_misc",
+   "s_furniture",
+   "s_fresh",
+   "s_china",
+   "s_pet",
+   "prev",
+   "next",
+   "back"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "detail",
+  "title": "已收集详情",
+  "group": "经营与收藏",
+  "note": "物件、特性和故事分层。点下方合上详情。",
+  "kind": "catalog",
+  "controls": [
+   "close"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "locked",
+  "title": "未收集详情",
+  "group": "经营与收藏",
+  "note": "先交代解锁条件，再展示奖励。",
+  "kind": "catalog",
+  "controls": [
+   "close"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L1",
+  "title": "1 · 拿起与上架",
+  "group": "连续分拣",
+  "note": "拿起亮框里的西区箱，拖到西区。试着在回带途中重新拿起。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L2",
+  "title": "2 · 满列发货",
+  "group": "连续分拣",
+  "note": "先放西区，再将下一件送至东区。看满列合盖、封箱与落章。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L3",
+  "title": "3 · 大件入柜",
+  "group": "连续分拣",
+  "note": "看清加宽带。东区仅剩一格时也能收下这件大件。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L4",
+  "title": "4 · 易碎加固",
+  "group": "连续分拣",
+  "note": "冲分牌退场后等待易碎件。先上架，再点击锁住的货架。",
+  "kind": "game",
+  "controls": [
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L14",
+  "title": "14 · 扫码显形",
+  "group": "连续分拣",
+  "note": "先点问号件，等面单显形再拖动。滑出再松手会取消。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L24",
+  "title": "24 · 超重称重",
+  "group": "连续分拣",
+  "note": "送到左下磅秤，观察称重、转入货架和落位。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L33",
+  "title": "33 · 急件优先",
+  "group": "连续分拣",
+  "note": "拖动急件经过列牌。秒牌随行，教学时停期间保持读数。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L42",
+  "title": "42 · 退货入箱",
+  "group": "连续分拣",
+  "note": "将退货袋送入右下异常箱，观察箱盖和件数。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L51",
+  "title": "51 · 双带分拣",
+  "group": "连续分拣",
+  "note": "先处理下带，观察商品与生鲜列牌的对应关系。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ },
+ {
+  "id": "L56",
+  "title": "56 · 高峰三连包",
+  "group": "连续分拣",
+  "note": "按录制次序试拖三件。先用 VIP 补生鲜列，帮手接两列，再接上带急件和下带烘焙件。",
+  "kind": "game",
+  "controls": [
+   "practiceAction",
+   "pause"
+  ],
+  "modes": {}
+ }
+]

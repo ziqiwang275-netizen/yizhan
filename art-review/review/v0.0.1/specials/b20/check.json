@@ -1,0 +1,227 @@
+{
+  "cases": [
+    {
+      "tag": "360x640/home",
+      "track": "Motion",
+      "targets": 8
+    },
+    {
+      "tag": "360x640/levels",
+      "track": "Motion",
+      "targets": 13
+    },
+    {
+      "tag": "360x640/tasks",
+      "track": "Motion",
+      "targets": 3
+    },
+    {
+      "tag": "360x640/win",
+      "track": "Motion",
+      "targets": 5
+    },
+    {
+      "tag": "360x640/book",
+      "track": "Motion",
+      "targets": 19
+    },
+    {
+      "tag": "360x640/detail",
+      "track": "Motion",
+      "targets": 1
+    },
+    {
+      "tag": "360x640/revive",
+      "track": "Motion",
+      "targets": 2
+    },
+    {
+      "tag": "360x640/breath",
+      "track": "Motion",
+      "targets": 3
+    },
+    {
+      "tag": "360x640/home/daily",
+      "track": "Motion",
+      "targets": 8
+    },
+    {
+      "tag": "360x640/win/stats",
+      "track": "Motion",
+      "targets": 1
+    },
+    {
+      "tag": "360x640/L1/pause",
+      "track": "Motion",
+      "targets": 4
+    },
+    {
+      "tag": "390x845/home",
+      "track": "Motion",
+      "targets": 8
+    },
+    {
+      "tag": "390x845/levels",
+      "track": "Motion",
+      "targets": 13
+    },
+    {
+      "tag": "390x845/tasks",
+      "track": "Motion",
+      "targets": 3
+    },
+    {
+      "tag": "390x845/win",
+      "track": "Motion",
+      "targets": 5
+    },
+    {
+      "tag": "390x845/book",
+      "track": "Motion",
+      "targets": 19
+    },
+    {
+      "tag": "390x845/detail",
+      "track": "Motion",
+      "targets": 1
+    },
+    {
+      "tag": "390x845/revive",
+      "track": "Motion",
+      "targets": 2
+    },
+    {
+      "tag": "390x845/breath",
+      "track": "Motion",
+      "targets": 3
+    },
+    {
+      "tag": "390x845/home/daily",
+      "track": "Motion",
+      "targets": 8
+    },
+    {
+      "tag": "390x845/win/stats",
+      "track": "Motion",
+      "targets": 1
+    },
+    {
+      "tag": "390x845/L1/pause",
+      "track": "Motion",
+      "targets": 4
+    },
+    {
+      "tag": "430x932/home",
+      "track": "Motion",
+      "targets": 8
+    },
+    {
+      "tag": "430x932/levels",
+      "track": "Motion",
+      "targets": 13
+    },
+    {
+      "tag": "430x932/tasks",
+      "track": "Motion",
+      "targets": 3
+    },
+    {
+      "tag": "430x932/win",
+      "track": "Motion",
+      "targets": 5
+    },
+    {
+      "tag": "430x932/book",
+      "track": "Motion",
+      "targets": 19
+    },
+    {
+      "tag": "430x932/detail",
+      "track": "Motion",
+      "targets": 1
+    },
+    {
+      "tag": "430x932/revive",
+      "track": "Motion",
+      "targets": 2
+    },
+    {
+      "tag": "430x932/breath",
+      "track": "Motion",
+      "targets": 3
+    },
+    {
+      "tag": "430x932/home/daily",
+      "track": "Motion",
+      "targets": 8
+    },
+    {
+      "tag": "430x932/win/stats",
+      "track": "Motion",
+      "targets": 1
+    },
+    {
+      "tag": "430x932/L1/pause",
+      "track": "Motion",
+      "targets": 4
+    },
+    {
+      "tag": "360x840/home",
+      "track": "Motion",
+      "targets": 8
+    },
+    {
+      "tag": "360x840/levels",
+      "track": "Motion",
+      "targets": 13
+    },
+    {
+      "tag": "360x840/tasks",
+      "track": "Motion",
+      "targets": 3
+    },
+    {
+      "tag": "360x840/win",
+      "track": "Motion",
+      "targets": 5
+    },
+    {
+      "tag": "360x840/book",
+      "track": "Motion",
+      "targets": 19
+    },
+    {
+      "tag": "360x840/detail",
+      "track": "Motion",
+      "targets": 1
+    },
+    {
+      "tag": "360x840/revive",
+      "track": "Motion",
+      "targets": 2
+    },
+    {
+      "tag": "360x840/breath",
+      "track": "Motion",
+      "targets": 3
+    },
+    {
+      "tag": "360x840/home/daily",
+      "track": "Motion",
+      "targets": 8
+    },
+    {
+      "tag": "360x840/win/stats",
+      "track": "Motion",
+      "targets": 1
+    },
+    {
+      "tag": "360x840/L1/pause",
+      "track": "Motion",
+      "targets": 4
+    }
+  ],
+  "frames": 532,
+  "interruptions": 12,
+  "receipt": 4
+}

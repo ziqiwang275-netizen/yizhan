@@ -1,3 +1,4 @@
+import { icon } from './clay';
 /**
  * 局内道具获取与使用确认弹窗（策划案 5.1 / 13.2）。
  *
@@ -17,12 +18,10 @@ import { DESIGN_H, DESIGN_W } from './layout';
 import {
   INK,
   PAL,
-  addGraphics,
+  modalCard,
   drawButtonPanel,
-  fillRect,
   makeLabel,
   makeNode,
-  panel,
 } from './style';
 
 export type PropAcquireMethod = 'stock' | 'free_daily' | 'praise' | 'ad';
@@ -71,8 +70,6 @@ export class PropModal {
     this.root.active = true;
 
     const meta = PROP_META[kind];
-    const gNode = makeNode('propModalBg', this.root);
-    const g = addGraphics(gNode, DESIGN_W, DESIGN_H);
 
     // 先构建按钮列表，再按实际按钮数量精确计算卡片高度，彻底消除底部多余空白
     const options: Array<{
@@ -126,26 +123,16 @@ export class PropModal {
     });
 
     // 暗色遮罩 + 自适应高度居中卡片（弱化底部色带避免截断感）
-    fillRect(g, 0, 0, DESIGN_W, DESIGN_H, '#12152E', 180);
     const cardH = 310 + options.length * 148;
     const cardY = Math.round((DESIGN_H - cardH) / 2);
-    panel(g, 130, cardY, 820, cardH, {
-      fill: PAL.cream,
-      shade: '#F2E7D8',
-      light: PAL.white,
-      r: 34,
-      lw: 7,
-      shadow: 14,
-      hi: 0.08,
-      lo: 0.06,
-    });
+    const { card, g } = modalCard(this.root, 'propModalBg', 130, cardY, 820, cardH);
 
-    makeLabel(this.root, `${meta.icon}  ${meta.name}`, DESIGN_W / 2, cardY + 92, 62, PAL.primary, {
+    icon(card, kind, DESIGN_W/2-meta.name.length*29-18, cardY+88, 96);
+    makeLabel(card, meta.name, DESIGN_W / 2+58, cardY + 92, 58, PAL.primary, {
       lw: 12,
     });
-    makeLabel(this.root, meta.desc, DESIGN_W / 2, cardY + 172, 27, INK);
-    makeLabel(
-      this.root,
+    makeLabel(card, meta.desc, DESIGN_W / 2, cardY + 172, 27, INK);
+    makeLabel(card,
       `本局剩余可用 ${remainingInRun} 次 · 当前好评 ${save.praise}`,
       DESIGN_W / 2,
       cardY + 226,
@@ -162,7 +149,7 @@ export class PropModal {
         : opt.variant === 'primary' || opt.variant === 'accent'
           ? PAL.white
           : INK;
-      makeLabel(this.root, opt.label, rect.x + rect.w / 2, rect.y + rect.h / 2, 34, textFill, {
+      makeLabel(card, opt.label, rect.x + rect.w / 2, rect.y + rect.h / 2, 34, textFill, {
         lw: opt.variant === 'primary' || opt.variant === 'accent' ? 7 : 0,
       });
       this.buttons.push({ rect, disabled: opt.disabled, action: opt.action });
@@ -177,14 +164,8 @@ export class PropModal {
     this.buttons = [];
   }
 
-  handleTap(p: Point2D): boolean {
-    if (!this.isOpen) return false;
-    for (const b of this.buttons) {
-      if (inRect(p, b.rect)) {
-        if (!b.disabled) b.action();
-        return true;
-      }
-    }
-    return true;
+  buttonAt(p: Point2D): ModalButton | undefined {
+    if (!this.isOpen) return undefined;
+    return this.buttons.find(b => !b.disabled && inRect(p, b.rect));
   }
 }

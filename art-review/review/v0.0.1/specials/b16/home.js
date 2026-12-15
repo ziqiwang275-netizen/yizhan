@@ -137,9 +137,9 @@
     g.drawImage(a.torso,198,570,812,460)
     g.restore()
   }
-  function draw(ctx, images, x, y, width, seconds=0, reduced=false) {
+  function draw(ctx, images, x, y, width, seconds=0, reduced=false, pose) {
     const g=ctx, a=images
-    const {breath:b, blink, flick, grip, tilt, headDip:dip, look, settle, tail}=sample(seconds,reduced)
+    const {breath:b, blink, flick, grip, tilt, headDip:dip, look, settle, tail}=pose||sample(seconds,reduced)
     g.save()
     g.translate(x,y)
     g.scale(width/1000,width/1000)
@@ -374,7 +374,7 @@ globalThis.B11Home=async function(data,win,load){
   }
   g.restore()
  }
- function draw(g,ms,low,depths=new Map()){
+ function draw(g,ms,low,depths=new Map(),review){
   const seconds=low?0:ms/1000
   function paint(list,src=null,dx=0,dy=0){
    for(const {src:[sx,sy],dest:[x,y,w,h],url} of list){
@@ -387,7 +387,8 @@ globalThis.B11Home=async function(data,win,load){
   const [x,y,w,h]=o.frames.leaf.rect,px=x+w*.08,py=y+h*.08
   g.save();g.translate(px,py);g.rotate(1.7*Math.PI/180*Math.sin(2*Math.PI*seconds/5.4))
   paint(parts.leaf,null,-px,-py);g.restore()
-  globalThis.AchaiIdle.draw(g,dog,...o.actor,seconds,low)
+  review?.light(g,o.actor)
+  globalThis.AchaiIdle.draw(g,dog,...o.actor,seconds,low,review?.pose)
   paint(front);paint(parts.normal)
   const [mark,caption]=modes[mode]
   paint([caption])

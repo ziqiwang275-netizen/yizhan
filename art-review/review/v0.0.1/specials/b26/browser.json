@@ -1,0 +1,99 @@
+{
+  "chrome": "159.0.8154.59",
+  "exercise": [
+    "home",
+    "levels",
+    "touchCancel",
+    "wrong",
+    "tenDrills",
+    "pauseScan",
+    "propsReturn",
+    "alertPack",
+    "slip",
+    "home",
+    "daily",
+    "ranking",
+    "details",
+    "relax",
+    "done",
+    "tasks"
+  ],
+  "results": [
+    {
+      "width": 360,
+      "height": 640,
+      "low": false,
+      "scores": [
+        13,
+        126,
+        146,
+        146,
+        146,
+        10,
+        186,
+        10,
+        180,
+        56890
+      ],
+      "visits": 10,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "low": true,
+      "scores": [
+        13,
+        126,
+        146,
+        146,
+        146,
+        10,
+        186,
+        10,
+        180,
+        56890
+      ],
+      "visits": 10,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "low": false,
+      "scores": [
+        13,
+        126,
+        146,
+        146,
+        146,
+        10,
+        186,
+        10,
+        180,
+        56890
+      ],
+      "visits": 10,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "low": true,
+      "scores": [
+        13,
+        126,
+        146,
+        146,
+        146,
+        10,
+        186,
+        10,
+        180,
+        56890
+      ],
+      "visits": 10,
+      "errors": []
+    }
+  ]
+}

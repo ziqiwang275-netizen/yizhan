@@ -18,7 +18,7 @@
    },
    get(g,k){
     if(k==='strokeText')return (str,x,y,w)=>{
-     if(v.id==='rack'&&/^余 \d/.test(str)){
+     if((v.id==='rack'||v.practice?.n===56)&&/^余 \d/.test(str)){
       g.save();round(g,x-20,y-15,40,18,8,'#154c40');g.restore();return
      }
      if(!v.sampleBacking||g.strokeStyle!==g.fillStyle){
@@ -56,6 +56,7 @@
   add(v,id,rect,title,enabled,why)
   const [x,y,w,h]=rect,d=enabled?v.depths.get(id)||0:0
   const push=v.low?0:d
+  if(v.ui20&&enabled&&['back','home','levels','cancel','giveup'].includes(id))style='cream'
   g.save();g.translate(x+w/2,y+h/2+push*1.7*v.o.s);g.scale(1-.012*push,1-.025*push)
   const base=style==='coral',dark=style==='teal'
   const tone=dark?light:style==='quiet'?muted:ink
@@ -67,6 +68,7 @@
   }else if(base){
    Clay.tile(g,v.parts,'biscuit',l,t,w,h)
    Clay.tile(g,v.parts,style,l+3,t+2,w-6,h-6)
+   if(v.ui20)edge(g,l+5,t+4,w-10,h-11,Math.min(17,h*.31),'#fff2bdad',1.4)
   }else Clay.tile(g,v.parts,style==='quiet'?'oat':style,l,t,w,h)
   if(d>0)edge(g,l+3,t+3,w-6,h-9,min(13,h*.3),dark?light:green,2)
   if(paint)paint(w,h)
@@ -105,7 +107,10 @@
   for(const p of [x+20,x+w-20])Clay.tile(g,v.parts,'pin',p-5,y+17,10,10)
  }
  const scaled=(s,...a)=>a.map(n=>n*s)
- function veil(g,v){round(g,0,0,v.o.W,v.o.H,0,'#122927a6')}
+ function veil(g,v){
+  if(v.ui20)return v.ui20.veil(g,v)
+  round(g,0,0,v.o.W,v.o.H,0,'#122927a6')
+ }
  function cue(g,v,rect,line,warning=false){
   const [x,y,w,h]=rect
   round(g,x,y,w,h,h*.4,warning?red:green)

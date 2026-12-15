@@ -1,0 +1,18 @@
+{
+  "browser": "159.0.8154.59",
+  "phoneLayouts": 36,
+  "actions": 9,
+  "checks": [
+    "scrub",
+    "pause",
+    "restart",
+    "playAfterEnd",
+    "reduced",
+    "systemReduced",
+    "rapidSelection",
+    "compare",
+    "2x",
+    "toggleSign"
+  ],
+  "errors": []
+}

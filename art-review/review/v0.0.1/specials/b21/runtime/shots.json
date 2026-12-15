@@ -1,0 +1,99 @@
+{
+  "viewport": {
+    "width": 360,
+    "height": 780
+  },
+  "chrome": "159.0.8154.59",
+  "index": "879b4b3b76d0a8e79c5727be53248f5fd6d91533691f733cab71b02b56b5f13a",
+  "shots": {
+    "home": {
+      "taps": [],
+      "sha256": "fde547cf0b51d87bfdbf42c397d1ac1ac763ec2021070697fe6db3a166655b67"
+    },
+    "levels": {
+      "taps": [
+        [
+          180,
+          344
+        ]
+      ],
+      "sha256": "b08f693da5fb15611ea7c565eee7d92480f73c9b8548333807a27678b587562e"
+    },
+    "daily": {
+      "taps": [
+        [
+          180,
+          405
+        ]
+      ],
+      "sha256": "b81ef00322117733e66c15f0cf58b5c66f554917a1583ff11fe2cbb76ad45b01"
+    },
+    "relax": {
+      "taps": [
+        [
+          180,
+          462
+        ]
+      ],
+      "sha256": "ad5425f3615bc345228a9ac7cdee98320aa69d7aef5323de8f6c1c477d219b92"
+    },
+    "upgrades": {
+      "taps": [
+        [
+          65,
+          661
+        ]
+      ],
+      "sha256": "37de8f7cced85e21b66dfa9e51a0d140ffc5279cea573bbb0ca3a4c0cb0ebc4f"
+    },
+    "book": {
+      "taps": [
+        [
+          144,
+          661
+        ]
+      ],
+      "sha256": "fde354e1b0f56dc9260ee2fb6a845295047c35b67f393e2a1458341f04439545"
+    },
+    "tasks": {
+      "taps": [
+        [
+          224,
+          661
+        ]
+      ],
+      "sha256": "8e6edf7fb0173f87c18b2e883e54194ef203124f869abb60ac2b62ffa802e27d"
+    },
+    "checkin": {
+      "taps": [
+        [
+          305,
+          661
+        ]
+      ],
+      "sha256": "63b1fdcedb27f6c66ade203323126007670ae7b077a1c2cfb3eb1b925ade5139"
+    },
+    "L1": {
+      "taps": [
+        [
+          180,
+          525
+        ]
+      ],
+      "sha256": "71e3c96ed10d9193d19cd96389e935a706cd628be01677a382d513a79efbefff"
+    },
+    "pause": {
+      "taps": [
+        [
+          180,
+          525
+        ],
+        [
+          342,
+          22
+        ]
+      ],
+      "sha256": "10a142d6662641eb2711ce1f428760cf9ce738f100a5f8efd7ff93278ad1cbcb"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { icon, picture } from './clay';
 /**
  * 局外循环界面渲染库（升级 / 每日任务 / 7 日签到 / 30 种包裹图鉴）。
  *
@@ -48,6 +49,7 @@ import {
   makeLabel,
   makeNode,
   panel,
+  popIcon,
 } from './style';
 
 export interface MetaButton {
@@ -62,13 +64,14 @@ export type CodexFilter = 'all' | CodexCategory;
 
 export function drawResourceBar(root: Node, g: Graphics, save: SaveData, y = 28): void {
   const pills: Array<{ icon: string; text: string; x: number; w: number; fill: string }> = [
-    { icon: '💵', text: `${save.cash}`, x: 40, w: 320, fill: PAL.paper },
-    { icon: '👍', text: `${save.praise}`, x: 380, w: 320, fill: PAL.paper },
-    { icon: '⭐', text: `${totalStars(save)}/${MAX_STARS}`, x: 720, w: 320, fill: PAL.paper },
+    { icon: 'cash', text: `${save.cash}`, x: 40, w: 320, fill: PAL.paper },
+    { icon: 'heart', text: `${save.praise}`, x: 380, w: 320, fill: PAL.paper },
+    { icon: 'star', text: `${totalStars(save)}/${MAX_STARS}`, x: 720, w: 320, fill: PAL.paper },
   ];
   for (const p of pills) {
     panel(g, p.x, y, p.w, 68, { fill: p.fill, shade: '#EADCC8', r: 22, lw: 5, shadow: 5 });
-    makeLabel(root, `${p.icon} ${p.text}`, p.x + p.w / 2, y + 34, 30, INK);
+    icon(root, p.icon, p.x+51, y+34, 52);
+    makeLabel(root, p.text, p.x + p.w / 2 + 24, y + 34, 32, INK);
   }
 }
 
@@ -113,7 +116,7 @@ export function buildUpgradesScreen(
 
     // 图标徽章
     badge(g, 134, y + cardH / 2, 56, PAL.cream, { lw: 5, shadow: 4 });
-    makeLabel(root, def.icon, 134, y + cardH / 2, 56, INK);
+    icon(root, def.id, 134, y + cardH / 2, 112);
 
     // 名称与等级
     makeLabel(root, def.name, 220, y + 66, 38, INK, { align: 'left' });
@@ -327,7 +330,9 @@ export function buildCheckInScreen(
     });
 
     makeLabel(root, `第 ${rw.day} 天`, x + cardW / 2, y + 50, 30, INK);
-    makeLabel(root, '💵', x + cardW / 2, y + 132, 68, INK);
+    const cash = icon(root, 'cash', x + cardW / 2, y + 132, 96);
+    if (isToday) popIcon(cash);
+    if (claimed) icon(root, 'rtnCheck', x + cardW/2 + 45, y + 155, 43);
     makeLabel(root, rw.label, x + cardW / 2, y + 214, 30, PAL.primaryDark);
     makeLabel(
       root,
@@ -352,7 +357,9 @@ export function buildCheckInScreen(
     lw: d7Today ? 8 : OUTLINE,
     shadow: 10,
   });
-  makeLabel(root, '🏆 第 7 天大奖', startX + 210, d7Y + 78, 38, PAL.primaryDark);
+  const heart = icon(root, 'heart', startX + 86, d7Y + 78, 76);
+  if (d7Today) popIcon(heart);
+  makeLabel(root, '第 7 天大奖', startX + 250, d7Y + 78, 38, PAL.primaryDark);
   makeLabel(root, `👍 ${day7.label}（可兑换免费喘息）`, startX + 350, d7Y + 158, 30, INK);
   makeLabel(
     root,
@@ -468,7 +475,7 @@ export function buildCodexScreen(
       shadow: 7,
     });
 
-    makeLabel(root, unlocked ? entry.icon : '❓', x + cardW / 2, y + 84, 68, INK);
+    picture(root, 'book', (unlocked ? 'card_' : 'lock_') + entry.id, x + cardW/2 - 63, y + 21, 126, 126, 'fit');
     makeLabel(
       root,
       unlocked ? entry.name : '未解锁',
@@ -639,9 +646,9 @@ export function buildDailyBoardScreen(
   const listW = DESIGN_W - 96;
   const listH = 1368;
   panel(g, listX, listY, listW, listH, {
-    fill: '#232852',
-    shade: '#181C3E',
-    light: '#38407A',
+    fill: '#254F47',
+    shade: '#143932',
+    light: '#367364',
     r: 28,
     lw: OUTLINE,
     shadow: 10,
@@ -651,10 +658,10 @@ export function buildDailyBoardScreen(
 
   // 表头
   const headerY = listY + 38;
-  makeLabel(root, '名次', listX + 76, headerY, 24, '#C8D0F5');
-  makeLabel(root, '驿站店长', listX + 200, headerY, 24, '#C8D0F5', { align: 'left' });
-  makeLabel(root, '存活', listX + 610, headerY, 24, '#C8D0F5');
-  makeLabel(root, '连击', listX + 735, headerY, 24, '#C8D0F5');
+  makeLabel(root, '名次', listX + 76, headerY, 24, '#EBFAEC');
+  makeLabel(root, '驿站店长', listX + 200, headerY, 24, '#EBFAEC', { align: 'left' });
+  makeLabel(root, '存活', listX + 610, headerY, 24, '#EBFAEC');
+  makeLabel(root, '连击', listX + 735, headerY, 24, '#EBFAEC');
   makeLabel(root, '得分', listX + listW - 56, headerY, 24, PAL.gold, { align: 'right' });
 
   const rowStartY = listY + 72;
@@ -664,19 +671,19 @@ export function buildDailyBoardScreen(
     const row = board.rows[i];
     const ry = rowStartY + i * (rowH + rowGap);
     const isTop3 = row.rank <= 3;
-    const fill = row.isPlayer ? '#FFF3C4' : isTop3 ? '#343C75' : '#2A3163';
-    const shade = row.isPlayer ? '#F5D67B' : isTop3 ? '#272D5C' : '#202650';
+    const fill = row.isPlayer ? '#FFF3C4' : isTop3 ? '#387767' : '#2E6156';
+    const shade = row.isPlayer ? '#F5D67B' : isTop3 ? '#265D50' : '#234D43';
     panel(g, listX + 22, ry, listW - 44, rowH, {
       fill,
       shade,
-      stroke: row.isPlayer ? PAL.primary : isTop3 ? PAL.gold : '#454F8C',
+      stroke: row.isPlayer ? PAL.primary : isTop3 ? PAL.gold : '#4B8676',
       r: 20,
       lw: row.isPlayer ? 6 : 3.5,
       shadow: 4,
     });
 
     const badgeFill =
-      row.rank === 1 ? PAL.gold : row.rank === 2 ? '#CBD6EB' : row.rank === 3 ? '#E59A64' : '#454F8C';
+      row.rank === 1 ? PAL.gold : row.rank === 2 ? '#CBD6EB' : row.rank === 3 ? '#E59A64' : '#4B8676';
     badge(g, listX + 76, ry + rowH / 2, 30, badgeFill, { lw: 3.5, shadow: 3 });
     makeLabel(
       root,
@@ -689,7 +696,7 @@ export function buildDailyBoardScreen(
     );
 
     const textCol = row.isPlayer ? INK : PAL.white;
-    const subCol = row.isPlayer ? PAL.primaryDark : '#C8D0F5';
+    const subCol = row.isPlayer ? PAL.primaryDark : '#EBFAEC';
     makeLabel(root, row.name, listX + 136, ry + rowH / 2, 30, textCol, { align: 'left' });
     makeLabel(root, `${row.duration}s`, listX + 610, ry + rowH / 2, 26, subCol);
     makeLabel(root, `${row.maxCombo}`, listX + 735, ry + rowH / 2, 26, subCol);

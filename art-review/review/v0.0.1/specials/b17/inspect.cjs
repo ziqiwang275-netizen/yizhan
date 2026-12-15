@@ -1,5 +1,5 @@
 'use strict'
-const {load,render,createCanvas,json}=require('./source.cjs')
+const {load,render,createCanvas,json}=require(process.env.AUDIT_B20==='1'?'../b20/source.cjs':'./source.cjs')
 const assert=require('node:assert/strict')
 const mask=createCanvas(980,166),ctx=mask.getContext('2d')
 const lin=Array.from({length:256},(_,i)=>i<=10?i/3294.6:((i/255+.055)/1.055)**2.4)
@@ -9,6 +9,7 @@ let labels=0,short=Infinity,count=0,pairs=0,taps=0,worst=22,sample,peak=0
 const issues={},summary=[]
 const overlap=([x,y,w,h],[a,b,c,d])=>Math.min(x+w,a+c)-Math.max(a,x)>.02&&Math.min(y+h,b+d)-Math.max(y,b)>.02
 function audit(v,measure){
+ v.ui20?.cancel()
  const {W,H,inset,bottom,wx,dy}=v.o,key=v.id+'_'+v.i+(v.expanded?'_detail':'')
  const issue=(k,id)=>{(issues[k]??=new Set()).add(id)}
  v.trace=(g,s,x,y,limit)=>{
@@ -41,7 +42,7 @@ function audit(v,measure){
  }
  for(const low of [false,true]){
   v.low=low;v.sampleBacking=measure
-  const art=render(v),old=render(v,true)
+  const art=render(v),old=render(v,v.ui20?'original':true)
   pairs++
   if(art.data().equals(old.data()))issue('duplicate',key)
   for(const [j,t]of v.targets.entries()){

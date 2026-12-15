@@ -1,0 +1,78 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 756,
+      "height": 748,
+      "r_frame_rate": "30/1",
+      "nb_read_frames": "1081"
+    }
+  ],
+  "format": {
+    "duration": "36.033333"
+  },
+  "track": [
+    {
+      "id": "L1",
+      "start": 0,
+      "end": 3.3,
+      "score": 13
+    },
+    {
+      "id": "L2",
+      "start": 3.3,
+      "end": 7.3,
+      "score": 126
+    },
+    {
+      "id": "L3",
+      "start": 7.3,
+      "end": 9.8,
+      "score": 146
+    },
+    {
+      "id": "L4",
+      "start": 9.8,
+      "end": 16.633333333333333,
+      "score": 146
+    },
+    {
+      "id": "L14",
+      "start": 16.633333333333333,
+      "end": 20.1,
+      "score": 146
+    },
+    {
+      "id": "L24",
+      "start": 20.1,
+      "end": 23.3,
+      "score": 10
+    },
+    {
+      "id": "L33",
+      "start": 23.3,
+      "end": 25.8,
+      "score": 186
+    },
+    {
+      "id": "L42",
+      "start": 25.8,
+      "end": 28.3,
+      "score": 10
+    },
+    {
+      "id": "L51",
+      "start": 28.3,
+      "end": 30.8,
+      "score": 180
+    },
+    {
+      "id": "L56",
+      "start": 30.8,
+      "end": 36.03333333333333,
+      "score": 56890
+    }
+  ]
+}

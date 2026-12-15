@@ -58,8 +58,8 @@ export interface PropButtonRect {
   h: number;
 }
 
-/** HUD 暂停按钮热区（设计稿坐标）。 */
-export const PAUSE_BUTTON_RECT: Readonly<Rect2D> = { x: 986, y: 30, w: 78, h: 76 };
+/** 最短 360 × 640 画幅按高度适配时保留 48 × 48 的暂停热区，内收绘制按钮。 */
+export const PAUSE_BUTTON_RECT: Readonly<Rect2D> = { x: DESIGN_W - 176, y: 0, w: 176, h: 176 };
 
 /** 磅秤投放区热区（L24+ 超重件关卡显示，位于功能区上半部左侧）。 */
 export const SCALE_STATION_RECT: Readonly<Rect2D> = { x: 60, y: FUNC_TOP + 46, w: 450, h: 148 };

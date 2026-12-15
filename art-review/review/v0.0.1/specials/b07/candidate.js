@@ -38,7 +38,7 @@
   function render(g,opt={}){
    const {hide={},mode='full',reference}=opt,{group,id,live,chapter}=a,data=q.data[group]
    const run=(im,h)=>group==='levels'?root.ChapterArt.render(g,im,o,data,id,chapter,live,h):
-    group==='dialogs'?root.DialogFX.render(g,im,o,data,id,live,h):root.ResultSheet.render(g,im,o,data[id],live,h)
+    group==='dialogs'?root.DialogFX.render(g,im,o,data,id,opt.live??live,h):root.ResultSheet.render(g,im,o,data[id],live,h)
    if(mode==='original')return {info:run({...ui,[e.key+'_'+e.window]:reference},{}),passes:1}
    if(mode==='base'){root.B07Draw.backdrop(g,e,assets,state,hide);return {info:null,passes:1}}
    return root.B07Draw.frame(g,e,assets,state,ui,run,hide)

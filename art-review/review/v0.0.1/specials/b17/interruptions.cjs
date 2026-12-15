@@ -1,6 +1,7 @@
 'use strict'
 const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict')
-const {file,json}=require('./source.cjs'),url=pathToFileURL(file('index.html')).href
+const b20=process.argv.includes('--b20')
+const {file,json}=require(b20?'../b20/source.cjs':'./source.cjs'),url=pathToFileURL(file('index.html')).href
 const result={errors:[],runs:[]}
 async function run(browser,i,low){
  const win=OpeningData.windows[i],[width,height]=win.split('x').map(Number)
@@ -46,7 +47,23 @@ async function run(browser,i,low){
   await switchTo('rack',n);assert.equal((await state()).paused,'true');assert.equal(await at(),pauseAt)
   await switchTo('rack',i);await key('back');await ready('levels');assert.equal((await state()).chapter,'6')
   const entries=await p.evaluate(()=>window.entries)
-  assert.deepEqual(entries,low?[]:[120,165])
+  assert.deepEqual(entries,low||b20?[]:[120,165])
+  if(b20){
+   await goto('win')
+   const seq=await p.evaluate(()=>{
+    const s=document.querySelector('#stage').dataset,states=[]
+    for(const key of ['stats','closeStats','stats']){
+     document.querySelector('[data-key="'+key+'"]').click()
+     states.push([s.fx,s.expanded])
+    }
+    window.dispatchEvent(new Event('blur'))
+    states.push([s.fx,s.expanded])
+    return states
+   })
+   assert.deepEqual(seq,[[low?'':'panel','true'],[low?'':'return','false'],[low?'':'panel','true'],['','true']])
+   assert.deepEqual(await p.evaluate(()=>window.entries),[])
+   await key('closeStats')
+  }
   await goto('win');await key('stats');await switchTo('win',n);assert.equal((await state()).expanded,'true')
   await switchTo('win',i);await key('closeStats');await key('next');await ready('selected')
   await key('pause');await key('back');await ready('levels')

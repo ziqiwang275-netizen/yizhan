@@ -1,0 +1,2315 @@
+{
+  "pages": 54,
+  "pairs": 496,
+  "taps": 1640,
+  "short": 44,
+  "labels": 14928,
+  "used": 464,
+  "missing": [],
+  "count": 6992,
+  "worst": 4.693757990880044,
+  "sample": [
+    "boss_0",
+    "BOSS STAGE!"
+  ],
+  "peak": 29888332,
+  "issues": {},
+  "summary": [
+    {
+      "key": "home_0",
+      "actions": [
+        "challenge",
+        "daily",
+        "relax",
+        "start",
+        "upgrade",
+        "book",
+        "task",
+        "checkin"
+      ],
+      "sourceBytes": 22928824
+    },
+    {
+      "key": "levels_0",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv21",
+        "lv22",
+        "lv23",
+        "lv24",
+        "lv25",
+        "lv26",
+        "lv27",
+        "lv28",
+        "lv29",
+        "lv30"
+      ],
+      "sourceBytes": 9497740
+    },
+    {
+      "key": "gate_0",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv11",
+        "lv12",
+        "lv13",
+        "lv14",
+        "lv15",
+        "lv16",
+        "lv17",
+        "lv18",
+        "lv19",
+        "lv20"
+      ],
+      "sourceBytes": 9497740
+    },
+    {
+      "key": "end_0",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv91",
+        "lv92",
+        "lv93",
+        "lv94",
+        "lv95",
+        "lv96",
+        "lv97",
+        "lv98",
+        "lv99"
+      ],
+      "sourceBytes": 9497740
+    },
+    {
+      "key": "daily_0",
+      "actions": [
+        "challenge",
+        "back"
+      ],
+      "sourceBytes": 9623788
+    },
+    {
+      "key": "outside_0",
+      "actions": [
+        "challenge",
+        "back"
+      ],
+      "sourceBytes": 9623788
+    },
+    {
+      "key": "lesson_0",
+      "actions": [
+        "parcel",
+        "pause"
+      ],
+      "sourceBytes": 12572236
+    },
+    {
+      "key": "rack_0",
+      "actions": [
+        "replay",
+        "pause"
+      ],
+      "sourceBytes": 19099536
+    },
+    {
+      "key": "rush_0",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 14330296
+    },
+    {
+      "key": "boss_0",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 13711756
+    },
+    {
+      "key": "final_0",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 20508524
+    },
+    {
+      "key": "tournament_0",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 16245596
+    },
+    {
+      "key": "relax_0",
+      "actions": [
+        "pause"
+      ],
+      "sourceBytes": 8675552
+    },
+    {
+      "key": "props_0",
+      "actions": [
+        "pause",
+        "breath",
+        "clear",
+        "helper"
+      ],
+      "sourceBytes": 20339244
+    },
+    {
+      "key": "breath_0",
+      "actions": [
+        "ad",
+        "praise",
+        "cancel"
+      ],
+      "sourceBytes": 20339244
+    },
+    {
+      "key": "clear_0",
+      "actions": [
+        "ad",
+        "cancel"
+      ],
+      "sourceBytes": 20339244
+    },
+    {
+      "key": "helper_0",
+      "actions": [
+        "ad",
+        "cancel"
+      ],
+      "sourceBytes": 20339244
+    },
+    {
+      "key": "pause_0",
+      "actions": [
+        "resume",
+        "retry",
+        "back"
+      ],
+      "sourceBytes": 15064844
+    },
+    {
+      "key": "dailyPause_0",
+      "actions": [
+        "resume",
+        "retry",
+        "back"
+      ],
+      "sourceBytes": 16071768
+    },
+    {
+      "key": "softPause_0",
+      "actions": [
+        "resume",
+        "switch",
+        "back"
+      ],
+      "sourceBytes": 12034168
+    },
+    {
+      "key": "revive_0",
+      "actions": [
+        "video",
+        "giveup"
+      ],
+      "sourceBytes": 14941112
+    },
+    {
+      "key": "dailyRevive_0",
+      "actions": [
+        "video",
+        "giveup"
+      ],
+      "sourceBytes": 16263776
+    },
+    {
+      "key": "saved_0",
+      "actions": [],
+      "sourceBytes": 9237624
+    },
+    {
+      "key": "savedDaily_0",
+      "actions": [],
+      "sourceBytes": 8478532
+    },
+    {
+      "key": "double_0",
+      "actions": [
+        "video",
+        "cancel"
+      ],
+      "sourceBytes": 13518044
+    },
+    {
+      "key": "wait_0",
+      "actions": [],
+      "sourceBytes": 12079752
+    },
+    {
+      "key": "failed_0",
+      "actions": [
+        "again",
+        "cancel"
+      ],
+      "sourceBytes": 13180684
+    },
+    {
+      "key": "cancel_0",
+      "actions": [
+        "again",
+        "cancel"
+      ],
+      "sourceBytes": 13033228
+    },
+    {
+      "key": "win_0",
+      "actions": [
+        "stats",
+        "double",
+        "next",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16063296
+    },
+    {
+      "key": "win_0_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16063296
+    },
+    {
+      "key": "stars_0",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 15802368
+    },
+    {
+      "key": "stars_0_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 15802368
+    },
+    {
+      "key": "loss_0",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 15711780
+    },
+    {
+      "key": "loss_0_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 15711780
+    },
+    {
+      "key": "timeout_0",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 15711780
+    },
+    {
+      "key": "timeout_0_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 15711780
+    },
+    {
+      "key": "finale_0",
+      "actions": [
+        "stats",
+        "double",
+        "board",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 15931584
+    },
+    {
+      "key": "finale_0_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 15931584
+    },
+    {
+      "key": "ranking_0",
+      "actions": [
+        "stats",
+        "double",
+        "daily",
+        "board",
+        "home"
+      ],
+      "sourceBytes": 16066560
+    },
+    {
+      "key": "ranking_0_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16066560
+    },
+    {
+      "key": "best_0",
+      "actions": [
+        "stats",
+        "double",
+        "daily",
+        "board",
+        "home"
+      ],
+      "sourceBytes": 15870144
+    },
+    {
+      "key": "best_0_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 15870144
+    },
+    {
+      "key": "done_0",
+      "actions": [
+        "stats",
+        "again",
+        "home"
+      ],
+      "sourceBytes": 15093952
+    },
+    {
+      "key": "done_0_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 15093952
+    },
+    {
+      "key": "upgrades_0",
+      "actions": [
+        "shelf",
+        "conveyor",
+        "scanner",
+        "packTable",
+        "clerk",
+        "basket",
+        "back"
+      ],
+      "sourceBytes": 10278124
+    },
+    {
+      "key": "poor_0",
+      "actions": [
+        "shelf",
+        "conveyor",
+        "scanner",
+        "packTable",
+        "clerk",
+        "basket",
+        "back"
+      ],
+      "sourceBytes": 10278124
+    },
+    {
+      "key": "tasks_0",
+      "actions": [
+        "claim0",
+        "checkin",
+        "back"
+      ],
+      "sourceBytes": 9393388
+    },
+    {
+      "key": "checkin_0",
+      "actions": [
+        "sign",
+        "back"
+      ],
+      "sourceBytes": 9591148
+    },
+    {
+      "key": "seventh_0",
+      "actions": [
+        "sign",
+        "back"
+      ],
+      "sourceBytes": 9591148
+    },
+    {
+      "key": "book_0",
+      "actions": [
+        "tab-all",
+        "tab-normal",
+        "tab-special",
+        "tab-weird",
+        "n_box",
+        "n_doc",
+        "n_soft",
+        "n_shoe",
+        "n_gift",
+        "n_book",
+        "n_cloth",
+        "n_misc",
+        "s_furniture",
+        "s_fresh",
+        "s_china",
+        "s_pet",
+        "prev",
+        "next",
+        "back"
+      ],
+      "sourceBytes": 8151736
+    },
+    {
+      "key": "detail_0",
+      "actions": [
+        "close"
+      ],
+      "sourceBytes": 8561336
+    },
+    {
+      "key": "locked_0",
+      "actions": [
+        "close"
+      ],
+      "sourceBytes": 8151736
+    },
+    {
+      "key": "L1_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 12572236
+    },
+    {
+      "key": "L2_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 12572940
+    },
+    {
+      "key": "L3_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 13481452
+    },
+    {
+      "key": "L4_0",
+      "actions": [
+        "pause"
+      ],
+      "sourceBytes": 14537016
+    },
+    {
+      "key": "L14_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 15417036
+    },
+    {
+      "key": "L24_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 18694632
+    },
+    {
+      "key": "L33_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 19687532
+    },
+    {
+      "key": "L42_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 17864868
+    },
+    {
+      "key": "L51_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 20240624
+    },
+    {
+      "key": "L56_0",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 19099536
+    },
+    {
+      "key": "home_1",
+      "actions": [
+        "challenge",
+        "daily",
+        "relax",
+        "start",
+        "upgrade",
+        "book",
+        "task",
+        "checkin"
+      ],
+      "sourceBytes": 26902020
+    },
+    {
+      "key": "levels_1",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv21",
+        "lv22",
+        "lv23",
+        "lv24",
+        "lv25",
+        "lv26",
+        "lv27",
+        "lv28",
+        "lv29",
+        "lv30"
+      ],
+      "sourceBytes": 12004048
+    },
+    {
+      "key": "gate_1",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv11",
+        "lv12",
+        "lv13",
+        "lv14",
+        "lv15",
+        "lv16",
+        "lv17",
+        "lv18",
+        "lv19",
+        "lv20"
+      ],
+      "sourceBytes": 12004048
+    },
+    {
+      "key": "end_1",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv91",
+        "lv92",
+        "lv93",
+        "lv94",
+        "lv95",
+        "lv96",
+        "lv97",
+        "lv98",
+        "lv99"
+      ],
+      "sourceBytes": 12004048
+    },
+    {
+      "key": "daily_1",
+      "actions": [
+        "challenge",
+        "back"
+      ],
+      "sourceBytes": 10587548
+    },
+    {
+      "key": "outside_1",
+      "actions": [
+        "challenge",
+        "back"
+      ],
+      "sourceBytes": 10587548
+    },
+    {
+      "key": "lesson_1",
+      "actions": [
+        "parcel",
+        "pause"
+      ],
+      "sourceBytes": 13819972
+    },
+    {
+      "key": "rack_1",
+      "actions": [
+        "replay",
+        "pause"
+      ],
+      "sourceBytes": 20287508
+    },
+    {
+      "key": "rush_1",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 15583208
+    },
+    {
+      "key": "boss_1",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 14918624
+    },
+    {
+      "key": "final_1",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 21774468
+    },
+    {
+      "key": "tournament_1",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 17500840
+    },
+    {
+      "key": "relax_1",
+      "actions": [
+        "pause"
+      ],
+      "sourceBytes": 9652824
+    },
+    {
+      "key": "props_1",
+      "actions": [
+        "pause",
+        "breath",
+        "clear",
+        "helper"
+      ],
+      "sourceBytes": 21605188
+    },
+    {
+      "key": "breath_1",
+      "actions": [
+        "ad",
+        "praise",
+        "cancel"
+      ],
+      "sourceBytes": 21605188
+    },
+    {
+      "key": "clear_1",
+      "actions": [
+        "ad",
+        "cancel"
+      ],
+      "sourceBytes": 21605188
+    },
+    {
+      "key": "helper_1",
+      "actions": [
+        "ad",
+        "cancel"
+      ],
+      "sourceBytes": 21605188
+    },
+    {
+      "key": "pause_1",
+      "actions": [
+        "resume",
+        "retry",
+        "back"
+      ],
+      "sourceBytes": 16275536
+    },
+    {
+      "key": "dailyPause_1",
+      "actions": [
+        "resume",
+        "retry",
+        "back"
+      ],
+      "sourceBytes": 17275492
+    },
+    {
+      "key": "softPause_1",
+      "actions": [
+        "resume",
+        "switch",
+        "back"
+      ],
+      "sourceBytes": 13114512
+    },
+    {
+      "key": "revive_1",
+      "actions": [
+        "video",
+        "giveup"
+      ],
+      "sourceBytes": 16151804
+    },
+    {
+      "key": "dailyRevive_1",
+      "actions": [
+        "video",
+        "giveup"
+      ],
+      "sourceBytes": 17467500
+    },
+    {
+      "key": "saved_1",
+      "actions": [],
+      "sourceBytes": 10448316
+    },
+    {
+      "key": "savedDaily_1",
+      "actions": [],
+      "sourceBytes": 9682256
+    },
+    {
+      "key": "double_1",
+      "actions": [
+        "video",
+        "cancel"
+      ],
+      "sourceBytes": 14728736
+    },
+    {
+      "key": "wait_1",
+      "actions": [],
+      "sourceBytes": 13290444
+    },
+    {
+      "key": "failed_1",
+      "actions": [
+        "again",
+        "cancel"
+      ],
+      "sourceBytes": 14391376
+    },
+    {
+      "key": "cancel_1",
+      "actions": [
+        "again",
+        "cancel"
+      ],
+      "sourceBytes": 14243920
+    },
+    {
+      "key": "win_1",
+      "actions": [
+        "stats",
+        "double",
+        "next",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16983052
+    },
+    {
+      "key": "win_1_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16983052
+    },
+    {
+      "key": "stars_1",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16722124
+    },
+    {
+      "key": "stars_1_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16722124
+    },
+    {
+      "key": "loss_1",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16631536
+    },
+    {
+      "key": "loss_1_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16631536
+    },
+    {
+      "key": "timeout_1",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16631536
+    },
+    {
+      "key": "timeout_1_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16631536
+    },
+    {
+      "key": "finale_1",
+      "actions": [
+        "stats",
+        "double",
+        "board",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16851340
+    },
+    {
+      "key": "finale_1_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16851340
+    },
+    {
+      "key": "ranking_1",
+      "actions": [
+        "stats",
+        "double",
+        "daily",
+        "board",
+        "home"
+      ],
+      "sourceBytes": 16986316
+    },
+    {
+      "key": "ranking_1_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16986316
+    },
+    {
+      "key": "best_1",
+      "actions": [
+        "stats",
+        "double",
+        "daily",
+        "board",
+        "home"
+      ],
+      "sourceBytes": 16789900
+    },
+    {
+      "key": "best_1_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16789900
+    },
+    {
+      "key": "done_1",
+      "actions": [
+        "stats",
+        "again",
+        "home"
+      ],
+      "sourceBytes": 16013708
+    },
+    {
+      "key": "done_1_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16013708
+    },
+    {
+      "key": "upgrades_1",
+      "actions": [
+        "shelf",
+        "conveyor",
+        "scanner",
+        "packTable",
+        "clerk",
+        "basket",
+        "back"
+      ],
+      "sourceBytes": 11241884
+    },
+    {
+      "key": "poor_1",
+      "actions": [
+        "shelf",
+        "conveyor",
+        "scanner",
+        "packTable",
+        "clerk",
+        "basket",
+        "back"
+      ],
+      "sourceBytes": 11241884
+    },
+    {
+      "key": "tasks_1",
+      "actions": [
+        "claim0",
+        "checkin",
+        "back"
+      ],
+      "sourceBytes": 10357148
+    },
+    {
+      "key": "checkin_1",
+      "actions": [
+        "sign",
+        "back"
+      ],
+      "sourceBytes": 10554908
+    },
+    {
+      "key": "seventh_1",
+      "actions": [
+        "sign",
+        "back"
+      ],
+      "sourceBytes": 10554908
+    },
+    {
+      "key": "book_1",
+      "actions": [
+        "tab-all",
+        "tab-normal",
+        "tab-special",
+        "tab-weird",
+        "n_box",
+        "n_doc",
+        "n_soft",
+        "n_shoe",
+        "n_gift",
+        "n_book",
+        "n_cloth",
+        "n_misc",
+        "s_furniture",
+        "s_fresh",
+        "s_china",
+        "s_pet",
+        "prev",
+        "next",
+        "back"
+      ],
+      "sourceBytes": 9115496
+    },
+    {
+      "key": "detail_1",
+      "actions": [
+        "close"
+      ],
+      "sourceBytes": 9525096
+    },
+    {
+      "key": "locked_1",
+      "actions": [
+        "close"
+      ],
+      "sourceBytes": 9115496
+    },
+    {
+      "key": "L1_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 13819972
+    },
+    {
+      "key": "L2_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 13820836
+    },
+    {
+      "key": "L3_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 14734364
+    },
+    {
+      "key": "L4_1",
+      "actions": [
+        "pause"
+      ],
+      "sourceBytes": 15789928
+    },
+    {
+      "key": "L14_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 16628240
+    },
+    {
+      "key": "L24_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 19816516
+    },
+    {
+      "key": "L33_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 20788004
+    },
+    {
+      "key": "L42_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 18977992
+    },
+    {
+      "key": "L51_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 21429436
+    },
+    {
+      "key": "L56_1",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 20287508
+    },
+    {
+      "key": "home_2",
+      "actions": [
+        "challenge",
+        "daily",
+        "relax",
+        "start",
+        "upgrade",
+        "book",
+        "task",
+        "checkin"
+      ],
+      "sourceBytes": 29888332
+    },
+    {
+      "key": "levels_2",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv21",
+        "lv22",
+        "lv23",
+        "lv24",
+        "lv25",
+        "lv26",
+        "lv27",
+        "lv28",
+        "lv29",
+        "lv30"
+      ],
+      "sourceBytes": 13934700
+    },
+    {
+      "key": "gate_2",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv11",
+        "lv12",
+        "lv13",
+        "lv14",
+        "lv15",
+        "lv16",
+        "lv17",
+        "lv18",
+        "lv19",
+        "lv20"
+      ],
+      "sourceBytes": 13934700
+    },
+    {
+      "key": "end_2",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv91",
+        "lv92",
+        "lv93",
+        "lv94",
+        "lv95",
+        "lv96",
+        "lv97",
+        "lv98",
+        "lv99"
+      ],
+      "sourceBytes": 13934700
+    },
+    {
+      "key": "daily_2",
+      "actions": [
+        "challenge",
+        "back"
+      ],
+      "sourceBytes": 11277620
+    },
+    {
+      "key": "outside_2",
+      "actions": [
+        "challenge",
+        "back"
+      ],
+      "sourceBytes": 11277620
+    },
+    {
+      "key": "lesson_2",
+      "actions": [
+        "parcel",
+        "pause"
+      ],
+      "sourceBytes": 14736208
+    },
+    {
+      "key": "rack_2",
+      "actions": [
+        "replay",
+        "pause"
+      ],
+      "sourceBytes": 21148420
+    },
+    {
+      "key": "rush_2",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 16494072
+    },
+    {
+      "key": "boss_2",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 15820912
+    },
+    {
+      "key": "final_2",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 22669024
+    },
+    {
+      "key": "tournament_2",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 18426064
+    },
+    {
+      "key": "relax_2",
+      "actions": [
+        "pause"
+      ],
+      "sourceBytes": 10412136
+    },
+    {
+      "key": "props_2",
+      "actions": [
+        "pause",
+        "breath",
+        "clear",
+        "helper"
+      ],
+      "sourceBytes": 22499744
+    },
+    {
+      "key": "breath_2",
+      "actions": [
+        "ad",
+        "praise",
+        "cancel"
+      ],
+      "sourceBytes": 22499744
+    },
+    {
+      "key": "clear_2",
+      "actions": [
+        "ad",
+        "cancel"
+      ],
+      "sourceBytes": 22499744
+    },
+    {
+      "key": "helper_2",
+      "actions": [
+        "ad",
+        "cancel"
+      ],
+      "sourceBytes": 22499744
+    },
+    {
+      "key": "pause_2",
+      "actions": [
+        "resume",
+        "retry",
+        "back"
+      ],
+      "sourceBytes": 17165892
+    },
+    {
+      "key": "dailyPause_2",
+      "actions": [
+        "resume",
+        "retry",
+        "back"
+      ],
+      "sourceBytes": 18132856
+    },
+    {
+      "key": "softPause_2",
+      "actions": [
+        "resume",
+        "switch",
+        "back"
+      ],
+      "sourceBytes": 13946448
+    },
+    {
+      "key": "revive_2",
+      "actions": [
+        "video",
+        "giveup"
+      ],
+      "sourceBytes": 17042160
+    },
+    {
+      "key": "dailyRevive_2",
+      "actions": [
+        "video",
+        "giveup"
+      ],
+      "sourceBytes": 18324864
+    },
+    {
+      "key": "saved_2",
+      "actions": [],
+      "sourceBytes": 11338672
+    },
+    {
+      "key": "savedDaily_2",
+      "actions": [],
+      "sourceBytes": 10539620
+    },
+    {
+      "key": "double_2",
+      "actions": [
+        "video",
+        "cancel"
+      ],
+      "sourceBytes": 15619092
+    },
+    {
+      "key": "wait_2",
+      "actions": [],
+      "sourceBytes": 14180800
+    },
+    {
+      "key": "failed_2",
+      "actions": [
+        "again",
+        "cancel"
+      ],
+      "sourceBytes": 15281732
+    },
+    {
+      "key": "cancel_2",
+      "actions": [
+        "again",
+        "cancel"
+      ],
+      "sourceBytes": 15134276
+    },
+    {
+      "key": "win_2",
+      "actions": [
+        "stats",
+        "double",
+        "next",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 17656076
+    },
+    {
+      "key": "win_2_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 17656076
+    },
+    {
+      "key": "stars_2",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 17395148
+    },
+    {
+      "key": "stars_2_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 17395148
+    },
+    {
+      "key": "loss_2",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 17304560
+    },
+    {
+      "key": "loss_2_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 17304560
+    },
+    {
+      "key": "timeout_2",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 17304560
+    },
+    {
+      "key": "timeout_2_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 17304560
+    },
+    {
+      "key": "finale_2",
+      "actions": [
+        "stats",
+        "double",
+        "board",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 17524364
+    },
+    {
+      "key": "finale_2_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 17524364
+    },
+    {
+      "key": "ranking_2",
+      "actions": [
+        "stats",
+        "double",
+        "daily",
+        "board",
+        "home"
+      ],
+      "sourceBytes": 17659340
+    },
+    {
+      "key": "ranking_2_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 17659340
+    },
+    {
+      "key": "best_2",
+      "actions": [
+        "stats",
+        "double",
+        "daily",
+        "board",
+        "home"
+      ],
+      "sourceBytes": 17462924
+    },
+    {
+      "key": "best_2_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 17462924
+    },
+    {
+      "key": "done_2",
+      "actions": [
+        "stats",
+        "again",
+        "home"
+      ],
+      "sourceBytes": 16686732
+    },
+    {
+      "key": "done_2_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16686732
+    },
+    {
+      "key": "upgrades_2",
+      "actions": [
+        "shelf",
+        "conveyor",
+        "scanner",
+        "packTable",
+        "clerk",
+        "basket",
+        "back"
+      ],
+      "sourceBytes": 11931956
+    },
+    {
+      "key": "poor_2",
+      "actions": [
+        "shelf",
+        "conveyor",
+        "scanner",
+        "packTable",
+        "clerk",
+        "basket",
+        "back"
+      ],
+      "sourceBytes": 11931956
+    },
+    {
+      "key": "tasks_2",
+      "actions": [
+        "claim0",
+        "checkin",
+        "back"
+      ],
+      "sourceBytes": 11047220
+    },
+    {
+      "key": "checkin_2",
+      "actions": [
+        "sign",
+        "back"
+      ],
+      "sourceBytes": 11244980
+    },
+    {
+      "key": "seventh_2",
+      "actions": [
+        "sign",
+        "back"
+      ],
+      "sourceBytes": 11244980
+    },
+    {
+      "key": "book_2",
+      "actions": [
+        "tab-all",
+        "tab-normal",
+        "tab-special",
+        "tab-weird",
+        "n_box",
+        "n_doc",
+        "n_soft",
+        "n_shoe",
+        "n_gift",
+        "n_book",
+        "n_cloth",
+        "n_misc",
+        "s_furniture",
+        "s_fresh",
+        "s_china",
+        "s_pet",
+        "prev",
+        "next",
+        "back"
+      ],
+      "sourceBytes": 9805568
+    },
+    {
+      "key": "detail_2",
+      "actions": [
+        "close"
+      ],
+      "sourceBytes": 10215168
+    },
+    {
+      "key": "locked_2",
+      "actions": [
+        "close"
+      ],
+      "sourceBytes": 9805568
+    },
+    {
+      "key": "L1_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 14736208
+    },
+    {
+      "key": "L2_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 14737136
+    },
+    {
+      "key": "L3_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 15645228
+    },
+    {
+      "key": "L4_2",
+      "actions": [
+        "pause"
+      ],
+      "sourceBytes": 16700792
+    },
+    {
+      "key": "L14_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 17528892
+    },
+    {
+      "key": "L24_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 20667404
+    },
+    {
+      "key": "L33_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 21606876
+    },
+    {
+      "key": "L42_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 19835096
+    },
+    {
+      "key": "L51_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 22301820
+    },
+    {
+      "key": "L56_2",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 21148420
+    },
+    {
+      "key": "home_3",
+      "actions": [
+        "challenge",
+        "daily",
+        "relax",
+        "start",
+        "upgrade",
+        "book",
+        "task",
+        "checkin"
+      ],
+      "sourceBytes": 25656580
+    },
+    {
+      "key": "levels_3",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv21",
+        "lv22",
+        "lv23",
+        "lv24",
+        "lv25",
+        "lv26",
+        "lv27",
+        "lv28",
+        "lv29",
+        "lv30"
+      ],
+      "sourceBytes": 11264480
+    },
+    {
+      "key": "gate_3",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv11",
+        "lv12",
+        "lv13",
+        "lv14",
+        "lv15",
+        "lv16",
+        "lv17",
+        "lv18",
+        "lv19",
+        "lv20"
+      ],
+      "sourceBytes": 11264480
+    },
+    {
+      "key": "end_3",
+      "actions": [
+        "prev",
+        "next",
+        "back",
+        "lv91",
+        "lv92",
+        "lv93",
+        "lv94",
+        "lv95",
+        "lv96",
+        "lv97",
+        "lv98",
+        "lv99"
+      ],
+      "sourceBytes": 11264480
+    },
+    {
+      "key": "daily_3",
+      "actions": [
+        "challenge",
+        "back"
+      ],
+      "sourceBytes": 10192740
+    },
+    {
+      "key": "outside_3",
+      "actions": [
+        "challenge",
+        "back"
+      ],
+      "sourceBytes": 10192740
+    },
+    {
+      "key": "lesson_3",
+      "actions": [
+        "parcel",
+        "pause"
+      ],
+      "sourceBytes": 13403612
+    },
+    {
+      "key": "rack_3",
+      "actions": [
+        "replay",
+        "pause"
+      ],
+      "sourceBytes": 19909212
+    },
+    {
+      "key": "rush_3",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 15167688
+    },
+    {
+      "key": "boss_3",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 14494620
+    },
+    {
+      "key": "final_3",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 21340676
+    },
+    {
+      "key": "tournament_3",
+      "actions": [
+        "pause",
+        "demo-breath",
+        "demo-clear",
+        "demo-helper"
+      ],
+      "sourceBytes": 17010740
+    },
+    {
+      "key": "relax_3",
+      "actions": [
+        "pause"
+      ],
+      "sourceBytes": 9320424
+    },
+    {
+      "key": "props_3",
+      "actions": [
+        "pause",
+        "breath",
+        "clear",
+        "helper"
+      ],
+      "sourceBytes": 21171396
+    },
+    {
+      "key": "breath_3",
+      "actions": [
+        "ad",
+        "praise",
+        "cancel"
+      ],
+      "sourceBytes": 21171396
+    },
+    {
+      "key": "clear_3",
+      "actions": [
+        "ad",
+        "cancel"
+      ],
+      "sourceBytes": 21171396
+    },
+    {
+      "key": "helper_3",
+      "actions": [
+        "ad",
+        "cancel"
+      ],
+      "sourceBytes": 21171396
+    },
+    {
+      "key": "pause_3",
+      "actions": [
+        "resume",
+        "retry",
+        "back"
+      ],
+      "sourceBytes": 15857788
+    },
+    {
+      "key": "dailyPause_3",
+      "actions": [
+        "resume",
+        "retry",
+        "back"
+      ],
+      "sourceBytes": 16899856
+    },
+    {
+      "key": "softPause_3",
+      "actions": [
+        "resume",
+        "switch",
+        "back"
+      ],
+      "sourceBytes": 12761904
+    },
+    {
+      "key": "revive_3",
+      "actions": [
+        "video",
+        "giveup"
+      ],
+      "sourceBytes": 15734056
+    },
+    {
+      "key": "dailyRevive_3",
+      "actions": [
+        "video",
+        "giveup"
+      ],
+      "sourceBytes": 17091864
+    },
+    {
+      "key": "saved_3",
+      "actions": [],
+      "sourceBytes": 10030568
+    },
+    {
+      "key": "savedDaily_3",
+      "actions": [],
+      "sourceBytes": 9306620
+    },
+    {
+      "key": "double_3",
+      "actions": [
+        "video",
+        "cancel"
+      ],
+      "sourceBytes": 14310988
+    },
+    {
+      "key": "wait_3",
+      "actions": [],
+      "sourceBytes": 12872696
+    },
+    {
+      "key": "failed_3",
+      "actions": [
+        "again",
+        "cancel"
+      ],
+      "sourceBytes": 13973628
+    },
+    {
+      "key": "cancel_3",
+      "actions": [
+        "again",
+        "cancel"
+      ],
+      "sourceBytes": 13826172
+    },
+    {
+      "key": "win_3",
+      "actions": [
+        "stats",
+        "double",
+        "next",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16632504
+    },
+    {
+      "key": "win_3_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16632504
+    },
+    {
+      "key": "stars_3",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16371576
+    },
+    {
+      "key": "stars_3_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16371576
+    },
+    {
+      "key": "loss_3",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16280988
+    },
+    {
+      "key": "loss_3_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16280988
+    },
+    {
+      "key": "timeout_3",
+      "actions": [
+        "stats",
+        "double",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16280988
+    },
+    {
+      "key": "timeout_3_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16280988
+    },
+    {
+      "key": "finale_3",
+      "actions": [
+        "stats",
+        "double",
+        "board",
+        "retry",
+        "levels"
+      ],
+      "sourceBytes": 16500792
+    },
+    {
+      "key": "finale_3_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16500792
+    },
+    {
+      "key": "ranking_3",
+      "actions": [
+        "stats",
+        "double",
+        "daily",
+        "board",
+        "home"
+      ],
+      "sourceBytes": 16635768
+    },
+    {
+      "key": "ranking_3_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16635768
+    },
+    {
+      "key": "best_3",
+      "actions": [
+        "stats",
+        "double",
+        "daily",
+        "board",
+        "home"
+      ],
+      "sourceBytes": 16439352
+    },
+    {
+      "key": "best_3_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 16439352
+    },
+    {
+      "key": "done_3",
+      "actions": [
+        "stats",
+        "again",
+        "home"
+      ],
+      "sourceBytes": 15663160
+    },
+    {
+      "key": "done_3_detail",
+      "actions": [
+        "closeStats"
+      ],
+      "sourceBytes": 15663160
+    },
+    {
+      "key": "upgrades_3",
+      "actions": [
+        "shelf",
+        "conveyor",
+        "scanner",
+        "packTable",
+        "clerk",
+        "basket",
+        "back"
+      ],
+      "sourceBytes": 10847076
+    },
+    {
+      "key": "poor_3",
+      "actions": [
+        "shelf",
+        "conveyor",
+        "scanner",
+        "packTable",
+        "clerk",
+        "basket",
+        "back"
+      ],
+      "sourceBytes": 10847076
+    },
+    {
+      "key": "tasks_3",
+      "actions": [
+        "claim0",
+        "checkin",
+        "back"
+      ],
+      "sourceBytes": 9962340
+    },
+    {
+      "key": "checkin_3",
+      "actions": [
+        "sign",
+        "back"
+      ],
+      "sourceBytes": 10160100
+    },
+    {
+      "key": "seventh_3",
+      "actions": [
+        "sign",
+        "back"
+      ],
+      "sourceBytes": 10160100
+    },
+    {
+      "key": "book_3",
+      "actions": [
+        "tab-all",
+        "tab-normal",
+        "tab-special",
+        "tab-weird",
+        "n_box",
+        "n_doc",
+        "n_soft",
+        "n_shoe",
+        "n_gift",
+        "n_book",
+        "n_cloth",
+        "n_misc",
+        "s_furniture",
+        "s_fresh",
+        "s_china",
+        "s_pet",
+        "prev",
+        "next",
+        "back"
+      ],
+      "sourceBytes": 8720688
+    },
+    {
+      "key": "detail_3",
+      "actions": [
+        "close"
+      ],
+      "sourceBytes": 9130288
+    },
+    {
+      "key": "locked_3",
+      "actions": [
+        "close"
+      ],
+      "sourceBytes": 8720688
+    },
+    {
+      "key": "L1_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 13403612
+    },
+    {
+      "key": "L2_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 13404476
+    },
+    {
+      "key": "L3_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 14318844
+    },
+    {
+      "key": "L4_3",
+      "actions": [
+        "pause"
+      ],
+      "sourceBytes": 15374408
+    },
+    {
+      "key": "L14_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 16199900
+    },
+    {
+      "key": "L24_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 19387332
+    },
+    {
+      "key": "L33_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 20384972
+    },
+    {
+      "key": "L42_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 18555200
+    },
+    {
+      "key": "L51_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 21045244
+    },
+    {
+      "key": "L56_3",
+      "actions": [
+        "practiceAction",
+        "pause"
+      ],
+      "sourceBytes": 19909212
+    }
+  ]
+}

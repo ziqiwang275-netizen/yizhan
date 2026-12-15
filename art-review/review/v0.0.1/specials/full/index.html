@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>驿站不慌 · 完整关卡</title>
+<style>
+@font-face{font-family:"Yizhan Round";src:url(../b22/yizhan-round.ttf);font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(#28695b,#103931);height:100dvh;display:grid;place-items:center;font:700 16px "Yizhan Round","Microsoft YaHei",sans-serif;color:#52341f}
+main{position:relative;overflow:hidden;width:min(100vw,calc(100dvh * var(--ratio,.46)));box-shadow:0 0 48px #092521}
+canvas{display:block;width:100%;touch-action:none;user-select:none}
+body{overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+main{isolation:isolate}
+section{position:absolute;inset:0;background:#092e29ad;grid-template-rows:minmax(0,1fr);display:grid;place-items:center;touch-action:manipulation;padding: max(12px,env(safe-area-inset-top)) 0 max(16px,env(safe-area-inset-bottom))}
+article{display:flex;flex-direction:column;max-height:100%;min-height:0;width:92%;max-width:414px;border:4px solid #eda765;border-radius:26px;background:linear-gradient(#fffbeb,#ffedc6);padding:12px;text-align:center;box-shadow:inset 0 3px #fffef6,inset 0 -3px #f9d490,0 6px #aa6033,0 16px 25px #15282166}
+h2{margin:0 auto;padding:7px 20px;min-width:60%;font-size:21px;color:#fff8d8;text-shadow:0 2px #154036;background:linear-gradient(#389b7b,#19634f);border-radius:17px;box-shadow:inset 0 2px #9be1b2,0 3px #134c3d}
+p{font-size:15px;line-height:1.5;margin:12px 0 4px;color:#68462e}
+.items{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d7b07c transparent;min-height:0;padding:4px 3px 8px}
+footer{padding:0 3px 5px}
+button,.row{display:flex;gap:6px;align-items:center;justify-content:center;width:100%;min-height:45px;padding:8px 9px;margin-top:7px;background:linear-gradient(#fffefa,#ffefc7);color:inherit;border:1px solid #ebc388;border-radius:14px;font:inherit}
+button{cursor:pointer;box-shadow:0 3px #c38a56,inset 0 -3px #b0662324,inset 0 2px #fff9dc;transition:transform .1s ease-out}
+button.primary{background:linear-gradient(#ffbd84,#ff875a);color:#552619;border-color:#fff5cb;box-shadow:0 4px #b04d2b,inset 0 2px #ffdec2,inset 0 -4px #c943232e;font-size:18px}
+button.back,.row.mine{background:linear-gradient(#d4f6cc,#8bd8bd);color:#15493b;border-color:#fff8cd;box-shadow:0 3px #5f937b,inset 0 -3px #1d6b4b25}
+button:active{transform:translateY(2px) scale(.985)}
+button:focus-visible{outline:3px solid #3c9284;outline-offset:-3px}
+button:disabled{background:#f2dfc2;color:#72543f;box-shadow:none;cursor:default}
+.row{border:0;min-height:38px;background:#efd6a7a6}
+.copy{flex:1;text-align:left;overflow-wrap:anywhere}
+small,strong{display:block;font-size:13px;line-height:1.4}
+small{margin-top:3px;font-weight:700;color:#704d34}
+strong{color:#175943}
+button strong{background:#caefc7;padding:5px 7px;border-radius:10px}
+.book,.days{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:8px}
+.book button,.days .row{flex-direction:column;gap:2px;margin:0;font-size:14px;padding:6px 0}
+.book button{min-height:101px}
+.book img{width:100%;height:62px;object-fit:contain;flex:none}
+.short strong{color:#82441e;background:#ffe2bc}
+.items:not(.book):not(.days) button:has(.copy){padding-block:6px}
+.days{grid-template-columns:repeat(4,minmax(0,1fr))}
+.days .row:last-child{grid-column:span 2;background:#ffdb93}
+.days .row.mine{outline:2px solid #258362;outline-offset:-2px}
+.days strong{font-size:12px}
+.detail{width:124px;height:124px;object-fit:contain;margin:2px auto}
+progress{display:block;width:100%;height:8px;accent-color:#248662;margin-top:4px}
+@media (prefers-reduced-motion:no-preference){
+ article{animation:rise .18s cubic-bezier(.2,.8,.35,1.15)}
+ section{animation:veil .14s ease-out}
+ aside{animation:veil .1s ease-out}
+ @keyframes rise{from{transform:translateY(12px) scale(.96)}}
+ @keyframes veil{from{opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none;filter:brightness(.9)}}
+aside{position:absolute;left:50%;transform:translateX(-50%);bottom:17%;z-index:4;background:#174c40f5;color:#fff5cf;font-size:15px;padding:9px 13px;border-radius:14px;pointer-events:none;text-align:center;width:max-content;max-width:90%}
+[hidden]{display:none}
+</style></head><body><main><canvas aria-label="驿站不慌" width="780" height="1690"></canvas><section hidden><article role="dialog" aria-modal="true" aria-labelledby="title"></article></section><aside role="status">正在准备驿站…</aside></main><script src="../opening/gallery.js"></script>
+<script src="../opening/painters.js"></script>
+<script src="../opening/opening.js"></script>
+<script src="../b12/rhythm.js"></script>
+<script src="../b12/return.js"></script>
+<script src="../b15/fixtures.js"></script>
+<script src="../b15/motion.js"></script>
+<script src="../b15/draw.js"></script>
+<script src="../b16/home.js"></script>
+<script src="../b16/parts.js"></script>
+<script src="../b16/clay.js"></script>
+<script src="../b16/studio.js"></script>
+<script src="../../../../B06/v0.0.1/source/sign.js"></script>
+<script src="../../../../B07/v0.0.1/levels/source/scene.js"></script>
+<script src="../../../../B07/v0.0.1/dialogs/source/scene.js"></script>
+<script src="../../../../B07/v0.0.1/results/actor/pose.js"></script>
+<script src="../../../../B07/v0.0.1/results/source/motion.js"></script>
+<script src="../../../../B07/v0.0.1/results/source/rewards.js"></script>
+<script src="../../../../B07/v0.0.1/results/source/sheet.js"></script>
+<script src="../../../../B08/v0.0.1/station/source/chrome.js"></script>
+<script src="../../../../B08/v0.0.1/station/source/desk.js"></script>
+<script src="../../../../B08/v0.0.1/catalog/source/scene.js"></script>
+<script src="../b07/draw.js"></script>
+<script src="../b07/candidate.js"></script>
+<script src="../b07/gallery.js"></script>
+<script src="../b08/draw.js"></script>
+<script src="../b08/gallery.js"></script>
+<script src="../b17/typeface.js"></script>
+<script src="../b17/pages.js"></script>
+<script src="../b17/ui.js"></script>
+<script src="../b17/counter.js"></script>
+<script src="../b17/sheets.js"></script>
+<script src="../b17/paint.js"></script>
+<script src="../b17/actions.js"></script>
+<script src="../b18/samples.js"></script><script src="../b19/motion.js"></script><script src="../b18/session.js"></script><script src="../b18/paint.js"></script><script src="../b20/style.js"></script><script src="../b20/motion.js"></script><script src="../b24/actor.js"></script><script src="../b23/studio.js"></script><script src="../b25/motion.js"></script><script src="../b26/flow.js"></script><script src="engine.js"></script><script src="live.js"></script></body></html>
+

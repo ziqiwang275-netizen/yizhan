@@ -1,0 +1,1886 @@
+[
+ {
+  "id": 1,
+  "chapter": 1,
+  "mode": "tutorial",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 2,
+  "lanes": 1,
+  "seconds": 30,
+  "goal": 200,
+  "labels": [
+   "东区",
+   "西区"
+  ],
+  "practice": true
+ },
+ {
+  "id": 2,
+  "chapter": 1,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 3,
+  "lanes": 1,
+  "seconds": 45,
+  "goal": 8700,
+  "labels": [
+   "东区",
+   "西区",
+   "南区"
+  ],
+  "practice": true
+ },
+ {
+  "id": 3,
+  "chapter": 1,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 3,
+  "lanes": 1,
+  "seconds": 55,
+  "goal": 15600,
+  "labels": [
+   "东区",
+   "西区",
+   "南区"
+  ],
+  "practice": true
+ },
+ {
+  "id": 4,
+  "chapter": 1,
+  "mode": "rush",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 3,
+  "lanes": 1,
+  "seconds": 60,
+  "goal": 20600,
+  "labels": [
+   "东区",
+   "西区",
+   "南区"
+  ],
+  "practice": true
+ },
+ {
+  "id": 5,
+  "chapter": 1,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 3,
+  "lanes": 1,
+  "seconds": 65,
+  "goal": 22900,
+  "labels": [
+   "东区",
+   "西区",
+   "南区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 6,
+  "chapter": 1,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 70,
+  "goal": 26500,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 7,
+  "chapter": 1,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 75,
+  "goal": 30500,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 8,
+  "chapter": 1,
+  "mode": "rush",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 80,
+  "goal": 36200,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 9,
+  "chapter": 1,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 85,
+  "goal": 37900,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 10,
+  "chapter": 1,
+  "mode": "boss",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 90,
+  "goal": 36600,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 11,
+  "chapter": 2,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 95,
+  "goal": 40000,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 12,
+  "chapter": 2,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 95,
+  "goal": 40800,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 13,
+  "chapter": 2,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 95,
+  "goal": 41800,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 14,
+  "chapter": 2,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 95,
+  "goal": 42300,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": true
+ },
+ {
+  "id": 15,
+  "chapter": 2,
+  "mode": "rush",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 100,
+  "goal": 53200,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 16,
+  "chapter": 2,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 100,
+  "goal": 41100,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 17,
+  "chapter": 2,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 100,
+  "goal": 46500,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 18,
+  "chapter": 2,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 100,
+  "goal": 46700,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 19,
+  "chapter": 2,
+  "mode": "normal",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 100,
+  "goal": 44000,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 20,
+  "chapter": 2,
+  "mode": "boss",
+  "topic": "region",
+  "title": "片区派送",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 100,
+  "goal": 49200,
+  "labels": [
+   "东区",
+   "西区",
+   "南区",
+   "北区"
+  ],
+  "practice": false
+ },
+ {
+  "id": 21,
+  "chapter": 3,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 100,
+  "goal": 49100,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 22,
+  "chapter": 3,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 100,
+  "goal": 46300,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 23,
+  "chapter": 3,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 105,
+  "goal": 54300,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 24,
+  "chapter": 3,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 105,
+  "goal": 54500,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": true
+ },
+ {
+  "id": 25,
+  "chapter": 3,
+  "mode": "rush",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 105,
+  "goal": 58900,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 26,
+  "chapter": 3,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 105,
+  "goal": 48500,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 27,
+  "chapter": 3,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 105,
+  "goal": 48600,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 28,
+  "chapter": 3,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 105,
+  "goal": 46300,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 29,
+  "chapter": 3,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 105,
+  "goal": 50500,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 30,
+  "chapter": 3,
+  "mode": "boss",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 105,
+  "goal": 51200,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 31,
+  "chapter": 4,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 110,
+  "goal": 51300,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 32,
+  "chapter": 4,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 110,
+  "goal": 53600,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 33,
+  "chapter": 4,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 110,
+  "goal": 56400,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": true
+ },
+ {
+  "id": 34,
+  "chapter": 4,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 110,
+  "goal": 53700,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 35,
+  "chapter": 4,
+  "mode": "rush",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 4,
+  "lanes": 1,
+  "seconds": 110,
+  "goal": 65600,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰"
+  ],
+  "practice": false
+ },
+ {
+  "id": 36,
+  "chapter": 4,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 110,
+  "goal": 59100,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰",
+   "礼盒"
+  ],
+  "practice": false
+ },
+ {
+  "id": 37,
+  "chapter": 4,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 110,
+  "goal": 56200,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰",
+   "礼盒"
+  ],
+  "practice": false
+ },
+ {
+  "id": 38,
+  "chapter": 4,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 110,
+  "goal": 58900,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰",
+   "礼盒"
+  ],
+  "practice": false
+ },
+ {
+  "id": 39,
+  "chapter": 4,
+  "mode": "normal",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 115,
+  "goal": 63500,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰",
+   "礼盒"
+  ],
+  "practice": false
+ },
+ {
+  "id": 40,
+  "chapter": 4,
+  "mode": "boss",
+  "topic": "promo",
+  "title": "电商大促品类",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 115,
+  "goal": 61700,
+  "labels": [
+   "美妆",
+   "食品",
+   "数码",
+   "服饰",
+   "礼盒"
+  ],
+  "practice": false
+ },
+ {
+  "id": 41,
+  "chapter": 5,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 115,
+  "goal": 62300,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 42,
+  "chapter": 5,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 115,
+  "goal": 60800,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": true
+ },
+ {
+  "id": 43,
+  "chapter": 5,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 115,
+  "goal": 56800,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 44,
+  "chapter": 5,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 115,
+  "goal": 58700,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 45,
+  "chapter": 5,
+  "mode": "rush",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 115,
+  "goal": 71200,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 46,
+  "chapter": 5,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 115,
+  "goal": 58900,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 47,
+  "chapter": 5,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 120,
+  "goal": 64100,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 48,
+  "chapter": 5,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 120,
+  "goal": 66200,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 49,
+  "chapter": 5,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 120,
+  "goal": 64900,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 50,
+  "chapter": 5,
+  "mode": "boss",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 1,
+  "seconds": 120,
+  "goal": 65700,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 51,
+  "chapter": 6,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 2,
+  "seconds": 120,
+  "goal": 88700,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": true
+ },
+ {
+  "id": 52,
+  "chapter": 6,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 2,
+  "seconds": 120,
+  "goal": 83500,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 53,
+  "chapter": 6,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 2,
+  "seconds": 120,
+  "goal": 87300,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 54,
+  "chapter": 6,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 2,
+  "seconds": 120,
+  "goal": 88900,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 55,
+  "chapter": 6,
+  "mode": "rush",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 5,
+  "lanes": 2,
+  "seconds": 125,
+  "goal": 103100,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙"
+  ],
+  "practice": false
+ },
+ {
+  "id": 56,
+  "chapter": 6,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 125,
+  "goal": 85300,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙",
+   "热食"
+  ],
+  "practice": true
+ },
+ {
+  "id": 57,
+  "chapter": 6,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 125,
+  "goal": 86600,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙",
+   "热食"
+  ],
+  "practice": false
+ },
+ {
+  "id": 58,
+  "chapter": 6,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 125,
+  "goal": 84900,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙",
+   "热食"
+  ],
+  "practice": false
+ },
+ {
+  "id": 59,
+  "chapter": 6,
+  "mode": "normal",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 125,
+  "goal": 87200,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙",
+   "热食"
+  ],
+  "practice": false
+ },
+ {
+  "id": 60,
+  "chapter": 6,
+  "mode": "boss",
+  "topic": "fresh",
+  "title": "同城鲜活急送",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 125,
+  "goal": 91400,
+  "labels": [
+   "生鲜",
+   "饮品",
+   "医药",
+   "鲜花",
+   "烘焙",
+   "热食"
+  ],
+  "practice": false
+ },
+ {
+  "id": 61,
+  "chapter": 7,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 125,
+  "goal": 89000,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 62,
+  "chapter": 7,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 125,
+  "goal": 89000,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 63,
+  "chapter": 7,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 130,
+  "goal": 98600,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 64,
+  "chapter": 7,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 130,
+  "goal": 94500,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 65,
+  "chapter": 7,
+  "mode": "rush",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 130,
+  "goal": 109200,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 66,
+  "chapter": 7,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 130,
+  "goal": 100900,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 67,
+  "chapter": 7,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 130,
+  "goal": 96700,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 68,
+  "chapter": 7,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 130,
+  "goal": 99600,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 69,
+  "chapter": 7,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 130,
+  "goal": 101900,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 70,
+  "chapter": 7,
+  "mode": "boss",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 130,
+  "goal": 101600,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 71,
+  "chapter": 8,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 135,
+  "goal": 110300,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 72,
+  "chapter": 8,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 135,
+  "goal": 105800,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 73,
+  "chapter": 8,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 135,
+  "goal": 113400,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 74,
+  "chapter": 8,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 135,
+  "goal": 111800,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 75,
+  "chapter": 8,
+  "mode": "rush",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 135,
+  "goal": 121000,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 76,
+  "chapter": 8,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 135,
+  "goal": 113800,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 77,
+  "chapter": 8,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 135,
+  "goal": 113300,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 78,
+  "chapter": 8,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 135,
+  "goal": 109400,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 79,
+  "chapter": 8,
+  "mode": "normal",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 140,
+  "goal": 119700,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 80,
+  "chapter": 8,
+  "mode": "boss",
+  "topic": "night",
+  "title": "夜市潮玩数码",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 140,
+  "goal": 118700,
+  "labels": [
+   "美妆",
+   "数码",
+   "潮玩",
+   "穿搭",
+   "萌宠",
+   "影音"
+  ],
+  "practice": false
+ },
+ {
+  "id": 81,
+  "chapter": 9,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 140,
+  "goal": 119400,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 82,
+  "chapter": 9,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 140,
+  "goal": 124400,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 83,
+  "chapter": 9,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 140,
+  "goal": 123400,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 84,
+  "chapter": 9,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 140,
+  "goal": 121500,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 85,
+  "chapter": 9,
+  "mode": "rush",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 140,
+  "goal": 139400,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 86,
+  "chapter": 9,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 140,
+  "goal": 124500,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 87,
+  "chapter": 9,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 145,
+  "goal": 127800,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 88,
+  "chapter": 9,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 145,
+  "goal": 131800,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 89,
+  "chapter": 9,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 145,
+  "goal": 130500,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 90,
+  "chapter": 9,
+  "mode": "boss",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 145,
+  "goal": 130800,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 91,
+  "chapter": 10,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 145,
+  "goal": 133100,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 92,
+  "chapter": 10,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 145,
+  "goal": 130100,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 93,
+  "chapter": 10,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 145,
+  "goal": 130100,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 94,
+  "chapter": 10,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 145,
+  "goal": 131800,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 95,
+  "chapter": 10,
+  "mode": "rush",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 150,
+  "goal": 158600,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 96,
+  "chapter": 10,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 150,
+  "goal": 140900,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 97,
+  "chapter": 10,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 150,
+  "goal": 135600,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 98,
+  "chapter": 10,
+  "mode": "normal",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 150,
+  "goal": 133000,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ },
+ {
+  "id": 99,
+  "chapter": 10,
+  "mode": "boss",
+  "topic": "mega",
+  "title": "全明星超级云仓",
+  "cols": 6,
+  "lanes": 2,
+  "seconds": 150,
+  "goal": 141800,
+  "labels": [
+   "美妆",
+   "美食",
+   "数码",
+   "服饰",
+   "文创",
+   "萌宠"
+  ],
+  "practice": false
+ }
+]

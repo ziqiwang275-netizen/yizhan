@@ -1,0 +1,45 @@
+{
+  "errors": [],
+  "runs": [
+    {
+      "win": "360x640",
+      "low": false,
+      "entries": []
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "entries": []
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "entries": []
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "entries": []
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "entries": []
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "entries": []
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "entries": []
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "entries": []
+    }
+  ]
+}

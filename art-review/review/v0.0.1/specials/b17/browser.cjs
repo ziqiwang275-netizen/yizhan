@@ -1,6 +1,6 @@
 'use strict'
 const {chromium}=require('playwright'),{pathToFileURL}=require('node:url')
-const {file,json}=require('./source.cjs'),assert=require('node:assert/strict')
+const {file,json}=require(process.argv.includes('--b20')?'../b20/source.cjs':'./source.cjs'),assert=require('node:assert/strict')
 const report={errors:[],cases:[],flows:[],views:0,presses:0}
 const url=pathToFileURL(file('index.html')).href
 async function group(browser,i,low){
@@ -121,6 +121,7 @@ async function group(browser,i,low){
   for(const i of OpeningData.windows.keys())for(const low of [false,true])await group(b,i,low)
   const p=await b.newPage({viewport:{width:1320,height:960},offline:true})
   await p.goto(url+'#win');await p.waitForSelector('#stage[data-ready="win_1"]')
+  if(process.argv.includes('--b20'))await p.waitForSelector('#stage[data-fx=""]')
   await p.screenshot({path:file('viewer.png')})
  }finally{await b.close()}
  assert.deepEqual(report.errors,[])

@@ -454,7 +454,7 @@ if(typeof module==='object'&&module.exports)module.exports=api
   }
   function draw(g,a,opt){
     const {x,bottom,w,h}=opt
-    const p=sample(opt)
+    const p=opt.pose24||sample(opt)
     const scale=Math.min(w/950,h/824)
     g.save()
     g.translate(x,bottom);g.scale(scale,scale);g.translate(-578,-833)
@@ -465,14 +465,14 @@ if(typeof module==='object'&&module.exports)module.exports=api
     pivot(g,354,792,.52*p.wag-.11*p.tense)
     g.drawImage(a.tail,196,684,189,274.68)
     g.restore()
-    const lift=29*p.tense+7*p.joy-12*p.dip
+    const lift=29*p.tense+7*p.joy-12*p.dip+(p.breath||0)
     g.translate(0,808);g.scale(1,1+lift/282)
     g.drawImage(a.shirt,312,-282,680,282)
     g.restore()
     g.save()
-    g.translate(552-30*p.tense,604+34*p.tense+15*p.dip-23*p.joy)
+    g.translate(552-30*p.tense+(p.turn||0),604+34*p.tense+15*p.dip-23*p.joy-(p.breath||0))
     g.scale(1.09,.95)
-    g.rotate(-.14+.19*p.tense-.035*p.joy+.03*p.dip)
+    g.rotate(-.14+.19*p.tense-.035*p.joy+.03*p.dip+(p.roll||0))
     g.translate(-640,-604)
     g.save();pivot(g,432,215,.23*p.tense-.065*p.ear)
     g.drawImage(a.ear_l,294,22,205,356);g.restore()
@@ -483,7 +483,7 @@ if(typeof module==='object'&&module.exports)module.exports=api
       g.save();g.globalAlpha*=p.tense
       g.drawImage(a.muzzle,555,413,258,210);g.restore()
     }
-    const dx=12*p.gaze,dy=-10-3*p.joy-5*p.tense
+    const dx=12*p.gaze,dy=-10-3*p.joy-5*p.tense+(p.gazeY||0)
     eye(g,a,540+dx,381+dy,p.blink,1)
     eye(g,a,786+dx,345+dy,p.blink,.942)
     if(p.tense>0)bead(g,861,242,p.tense)

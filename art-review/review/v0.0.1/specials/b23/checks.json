@@ -1,0 +1,15 @@
+{
+  "layouts": 36,
+  "comparisons": 72,
+  "labels": 104,
+  "actorClear": 12,
+  "doubleDeviceHidden": 12,
+  "pressCycles": 3,
+  "poses": 2749,
+  "targets": 320,
+  "files": 435,
+  "B22": {
+    "有对应候选": 115,
+    "校样专用，不直接入包": 320
+  }
+}

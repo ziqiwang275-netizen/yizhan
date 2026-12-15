@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驿站不慌 · 分拣训练站</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10302a;color:#fff8e3;font:700 15px/1.5 "Yizhan Round","Noto Sans SC","Microsoft YaHei",sans-serif}
+main{display:flex;gap:clamp(28px,3.2vw,56px);align-items:flex-start;justify-content:center;max-width:1580px;margin:auto;padding:20px}
+#stage{position:sticky;top:20px;display:flex;gap:18px;align-items:flex-start}
+figure{margin:0;width:min(var(--w),calc((100vw - 512px)/2),calc((100vh - 82px)*var(--aspect)))}
+figcaption,.line,header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+figcaption{font-size:15px;min-height:32px;padding-bottom:8px;color:#abd1c3}
+figcaption b,h1{color:#ffdb93}canvas{display:block;width:100%;box-shadow:0 12px 30px #03151160}
+#screen{touch-action:pan-y pinch-zoom;cursor:pointer}#screen.drag{touch-action:none}
+aside{width:385px;max-width:100%;align-self:center;padding:10px 0}
+header{color:#bee7d5;letter-spacing:.05em}header span{padding:3px 12px;background:#f2d292;color:#46301e;border-radius:30px;letter-spacing:0}
+h1{margin:14px 0 6px;font-size:28px}p{margin:4px 0 16px;color:#d4e7db;min-height:45px}
+button,select{font:inherit;font-size:14px;border:1px solid #527069;background:#21473e;color:inherit;border-radius:12px;min-height:44px;padding:7px 9px;cursor:pointer}
+button[aria-pressed=true],button:hover{color:#123930;background:#a9e5c9;border-color:#bfead7}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd184;outline-offset:3px}
+.line{margin:11px 0}.line>*{flex:1}select,input{min-width:0}#group{flex:1.2}#win{flex:1}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}nav button{padding:5px 1px}
+hr{border:0;border-top:1px solid #3c5c54;margin:18px 0}
+#status{margin:12px 0;min-height:40px;color:#ffda94;font-size:14px}
+#play{background:#ffcf89;font-weight:bold;color:#452d1c;flex:0 0 72px}
+input{height:36px;accent-color:#ffd99c}
+#stamp{flex:0 0 65px;text-align:right}
+small{color:#a8c9ba;display:block;font-size:13px;margin-top:10px}a{color:#d3eadb;font-size:14px;text-underline-offset:4px}
+#keys{position:absolute;left:-10000px}#keys:focus-within{position:static;display:flex;gap:6px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:995px){
+ main{display:block;padding:0}#stage{position:relative;top:auto;justify-content:center;gap:0}
+ figure{width:min(100vw,var(--w))}aside{margin:auto;padding:20px 14px 30px;width:520px}
+ figcaption{display:none}#stage.pair figure{width:min(50vw,var(--w))}
+ #stage.pair figcaption{display:flex;min-height:31px;padding:0 9px;font-size:13px}
+}
+#jumps button{background:#ffdb93;color:#512d17;border-color:#ffe5af}#jumps button:hover{background:#ffedc6}#status{border-left:3px solid #ffcf89;padding:6px 12px}#screen.drag{cursor:grab}#screen.drag:active{cursor:grabbing}</style>
+<main>
+<div id="stage">
+<figure id="before"><figcaption>开场参考<span id="source"></span></figcaption><canvas id="original" aria-label="开场对照"></canvas></figure>
+<figure><figcaption><b>连续试手</b><span id="ratio"></span></figcaption><canvas id="screen" aria-label="交互画面"></canvas></figure>
+</div>
+<aside>
+<header>驿站不慌　 /　 分拣训练站<span>B18 + B19</span></header>
+<h1 id="name">驿站首页</h1><p id="note">正在准备校样…</p>
+<nav id="jumps" aria-label="快速进入"><button data-jump="L1">首件教学</button><button data-jump="L4">易碎加固</button><button data-jump="L56">高峰三连包</button></nav><div class="line"><select id="group" aria-label="界面分组"></select><select id="win" aria-label="手机画幅"></select></div>
+<nav id="scenes" aria-label="画面样本"></nav>
+<hr>
+<div class="line"><button id="pair">开场对照</button><button id="hot">检查热区</button><button id="low">低动效</button></div>
+<div class="line" id="timeline" hidden><button id="play">回放</button><input id="time" aria-label="时间" type="range" min="0" step="1"><output id="stamp"></output></div>
+<div class="line"><button id="home">回到首页</button><button id="reset">复位样本</button></div>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="keys"></div>
+<footer><a href="../b17/index.html">全局 UI 原稿</a><a href="continuous.mp4">双模式影片</a><a href="proof.png">操作图解</a><a href="README.md">评审记录</a></footer>
+<small>拖动亮圈包裹，按底栏提示操作。左侧仅作参考。教学与高峰为定格试手，结算和道具沿用独立样本。离线演示，不读写游戏存档。</small>
+</aside></main>
+<script src="../opening/gallery.js"></script>
+<script src="../opening/painters.js"></script>
+<script src="../opening/opening.js"></script>
+<script src="../b12/rhythm.js"></script>
+<script src="../b12/return.js"></script>
+<script src="../b15/fixtures.js"></script>
+<script src="../b15/motion.js"></script>
+<script src="../b15/draw.js"></script>
+<script src="../b16/home.js"></script>
+<script src="../b16/parts.js"></script>
+<script src="../b16/clay.js"></script>
+<script src="../b16/studio.js"></script>
+<script src="../../../../B06/v0.0.1/source/sign.js"></script>
+<script src="../../../../B07/v0.0.1/levels/source/scene.js"></script>
+<script src="../../../../B07/v0.0.1/dialogs/source/scene.js"></script>
+<script src="../../../../B07/v0.0.1/results/actor/pose.js"></script>
+<script src="../../../../B07/v0.0.1/results/source/motion.js"></script>
+<script src="../../../../B07/v0.0.1/results/source/rewards.js"></script>
+<script src="../../../../B07/v0.0.1/results/source/sheet.js"></script>
+<script src="../../../../B08/v0.0.1/station/source/chrome.js"></script>
+<script src="../../../../B08/v0.0.1/station/source/desk.js"></script>
+<script src="../../../../B08/v0.0.1/catalog/source/scene.js"></script>
+<script src="../b07/draw.js"></script>
+<script src="../b07/candidate.js"></script>
+<script src="../b07/gallery.js"></script>
+<script src="../b08/draw.js"></script>
+<script src="../b08/gallery.js"></script>
+<script src="../b17/typeface.js"></script>
+<script src="../b17/pages.js"></script>
+<script src="../b17/ui.js"></script>
+<script src="../b17/counter.js"></script>
+<script src="../b17/sheets.js"></script>
+<script src="../b17/paint.js"></script>
+<script src="../b17/actions.js"></script>
+<script src="samples.js"></script><script src="../b19/motion.js"></script><script src="session.js"></script><script src="paint.js"></script><script src="../b17/viewer.js"></script></html>
+

@@ -2,7 +2,9 @@
 // Author a self-contained review subset from a local OFL master. No font installation.
 const fs=require('node:fs'),path=require('node:path'),z=require('node:zlib'),assert=require('node:assert/strict')
 const {GlobalFonts,createCanvas,SvgExportFlag}=require('@napi-rs/canvas')
-const dir=__dirname,read=p=>fs.readFileSync(path.join(dir,p),'utf8'),save=(p,b)=>fs.writeFileSync(path.join(dir,p),b)
+const dir=__dirname,read=p=>fs.readFileSync(path.join(dir,p),'utf8')
+const expanded=process.argv.includes('--b22')
+const save=(p,b)=>fs.writeFileSync(path.join(dir,expanded?'../b22':'',p),b)
 const master=process.env.B17_MASTER||'C:/Windows/Fonts/Noto Sans SC Bold (TrueType).otf'
 assert(GlobalFonts.registerFromPath(master,'StationMaster'))
 const copyright='© 2014-2020 Adobe (http://www.adobe.com/).'
@@ -14,6 +16,10 @@ const sources=['../b07/gallery.js','../b08/gallery.js','../b16/home.js','../b16/
 sources.push('specimen.cjs','movie.cjs')
 const extra='　…【】（）￥、，。！？「」／：；·《》“”‘’—–＋－× →←↑↓％～＝＞＜－∶°★☆'
 const sorted=[...new Set(Array.from({length:95},(_,i)=>String.fromCharCode(32+i)).concat([...extra],sources.flatMap(p=>read(p).match(/[\u4e00-\u9fff]/g)||[])))].sort((a,b)=>a.charCodeAt(0)-b.charCodeAt(0))
+if(expanded){
+ const source=JSON.parse(read('../b22/characters.json'))
+ sorted.splice(0,sorted.length,...source.chars)
+}
 const U=(...a)=>{const b=Buffer.alloc(a.length*2);a.forEach((n,i)=>b.writeUInt16BE(n&65535,2*i));return b}
 const L=(...a)=>{const b=Buffer.alloc(a.length*4);a.forEach((n,i)=>b.writeUInt32BE(n>>>0,4*i));return b}
 const cat=(...a)=>Buffer.concat(a),pad=a=>cat(a,Buffer.alloc((-a.length)&3)),raw=s=>Buffer.from(s),sum=b=>{let s=0;for(let i=0;i<b.length;i+=4)s=(s+b.readUInt32BE(i))>>>0;return s}
@@ -80,6 +86,10 @@ function glyph(ch){
 }
 const glyphs=[{width:1000,left:0,blob:Buffer.alloc(0)},...sorted.map(glyph)],n=glyphs.length
 const code=sorted.map(c=>c.charCodeAt(0)).concat(65535)
+if(expanded){
+ assert(sorted.every((c,i)=>c.trim()===''||glyphs[i+1].blob.length>0))
+ assert(code.every((n,i)=>!i||n>code[i-1]))
+}
 for(const digit of '0123456789')assert.equal(glyphs[sorted.indexOf(digit)+1].width,589)
 let pos=0
 const offsets=glyphs.map(t=>{const p=pos;pos+=t.blob.length;return p})
@@ -107,7 +117,7 @@ for(const k of keys){
 const font=cat(L(65536),header(keys.length,16),...records,...tables)
 font.writeUInt32BE((0xb1b0afba-sum(font))>>>0,head+8)
 save('yizhan-round.ttf',font)
-save('typeface.js','// Yizhan Round (OFL 1.1, see OFL.txt). Deflate copy for local file preview.\nglobalThis.B17Face='+JSON.stringify({chars:sorted.join(''),bytes:z.deflateSync(font,{level:9}).toString('base64')})+';\n')
+if(!expanded)save('typeface.js','// Yizhan Round (OFL 1.1, see OFL.txt). Deflate copy for local file preview.\nglobalThis.B17Face='+JSON.stringify({chars:sorted.join(''),bytes:z.deflateSync(font,{level:9}).toString('base64')})+';\n')
 console.log(family,n-1,font.length)
 
 

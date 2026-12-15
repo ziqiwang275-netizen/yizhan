@@ -18,18 +18,17 @@ import {
   Vec3,
   VerticalTextAlignment,
   view,
+  tween,
 } from 'cc';
 import { toLocalPoint, toLocalRect, uiLocationToDesign, type Point2D } from './coord';
 
-export const INK = '#1A1730';
+import { DESIGN_H } from './layout';
+import { clayFont, picture } from './clay';
+
+export const INK = '#533321';
 export const OUTLINE = 6;
 
-/**
- * v3 全新原创美术体系 ·「星夜急便屋」（动漫夜市手绘卡通风）：
- * - 彻底跳出浅黄/浅蓝常规框架，采用深邃暮夜靛蓝（#1F2347）作氛围画布
- * - 前景以暖橘灯笼光、奶白发光货舱、高饱和糖果霓虹色形成极强明暗与冷暖对比
- * - 轮廓线改用深靛紫墨线（#1A1730），色彩更通透、更有动画电影质感
- */
+/** 榉木、奶油纸、珊瑚橙和薄荷绿。 */
 export const PAL = {
   wall: '#1E2246',
   wallShade: '#171A38',
@@ -53,10 +52,10 @@ export const PAL = {
   fragileShade: '#1DA9D4',
   large: '#D46B3E',
   largeShade: '#9B421E',
-  primary: '#FF5C77',
-  primaryDark: '#CF3351',
-  secondary: '#1FD6A8',
-  secondaryDark: '#0FA380',
+  primary: '#F47448',
+  primaryDark: '#BD4527',
+  secondary: '#51C79F',
+  secondaryDark: '#227B67',
   danger: '#FF3E5E',
   dangerDark: '#C41A3B',
   gold: '#FFD038',
@@ -402,6 +401,33 @@ export function panel(
 }
 
 /** 立体卡通按钮底板（带果冻高光点）。 */
+/** 页面和弹窗只移动绘制层，触控仍按设计坐标响应。 */
+export function enterPanel(node: Node): void {
+  node.setPosition(0, -18);
+  tween(node).to(0.16, { position: new Vec3() }, { easing: 'cubicOut' }).start();
+}
+
+export function popIcon(node: Node, delay = 0): void {
+  node.setScale(0.68, 0.68, 1);
+  tween(node).delay(delay)
+    .to(0.16, { scale: new Vec3(1.075, 1.075, 1) }, { easing: 'quadOut' })
+    .to(0.10, { scale: new Vec3(1, 1, 1) }, { easing: 'quadInOut' }).start();
+}
+
+/** 固定遮罩和每次打开新建的卡片分开，关闭后销毁卡片与其动画。 */
+export function modalCard(root: Node, name: string, x: number, y: number, w: number, h: number) {
+  const width = x*2+w;
+  const shade = addGraphics(makeNode('shade', root), width, DESIGN_H);
+  fillRect(shade, 0, 0, width, DESIGN_H, '#291C18', 167);
+  const card = makeNode(name, root);
+  picture(card, 'common', 'biscuit', x-6, y-6, w+12, h+16, 'slice');
+  picture(card, 'common', 'paper', x, y, w, h, 'slice');
+  for (const left of [x+32, x+w-66]) picture(card, 'common', 'pin', left, y+33, 34, 34);
+  const g = addGraphics(makeNode('controls', card), width, DESIGN_H);
+  enterPanel(card);
+  return { card, g };
+}
+
 export function drawButtonPanel(
   g: Graphics,
   x: number,
@@ -410,45 +436,9 @@ export function drawButtonPanel(
   h: number,
   variant: 'primary' | 'secondary' | 'disabled' | 'accent' = 'secondary',
 ): void {
-  if (variant === 'disabled') {
-    panel(g, x, y, w, h, { fill: '#E8E0D7', shade: '#D4C9BC', r: 24, lw: 5, shadow: 5 });
-  } else if (variant === 'primary') {
-    panel(g, x, y, w, h, {
-      fill: PAL.primary,
-      shade: PAL.primaryDark,
-      light: '#FFB47B',
-      r: 26,
-      lw: OUTLINE,
-      shadow: 9,
-      hi: 0.28,
-      lo: 0.3,
-      gloss: true,
-    });
-  } else if (variant === 'accent') {
-    panel(g, x, y, w, h, {
-      fill: PAL.secondary,
-      shade: PAL.secondaryDark,
-      light: '#6EE6C7',
-      r: 26,
-      lw: OUTLINE,
-      shadow: 9,
-      hi: 0.28,
-      lo: 0.3,
-      gloss: true,
-    });
-  } else {
-    panel(g, x, y, w, h, {
-      fill: PAL.paper,
-      shade: '#EAE0D2',
-      light: PAL.white,
-      r: 26,
-      lw: OUTLINE,
-      shadow: 9,
-      hi: 0.22,
-      lo: 0.22,
-      gloss: true,
-    });
-  }
+  const material = { primary: 'coral', secondary: 'cream', accent: 'teal', disabled: 'oat' };
+  const tile = picture(g.node, 'common', material[variant], x, y, w, h, 'slice');
+  if (variant === 'disabled') setNodeAlpha(tile, 0.72);
 }
 
 /** 圆形徽章（设计稿圆心 cx, cy）。 */
@@ -546,6 +536,11 @@ export function groundShadow(g: Graphics, cx: number, cy: number, rx: number, ry
  *
  * 已修复旧版重复 `addComponent(UITransform)` 的运行时崩溃问题。
  */
+const cachedGlyphs = new Set([
+  'sign', 'status', 'urge', 'name', 'desc', 'count', 'score', 'timer', 'chain',
+  'overflowTitle', 'combo', 'scaleTitle', 'scaleStatus', 'returnTitle', 'returnCount',
+]);
+
 export function makeLabel(
   parent: Node,
   text: string,
@@ -567,10 +562,13 @@ export function makeLabel(
   tf.setAnchorPoint(align === 'left' ? 0 : align === 'right' ? 1 : 0.5, 0.5);
 
   const l = n.addComponent(Label);
+  const font = clayFont();
+  if (font) l.font = font;
+  if (o.name && cachedGlyphs.has(o.name)) l.cacheMode = Label.CacheMode.CHAR;
   l.string = text;
   l.fontSize = size;
   l.lineHeight = Math.round(size * 1.2);
-  l.isBold = (o.weight ?? 900) >= 700;
+  l.isBold = (o.weight ?? (font ? 500 : 900)) >= 700;
   l.color = col(fill);
   l.horizontalAlign =
     align === 'left'
