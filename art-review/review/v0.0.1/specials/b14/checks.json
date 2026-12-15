@@ -1,0 +1,54 @@
+{
+  "layouts": 416,
+  "propRuns": [
+    {
+      "window": "360x640",
+      "low": false,
+      "interruptions": 4,
+      "exitReturn": 3
+    },
+    {
+      "window": "360x640",
+      "low": true,
+      "interruptions": 4,
+      "exitReturn": 3
+    },
+    {
+      "window": "390x845",
+      "low": false,
+      "interruptions": 4,
+      "exitReturn": 3
+    },
+    {
+      "window": "390x845",
+      "low": true,
+      "interruptions": 4,
+      "exitReturn": 3
+    },
+    {
+      "window": "430x932",
+      "low": false,
+      "interruptions": 4,
+      "exitReturn": 3
+    },
+    {
+      "window": "430x932",
+      "low": true,
+      "interruptions": 4,
+      "exitReturn": 3
+    },
+    {
+      "window": "360x840",
+      "low": false,
+      "interruptions": 4,
+      "exitReturn": 3
+    },
+    {
+      "window": "360x840",
+      "low": true,
+      "interruptions": 4,
+      "exitReturn": 3
+    }
+  ],
+  "errors": []
+}

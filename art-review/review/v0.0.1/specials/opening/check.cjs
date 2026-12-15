@@ -1,7 +1,7 @@
 'use strict'
 const {data,view,frame,windows,assert,save,createCanvas}=require('./render.cjs')
 const {hash}=require('../b13/phase3/source.cjs')
-const sum={routes:0,pairedFrames:0,tipSamples:0,motionSamples:0,oldOverlaps:0,oldMisplacedTimers:0,teaching:0,tipReleases:0,alarms:0,urgent:0,errors:[]}
+const sum={introSamples:0,routes:0,pairedFrames:0,tipSamples:0,motionSamples:0,oldOverlaps:0,oldMisplacedTimers:0,teaching:0,tipReleases:0,alarms:0,urgent:0,errors:[]}
 const touch=([x,y,w,h],[a,b,c,d])=>x<a+c&&a<x+w&&y<b+d&&b<y+h
 const types=new Set(),levels=[]
 const g=createCanvas(1,1).getContext('2d')
@@ -47,6 +47,13 @@ async function main(){
     }
     if(old)return
     sum.motionSamples++
+    if(a.banner){
+     sum.introSamples++
+     const {x,y,w,h}=a.banner
+     const bounds=[x,y-h*.27,w,h*1.27+7]
+     if(a.note||[...o.layout.heads,...a.stock,...boxes.map(b=>b.rect)].some(t=>touch(t,bounds)))fail(ms,'开场牌遮挡')
+     if(x<0||x+w>o.W||bounds[1]+bounds[3]>o.shelfEnd)fail(ms,'开场牌越界')
+    }
     if(a.note){
      sum.tipSamples++
      const bounds=xy(a.note)
@@ -99,7 +106,7 @@ async function main(){
   }
   console.log(win,sum.routes,sum.errors.length)
  }
- assert.equal(sum.routes,428);assert.equal(sum.teaching,36);assert.equal(sum.tipReleases,328)
+ assert.equal(sum.routes,428);assert.equal(sum.teaching,36);assert.equal(sum.tipReleases,264)
  console.log(sum,types)
  assert.deepEqual(sum.errors,[])
  save('checks.json',JSON.stringify({summary:sum,levels},null,2)+'\n')

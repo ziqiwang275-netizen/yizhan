@@ -4,32 +4,36 @@
     {
       "win": "360x640",
       "n": 107,
-      "tips": 82,
-      "paused": 9,
-      "events": 316
+      "tips": 66,
+      "paused": 8,
+      "events": 319,
+      "studies": 82
     },
     {
       "win": "390x845",
       "n": 107,
-      "tips": 82,
-      "paused": 9,
-      "events": 316
+      "tips": 66,
+      "paused": 8,
+      "events": 319,
+      "studies": 82
     },
     {
       "win": "430x932",
       "n": 107,
-      "tips": 82,
-      "paused": 9,
-      "events": 316
+      "tips": 66,
+      "paused": 8,
+      "events": 319,
+      "studies": 82
     },
     {
       "win": "360x840",
       "n": 107,
-      "tips": 82,
-      "paused": 9,
-      "events": 316
+      "tips": 66,
+      "paused": 8,
+      "events": 319,
+      "studies": 82
     }
   ],
-  "textures": 477,
+  "textures": 486,
   "errors": []
 }

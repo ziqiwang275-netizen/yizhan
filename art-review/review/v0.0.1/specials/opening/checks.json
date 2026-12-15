@@ -1,13 +1,14 @@
 {
   "summary": {
+    "introSamples": 3696,
     "routes": 428,
     "pairedFrames": 428,
-    "tipSamples": 21760,
+    "tipSamples": 17688,
     "motionSamples": 47556,
     "oldOverlaps": 96,
     "oldMisplacedTimers": 6,
     "teaching": 36,
-    "tipReleases": 328,
+    "tipReleases": 264,
     "alarms": 108,
     "urgent": 6168,
     "errors": []
@@ -232,8 +233,8 @@
     {
       "key": "L25",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -277,8 +278,8 @@
     {
       "key": "L30",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -322,8 +323,8 @@
     {
       "key": "L35",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -367,8 +368,8 @@
     {
       "key": "L40",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -412,8 +413,8 @@
     {
       "key": "L45",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -457,8 +458,8 @@
     {
       "key": "L50",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": true
@@ -502,8 +503,8 @@
     {
       "key": "L55",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -547,8 +548,8 @@
     {
       "key": "L60",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -592,8 +593,8 @@
     {
       "key": "L65",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -637,8 +638,8 @@
     {
       "key": "L70",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -682,8 +683,8 @@
     {
       "key": "L75",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -727,8 +728,8 @@
     {
       "key": "L80",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -772,8 +773,8 @@
     {
       "key": "L85",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -817,8 +818,8 @@
     {
       "key": "L90",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -862,8 +863,8 @@
     {
       "key": "L95",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -898,8 +899,8 @@
     {
       "key": "L99",
       "win": "360x640",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1195,8 +1196,8 @@
     {
       "key": "L25",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1240,8 +1241,8 @@
     {
       "key": "L30",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1285,8 +1286,8 @@
     {
       "key": "L35",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1330,8 +1331,8 @@
     {
       "key": "L40",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -1375,8 +1376,8 @@
     {
       "key": "L45",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -1420,8 +1421,8 @@
     {
       "key": "L50",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -1465,8 +1466,8 @@
     {
       "key": "L55",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1510,8 +1511,8 @@
     {
       "key": "L60",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1555,8 +1556,8 @@
     {
       "key": "L65",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1600,8 +1601,8 @@
     {
       "key": "L70",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1645,8 +1646,8 @@
     {
       "key": "L75",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1690,8 +1691,8 @@
     {
       "key": "L80",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1735,8 +1736,8 @@
     {
       "key": "L85",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1780,8 +1781,8 @@
     {
       "key": "L90",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1825,8 +1826,8 @@
     {
       "key": "L95",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -1861,8 +1862,8 @@
     {
       "key": "L99",
       "win": "390x845",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2158,8 +2159,8 @@
     {
       "key": "L25",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2203,8 +2204,8 @@
     {
       "key": "L30",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2248,8 +2249,8 @@
     {
       "key": "L35",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2293,8 +2294,8 @@
     {
       "key": "L40",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -2338,8 +2339,8 @@
     {
       "key": "L45",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -2383,8 +2384,8 @@
     {
       "key": "L50",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -2428,8 +2429,8 @@
     {
       "key": "L55",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2473,8 +2474,8 @@
     {
       "key": "L60",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2518,8 +2519,8 @@
     {
       "key": "L65",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2563,8 +2564,8 @@
     {
       "key": "L70",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2608,8 +2609,8 @@
     {
       "key": "L75",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2653,8 +2654,8 @@
     {
       "key": "L80",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2698,8 +2699,8 @@
     {
       "key": "L85",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2743,8 +2744,8 @@
     {
       "key": "L90",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2788,8 +2789,8 @@
     {
       "key": "L95",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -2824,8 +2825,8 @@
     {
       "key": "L99",
       "win": "430x932",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3121,8 +3122,8 @@
     {
       "key": "L25",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3166,8 +3167,8 @@
     {
       "key": "L30",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3211,8 +3212,8 @@
     {
       "key": "L35",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3256,8 +3257,8 @@
     {
       "key": "L40",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -3301,8 +3302,8 @@
     {
       "key": "L45",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -3346,8 +3347,8 @@
     {
       "key": "L50",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 3,
       "paused": false,
       "oldOverlap": true,
       "oldTimer": false
@@ -3391,8 +3392,8 @@
     {
       "key": "L55",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3436,8 +3437,8 @@
     {
       "key": "L60",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3481,8 +3482,8 @@
     {
       "key": "L65",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 1,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3526,8 +3527,8 @@
     {
       "key": "L70",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3571,8 +3572,8 @@
     {
       "key": "L75",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3616,8 +3617,8 @@
     {
       "key": "L80",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3661,8 +3662,8 @@
     {
       "key": "L85",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3706,8 +3707,8 @@
     {
       "key": "L90",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3751,8 +3752,8 @@
     {
       "key": "L95",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false
@@ -3787,8 +3788,8 @@
     {
       "key": "L99",
       "win": "360x840",
-      "at": 1500,
-      "boxes": 2,
+      "at": 3350,
+      "boxes": 4,
       "paused": false,
       "oldOverlap": false,
       "oldTimer": false

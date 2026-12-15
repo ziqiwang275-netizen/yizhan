@@ -17,7 +17,7 @@ async function main(){
  assert(js.includes("root='./'"))
  add('viewer.js',Buffer.from(js))
  add('index.html',Buffer.from(read('index.html').toString().replace('README.md','readme.txt')))
- add('readme.txt',Buffer.from('\ufeff驿站不慌 · 玩法与美术校样 v0.0.1\r\n基线 '+meta.baseline+'\r\n全部解压后打开 index.html。点画面播放，选章节、关卡、场次和尺寸，切换低动效。\r\n107 场开局为固定种子、无升级样本，教学停在首次引导。316 段事件样本采用独立预置，片段第 0.60 秒触发。\r\n先看第 42 关的退货件和急件，再比较第 73 关 74.25 秒的团购发货、空列与锁列。\r\nlevels.csv 记录玩法配置，timing.csv 列出挑战关的非起始换速与事件。素材按需读取，勿单独移动入口文件。\r\n仅供美术评审，无游戏存档或平台接入。'))
+ add('readme.txt',Buffer.from('\ufeff驿站不慌 · 玩法与美术校样 v0.0.1\r\n基线 '+meta.baseline+'\r\n全部解压后打开 index.html。点画面播放，选章节、关卡、场次和尺寸，切换低动效。\r\n107 场开局为固定种子、无升级样本，教学停在首次引导。319 段事件样本采用独立预置，片段第 0.60 秒触发。\r\n另有 82 段冲分、Boss、重玩校样。第 99 关选择爆单或团购，点试按道具后可操作底部三张卡片。\r\nlevels.csv 记录玩法配置，timing.csv 列出挑战关的非起始换速与事件。素材按需读取，勿单独移动入口文件。\r\n仅供美术评审，无游戏存档或平台接入。'))
  for(const [f,a]of Object.entries(res)){
   assert(f.startsWith('art-review/'))
   const b=fs.readFileSync(local(f));assert.equal(hash(b),a.sha256);add(f,b)
@@ -32,7 +32,7 @@ async function main(){
  }
  // Serve only the read-back archive in memory, without any repository fallback.
  const engine=await chromium.launch({channel:'chrome',headless:true,args:['--disable-accelerated-2d-canvas','--disable-gpu']})
- const errors=[],samples=['L41','L42','L4/0','L73/1','L73/2','L73/3','L83/3','dual_turbo','brisk']
+ const errors=[],samples=['L99','L99/9','L4/3','L41','L42','L4/0','L73/1','L73/2','L73/3','L83/3','dual_turbo','brisk']
  try{
   const page=await engine.newPage({viewport:{width:360,height:640},reducedMotion:'reduce'})
   page.on('pageerror',e=>errors.push(e.message))

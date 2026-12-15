@@ -15,7 +15,9 @@ const {zoneDisplayName}=require(local('assets/scripts/core/categories.ts'))
 const gameView=text('assets/scripts/view/GameView.ts')
 const resolver=gameView.match(/  private resolveTutorialStep\([\s\S]*?\n  \}/)[0]
 const Guard=vm.runInNewContext(stripTypeScriptTypes('class Guard {'+resolver+'}\nGuard'),{isLocked,isWrapping,zoneDisplayName})
-assert.match(gameView,/game\.sortTheme\.id !== 'region' && !game\.level\.tutorial/)
+const study=require('./study.cjs')
+assert.match(gameView,/game\.sortTheme\.id !== 'region' && this\.tutorialDone/)
+assert.match(gameView,/hasSeenTutorial\(save, tut\) \|\| alreadyCleared/)
 assert.match(gameView,/age >= 2\.2/);assert.match(gameView,/age > 1\.7/)
 const b5=require('../b05/manifest.json'),b6=require('../b06/manifest.json')
 require('../b07/gallery.js')
@@ -24,7 +26,7 @@ assert.deepEqual(artCourses,LEVELS.map(({id,type,duration,targetScore})=>({id,ty
 assert.deepEqual(B07Gallery.data.levels,require('../../../../B07/v0.0.1/levels/source/data.cjs').build())
 const goods=rows('../../b06/goods')
 const themes={},counts={},cases={},frames={},textures={}
-const catalog=[['编号','场景','章节或种子','主题','分类方式','种类','限时秒','基础目标','列数','基础格数','带数','列牌顺序','包裹池','磅秤','异常箱','时停教学','首停ms','主题提示','预置数量','事件(进度/类型/零起列)','波次(进度/倍率)','柜型来源','开场样本种子']]
+const catalog=[['编号','场景','章节或种子','主题','分类方式','种类','限时秒','基础目标','列数','基础格数','带数','列牌顺序','包裹池','磅秤','异常箱','时停教学','首停ms','主题提示','预置数量','事件(进度/类型/零起列)','波次(进度/倍率)','柜型来源','开场样本种子','开场呼号','VIP间隔']]
 const sample=s=>b6.entries.find(e=>e.group==='modes'&&e.family===s).o.sample
 const inputs=LEVELS.map(l=>['L'+l.id,l,'challenge',1213+l.id])
 for(const {id}of DAILY_THEMES){
@@ -88,7 +90,7 @@ for(const [key,l,mode,seed]of inputs){
   const a=sample(key)
   assert.deepEqual([a.cols,a.rows,a.belts,a.theme,a.labels,a.mix,a.title,a.scale,a.bin],[l.zones,l.slotsPerZone,g.beltCount,topic,labels,l.packageMix,l.label,g.hasOverweight,g.hasReturn],key)
  }
- const tip=topic!=='region'&&!l.tutorial
+ const intro=study.intro(l,mode),tip=topic!=='region'&&!l.tutorial&&!intro
  const q=Object.assign(new Guard(),{game:g,tutorialDone:!l.tutorial,tutorialTrackedPkgId:-1})
  const cards=windows.map(w=>board(g,key,w,labels))
  const face=p=>{
@@ -123,16 +125,21 @@ for(const [key,l,mode,seed]of inputs){
  const name=l.chapter?'第 '+l.id+' 关':l.label
  const row=cases[key]={key,name,topic,title,subItemMode,mode,date,seed,chapter:l.chapter,level:l.id,type:l.type,goal:l.targetScore,
   cols:l.zones,rows:l.slotsPerZone,lanes:g.beltCount,scale:g.hasOverweight,bin:g.hasReturn,
-  seconds:l.duration,limit:g.overflowLimit,travel:g.beltTime,labels,stock,belt,lesson,tutorial:l.tutorial,tip,cards}
+  seconds:l.duration,limit:g.overflowLimit,travel:g.beltTime,labels,stock,belt,lesson,tutorial:l.tutorial,tip,cards,intro}
+ study.capture(row,l,g,face)
  require('./events.cjs').record(l,row,face)
- catalog.push([key,name,l.chapter?chapters[l.chapter-1].name:date?date+' '+sample(key).seedTag:'解压',title,tags[topic],l.type,mode==='challenge'?l.duration:'',mode==='challenge'?l.targetScore:'',l.zones,l.slotsPerZone,g.beltCount,labels.join('/'),Object.keys(l.packageMix).join('/'),+g.hasOverweight,+g.hasReturn,l.tutorial||'',lesson?.ms||'',+tip,stock.map(a=>a.length).join('/'),l.events.map(x=>[x.at,x.kind,x.zone??''].join('/')).join(' '),l.waves.map(x=>x.at+'/'+x.rate).join(' '),cards[0].split('/').slice(0,3).join('/'),seed])
+ catalog.push([key,name,l.chapter?chapters[l.chapter-1].name:date?date+' '+sample(key).seedTag:'解压',title,tags[topic],l.type,mode==='challenge'?l.duration:'',mode==='challenge'?l.targetScore:'',l.zones,l.slotsPerZone,g.beltCount,labels.join('/'),Object.keys(l.packageMix).join('/'),+g.hasOverweight,+g.hasReturn,l.tutorial||'',lesson?.ms||'',+tip,stock.map(a=>a.length).join('/'),l.events.map(x=>[x.at,x.kind,x.zone??''].join('/')).join(' '),l.waves.map(x=>x.at+'/'+x.rate).join(' '),cards[0].split('/').slice(0,3).join('/'),seed,intro?.headline||'',row.step])
 }
 const groups=Object.values(cases)
-assert.equal(groups.length,107);assert.equal(groups.filter(r=>r.tip).length,82)
+assert.equal(groups.length,107);assert.equal(groups.filter(r=>r.tip).length,66)
 assert.equal(goods.length,72);assert.equal(new Set(goods.map(r=>r[0])).size,66)
-const fx=['B04/seal/pack','B05/crown/art','B04/actor/shift','B04/meter/meter','B04/belt/belt','B05/fragile/parcel','B05/large/parcel','B05/scan/parcel','B05/urgent/parcel','B05/weigh/device','B05/returns/device','B06/fresh/market/source/sign']
+const fx=['B05/crew/art','B04/seal/pack','B05/crown/art','B04/actor/shift','B04/meter/meter','B04/belt/belt','B05/fragile/parcel','B05/large/parcel','B05/scan/parcel','B05/urgent/parcel','B05/weigh/device','B05/returns/device','B06/fresh/market/source/sign']
 const scripts=fx.map(f=>text('art-review/'+f.replace('/','/v0.0.1/')+'.js'))
-save('painters.js',"'use strict'\n;(function(module){\n"+scripts.join('\n;\n')+'\n})()\n')
+const meter=scripts.findIndex(s=>s.includes('root.MeterFX'))
+assert(scripts[meter].includes('const title=daily?'))
+scripts[meter]=scripts[meter].replace('const title=daily?', 'const title=opts.stageTitle?opts.stageTitle:daily?')
+scripts.push(...['../b11/phase1/contact.js','stage.js','prop.js'].map(f=>fs.readFileSync(file(f),'utf8').replaceAll('\r','')))
+save('painters.js',study.code.replaceAll('\r','')+"'use strict'\n;(function(module){\n"+scripts.join('\n;\n')+'\n})()\n')
 const library={...b5.keys.dispatch,...b6.keys.modes,...b6.keys.promo,...b5.keys.special}
 for(let i=0;i<4;i++)library['region'+i]=b5.keys.special['scanZone'+i]
 for(const topic of ['promo','fresh','night','mega']){
@@ -142,11 +149,11 @@ for(const topic of ['promo','fresh','night','mega']){
 const assets={...b5.textures,...b6.textures}
 const manifest={windows,chapters:chapters.map(c=>c.name),cases,frames,library,span:4000,
  beltX:[layout.beltX(0)/layout.DESIGN_W,layout.beltX(1)/layout.DESIGN_W]}
-const overview={baseline,events:require('./events.cjs').finish(save),challenge:LEVELS.length,chapters:chapters.length,daily:DAILY_THEMES.length,relax:RELAX_TIERS.length,frames:Object.keys(frames).length,
+const overview={baseline,study:study.finish(),events:require('./events.cjs').finish(save),challenge:LEVELS.length,chapters:chapters.length,daily:DAILY_THEMES.length,relax:RELAX_TIERS.length,frames:Object.keys(frames).length,
  themeTips:groups.filter(a=>a.tip).length,tutorials:groups.filter(a=>a.lesson).map(a=>[a.key,a.tutorial,a.lesson.ms]),counts,goods:goods.length,uniqueGoods:new Set(goods.map(r=>r[0])).size}
 const files=new Set()
 require('./painters.js');require('./opening.js')
-for(const group of groups)for(const row of [group,...(group.events||[]).map(c=>Opening.eventCase(group,c))])for(const id of row.cards)for(const p of Opening.paths(manifest,row,frames[id]))files.add(p)
+for(const group of groups)for(const row of [group,...[...group.studies,...(group.events||[])].map(c=>Opening.eventCase(group,c))])for(const id of row.cards)for(const p of Opening.paths(manifest,row,frames[id]))files.add(p)
 for(const p of files){
  const a=assets[p];assert(a,p)
  const buf=fs.readFileSync(local(p))

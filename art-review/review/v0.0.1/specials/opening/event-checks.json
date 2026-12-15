@@ -1,9 +1,9 @@
 {
-  "eventWindows": 1264,
-  "normalLowPairs": 1552,
-  "same": 192,
-  "group": 248,
-  "rejected": 496,
+  "eventWindows": 1276,
+  "normalLowPairs": 1546,
+  "same": 180,
+  "group": 252,
+  "rejected": 504,
   "stalls": 252,
   "bells": 268
 }

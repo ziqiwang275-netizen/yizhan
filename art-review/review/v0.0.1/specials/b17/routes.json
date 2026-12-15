@@ -1,0 +1,24 @@
+{
+  "openings": 428,
+  "chapters": 40,
+  "details": 240,
+  "pages": 24,
+  "changed": [
+    {
+      "id": 30,
+      "previous": 50700,
+      "goal": 51200
+    },
+    {
+      "id": 10,
+      "previous": 38500,
+      "goal": 36600
+    },
+    {
+      "id": 99,
+      "previous": 140500,
+      "goal": 141800
+    }
+  ],
+  "uncovered": []
+}

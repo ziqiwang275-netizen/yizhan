@@ -15,7 +15,7 @@ async function main(){
   })
   await page.goto(url)
   const ready=key=>page.waitForFunction(k=>document.querySelector('#phone').dataset.ready===k,key,{timeout:8000})
-  await ready('L41_1')
+  await ready('L99_1')
   await page.screenshot({path:file('proof/viewer.png')})
   for(const [i,win]of windows.entries()){
    const [width,height]=win.split('x').map(Number)
@@ -24,7 +24,7 @@ async function main(){
    await ready((await page.inputValue('#stage'))+'_'+i)
    const result=await page.evaluate(async i=>{
     const el=id=>document.getElementById(id),p=el('phone'),g=el('group'),s=el('stage')
-    let n=0,tips=0,paused=0,events=0
+    let n=0,tips=0,paused=0,events=0,studies=0
     for(const a of g.options){
      g.value=a.value;g.onchange()
      for(const [j,opt]of [...s.options].entries()){
@@ -36,8 +36,9 @@ async function main(){
       }
       const box=p.getBoundingClientRect(),r=OpeningData.cases[id]
       if(document.documentElement.scrollWidth>innerWidth||box.width!==innerWidth||Math.abs(box.height-innerHeight)>1)throw Error('size '+expected)
-      if(el('play').disabled||el('tip').disabled!==(!r.tip&&!r.lesson))throw Error('controls '+expected)
-      if(r.lesson){
+      if(el('play').disabled||el('tip').disabled!==(!r.tip&&!r.lesson&&!r.intro))throw Error('controls '+expected)
+      if(r.intro&&el("status").textContent!=="关卡开场")throw Error("intro "+id)
+      if(r.lesson&&!r.intro){
        if(+p.dataset.at!==r.lesson.ms)throw Error('pause '+id)
        paused++
       }
@@ -47,21 +48,23 @@ async function main(){
       }
       n++
       const cue=el('cut')
-      if(cue.options.length!==1+(r.events?.length||0))throw Error('list '+id)
-      for(const [j,item]of (r.events||[]).entries()){
+      const all=[...(r.events||[]),...r.studies]
+      if(cue.options.length!==1+all.length)throw Error('list '+id)
+      for(const [j,item]of all.entries()){
        cue.value=String(j);cue.onchange()
        for(let step=0;p.dataset.ready!==expected+'_'+j;step++){
         if(step>150||el('status').textContent==='载入失败')throw Error('event '+expected+'/'+j)
         await new Promise(r=>setTimeout(r,6))
        }
+       if(!item.stock){studies++;continue}
        if(el('cue').textContent!=='触发'||document.documentElement.scrollWidth>innerWidth||!el('detail').textContent.includes(item.sec+' 秒'))throw Error('cue '+id)
        events++
       }
      }
     }
-    return {n,tips,paused,events}
+    return {n,tips,paused,events,studies}
    },i)
-   assert.deepEqual(result,{n:107,tips:82,paused:9,events:316})
+   assert.deepEqual(result,{n:107,tips:66,paused:8,events:319,studies:82})
    await page.evaluate(()=>['L3','L61','L42'].forEach(id=>document.querySelector('[data-id="'+id+'"]').click()))
    await ready('L42_'+i)
    await page.tap('#cue');assert.equal(await page.inputValue('#time'),'2910')

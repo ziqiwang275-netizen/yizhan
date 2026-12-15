@@ -1,0 +1,89 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1128,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "nb_read_frames": "1091"
+    }
+  ],
+  "format": {
+    "duration": "36.366667"
+  },
+  "cuts": [
+    {
+      "id": "home",
+      "title": "驿站首页",
+      "start": 0
+    },
+    {
+      "id": "levels",
+      "title": "章节选关",
+      "start": 3.2
+    },
+    {
+      "id": "lesson",
+      "title": "首关引导",
+      "start": 5.7
+    },
+    {
+      "id": "rack",
+      "title": "六列高峰",
+      "start": 8.9
+    },
+    {
+      "id": "final",
+      "title": "终章 Boss",
+      "start": 12.433333333333334
+    },
+    {
+      "id": "breath",
+      "title": "喘息领取",
+      "start": 14.5
+    },
+    {
+      "id": "revive",
+      "title": "爆仓复活",
+      "start": 17.1
+    },
+    {
+      "id": "win",
+      "title": "顺利通关",
+      "start": 19.066666666666666
+    },
+    {
+      "id": "upgrades",
+      "title": "驿站升级",
+      "start": 23.466666666666665
+    },
+    {
+      "id": "tasks",
+      "title": "每日任务",
+      "start": 25.933333333333334
+    },
+    {
+      "id": "checkin",
+      "title": "七日签到",
+      "start": 28.3
+    },
+    {
+      "id": "daily",
+      "title": "每日爆单榜",
+      "start": 30.7
+    },
+    {
+      "id": "book",
+      "title": "包裹图鉴",
+      "start": 32.666666666666664
+    },
+    {
+      "id": "detail",
+      "title": "已收集详情",
+      "start": 34.56666666666667
+    }
+  ],
+  "sha256": "eac07f4800bde939391b9ef0f1524c2bced824784440ddce1854855363166a2d"
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>驿站不慌 · 软陶工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102e2a;color:#fff5da;font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1500px;margin:auto;display:flex;justify-content:center;gap:clamp(16px,2.6vw,46px);padding:24px;align-items:flex-start}
+#bench{display:flex;gap:16px;position:sticky;top:18px;align-items:start}
+figure{margin:0;width:min(var(--width),calc((100vw - 490px)/2),calc((100vh - 88px)*var(--ratio)))}
+canvas{width:100%;display:block;box-shadow:0 12px 28px #091a18a3;touch-action:pan-y pinch-zoom;cursor:pointer}
+figcaption{display:flex;align-items:center;justify-content:space-between;color:#acd7c6;font-size:14px;margin-bottom:10px}
+figcaption{min-height:25px}figcaption strong{font-size:16px;color:#ffdc90}#scale{font-variant-numeric:tabular-nums}
+section{max-width:390px;flex:1;min-width:330px;align-self:center}
+header,footer,.line{display:flex;align-items:center;gap:9px;justify-content:space-between}
+header{color:#9addbf;font-weight:bold;letter-spacing:1px}header b{color:#173c34;background:#9adfc2;padding:3px 11px;border-radius:20px;font-size:12px}
+h1{font-size:27px;margin:15px 0 6px}p{color:#c2d9cb;margin:5px 0 18px;min-height:48px}
+button,select{background:#1b443d;color:#f9eed7;border:1px solid #41695b;border-radius:10px;font:inherit;min-height:44px;min-width:44px;cursor:pointer;padding:7px 11px}
+button:hover,select:hover{border-color:#fbd697}button:active{transform:translateY(1px)}
+button[aria-pressed=true]{color:#12332d;background:#a6e4c7;border-color:transparent;font-weight:bold}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffca76;outline-offset:2px}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#tiles button{padding:6px 1px;font-size:14px}
+.line{margin:12px 0}select,.line button{flex:1;min-width:0}#play{flex:0 0 80px;background:#ffcc80;color:#472918;font-weight:bold;box-shadow:inset 0 -3px #bf7f38}
+input{flex:1;height:44px;min-width:50px;accent-color:#ffcf82;margin:0}output{color:#ffdc90;font:600 16px monospace}
+hr{border:none;border-top:1px solid #36564d;margin:16px 0}
+footer,a{font-size:14px;color:#acdfc9;text-underline-offset:4px}#status{font-size:14px;color:#ffdc90;min-height:24px;margin:6px 0 14px}
+#note{font-size:13px;min-height:0;color:#9fbeb1;margin-bottom:12px}
+#bench.single figure{width:min(var(--width),calc(100vw - 476px),calc((100vh - 88px)*var(--ratio)))}
+[hidden]{display:none!important}
+@media(max-width:980px){main{display:block;padding:0}#bench{position:relative;top:auto;justify-content:center;gap:0}figure,#bench.single figure{width:min(var(--width),100vw)}
+figcaption{display:none}section{padding:18px 14px 32px;max-width:530px;min-width:0;margin:auto}h1{font-size:23px;margin-top:8px}#bench.pair figure{width:min(var(--width),50vw)}#bench.pair figcaption{display:flex;margin:6px 10px;font-size:12px}#bench.pair figcaption strong{font-size:13px}#tiles button{font-size:13px}}
+</style>
+<main>
+<div id="bench">
+<figure id="left"><figcaption>原稿 <span>B14 / B15</span></figcaption><canvas id="old" aria-label="原稿"></canvas></figure>
+<figure id="right"><figcaption><strong>软陶精修</strong><span id="scale"></span></figcaption><canvas id="art" aria-label="精修稿"></canvas></figure>
+</div>
+<section>
+<header><span>驿站不慌　/　软陶工坊</span><b>B16</b></header>
+<h1 id="title">终章 Boss</h1><p id="hint"></p>
+<div id="tiles"></div><hr>
+<div class="line"><button id="single">精修</button><button id="base">原稿</button><button id="pair">并排</button></div>
+<div class="line"><button id="play">回放</button><input type="range" id="time" min="0" step="1" aria-label="回放时刻"><output id="clock"></output></div>
+<div class="line"><select id="win" aria-label="画幅"></select><button id="low" aria-pressed="false">低动效</button><button id="gray" aria-pressed="false">灰度</button></div>
+<div class="line"><button id="reset">复位</button><select id="preset" aria-label="道具预置" hidden><option value="stock">库存 1 次</option><option value="free">今日免费</option><option value="many">库存 125 次</option><option value="spent">本局用尽</option><option value="ad">模拟获取</option></select></div>
+<div id="status" role="status"></div>
+<p id="note">左右画面共用时间轴与触点。点击首页按钮、道具或领取单可试按，其他场景点画面回放。仅离线演示。</p>
+<footer><a href="details.png">材质细节</a><a href="compare.mp4">对照影片</a><a href="README.md">评审记录</a></footer>
+</section></main>
+<script src="../opening/gallery.js"></script><script src="../opening/painters.js"></script><script src="../opening/opening.js"></script>
+<script src="../b12/rhythm.js"></script><script src="../b12/return.js"></script><script src="../b15/fixtures.js"></script><script src="../b15/motion.js"></script><script src="../b15/draw.js"></script>
+<script src="home.js"></script><script src="parts.js"></script><script src="clay.js"></script><script src="studio.js"></script><script src="viewer.js"></script>
+</html>

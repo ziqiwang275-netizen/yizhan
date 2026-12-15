@@ -80,16 +80,16 @@ function record(l,r,face){
  r.events=cuts
 }
 function finish(save){
- assert.deepEqual(summary.same,[4,...Array.from({length:29},(_,i)=>71+i)])
+ assert.deepEqual(summary.same,[4,...Array.from({length:29},(_,i)=>71+i).filter(n=>![80,90,99].includes(n))])
  assert.equal(summary.packed,summary.group);assert.equal(summary.skipped,summary.group*2)
- assert.equal(summary.variants,316)
+ assert.equal(summary.variants,319)
  const control=new Game(LEVELS[4],1213,'challenge')
  for(let n=1;n<=FLOW_COMBO_STEP;n++){
   control.grantPlaceScore(false)
   assert.equal(control.inFlow,n===FLOW_COMBO_STEP)
   assert.equal(control.pendingVip,Number(n>=VIP_COMBO_STEP))
  }
- Object.assign(summary,{vipStep:VIP_COMBO_STEP,flowStep:FLOW_COMBO_STEP,dailyWaveSeconds:DAILY_WAVE_SECONDS})
+ Object.assign(summary,{rushVipStep:require('../../../../B04/v0.0.1/pressure/source/core.cjs').RUSH_VIP_COMBO_STEP,vipStep:VIP_COMBO_STEP,flowStep:FLOW_COMBO_STEP,dailyWaveSeconds:DAILY_WAVE_SECONDS})
  const output=[schedule[0],...schedule.slice(1).sort((a,b)=>+a[0].slice(1)-b[0].slice(1)||a[2]-b[2])]
  save('timing.csv','\ufeff'+output.map(r=>r.map(x=>'"'+x+'"').join(',')).join('\r\n')+'\r\n')
  return summary

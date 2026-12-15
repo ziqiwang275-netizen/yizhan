@@ -1,8 +1,16 @@
 # 《驿站不慌》美术专项评审
 
-2026-12-14 · 规范 v0.0.1 · 美术专线 · 离线校样待评审
+2026-12-15 · 规范 v0.0.1 · 美术专线 · 离线校样待评审
 
-[主线玩法与美术校对](opening/README.md)覆盖 107 个开场和 316 个局内事件样本。[交互校样](opening/index.html) · [修前修后](opening/proof/fix.png) · [换速同刻](opening/proof/events.png) · [普通与低动效](opening/proof/opening.mp4) · [离线包](opening/opening-preview-v0.0.1.zip)。
+[B17 全局复校](b17/README.md) · [道具四帧](b17/flow.png) · [高峰回放](b17/index.html#rack) · [结算到下一关](b17/index.html#win)。复看时间轴续播、切画幅、返回章节和清仓时的传送带连续性。低动效直接切页。
+
+[B17 全局 UI 与字体](b17/index.html) · [字体样张](b17/type.png) · [短屏对照](b17/360x640.png) · [操作影片](b17/compare.mp4) · [逐页分析和验证](b17/README.md)。建议先切首页三种模式，再看首关重试、锁关说明和结算明细。
+
+[B16 软陶工坊](b16/index.html) · [五组同帧局部](b16/details.png) · [双画面对照影片](b16/compare.mp4) · [分件与四档复核](b16/README.md)。先看终章前两列的十件面单，再试按首页主键和三张领取单。
+
+[B14 点按与取消](b14/README.md) · [首关道具试按](opening/index.html#L1) · [B15 连续分拣](b15/index.html) · [普通与低动效影片](b15/compare.mp4) · [四档与并发复核](b15/README.md)。建议先试移出再移回，再看第 56 关落章和第 99 关复驶。
+
+[主线玩法与美术校对](opening/README.md)按 `b32d589` 复核 107 个开场、319 个事件状态和 82 个冲分、Boss 及重玩样本。[交互校样](opening/index.html) · [道具试按](opening/proof/props.png) · [冲分与压轴](opening/proof/stage.png) · [普通与低动效](opening/proof/opening.mp4) · [离线包](opening/opening-preview-v0.0.1.zip)。
 
 [全项目分层后交叉评审](cross/README.md)复核五景、反馈、四档画幅、216 份参考和跨批次纹理。先看[五景短屏](cross/proof/360x640.png)、[大促扫码修订](cross/proof/scan.png)、[共享纹理库](cross/art-pool-v0.0.1.zip)及[各状态预算](cross/budget.csv)。原 B11–B13 终审和本轮分层复核分别保留。
 

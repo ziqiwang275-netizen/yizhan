@@ -1,0 +1,95 @@
+{
+  "groups": [
+    {
+      "win": "360x640",
+      "low": false,
+      "interruptions": 4,
+      "regrabMs": 60,
+      "fps": [
+        20,
+        30,
+        60
+      ]
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "interruptions": 4,
+      "regrabMs": 60,
+      "fps": [
+        20,
+        30,
+        60
+      ]
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "interruptions": 4,
+      "regrabMs": 60,
+      "fps": [
+        20,
+        30,
+        60
+      ]
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "interruptions": 4,
+      "regrabMs": 60,
+      "fps": [
+        20,
+        30,
+        60
+      ]
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "interruptions": 4,
+      "regrabMs": 60,
+      "fps": [
+        20,
+        30,
+        60
+      ]
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "interruptions": 4,
+      "regrabMs": 60,
+      "fps": [
+        20,
+        30,
+        60
+      ]
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "interruptions": 4,
+      "regrabMs": 60,
+      "fps": [
+        20,
+        30,
+        60
+      ]
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "interruptions": 4,
+      "regrabMs": 60,
+      "fps": [
+        20,
+        30,
+        60
+      ]
+    }
+  ],
+  "sceneLoads": 105,
+  "seeks": 544,
+  "errors": []
+}

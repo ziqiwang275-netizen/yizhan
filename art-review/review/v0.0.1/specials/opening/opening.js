@@ -6,12 +6,19 @@
  const key=(r,n)=>r.topic==='region'?'region'+n:r.topic+'_parcel'+n
  function eventCase(r,c){
   if(!c)return r
-  return {...r,lesson:null,tutorial:null,tip:false,stock:c.stock,belt:[],event:c}
+  if(c.kind==='repeat')return {...r,lesson:null,tutorial:null,tip:!r.intro&&r.topic!=='region',belt:c.belt,study:c}
+  const sample={...r,lesson:null,tutorial:null,intro:null,tip:false,belt:[]}
+  if(c.kind==='peak'||c.kind==='vip')return {...sample,study:c}
+  return {...sample,stock:c.stock,event:c}
  }
  function names(r,e){
   const set=new Set(['contact'])
   const take=api=>Object.keys(api.files).filter(k=>!/^scanZone|^fragZone|^bigFace|^bigClasp|^rtnError|^rtnCheck|^weighCross|^weighLock/.test(k)).forEach(k=>set.add(k))
   take(MeterFX);take(BeltFX)
+  if(e.dock.length){take(PackFX);take(CrewFX)}
+  if(r.intro||r.study?.kind==='vip')set.add('crVIP')
+  if(r.type==='rush'&&r.mode==='challenge')set.add('rushBolt')
+  if(r.study?.kind==='peak')set.add(key(r,r.stock[0][0]))
   if(r.event){
    const c=r.event
    if(c.kind==='urge')set.add('crBell').add('crArrows')
@@ -129,17 +136,28 @@
   word(g,words[1],mid,h*.695,Math.min(17,14*e.o.s),'#482b1b',limit)
   g.restore()
  }
- function ground(g,e,files){
+ function shift(a,id,low){
+  if(low)return 0
+  if(a.depths)return (a.depths.get(id)||0)*1.7
+  if(a.press===id)return 2
+  const t=a.clock-a.release
+  return a.pressed===id&&t<145?-1.3*Math.sin(Math.PI*t/145):0
+ }
+ function ground(g,e,files,state,low){
   for(const p of e.parts){
    if(p.clip){g.save();g.beginPath();g.rect(...p.clip);g.clip()}
-   g.drawImage(files[p.file],...p.src,...p.dst)
+   const d=e.dock.find((_,i)=>p.role==='dock'+i)
+   const offset=d?shift(state,d.id,low):0
+   g.drawImage(files[p.file],...p.src,...p.dst.map((n,i)=>i===1?n+offset:n))
    if(p.clip)g.restore()
   }
   g.save();g.lineJoin=g.lineCap='round';g.textBaseline='alphabetic';g.textAlign='left'
   for(const d of e.dock)for(const a of e.labels.filter(t=>t.key===d.id)){
-   const str=a.amount?String(d.amount):d.name
+   if(a.amount)continue
+   const str=d.name
    g.font=a.font;g.strokeStyle=g.fillStyle=a.color;g.lineWidth=a.line
-   g.strokeText(str,a.x,a.y);g.fillText(str,a.x,a.y)
+   const y=a.y+shift(state,d.id,low)
+   g.strokeText(str,a.x,y);g.fillText(str,a.x,y)
   }
   g.restore()
  }
@@ -201,25 +219,37 @@
  }
  function render(g,v,ms,opt={}){
   const {e,r,im,m,files,signs}=v,{o}=e,{W,layout:L}=o
-  const paused=r.lesson&&ms>=r.lesson.ms,t=paused?r.lesson.ms:ms,low=!!opt.low
-  const note=pose(r,e,ms,opt),q={...o.hud,level:r.level,mode:r.mode,goal:r.goal,limit:r.limit,tier:r.name,
+  const demoBelt=opt.trial&&!opt.preserveBelt
+  const paused=!demoBelt&&r.lesson&&ms>=r.lesson.ms,t=paused?r.lesson.ms:ms,low=!!opt.low
+  const trial=opt.trial,props=trial||PropArt.make(v),banner=StageArt.banner(v,ms,opt),cue=StageArt.cue(r,t)
+  if(!trial&&opt.dockDepths)props.depths=opt.dockDepths
+  const note=trial?null:pose(r,e,ms,opt),q={...o.hud,level:r.level,mode:r.mode,goal:r.goal,limit:r.limit,tier:r.name,
    seconds:r.mode==='challenge'?r.seconds-t/1000:t/1000,reduced:low}
+  if(r.mode==='challenge'&&['rush','boss'].includes(r.type))q.stageTitle=(r.type==='rush'?'冲分 ':r.level===99?'总决战 ':'Boss ')+r.level
+  if(cue){
+   if(cue.combo)q.combo=cue.combo
+   if(r.study.sec)q.seconds=r.seconds-r.study.sec-cue.age/1000
+  }
+  if(trial){
+   q.packed=props.cleared.length;q.score=props.score;q.flowLeft=props.flow/1000
+   q.seconds+= (r.mode==='challenge'?-1:1)*(props.elapsed||0)/1000
+  }
   const c=r.event,event=eventPose(c,t,o,opt)
   if(event){
    q.seconds=r.seconds-c.sec-event.age/1000
    q.score=event.packed?c.gain:0;q.packed=+event.packed
   }
   const [right,left]=m.beltX,speed=W*(right-left)/r.travel
-  let meter=null
+  let meter=null,modes=[]
   if(!opt.probe){
   g.save();g.imageSmoothingQuality='high'
-  ground(g,e,files)
+  ground(g,e,files,props,low)
   meter=MeterFX.draw(g,im,q)
   if(e.modeCard){
    const edge=Math.min(46*o.s,o.hud.y-o.inset-2)
    g.drawImage(im['badge_'+r.topic],9*o.s,o.hud.y-edge-1,edge,edge)
   }
-  BeltFX.draw(g,im,{o,travel:event?event.p*W*(right-left):t/1000*speed,stopped:!!paused||!!event?.stopped,reduced:low})
+  BeltFX.draw(g,im,{o,travel:cue?cue.p*W*(right-left):event?event.p*W*(right-left):(demoBelt?trial.move:t)/1000*speed,stopped:!!paused||!!event?.stopped||!!cue?.stopped||props.stall>0,reduced:low})
   if(o.scale)WeighFX.draw(g,im,{rect:o.scale,ms:-1,reduced:low})
   if(o.bin)ReturnFX.draw(g,im,{rect:o.bin,ms:-1,count:0,reduced:low})
   if(o.actor)ShiftFX.draw(g,im,{...o.actor,t,look:.42,reduced:low})
@@ -227,6 +257,7 @@
   const stock=[],boxes=[];let target=null
   for(let i=0;i<r.cols;i++){
    if(!opt.probe&&!e.printed)FreshSign.draw(g,signs,L.heads[i],i,r.labels[i])
+   if(trial&&!PropArt.available(trial,v,i))continue
    if(event?.packed&&i===c.z){
     if(!opt.probe)PackFX.draw(g,im,{cells:L.cells[i],boxes:r.stock[i].map(n=>im[key(r,n)]),ms:event.age,boxW:L.boxW,reduced:low,budget:12})
     continue
@@ -243,7 +274,7 @@
    }
   }
   for(const p of r.belt){
-   if(t<p.birth)continue
+   if(demoBelt||t<p.birth)continue
    const l=o.lanes[p.lane],age=(t-p.birth+10)/1000
    // Keep a package within its natural pitch. Match the 11.6% wide B05 single-lane lesson.
    const w=o.twin||opt.oldPitch?l.boxW:Math.min(l.boxW,W*.116),h=w*.891
@@ -267,6 +298,10 @@
     row.badge=a.badge;row.seconds=a.seconds
    }
   }
+  if(demoBelt&&!trial.empty){
+   const p=(trial.move/(1000*r.travel)+.33)%1,l=o.lanes[0],w=Math.min(l.boxW,W*.116)
+   centre(g,im[key(r,r.stock[0][0])],W*(right-(right-left)*p),l.foot-w*.4455,w,w*.891)
+  }
   if(paused&&note){
    const lesson=r.lesson,age=ms-t
    const pkg=boxes.find(p=>p.id===lesson.id)
@@ -277,8 +312,28 @@
   }
   if(!opt.probe&&event)eventMark(g,im,c,event,o,low)
   if(!opt.probe&&note)notice(g,r,e,im,note)
-  if(!opt.probe)g.restore()
-  return {t,paused:!!paused,stock,boxes,meter,note,target,event}
+  if(!opt.probe){
+   if(cue)StageArt.drawCue(g,v,cue,low,opt.alarm||opt.modal)
+   if(banner)StageArt.paintBanner(g,v,banner)
+   if(trial){
+    const line=trial.pick?'请选发货列':trial.helper?'帮手 '+trial.helper+' 件':trial.stall?'停带 '+Math.ceil(trial.stall/1000)+'s':''
+    if(line&&!q.flowLeft)StageArt.strip(g,o,line,['#28778b','#134b63'])
+    const x=W/2,y=o.layout.cells[0].at(-1)[1]+o.layout.cells[0][0][3]*.52
+    if(trial.helper&&!trial.pick){
+     CrewFX.drone(g,im,{x:W*.81,y:y+3,w:62*o.s,ms:trial.clock,reduced:low})
+     if(q.flowLeft)StageArt.label(g,'余 '+trial.helper+' 件',W*.81,y+35,14,'#fffbe4',68,'#59321a')
+    }
+    const msg=trial.pick?'选有货列 · 点空处取消':trial.clock-trial.last<1150?trial.notice:trial.stall?'停带还剩 '+Math.ceil(trial.stall/1000)+' 秒':''
+    if(msg){
+     const [x,y,w,h]=PropArt.noticeRect(v)
+     StageArt.plaque(g,x,y,w,h,['#197364','#10473f'])
+     StageArt.label(g,msg,x+w/2,y+h/2-1,15,'#fffbe3',w-13)
+    }
+   }
+   modes=PropArt.paint(g,v,props,low)
+   g.restore()
+  }
+  return {t,paused:!!paused,stock,boxes,meter,note,target,event,banner,cue,modes}
  }
- root.Opening={paths,bind,render,pose,eventCase,eventPose}
+ root.Opening={paths,bind,render,pose,eventCase,eventPose,ground}
 })(globalThis)

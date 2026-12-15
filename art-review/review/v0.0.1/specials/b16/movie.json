@@ -1,0 +1,79 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1128,
+      "height": 1080,
+      "r_frame_rate": "30/1",
+      "nb_read_frames": "1007"
+    }
+  ],
+  "format": {
+    "duration": "33.566667"
+  },
+  "cuts": [
+    {
+      "id": "home",
+      "title": "首页主按钮",
+      "start": 0
+    },
+    {
+      "id": "box",
+      "title": "纸箱与层板",
+      "start": 3.2
+    },
+    {
+      "id": "rack",
+      "title": "六列高峰",
+      "start": 5.9
+    },
+    {
+      "id": "props",
+      "title": "道具按压",
+      "start": 9.433333333333334
+    },
+    {
+      "id": "breath",
+      "title": "喘息领取单",
+      "start": 13.033333333333333
+    },
+    {
+      "id": "clear",
+      "title": "清仓领取单",
+      "start": 15.433333333333334
+    },
+    {
+      "id": "helper",
+      "title": "帮手领取单",
+      "start": 17.833333333333332
+    },
+    {
+      "id": "rush",
+      "title": "冲分挂牌",
+      "start": 20.233333333333334
+    },
+    {
+      "id": "boss",
+      "title": "章节 Boss",
+      "start": 22.3
+    },
+    {
+      "id": "final",
+      "title": "终章 Boss",
+      "start": 24.366666666666667
+    },
+    {
+      "id": "promo",
+      "title": "大促货架",
+      "start": 26.433333333333334
+    },
+    {
+      "id": "night",
+      "title": "夜市货架",
+      "start": 30.1
+    }
+  ],
+  "sha256": "eba7098690d5f6a1bdfae94b5b2a827215d90545e77a76708af37863f60ead51"
+}

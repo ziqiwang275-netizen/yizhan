@@ -1,5 +1,105 @@
+globalThis.StageRules={propBadgeInfo:function propBadgeInfo(
+  kind                               ,
+  leftInRun        ,
+  breathStock        ,
+  canFreeBreathToday         ,
+)                {
+  if (leftInRun <= 0) {
+    return { text: '0', mode: 'empty', color: '#555C8A' };
+  }
+  if (kind === 'breath') {
+    if (breathStock > 0) {
+      return { text: `×${breathStock}`, mode: 'direct_stock', color: '#18C9D4' };
+    }
+    if (canFreeBreathToday) {
+      return { text: '免', mode: 'direct_free', color: '#1FD6A8' };
+    }
+  }
+  return { text: '📺', mode: 'ad', color: '#FF5C77' };
+},slamBannerCurve:function slamBannerCurve(age        , duration = 1.05)                   {
+  if (age < 0 || age >= duration || duration <= 0) {
+    return { scale: 1, alpha: 0, sweep: 1, liftY: 0, done: true };
+  }
+  const t = age / duration;
+  let scale = 1;
+  let alpha = 1;
+  let liftY = 0;
+
+  if (t < 0.14) {
+    const u = t / 0.14;
+    const ease = u * u;
+    scale = 1.92 - 1.0 * ease;
+    alpha = Math.min(1, u * 1.8);
+  } else if (t < 0.28) {
+    const u = (t - 0.14) / 0.14;
+    scale = 0.92 + Math.sin(u * Math.PI) * 0.15 + u * 0.08;
+    alpha = 1;
+  } else if (t < 0.74) {
+    scale = 1.0;
+    alpha = 1;
+  } else {
+    const u = (t - 0.74) / 0.26;
+    scale = 1.0 + u * 0.12;
+    alpha = Math.max(0, 1 - u * u);
+    liftY = u * 36;
+  }
+
+  const sweep = t < 0.18 ? 0 : Math.min(1, (t - 0.18) / 0.42);
+  return { scale, alpha, sweep, liftY, done: false };
+}};
 'use strict'
 ;(function(module){
+// B05 · SPEC-17 / 18. Canvas 2D only. All coordinates are logical pixels.
+;(function (root) {
+ 'use strict'
+ const files={
+   crewHull:'mobile/hull.png',crewRight:'mobile/right.png',crewLeft:'mobile/left.png',
+   crewRim:'mobile/rim.png',crewBlade:'mobile/blade.png',crewPin:'mobile/pin.png',
+   crewApron:'mobile/apron.png',crewPass:'mobile/pass.png'
+ }
+ function drone(g,im,{x,y,w,ms=0,grip=0,reduced=false}) {
+   const hold=Math.max(0,Math.min(1,grip))
+   const phase=reduced?0:Math.max(0,ms)*2*Math.PI/440
+   g.save();g.translate(x,y);g.scale(w/600,w/600)
+   // The sockets follow the body. Retracting a jaw pulls its tip inward around
+   // a physical hinge. Box top is at +198 (0.33w), clear of the smile screen.
+   for(const s of [-1,1]){
+     g.save();g.translate(s*(86+36*(1-hold)),106)
+     g.rotate(-s*.16*(1-hold))
+     g.drawImage(s===1?im.crewRight:im.crewLeft,-90,-22,180,160)
+     g.restore()
+   }
+   g.drawImage(im.crewHull,-232,-92,464,248)
+   for(const s of [-1,1]){
+     g.save();g.translate(s*172,-109)
+     g.drawImage(im.crewRim,-128,-46,256,120)
+     g.save()
+     // Spin in the local plane BEFORE projecting it into an ellipse.
+     g.scale(1,.316);g.rotate(s*(phase-.22))
+     g.drawImage(im.crewBlade,-122,-44,244,88)
+     g.restore()
+     g.drawImage(im.crewPin,-36,-35,72,56)
+     g.restore()
+   }
+   g.restore()
+ }
+ function tag(g,im,{x,y,w,ms=-1,reduced=false}) {
+   // The suspended name plate settles once. No idle loop or number badge.
+   const t=ms<0||ms>=260||reduced?0:ms/260
+   const swing=Math.sin(t*2.5*Math.PI)*(1-t)*(1-t)
+   g.save();g.translate(x,y);g.scale(w/384,w/384)
+   g.drawImage(im.crewApron,-192,-192,384,384)
+   g.translate(0,-53)
+   g.rotate(-.305*swing)
+   g.drawImage(im.crewPass,-142,-22,284,196)
+   g.restore()
+ }
+ const api={files,drone,tag}
+ if(typeof module==='object'&&module.exports)module.exports=api
+ else root.CrewFX=api
+})(globalThis)
+
+;
 (function (root) {
 'use strict'
 const files={
@@ -690,7 +790,7 @@ function draw(g, icons, opts) {
   }
   pauseButton(g,icons,buttonX,cy,H,opts.playback,reduced)
 
-  const title=daily?'第 '+wave+' 波':relax?'解压 · '+tier:'第 '+level+' 关'
+  const title=opts.stageTitle?opts.stageTitle:daily?'第 '+wave+' 波':relax?'解压 · '+tier:'第 '+level+' 关'
   const bigW=Math.round(w*(relax ? .34 : .28)),lineH=h-H-5
   const top=H+3, midY=top+lineH/2
   flip(g,icons,w/2,top,bigW,lineH,title,wave,daily?waveAge:-1,reduced)
@@ -1412,6 +1512,331 @@ if(typeof module==='object'&&module.exports)module.exports=api
  const api={draw,fit,files:{}}
  root.FreshSign=api
  if(typeof module==='object'&&module.exports)module.exports=api
+})(globalThis)
+
+;
+// Shared gesture and contact model for the B11 offline artwork only.
+;(function(root){
+ 'use strict'
+ const down=70,up=110
+ const clamp=x=>Math.min(1,Math.max(0,x))
+ const sink=x=>1-(1-clamp(x))**3
+ // Keep the weight for the first third of the rise. No elastic overshoot.
+ const rise=x=>{const k=clamp(x);return (1-k)**2*(1+1.4*k)}
+ function sample(a,t,low){
+  if(!a)return 0
+  if(low)return Number(a.end==null || (a.ok&&t<a.start+down))
+  const press=ms=>a.from+(1-a.from)*sink((ms-a.start)/down)
+  if(a.end==null)return press(t)
+  const release=a.ok?Math.max(a.end,a.start+down):a.end
+  return t<release?press(t):press(release)*rise((t-release)/up)
+ }
+ function create(model){
+  const states=new Map()
+  let held=null,confirmed=0,cancelled=0,last=null
+  const target=id=>model.targets().find(b=>b.id===id)
+  const enabled=b=>!!b&&!b.disabled&&!b.busy
+  function begin(token,id,t,low){
+   const b=target(id)
+   if(held||!enabled(b))return false
+   const from=sample(states.get(id),t,low)
+   held={token,id,rect:b.rect.slice()}
+   states.set(id,{from,start:t,end:null,ok:false})
+   last={kind:'down',label:b.label,id,at:t}
+   return true
+  }
+  function valid(){
+   if(!held)return false
+   const b=target(held.id)
+   return enabled(b)&&held.rect.every((x,i)=>x===b.rect[i])
+  }
+  function end(token,t,low,accept){
+   if(!held||held.token!==token)return false
+   const {id}=held,a=states.get(id),ok=accept&&valid()
+   held=null
+   a.end=t;a.ok=ok
+   last={...last,kind:ok?'ok':'cancel',at:t}
+   if(ok){
+    confirmed++
+    model.confirm(id,t,low)
+    // A replaced surface never inherits the old button's recovery.
+    const visible=new Set(model.targets().map(b=>b.id))
+    for(const key of states.keys())if(!visible.has(key))states.delete(key)
+   }else cancelled++
+   return ok
+  }
+  function cancel(t,low,clear=false){
+   if(held)end(held.token,t,low,false)
+   if(clear)states.clear()
+  }
+  function frame(t,low){
+   const depths=new Map()
+   for(const [id,a]of states){
+    const p=sample(a,t,low)
+    if(p>0)depths.set(id,p)
+    if(a.end!=null&&p===0&&(!a.ok||t>=a.start+down))states.delete(id)
+   }
+   return depths
+  }
+  return {begin,end,cancel,frame,valid,get held(){return held},get last(){return last},
+   get confirmed(){return confirmed},get cancelled(){return cancelled}}
+ }
+ root.B11Contact={down,up,create}
+})(globalThis)
+
+;
+'use strict'
+;((root)=>{
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ function box(g,x,y,w,h,r,colors){
+  g.fillStyle=colors[0]
+  if(colors.length>1){
+   const c=g.createLinearGradient(0,y,0,y+h)
+   colors.forEach((v,i)=>c.addColorStop(i/(colors.length-1),v))
+   g.fillStyle=c
+  }
+  g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+ }
+ function label(g,str,x,y,size,ink,limit,stroke){
+  g.save()
+  g.font='900 '+size+'px "Microsoft YaHei","Noto Sans SC","PingFang SC",sans-serif'
+  g.textAlign='center';g.textBaseline='alphabetic'
+  const t=g.measureText(str),cy=y+(t.actualBoundingBoxAscent-t.actualBoundingBoxDescent)/2
+  if(stroke){g.strokeStyle=stroke;g.lineJoin='round';g.lineWidth=size*.12;g.strokeText(str,x,cy+1,limit)}
+  g.fillStyle=ink;g.fillText(str,x,cy,limit);g.restore()
+ }
+ function plaque(g,x,y,w,h,colors){
+  box(g,x,y+3,w,h,12,['#7a421f'])
+  box(g,x,y,w,h,12,['#fff3bd','#ffe4a0','#dd8e3a'])
+  box(g,x+2,y+2,w-4,h-5,10,colors)
+  box(g,x+12,y+3,w-24,1.4,1,['#ffffff4d'])
+ }
+ function banner(v,ms,opt){
+  const {r,e:{o}}=v
+  if(!r.intro||ms>=1550||opt.hideTip||opt.held||opt.modal||opt.alarm||opt.trial)return null
+  const free=r.stock.findIndex(a=>!a.length),cells=o.layout.cells
+  const left=cells[free][0][0],last=cells.at(-1)[0],right=last[0]+last[2]
+  const top=cells[free].at(-1)[1],bottom=cells[free][0][1]+cells[free][0][3]
+  const w=Math.min(right-left-14,246*o.s),h=Math.min(94*o.s,(bottom-top)*.54)
+  const q=StageRules.slamBannerCurve(ms/1000,1.55)
+  // Preserve the authored beat, but constrain the overshoot to the vacant columns.
+  const k=opt.low?1:Math.min(1.045,1+(q.scale-1)*.42)
+  return {x:(left+right-w*k)/2,y:(top+bottom-h*k)/2-(opt.low?0:q.liftY*.3),w:w*k,h:h*k,
+   alpha:opt.low?clamp((1550-ms)/180):q.alpha,sweep:opt.low?1:q.sweep}
+ }
+ function paintBanner(g,v,p){
+  const {r,im}=v,{x,y,w,h,alpha,sweep}=p
+  const rush=r.type==='rush',end=r.level===99,cx=w/2
+  const tones=rush?['#288b87','#116357','#114b49']:end?['#bc493f','#9b2835','#702133']:['#955066','#70304a','#512338']
+  const sub=rush?'每 6 连击 · 金色万能件':end?'双列开场 · 三波爆单':'第 '+r.chapter+' 章 · 三波爆单'
+  g.save();g.globalAlpha*=alpha;g.translate(x,y)
+  box(g,2,6,w-4,h,12,['#582c1b4d'])
+  plaque(g,0,0,w,h,tones)
+  const sz=h*.48
+  g.drawImage(rush?im.rushBolt:im.crVIP,cx-sz/2,-sz*.55,sz,sz*.92)
+  for(const s of [-1,1]){
+   const a=cx+s*sz*.8,b=h*.12
+   g.fillStyle='#ffe597';g.beginPath();g.moveTo(a,b-5);g.lineTo(a+4,b);g.lineTo(a,b+5);g.lineTo(a-4,b);g.fill()
+   box(g,cx+s*(cx-10)-2.4,h/2-3,4.8,5,2.4,['#fff5c2','#d99145'])
+  }
+  label(g,r.intro.headline,cx,h*.39,Math.min(27,h*.294),rush?'#d4fff2':'#ffe692',w-26,'#47202b')
+  label(g,sub,cx,h*.737,Math.min(17,h*.19),'#fff5dc',w-18)
+  if(sweep>0&&sweep<1)box(g,8+(w-48)*sweep,h-4,32,2.5,1.2,['#fff7be'])
+  g.restore()
+ }
+ function cue(r,t){
+  const c=r.study
+  if(!c||c.kind==='repeat')return null
+  const age=t-600
+  if(c.kind==='vip')return {age,combo:r.step-(age<0?1:0),p:t/1000/r.travel,arrival:t-c.when,
+   title:age<0?'差 1 连击':t<c.when?'万能件待发':'万能件到站'}
+  const n=Math.min(39,Math.floor(t/100)),p=c.curve[n]+(c.curve[n+1]-c.curve[n])*(t/100-n)
+  const start=c.pauses.find(s=>t>=s&&t<s+3000),stopped=start!=null
+  return {age,p,stopped,title:stopped?'停带 '+Math.ceil((start+3000-t)/1000)+'s':age<0?'':c.urge?c.urge+'催件 10s':'爆单 '+c.number+'/'+c.total}
+ }
+ function strip(g,o,str,colors){
+  const {W,hud}=o,H=Math.max(48,Math.round(hud.h*.61)),h=Math.min(26,hud.h-H-6),y=hud.y+H+3,w=W*.36-14
+  const x=W-8-w
+  plaque(g,x,y,w,h,colors)
+  label(g,str,x+w/2,y+h/2-1,Math.min(15,h*.61),'#fffbe8',w-11)
+ }
+ function drawCue(g,v,c,low,blocked){
+  const {r,e:{o},im,m}=v,[start,end]=m.beltX,l=o.lanes[0],w=Math.min(o.W*.116,l.boxW),h=w*.891,y=l.foot-h/2
+  const vip=r.study.kind==='vip'
+  if(!blocked&&c.title)strip(g,o,c.title,vip?['#a56627','#754015']:c.stopped?['#356e8a','#164767']:['#ac4e31','#773224'])
+  if(vip){
+   if(c.arrival>=0)CrownFX.parcel(g,im,{x:o.W*(start-(start-end)*c.arrival/1000/r.travel),y,w,h,ms:c.arrival,reduced:low})
+   return
+  }
+  const key=r.topic==='region'?'region':r.topic+'_parcel'
+  const x=o.W*(start-(start-end)*(.09+c.p))
+  if(x>0)g.drawImage(im[key+r.stock[0][0]],x-w/2,y-h/2,w,h)
+  if(c.age<0||blocked||c.stopped)return
+  // Keep the peak marker away from the parcel lane and the overflow warning.
+  const dx=low?0:Math.min(1,c.age/400)*9
+  const top=o.layout.heads[0][1],a=o.W-38-dx
+  g.save();g.globalAlpha=low?1:1-.38*clamp((c.age-400)/250)
+  for(let i=0;i<2;i++){
+   g.beginPath();g.moveTo(a+10*i+5,top-11);g.lineTo(a+10*i,top-7);g.lineTo(a+10*i+5,top-3)
+   g.lineJoin=g.lineCap='round';g.lineWidth=5;g.strokeStyle='#86431d';g.stroke()
+   g.lineWidth=3;g.strokeStyle='#ffe881';g.stroke()
+  }
+  g.restore()
+ }
+ root.StageArt={banner,paintBanner,cue,drawCue,strip,box,label,plaque}
+})(globalThis)
+
+;
+'use strict'
+// Transient art fixtures only. No profiles, purchases, ads or network calls.
+;((root)=>{
+ const {box,label,plaque}=StageArt
+ const inRect=([x,y,w,h],a,b)=>a>=x&&a<x+w&&b>=y&&b<y+h
+ const names={breath:'喘息',clear:'清仓',helper:'帮手'}
+ const clamp=x=>Math.max(0,Math.min(x,1))
+ function make(v,preset='stock'){
+  return {stock:preset==='stock'?1:preset==='many'?125:0,free:['stock','free','many'].includes(preset),
+   left:Object.fromEntries(v.e.dock.map(d=>[d.id,preset==='spent'?0:d.amount])),
+   ads:2,cleared:[],score:0,coins:50,clock:0,move:0,stall:0,flow:0,helper:0,press:null,down:-1e5,release:-1e5,
+   last:-1e5,modal:null,pick:false,notice:'',pack:null,empty:preset==='empty'}
+ }
+ const info=(a,k)=>StageRules.propBadgeInfo(k,a.left[k],a.stock,a.free)
+ const available=(a,v,i)=>!a.empty&&v.r.stock[i]?.length>0&&!a.cleared.includes(i)
+ function controls(v,a){
+  const {W,H,layout}=v.e.o,x=W/2-144,y=H/2-80
+  if(a.modal){
+   const buttons=[['cancel',[x+10,y+96,73,50]],['ad',[x+178,y+96,100,50]]]
+   if(a.modal==='breath')buttons.push(['praise',[x+91,y+96,79,50]])
+   return buttons
+  }
+  if(a.pick)return layout.targets.map((rect,i)=>['zone'+i,rect])
+  return v.e.dock.map(d=>[d.id,d.rect])
+ }
+ function hit(v,a,x,y){
+  return controls(v,a).find(b=>inRect(b[1],x,y))?.[0]||(a.pick?'outside':null)
+ }
+ function activate(v,a,k){
+  const note=s=>{a.notice=s;a.last=a.clock}
+  if(a.pick){
+   a.pick=false
+   const i=Number(k.slice(4))
+   if(!k.startsWith('zone')||!available(a,v,i))return note('未发货 · 未消耗')
+   a.ads--;a.left.clear--;a.cleared.push(i);a.score+=v.r.gains[i]
+   a.pack={zone:i,time:a.clock}
+   return note(v.r.labels[i]+'发货 +'+v.r.gains[i])
+  }
+  let method
+  if(a.modal){
+   if(k==='cancel'){a.modal=null;return note('已取消 · 未消耗')}
+   if(k!=='ad'&&k!=='praise')return
+   method=k;k=a.modal;a.modal=null
+   if(method==='ad'&&!a.ads)return note('模拟额度已用完')
+   if(method==='praise'&&a.coins<50)return note('好评不足')
+   if(k==='clear'){a.pick=true;return note('选一列 · 点空处取消')}
+   if(method==='ad')a.ads--
+   else a.coins-=50
+  }else{
+   if(!names[k])return
+   method=info(a,k).mode
+   if(method==='empty')return note('本局'+names[k]+'已用完')
+   if(k==='clear'&&!v.r.stock.some((_,i)=>available(a,v,i)))return note('没有可发货的货架')
+   if(method==='ad'){a.modal=k;return}
+   if(method==='direct_stock')a.stock--
+   if(method==='direct_free')a.free=false
+  }
+  a.left[k]--
+  if(k==='breath'){
+   a.stall=Math.max(10000,a.stall);a.flow=Math.max(6000,a.flow)
+   note((method==='direct_stock'?'库存':method==='direct_free'?'免费':'模拟')+'喘息 · 停带 10 秒')
+  }else{
+   a.helper+=5;note('帮手就位 · '+a.helper+' 件')
+  }
+ }
+ function tick(a,dt){
+  a.clock+=dt
+  if(!a.modal){
+   a.elapsed=(a.elapsed||0)+dt
+   a.move+=Math.max(0,dt-a.stall)
+   a.stall=Math.max(0,a.stall-dt);a.flow=Math.max(0,a.flow-dt)
+  }
+ }
+ function noticeRect(v){
+  const {layout:L,sy,shelfEnd}=v.e.o
+  const first=v.r.stock.findIndex(col=>!col.length)
+  const left=L.cells[first][0][0],last=L.cells.at(-1)[0],right=last[0]+last[2]
+  const w=Math.min(202,right-left-8)
+  return [(left+right-w)/2,sy+(shelfEnd-sy)*.57-19,w,38]
+ }
+ function gesture(v,a){
+  return B11Contact.create({
+   targets:()=>controls(v,a).map(([id,rect])=>({id,rect,label:id})).concat(a.pick?[{id:'outside',rect:[0,0,v.e.o.W,v.e.o.H]}]:[]),
+   confirm:id=>activate(v,a,id)
+  })
+ }
+ function badge(g,v,a,d,low){
+  const b=info(a,d.id),[x,y,w,h]=d.rect
+  const cy=y+h*.188,rad=Math.min(15,Math.max(12,h*.20)),cx=x+w-rad
+  const age=a.clock-a.release
+  const depth=a.depths?.get(d.id)??0
+  const tap=a.depths?depth>0:a.press===d.id||a.pressed===d.id&&age<160
+  if(b.mode==='empty')box(g,x,y,w,h,13,['#55606b75'])
+  if(tap){
+   g.lineWidth=3;g.strokeStyle='#fff9be';g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,12);g.stroke()
+   if(a.press===d.id||depth>.25)box(g,x,y,w,h,13,['#57321526'])
+  }
+  const scale=low||!tap?1:a.depths?1-.08*depth:a.press===d.id?.9:1+.1*Math.sin(Math.PI*age/160)
+  g.save();g.translate(cx,cy);g.scale(scale,scale)
+  const width=Math.max(rad*2,Math.min(42,b.text.length*7.2+8))
+  const tones={direct_free:['#238665','#0b5e4a'],direct_stock:['#18748c','#114966'],ad:['#bd5249','#8d302e'],empty:['#626874','#424656']}
+  const left=rad-width
+  box(g,left,-rad+2,width,rad*2,rad,['#784525'])
+  box(g,left,-rad,width,rad*2,rad,['#fff8d5','#efbf7d'])
+  box(g,left+1.5,1.5-rad,width-3,2*rad-3,rad-1.5,tones[b.mode])
+  const mid=rad-width/2
+  if(b.mode==='ad'){
+   box(g,mid-7,-5.8,14,11.6,3,['#fff5d8'])
+   g.beginPath();g.moveTo(mid-1.8,-3.5);g.lineTo(mid+3.4,0);g.lineTo(mid-1.8,3.5);g.closePath()
+   g.fillStyle='#913a2d';g.fill()
+  }else label(g,b.text,mid,0,Math.min(rad+2,15),'#fffbea',width-4)
+  g.restore()
+  return b.mode
+ }
+ function paint(g,v,a,low){
+  const {W,H,layout:L}=v.e.o
+  g.save()
+  const modes=v.e.dock.map(d=>badge(g,v,a,d,low))
+  if(a.pack){
+   const z=a.pack.zone,ms=a.clock-a.pack.time
+   const prefix=v.r.topic==='region'?'region':v.r.topic+'_parcel'
+   PackFX.draw(g,v.im,{ms,cells:L.cells[z],boxes:v.r.stock[z].map(n=>v.im[prefix+n]),reduced:low,boxW:L.boxW,budget:12})
+  }
+  if(a.pick){
+   for(const [i,col]of L.cells.entries())if(available(a,v,i)){
+    const [x,y,w,h]=col[0],top=col.at(-1)[1]
+    g.lineWidth=3;g.strokeStyle='#fff397';g.beginPath();g.roundRect(x-1,top,w+2,y+h-top,6);g.stroke()
+    label(g,'发货',x+w/2,top+13,14,'#fffcd5',w-2,'#673913')
+   }
+  }
+  if(a.modal){
+   const x=W/2-144,y=H/2-80
+   box(g,0,0,W,H,0,['#102b2c91'])
+   plaque(g,x,y,288,160,['#fffbe4','#ffe1a5'])
+   label(g,names[a.modal]+' · 获取方式',W/2,y+29,20,'#53301d',260)
+   label(g,a.modal==='clear'?'选中有货的列后才扣额度':a.modal==='helper'?'一次增加 5 件自动处理额度':'停带 10 秒 · 双倍得分 6 秒',W/2,y+58,15,'#513120',260)
+   label(g,'仅作演示 · 模拟广告剩余 '+a.ads+' 次',W/2,y+80,13,'#765037',260)
+   for(const [k,[l,t,w,h]]of controls(v,a)){
+    const dark=k==='cancel'
+    const depth=a.depths?.get(k)||0,top=t+(low?0:1.7*depth)
+    box(g,l,t+3,w,h,10,[dark?'#a66a37':'#153f38'])
+    box(g,l,top,w,h,10,dark?['#ffefcb','#e8b573']:['#1b7765','#12564c'])
+    if(depth){g.strokeStyle=dark?'#733d18':'#ffeb9d';g.lineWidth=2;g.beginPath();g.roundRect(l+2,top+2,w-4,h-4,8);g.stroke()}
+    label(g,k==='cancel'?'取消':k==='ad'?'模拟广告':'50 好评',l+w/2,top+h/2,16,dark?'#593620':'#fffbe5',w-6)
+   }
+  }
+  g.restore()
+  return modes
+ }
+ root.PropArt={make,info,controls,hit,activate,tick,paint,available,noticeRect,gesture}
 })(globalThis)
 
 })()

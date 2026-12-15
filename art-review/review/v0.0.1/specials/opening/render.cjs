@@ -6,7 +6,7 @@ const data=OpeningData,files={},root=__dirname
 const file=f=>path.resolve(root,f)
 function save(f,buf){fs.mkdirSync(path.dirname(file(f)),{recursive:true});fs.writeFileSync(file(f),buf)}
 async function view(id,i,index=-1){
- const src=data.cases[id],r=Opening.eventCase(src,src.events?.[index]),e=data.frames[r.cards[i]]
+ const src=data.cases[id],r=Opening.eventCase(src,[...(src.events||[]),...src.studies][index]),e=data.frames[r.cards[i]]
  for(const f of Opening.paths(data,r,e))if(!files[f])files[f]=await loadImage(local(f))
  return Opening.bind(data,r,e,files,createCanvas)
 }

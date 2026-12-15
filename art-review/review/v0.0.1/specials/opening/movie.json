@@ -15,49 +15,50 @@
   },
   "cuts": [
     {
-      "id": "L41",
-      "name": "开场",
+      "id": "L99",
+      "name": "库存直放",
+      "index": null,
       "firstFrame": 0
     },
     {
-      "id": "L42",
-      "name": "开场",
+      "id": "L99",
+      "name": "清仓选列",
+      "index": null,
       "firstFrame": 120
     },
     {
-      "id": "L47",
+      "id": "L4",
       "name": "开场",
       "firstFrame": 240
     },
     {
-      "id": "L51",
-      "name": "开场",
+      "id": "L4",
+      "name": "6 连击 · 万能件入带",
+      "index": 3,
       "firstFrame": 360
     },
     {
-      "id": "L4",
-      "name": "催件",
-      "index": 0,
+      "id": "L10",
+      "name": "开场",
       "firstFrame": 480
     },
     {
-      "id": "L83",
-      "name": "抛锚",
-      "index": 3,
+      "id": "L99",
+      "name": "开场",
       "firstFrame": 600
     },
     {
-      "id": "L73",
-      "name": "团购发货",
-      "index": 1,
+      "id": "L99",
+      "name": "120 秒 · 爆单 3/3",
+      "index": 9,
       "firstFrame": 720
     },
     {
-      "id": "L73",
-      "name": "团购锁列",
+      "id": "L99",
+      "name": "团购发货",
       "index": 3,
       "firstFrame": 840
     }
   ],
-  "sha256": "786e404db6f90d3b9400153fddc5b0776730dcb07f79c4ef51d04bdbf2ff0f2d"
+  "sha256": "93a5aa1d765827861481b74ee7e8710f6cba0b727efa9b5de6dab3c464fbad74"
 }

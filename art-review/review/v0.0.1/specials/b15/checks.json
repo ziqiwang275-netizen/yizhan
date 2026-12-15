@@ -1,0 +1,374 @@
+{
+  "scenes": 11,
+  "windows": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "atHz": {
+    "20": 4128,
+    "30": 6168,
+    "60": 12300
+  },
+  "pairs": 28644,
+  "clocks": 25368,
+  "receipts": 448,
+  "renders": 2352,
+  "peakParticles": 8,
+  "errors": [],
+  "textures": [
+    {
+      "win": "360x640",
+      "id": 56,
+      "count": 60,
+      "maxSide": 1024,
+      "decoded": 15858972,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 99,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 15936772,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 1,
+      "count": 60,
+      "maxSide": 724,
+      "decoded": 11094564,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 2,
+      "count": 62,
+      "maxSide": 724,
+      "decoded": 11557508,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 4,
+      "count": 62,
+      "maxSide": 724,
+      "decoded": 11541540,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 33,
+      "count": 62,
+      "maxSide": 1024,
+      "decoded": 15121752,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 42,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 15961116,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 47,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 15896604,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 51,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 15786140,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 73,
+      "count": 62,
+      "maxSide": 1024,
+      "decoded": 16175292,
+      "canvas": 3686400
+    },
+    {
+      "win": "360x640",
+      "id": 80,
+      "count": 61,
+      "maxSide": 1024,
+      "decoded": 16092348,
+      "canvas": 3686400
+    },
+    {
+      "win": "390x845",
+      "id": 56,
+      "count": 60,
+      "maxSide": 1024,
+      "decoded": 17046944,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 99,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 17202716,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 1,
+      "count": 60,
+      "maxSide": 784,
+      "decoded": 12342300,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 2,
+      "count": 62,
+      "maxSide": 784,
+      "decoded": 12805404,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 4,
+      "count": 62,
+      "maxSide": 784,
+      "decoded": 12794452,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 33,
+      "count": 62,
+      "maxSide": 1024,
+      "decoded": 16222224,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 42,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 17074240,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 47,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 17009728,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 51,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 16974952,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 73,
+      "count": 62,
+      "maxSide": 1024,
+      "decoded": 17528268,
+      "canvas": 5272800
+    },
+    {
+      "win": "390x845",
+      "id": 80,
+      "count": 61,
+      "maxSide": 1024,
+      "decoded": 17445324,
+      "canvas": 5272800
+    },
+    {
+      "win": "430x932",
+      "id": 56,
+      "count": 60,
+      "maxSide": 1024,
+      "decoded": 17907856,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 99,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 18097272,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 1,
+      "count": 60,
+      "maxSide": 864,
+      "decoded": 13258536,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 2,
+      "count": 62,
+      "maxSide": 864,
+      "decoded": 13721704,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 4,
+      "count": 62,
+      "maxSide": 864,
+      "decoded": 13705316,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 33,
+      "count": 62,
+      "maxSide": 1024,
+      "decoded": 17041096,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 42,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 17931344,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 47,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 17866832,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 51,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 17847336,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 73,
+      "count": 62,
+      "maxSide": 1024,
+      "decoded": 18490008,
+      "canvas": 6412160
+    },
+    {
+      "win": "430x932",
+      "id": 80,
+      "count": 61,
+      "maxSide": 1024,
+      "decoded": 18407064,
+      "canvas": 6412160
+    },
+    {
+      "win": "360x840",
+      "id": 56,
+      "count": 60,
+      "maxSide": 1024,
+      "decoded": 16668648,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 99,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 16768924,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 1,
+      "count": 60,
+      "maxSide": 724,
+      "decoded": 11925940,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 2,
+      "count": 62,
+      "maxSide": 724,
+      "decoded": 12389044,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 4,
+      "count": 62,
+      "maxSide": 724,
+      "decoded": 12378932,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 33,
+      "count": 62,
+      "maxSide": 1024,
+      "decoded": 15819192,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 42,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 16651448,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 47,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 16586936,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 51,
+      "count": 59,
+      "maxSide": 1024,
+      "decoded": 16590760,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 73,
+      "count": 62,
+      "maxSide": 1024,
+      "decoded": 17076644,
+      "canvas": 4838400
+    },
+    {
+      "win": "360x840",
+      "id": 80,
+      "count": 61,
+      "maxSide": 1024,
+      "decoded": 16993700,
+      "canvas": 4838400
+    }
+  ]
+}

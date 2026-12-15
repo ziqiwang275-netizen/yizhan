@@ -40,7 +40,7 @@ async function main(){
    }
   }
  }
- assert.equal(results.eventWindows,1264);assert.equal(results.group,248);assert.equal(results.rejected,496)
+ assert.equal(results.eventWindows,1276);assert.equal(results.group,252);assert.equal(results.rejected,504)
  console.log(results)
  save('event-checks.json',JSON.stringify(results,null,2)+'\n')
 }

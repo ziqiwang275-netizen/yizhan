@@ -29,7 +29,7 @@
           "id": 4,
           "type": "rush",
           "duration": 60,
-          "targetScore": 17500
+          "targetScore": 20600
         },
         {
           "id": 5,
@@ -53,7 +53,7 @@
           "id": 8,
           "type": "rush",
           "duration": 80,
-          "targetScore": 31600
+          "targetScore": 36200
         },
         {
           "id": 9,
@@ -65,7 +65,7 @@
           "id": 10,
           "type": "boss",
           "duration": 90,
-          "targetScore": 38500
+          "targetScore": 36600
         }
       ]
     },
@@ -104,7 +104,7 @@
           "id": 15,
           "type": "rush",
           "duration": 100,
-          "targetScore": 45000
+          "targetScore": 53200
         },
         {
           "id": 16,
@@ -134,7 +134,7 @@
           "id": 20,
           "type": "boss",
           "duration": 100,
-          "targetScore": 48700
+          "targetScore": 49200
         }
       ]
     },
@@ -173,7 +173,7 @@
           "id": 25,
           "type": "rush",
           "duration": 105,
-          "targetScore": 50800
+          "targetScore": 58900
         },
         {
           "id": 26,
@@ -203,7 +203,7 @@
           "id": 30,
           "type": "boss",
           "duration": 105,
-          "targetScore": 50700
+          "targetScore": 51200
         }
       ]
     },
@@ -242,7 +242,7 @@
           "id": 35,
           "type": "rush",
           "duration": 110,
-          "targetScore": 56700
+          "targetScore": 65600
         },
         {
           "id": 36,
@@ -272,7 +272,7 @@
           "id": 40,
           "type": "boss",
           "duration": 115,
-          "targetScore": 60800
+          "targetScore": 61700
         }
       ]
     },
@@ -311,7 +311,7 @@
           "id": 45,
           "type": "rush",
           "duration": 115,
-          "targetScore": 62100
+          "targetScore": 71200
         },
         {
           "id": 46,
@@ -341,7 +341,7 @@
           "id": 50,
           "type": "boss",
           "duration": 120,
-          "targetScore": 83700
+          "targetScore": 65700
         }
       ]
     },
@@ -380,7 +380,7 @@
           "id": 55,
           "type": "rush",
           "duration": 125,
-          "targetScore": 90700
+          "targetScore": 103100
         },
         {
           "id": 56,
@@ -410,7 +410,7 @@
           "id": 60,
           "type": "boss",
           "duration": 125,
-          "targetScore": 90200
+          "targetScore": 91400
         }
       ]
     },
@@ -449,7 +449,7 @@
           "id": 65,
           "type": "rush",
           "duration": 130,
-          "targetScore": 98800
+          "targetScore": 109200
         },
         {
           "id": 66,
@@ -479,7 +479,7 @@
           "id": 70,
           "type": "boss",
           "duration": 130,
-          "targetScore": 101400
+          "targetScore": 101600
         }
       ]
     },
@@ -500,13 +500,13 @@
           "id": 72,
           "type": "normal",
           "duration": 135,
-          "targetScore": 106600
+          "targetScore": 105800
         },
         {
           "id": 73,
           "type": "normal",
           "duration": 135,
-          "targetScore": 113100
+          "targetScore": 113400
         },
         {
           "id": 74,
@@ -518,13 +518,13 @@
           "id": 75,
           "type": "rush",
           "duration": 135,
-          "targetScore": 107500
+          "targetScore": 121000
         },
         {
           "id": 76,
           "type": "normal",
           "duration": 135,
-          "targetScore": 113100
+          "targetScore": 113800
         },
         {
           "id": 77,
@@ -536,19 +536,19 @@
           "id": 78,
           "type": "normal",
           "duration": 135,
-          "targetScore": 109100
+          "targetScore": 109400
         },
         {
           "id": 79,
           "type": "normal",
           "duration": 140,
-          "targetScore": 120100
+          "targetScore": 119700
         },
         {
           "id": 80,
           "type": "boss",
           "duration": 140,
-          "targetScore": 117500
+          "targetScore": 118700
         }
       ]
     },
@@ -563,13 +563,13 @@
           "id": 81,
           "type": "normal",
           "duration": 140,
-          "targetScore": 118200
+          "targetScore": 119400
         },
         {
           "id": 82,
           "type": "normal",
           "duration": 140,
-          "targetScore": 123600
+          "targetScore": 124400
         },
         {
           "id": 83,
@@ -581,13 +581,13 @@
           "id": 84,
           "type": "normal",
           "duration": 140,
-          "targetScore": 120800
+          "targetScore": 121500
         },
         {
           "id": 85,
           "type": "rush",
           "duration": 140,
-          "targetScore": 127400
+          "targetScore": 139400
         },
         {
           "id": 86,
@@ -599,13 +599,13 @@
           "id": 87,
           "type": "normal",
           "duration": 145,
-          "targetScore": 129200
+          "targetScore": 127800
         },
         {
           "id": 88,
           "type": "normal",
           "duration": 145,
-          "targetScore": 131500
+          "targetScore": 131800
         },
         {
           "id": 89,
@@ -617,7 +617,7 @@
           "id": 90,
           "type": "boss",
           "duration": 145,
-          "targetScore": 129400
+          "targetScore": 130800
         }
       ]
     },
@@ -632,7 +632,7 @@
           "id": 91,
           "type": "normal",
           "duration": 145,
-          "targetScore": 134000
+          "targetScore": 133100
         },
         {
           "id": 92,
@@ -644,31 +644,31 @@
           "id": 93,
           "type": "normal",
           "duration": 145,
-          "targetScore": 130400
+          "targetScore": 130100
         },
         {
           "id": 94,
           "type": "normal",
           "duration": 145,
-          "targetScore": 131500
+          "targetScore": 131800
         },
         {
           "id": 95,
           "type": "rush",
           "duration": 150,
-          "targetScore": 136900
+          "targetScore": 158600
         },
         {
           "id": 96,
           "type": "normal",
           "duration": 150,
-          "targetScore": 139900
+          "targetScore": 140900
         },
         {
           "id": 97,
           "type": "normal",
           "duration": 150,
-          "targetScore": 135200
+          "targetScore": 135600
         },
         {
           "id": 98,
@@ -680,7 +680,7 @@
           "id": 99,
           "type": "boss",
           "duration": 150,
-          "targetScore": 140500
+          "targetScore": 141800
         }
       ]
     }

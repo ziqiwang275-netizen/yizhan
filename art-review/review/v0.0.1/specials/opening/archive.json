@@ -1,10 +1,13 @@
 {
   "name": "opening-preview-v0.0.1.zip",
-  "files": 487,
-  "textures": 477,
-  "bytes": 11410455,
-  "sha256": "ce7605b3dcd081d95573e65df251b835bade8af65b95cf9053cba13358c589f6",
+  "files": 496,
+  "textures": 486,
+  "bytes": 11647869,
+  "sha256": "2cb95f9074ede9bcb95460589a780777dd4d91d39b40b472d2f296e99ad459ef",
   "samples": [
+    "L99",
+    "L99/9",
+    "L4/3",
     "L41",
     "L42",
     "L4/0",

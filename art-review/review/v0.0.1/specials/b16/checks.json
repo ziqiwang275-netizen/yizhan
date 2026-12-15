@@ -1,0 +1,42 @@
+{
+  "parts": 18,
+  "pngBytes": 698804,
+  "partsRGBA": 2232544,
+  "bindings": 48,
+  "framePairs": 472,
+  "labels": 368,
+  "minButton": 50,
+  "plaqueChecks": 72,
+  "peakSource": {
+    "key": "430x932 props",
+    "bytes": 22317344
+  },
+  "peakAdded": {
+    "key": "360x640 props",
+    "bytes": 1608736
+  },
+  "contrast": {
+    "homeIdle": 5.14,
+    "homeNormal": 5.23,
+    "homeReduced": 5.14,
+    "propsIdle": 5.73,
+    "propsNormal": 4.94,
+    "propsReduced": 4.77,
+    "breathIdle": 4.89,
+    "breathNormal": 4.89,
+    "breathReduced": 4.89,
+    "clearIdle": 4.89,
+    "clearNormal": 4.89,
+    "clearReduced": 4.89,
+    "helperIdle": 4.89,
+    "helperNormal": 4.89,
+    "helperReduced": 4.89,
+    "bossNormal": 4.69,
+    "bossReduced": 4.69,
+    "rushNormal": 5.01,
+    "rushReduced": 5.01,
+    "finalNormal": 4.89,
+    "finalReduced": 4.89
+  },
+  "minimum": 4.69
+}

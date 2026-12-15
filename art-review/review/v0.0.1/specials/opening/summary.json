@@ -1,10 +1,53 @@
 {
-  "baseline": "a2b6cb1ab568f30b0de59abab3117f25053be47d",
+  "baseline": "b32d5896bb9d3a1b084c8c65d9175bfa6a182d46",
+  "study": {
+    "rush": [
+      4,
+      8,
+      15,
+      25,
+      35,
+      45,
+      55,
+      65,
+      75,
+      85,
+      95
+    ],
+    "boss": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      99
+    ],
+    "peaks": 52,
+    "vip": 21,
+    "repeat": 9,
+    "stops": [
+      25,
+      55,
+      80,
+      90,
+      99
+    ],
+    "props": {
+      "breath": 2,
+      "clear": 1,
+      "helper": 2
+    },
+    "quota": 2
+  },
   "events": {
     "urge": 67,
-    "group": 62,
+    "group": 63,
     "stall": 63,
-    "changes": 291,
+    "changes": 311,
     "same": [
       4,
       71,
@@ -16,7 +59,6 @@
       77,
       78,
       79,
-      80,
       81,
       82,
       83,
@@ -26,7 +68,6 @@
       87,
       88,
       89,
-      90,
       91,
       92,
       93,
@@ -34,13 +75,13 @@
       95,
       96,
       97,
-      98,
-      99
+      98
     ],
-    "packed": 62,
-    "skipped": 124,
-    "variants": 316,
+    "packed": 63,
+    "skipped": 126,
+    "variants": 319,
     "packageRefs": 499,
+    "rushVipStep": 6,
     "vipStep": 10,
     "flowStep": 12,
     "dailyWaveSeconds": 30
@@ -50,7 +91,7 @@
   "daily": 5,
   "relax": 3,
   "frames": 92,
-  "themeTips": 82,
+  "themeTips": 66,
   "tutorials": [
     [
       "L1",
@@ -109,6 +150,6 @@
   },
   "goods": 72,
   "uniqueGoods": 66,
-  "files": 477,
-  "bytes": 11149146
+  "files": 486,
+  "bytes": 11363470
 }

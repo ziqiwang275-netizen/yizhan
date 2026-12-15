@@ -79,6 +79,142 @@
     "sha256": "3fc5afde9b934028b0930c1597a1fa33b96a1923ec41adaa560779c2c387bf39",
     "origin": "B13"
   },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/ledge-aa0b11d9bfec.webp": {
+    "width": 352,
+    "height": 91,
+    "bytes": 30832,
+    "rgba8": 128128,
+    "sha256": "aa0b11d9bfec875975b1a34ddcfd13b18ed0d3829c4bdb12d7a3385dfc3f25d9",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/body-a7f3051d505f.webp": {
+    "width": 360,
+    "height": 321,
+    "bytes": 116564,
+    "rgba8": 462240,
+    "sha256": "a7f3051d505f31adc1e1eb3f8041b55ecd1e82c540f7fe5503912a10858d381d",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/flap-c1bb4c168393.webp": {
+    "width": 166,
+    "height": 59,
+    "bytes": 8256,
+    "rgba8": 39176,
+    "sha256": "c1bb4c168393c75542f7b51d333557e2f74551d94cb50cf9cf9ff0e6ff7a9be1",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/tape-1cec47515f53.webp": {
+    "width": 91,
+    "height": 110,
+    "bytes": 11556,
+    "rgba8": 40040,
+    "sha256": "1cec47515f5381ad8ee6fddf3ecd2ce8088564e586847b888be5ef69604322b2",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/label-f06e4d170265.webp": {
+    "width": 234,
+    "height": 181,
+    "bytes": 2798,
+    "rgba8": 169416,
+    "sha256": "f06e4d1702658d7eee28252a6a24d941f70c8422d9e75d423390fabfe6d02a82",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/stamp_handle-85009711674a.webp": {
+    "width": 184,
+    "height": 234,
+    "bytes": 36692,
+    "rgba8": 172224,
+    "sha256": "85009711674a9b2a585e9c728f82fbace8fb871bd148c118e71ef4f2d6940f7b",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/stamp_block-5ccdff1e875a.webp": {
+    "width": 294,
+    "height": 212,
+    "bytes": 68762,
+    "rgba8": 249312,
+    "sha256": "5ccdff1e875a5b24c3fb647834131d84be3710fa10252641465443ec75483596",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/stamp_imprint-6465d233fe60.webp": {
+    "width": 300,
+    "height": 260,
+    "bytes": 7910,
+    "rgba8": 312000,
+    "sha256": "6465d233fe6017d9120084ded2b6721ea57907618746855eccbf638db8c014de",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/stamp_shadow-c9c1f857dc57.webp": {
+    "width": 384,
+    "height": 72,
+    "bytes": 9818,
+    "rgba8": 110592,
+    "sha256": "c9c1f857dc57a7eb1b728da08f78e2ca2e0af709080d9a731f5e41bf86dc6063",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b05/sprites/crewHull-8b68821e88.webp": {
+    "width": 232,
+    "height": 124,
+    "bytes": 25696,
+    "rgba8": 115072,
+    "sha256": "8b68821e88a8f54262bbaeefb6cefa23c4abbbf4859dcecc1b9aa6b393d146ba",
+    "origin": "B05"
+  },
+  "art-review/review/v0.0.1/specials/b05/sprites/crewRight-e041047643.webp": {
+    "width": 90,
+    "height": 80,
+    "bytes": 4198,
+    "rgba8": 28800,
+    "sha256": "e0410476431806359d25c64d4e34bb1033fa0f56015a4bc29563d1c54f95d52b",
+    "origin": "B05"
+  },
+  "art-review/review/v0.0.1/specials/b05/sprites/crewLeft-4bc024db50.webp": {
+    "width": 90,
+    "height": 80,
+    "bytes": 4242,
+    "rgba8": 28800,
+    "sha256": "4bc024db5054512b42c2f153e398e2ca3dcf5b47b1832783fce6b4cc6ffe20b3",
+    "origin": "B05"
+  },
+  "art-review/review/v0.0.1/specials/b05/sprites/crewRim-5d22f68b32.webp": {
+    "width": 128,
+    "height": 60,
+    "bytes": 7220,
+    "rgba8": 30720,
+    "sha256": "5d22f68b328bf5148bf877fcb8cf968c40f62f2b5f8589b0e3c745f317a3cf84",
+    "origin": "B05"
+  },
+  "art-review/review/v0.0.1/specials/b05/sprites/crewBlade-f073d03f69.webp": {
+    "width": 122,
+    "height": 44,
+    "bytes": 4382,
+    "rgba8": 21472,
+    "sha256": "f073d03f6976fbadfe8b6375bdb6eacc78e453ff2bdde3c480dad00648b3872b",
+    "origin": "B05"
+  },
+  "art-review/review/v0.0.1/specials/b05/sprites/crewPin-fbf468a77c.webp": {
+    "width": 36,
+    "height": 28,
+    "bytes": 1618,
+    "rgba8": 4032,
+    "sha256": "fbf468a77cf69533a2ecde62833e135673750b157edc7b250a80db4e5001b149",
+    "origin": "B05"
+  },
+  "art-review/review/v0.0.1/specials/b05/sprites/crewApron-b1b5c2f33d.webp": {
+    "width": 192,
+    "height": 192,
+    "bytes": 32218,
+    "rgba8": 147456,
+    "sha256": "b1b5c2f33dea13ed1b447602fbbd3165a3fd26e47a32b974be48bef15e813f25",
+    "origin": "B05"
+  },
+  "art-review/review/v0.0.1/specials/b05/sprites/crewPass-2e3c18c7be.webp": {
+    "width": 142,
+    "height": 98,
+    "bytes": 13720,
+    "rgba8": 55664,
+    "sha256": "2e3c18c7bef10c982f276aa2d31a9c0f2f089c82a8aa062e8f9d706c9d84c86e",
+    "origin": "B05"
+  },
   "art-review/review/v0.0.1/specials/b04/sprites/shirt.webp": {
     "width": 340,
     "height": 141,
@@ -1011,6 +1147,22 @@
     "quality": 98,
     "origin": "B05"
   },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/crown_demo-ebd29ae1bd60.webp": {
+    "width": 360,
+    "height": 321,
+    "bytes": 121030,
+    "rgba8": 462240,
+    "sha256": "ebd29ae1bd609322b4c3e83d0bf02580079a747e0b8bc12bf096b35324a80f9b",
+    "origin": "B13"
+  },
+  "art-review/review/v0.0.1/specials/b13/phase3/parts/bolt-f300a5b4c927.webp": {
+    "width": 98,
+    "height": 88,
+    "bytes": 9216,
+    "rgba8": 34496,
+    "sha256": "f300a5b4c9275b9c2a28bf1cba2f7b5e47cc8ac3fcf5c3c90085008f66a8bafc",
+    "origin": "B13"
+  },
   "art-review/review/v0.0.1/specials/b05/sprites/fragGuard-8e080a32b3.webp": {
     "width": 360,
     "height": 321,
@@ -1530,78 +1682,6 @@
     "sha256": "cdb924fe9096c0c00b9f7f52b61b5731ee488cd6d9da1573cc23698e4512eb66",
     "quality": 98,
     "origin": "B05"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/ledge-aa0b11d9bfec.webp": {
-    "width": 352,
-    "height": 91,
-    "bytes": 30832,
-    "rgba8": 128128,
-    "sha256": "aa0b11d9bfec875975b1a34ddcfd13b18ed0d3829c4bdb12d7a3385dfc3f25d9",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/body-a7f3051d505f.webp": {
-    "width": 360,
-    "height": 321,
-    "bytes": 116564,
-    "rgba8": 462240,
-    "sha256": "a7f3051d505f31adc1e1eb3f8041b55ecd1e82c540f7fe5503912a10858d381d",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/flap-c1bb4c168393.webp": {
-    "width": 166,
-    "height": 59,
-    "bytes": 8256,
-    "rgba8": 39176,
-    "sha256": "c1bb4c168393c75542f7b51d333557e2f74551d94cb50cf9cf9ff0e6ff7a9be1",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/tape-1cec47515f53.webp": {
-    "width": 91,
-    "height": 110,
-    "bytes": 11556,
-    "rgba8": 40040,
-    "sha256": "1cec47515f5381ad8ee6fddf3ecd2ce8088564e586847b888be5ef69604322b2",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/label-f06e4d170265.webp": {
-    "width": 234,
-    "height": 181,
-    "bytes": 2798,
-    "rgba8": 169416,
-    "sha256": "f06e4d1702658d7eee28252a6a24d941f70c8422d9e75d423390fabfe6d02a82",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/stamp_handle-85009711674a.webp": {
-    "width": 184,
-    "height": 234,
-    "bytes": 36692,
-    "rgba8": 172224,
-    "sha256": "85009711674a9b2a585e9c728f82fbace8fb871bd148c118e71ef4f2d6940f7b",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/stamp_block-5ccdff1e875a.webp": {
-    "width": 294,
-    "height": 212,
-    "bytes": 68762,
-    "rgba8": 249312,
-    "sha256": "5ccdff1e875a5b24c3fb647834131d84be3710fa10252641465443ec75483596",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/stamp_imprint-6465d233fe60.webp": {
-    "width": 300,
-    "height": 260,
-    "bytes": 7910,
-    "rgba8": 312000,
-    "sha256": "6465d233fe6017d9120084ded2b6721ea57907618746855eccbf638db8c014de",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/stamp_shadow-c9c1f857dc57.webp": {
-    "width": 384,
-    "height": 72,
-    "bytes": 9818,
-    "rgba8": 110592,
-    "sha256": "c9c1f857dc57a7eb1b728da08f78e2ca2e0af709080d9a731f5e41bf86dc6063",
-    "origin": "B13"
   },
   "art-review/review/v0.0.1/specials/b05/sprites/scanBase-ab59f266fa.webp": {
     "width": 360,
@@ -2243,14 +2323,6 @@
     "bytes": 8668,
     "rgba8": 38400,
     "sha256": "26ff007a317467a134a27f3f610990c1987ebc3f677c3fe06f87b8c24d0b4949",
-    "origin": "B13"
-  },
-  "art-review/review/v0.0.1/specials/b13/phase3/parts/bolt-f300a5b4c927.webp": {
-    "width": 98,
-    "height": 88,
-    "bytes": 9216,
-    "rgba8": 34496,
-    "sha256": "f300a5b4c9275b9c2a28bf1cba2f7b5e47cc8ac3fcf5c3c90085008f66a8bafc",
     "origin": "B13"
   },
   "art-review/review/v0.0.1/specials/b05/textures/360x640/headers_stations_returns.webp": {

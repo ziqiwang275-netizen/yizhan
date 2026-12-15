@@ -11,16 +11,26 @@ async function main(){
  let frames=0
  try{
   const c=createCanvas(width,height),g=c.getContext('2d')
-  for(const [id,index]of [['L41'],['L42'],['L47'],['L51'],['L4',0],['L83',3],['L73',1],['L73',3]]){
-   const v=await view(id,0,index),name=v.r.event?.name||'开场'
+  for(const [id,index,act]of [['L99',null,'库存直放'],['L99',null,'清仓选列'],['L4'],['L4',3],['L10'],['L99'],['L99',9],['L99',3]]){
+   const v=await view(id,0,index),name=act||v.r.event?.name||v.r.study?.name||'开场',trial=act?PropArt.make(v):null
    cuts.push({id,name,index,firstFrame:frames})
    g.fillStyle='#10352f';g.fillRect(0,0,width,height)
    for(const k of [0,1])label(g,v.r.name+' · '+name+'    /    '+(k?'低动效':'普通动效'),360+744*k,41,34,'heading',k?'#ace9ce':'#ffda8b','center')
    for(let j=0;j<fps*4;j++){
+    if(trial){
+     PropArt.tick(trial,1000/fps)
+     if(j===12)trial.press=act==='库存直放'?'breath':'clear'
+     if(j===16){
+      trial.pressed=trial.press;trial.press=null;trial.release=trial.clock
+      PropArt.activate(v,trial,trial.pressed)
+     }
+     if(act==='清仓选列'&&j===43)PropArt.activate(v,trial,'ad')
+     if(act==='清仓选列'&&j===75)PropArt.activate(v,trial,'zone1')
+    }
     for(const k of [0,1]){
      g.save();g.translate(744*k,80);g.scale(2,2)
      g.beginPath();g.rect(0,0,360,640);g.clip()
-     Opening.render(g,v,Math.round(j*1000/fps),{low:!!k})
+     Opening.render(g,v,act?0:Math.round(j*1000/fps),{low:!!k,trial})
      g.restore()
     }
     if(!pipe.stdin.write(Buffer.from(c.data())))await once(pipe.stdin,'drain')

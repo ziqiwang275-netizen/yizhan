@@ -1,0 +1,151 @@
+{
+  "groups": [
+    {
+      "win": "360x640",
+      "low": false,
+      "scenes": [
+        "home",
+        "box",
+        "rack",
+        "props",
+        "breath",
+        "clear",
+        "helper",
+        "rush",
+        "boss",
+        "final",
+        "promo",
+        "night"
+      ]
+    },
+    {
+      "win": "360x640",
+      "low": true,
+      "scenes": [
+        "home",
+        "box",
+        "rack",
+        "props",
+        "breath",
+        "clear",
+        "helper",
+        "rush",
+        "boss",
+        "final",
+        "promo",
+        "night"
+      ]
+    },
+    {
+      "win": "390x845",
+      "low": false,
+      "scenes": [
+        "home",
+        "box",
+        "rack",
+        "props",
+        "breath",
+        "clear",
+        "helper",
+        "rush",
+        "boss",
+        "final",
+        "promo",
+        "night"
+      ]
+    },
+    {
+      "win": "390x845",
+      "low": true,
+      "scenes": [
+        "home",
+        "box",
+        "rack",
+        "props",
+        "breath",
+        "clear",
+        "helper",
+        "rush",
+        "boss",
+        "final",
+        "promo",
+        "night"
+      ]
+    },
+    {
+      "win": "430x932",
+      "low": false,
+      "scenes": [
+        "home",
+        "box",
+        "rack",
+        "props",
+        "breath",
+        "clear",
+        "helper",
+        "rush",
+        "boss",
+        "final",
+        "promo",
+        "night"
+      ]
+    },
+    {
+      "win": "430x932",
+      "low": true,
+      "scenes": [
+        "home",
+        "box",
+        "rack",
+        "props",
+        "breath",
+        "clear",
+        "helper",
+        "rush",
+        "boss",
+        "final",
+        "promo",
+        "night"
+      ]
+    },
+    {
+      "win": "360x840",
+      "low": false,
+      "scenes": [
+        "home",
+        "box",
+        "rack",
+        "props",
+        "breath",
+        "clear",
+        "helper",
+        "rush",
+        "boss",
+        "final",
+        "promo",
+        "night"
+      ]
+    },
+    {
+      "win": "360x840",
+      "low": true,
+      "scenes": [
+        "home",
+        "box",
+        "rack",
+        "props",
+        "breath",
+        "clear",
+        "helper",
+        "rush",
+        "boss",
+        "final",
+        "promo",
+        "night"
+      ]
+    }
+  ],
+  "sceneLoads": 96,
+  "errors": [],
+  "chrome": "159.0.8154.59"
+}
