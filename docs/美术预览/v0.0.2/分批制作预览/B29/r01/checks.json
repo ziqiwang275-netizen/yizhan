@@ -1,0 +1,12 @@
+{
+  "node": "v24.18.0",
+  "chrome": "159.0.8154.59",
+  "states": 24,
+  "files": 192,
+  "widthChecks": 6,
+  "normalAndReducedPulses": [
+    0.14
+  ],
+  "readings": 864,
+  "errors": []
+}

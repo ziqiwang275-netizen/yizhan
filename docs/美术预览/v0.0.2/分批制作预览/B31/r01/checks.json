@@ -1,0 +1,23 @@
+{
+  "chrome": "159.0.8154.59",
+  "scope": "离线校样",
+  "pairs": 84,
+  "probes": 672,
+  "cancel": 336,
+  "second": 84,
+  "miss": 84,
+  "layouts": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1081,
+    1366
+  ],
+  "touchAndMouse": true,
+  "liveChanged": true,
+  "reducedStill": true,
+  "strips": 263,
+  "errors": []
+}

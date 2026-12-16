@@ -1,0 +1,20 @@
+{
+  "node": "v24.18.0",
+  "chrome": "159.0.8154.59",
+  "files": 224,
+  "centers": 500,
+  "gaps": 388,
+  "viewports": 6,
+  "rules": 15,
+  "animationFrameHashes": [
+    "9b93fe6b1c3c46",
+    "144d149375b375",
+    "ce2e7bf4a5b0f0",
+    "405f1b5229fdae",
+    "e1d63ed92183ca",
+    "e1d63ed92183ca",
+    "218084c420f8d7",
+    "2f13bff4bb0f41"
+  ],
+  "errors": []
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · B28 画幅和触点</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e5;color:#303b34;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{display:flex;gap:26px;max-width:1240px;margin:auto;padding:22px 12px;align-items:flex-start;justify-content:center}
+aside{width:264px;position:sticky;top:16px}h1{font-size:26px;color:#104f42;margin:4px 0 14px}
+small{color:#8a4c26;font-weight:bold;letter-spacing:1px}nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+button,select,label{font:inherit;color:inherit;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid #ccc5b4;background:#fffaf0;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#185849;border-color:transparent}#sizes button{width:48%}
+label{display:inline-flex;align-items:center}input{accent-color:#185849;width:18px;height:18px;margin-right:6px}
+output{display:block;font-weight:bold;min-height:78px;background:#fae1ba;padding:10px 14px;border-radius:14px;margin-top:14px}
+article{display:flex;gap:18px;min-width:0;justify-content:center}figure{margin:0;min-width:0}figcaption{color:#734832;font-weight:bold;margin-bottom:9px}figure+figure figcaption{color:#145746}
+.frame{position:relative;overflow:hidden;background:#253835;border-radius:12px;box-shadow:0 6px 14px #47382128;user-select:none}
+img,.layer{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;pointer-events:none}
+#after{touch-action:none;cursor:crosshair}.layer i{position:absolute;display:block}
+.cap{border-radius:50px;background:#16312ef2;color:#fff;display:flex!important;align-items:center;justify-content:space-evenly;font: bold 16px Arial}
+.shade{background:#25353537}.bar{background:#122822cc;border-radius:4px}
+.zone{box-shadow:inset 0 0 0 2px var(--col),inset 0 0 0 3px #fff9;background:color-mix(in srgb,var(--col) 12%,transparent)}
+.zone.active{background:#fff9;box-shadow:inset 0 0 0 3px #ed4d23}
+#info,p{font-size:14px}a{color:#145746}a+a{margin-left:12px}#legend{font-weight:bold}
+@media(max-width:1030px){main{display:block}aside{position:static;width:min(100%,880px);margin:auto}nav{margin-bottom:8px}#sizes button{width:auto}output{min-height:44px}article{margin:14px auto 0}}
+@media(max-width:650px){main{padding:12px 0}aside{padding:0 10px}article{flex-direction:column-reverse;align-items:center}figure{max-width:100%}figcaption{padding-left:6px}button,select,label{padding:5px 8px;font-size:14px}h1{font-size:21px;margin:0 0 8px}#sizes button{flex:1;white-space:nowrap;padding:4px 1px;font-size:13px}}
+</style>
+<main><aside><small>驿站不慌　/　B28 · R01</small><h1>画幅和触点</h1>
+<nav id="sizes"></nav><nav id="pages"></nav>
+<nav><select id="host" aria-label="宿主模拟"><option value="dy">抖音占位</option><option value="wx">微信占位</option><option value="">无占位</option></select>
+<label><input type="checkbox" id="heat" checked>热区</label></nav>
+<div id="legend">绿 · 按键　蓝 · 接收列　橙 · 抓取<br>紫 · 设备　灰 · 禁用</div>
+<output aria-live="polite"></output>
+<p id="info"></p><p id="basis"></p>
+<a href="overview.png">四屏总览</a><a id="detail">三屏对比</a><a href="targets.csv">尺寸表</a>
+</aside><article>
+<figure><figcaption id="caption"></figcaption><div class="frame" id="before"><img alt="改版前"><div class="layer"></div></div></figure>
+<figure><figcaption>B28 精修后　·　可试按</figcaption><div class="frame" id="after"><img alt="精修后"><div class="layer"></div></div></figure>
+</article></main>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s),{labels,screens}=window.B28,after=$('#after'),out=$('output')
+let id='360x640',k='l56',s,row,press=null
+function menu(el,options,choose){
+ for(let [key,value] of Object.entries(options)){
+  let b=document.createElement('button');b.textContent=value;b.dataset.key=key;b.onclick=()=>{choose(key);paint()};$(el).append(b)
+ }
+}
+menu('#sizes',Object.fromEntries(Object.keys(screens).map(k=>[k,k.replace('x','×')])),v=>id=v)
+menu('#pages',labels,v=>k=v)
+function paint(){
+ clear();s=screens[id];row=s.rows[k];let {w,h,inset,bottom}=s
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',[k,id].includes(b.dataset.key)))
+ let core=['home','l2','l56'].includes(k)
+ $('#caption').textContent=core?'B27 改版前'+([640,845].includes(h)?'':' · 等比推演'):'改版前 · 历史运行样本'
+ $('#basis').textContent=core?'两侧均为设计稿。宽屏与细长屏左图按 B27 基准稿等比居中。':'左图沿用 390 × 845 历史截图，按比例居中。只比较操作区，背景关卡与进度可能不同。'
+ $('#info').textContent='上方预留 '+inset+'，底部 '+bottom+'。单位为目标画幅逻辑像素。菜单为模拟占位，窄窗口会缩放预览。'
+ $('#detail').href=id+'.png'
+ $('#legend').hidden=!$('#heat').checked
+ for(let f of [$('#before'),after]){
+  f.style.width=w+'px';f.style.aspectRatio=w+'/'+h
+  f.querySelector('img').src=f===after?id+'-'+k+'.png':row.old
+  const layer=f.querySelector('.layer');layer.replaceChildren()
+  function put(x,y,a,b,cls){
+   let i=document.createElement('i')
+   Object.assign(i.style,{left:x/w*100+'%',top:y/h*100+'%',width:a/w*100+'%',height:b/h*100+'%'})
+   i.className=cls;layer.append(i);return i
+  }
+  if($('#host').value){
+   put(0,0,w,inset,'shade');put(0,h-bottom,w,bottom,'shade');put((w-106)/2,h-bottom/2-2,106,4,'bar')
+   put(...s[$('#host').value],'cap').textContent='•••　│　◉'
+  }
+  if(f===after)for(let t of row.targets){
+   let i=put(t.x,t.y,t.w,t.h,'zone')
+   i.style.setProperty('--col',t.off?'#655e57':({tap:'#006950',station:'#8238a7',drop:'#146db8',grab:'#c1510c'})[t.type])
+   i.style.visibility=$('#heat').checked?'visible':'hidden'
+  }
+ }
+ out.textContent=k==='l2'?'试把南区件拖到货架上，查看松手位置。':'点按精修稿查看命中范围。仅模拟位置，不执行游戏操作。'
+}
+function hit(e){
+ const a=after.getBoundingClientRect(),x=(e.clientX-a.x)*s.w/a.width,y=(e.clientY-a.y)*s.h/a.height
+ return row.targets.find(t=>x>=t.x&&x<t.x+t.w&&y>=t.y&&y<t.y+t.h)
+}
+function describe(t){return t.name+' · '+(+t.w.toFixed(2))+' × '+(+t.h.toFixed(2))}
+function mark(t){
+ after.querySelectorAll('.zone').forEach((n,i)=>{
+  const active=row.targets[i]===t
+  n.classList.toggle('active',active)
+  n.style.visibility=active||$('#heat').checked?'visible':'hidden'
+ })
+}
+function clear(){if(press){press=null;mark(null);out.textContent='已取消'}}
+after.onpointerdown=e=>{
+ if(press||e.button!==0||!e.isPrimary)return
+ let t=hit(e)
+ if(!t){out.textContent='未命中';return}
+ if(t.off||t.type==='drop'){out.textContent=(t.off?'禁用 · ':'接收列 · ')+describe(t);return}
+ press={id:e.pointerId,t};if(after.hasPointerCapture(e.pointerId)||e.isTrusted)after.setPointerCapture(e.pointerId)
+ mark(t);out.textContent='按下 · '+describe(t)
+}
+after.onpointermove=e=>{
+ if(!press||press.id!==e.pointerId)return
+ let t=hit(e)
+ if(press.t.type==='grab'){mark(t);out.textContent=t?.type==='drop'?'经过 · '+describe(t):'拖动中'}
+ else if(press.t!==t)clear()
+}
+after.onpointerup=e=>{
+ if(!press||press.id!==e.pointerId)return
+ let t=hit(e),origin=press.t;clear()
+ if(origin.type==='grab'){out.textContent=t?.type==='drop'?'松手 · '+describe(t):'未落入接收列'}
+ else if(origin===t)out.textContent='命中 · '+describe(t)
+}
+after.onpointercancel=after.onlostpointercapture=e=>{if(e.pointerId===press?.id)clear()}
+for(let type of ['blur','resize','pagehide'])window.addEventListener(type,clear)
+document.addEventListener('visibilitychange',clear)
+$('#host').onchange=$('#heat').onchange=paint;paint()
+</script></html>

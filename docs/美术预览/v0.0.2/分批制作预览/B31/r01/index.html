@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · B31 首页和品牌</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f0e3;color:#2e3d35;margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1260px;display:flex;justify-content:center;gap:24px;padding:22px 14px;margin:auto}
+aside{width:287px;flex:none}h1{font-size:27px;color:#124f40;margin:0 0 14px}small{color:#835130;font-weight:bold;letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}button,select,label{font:inherit;font-size:14px;color:inherit;min-height:44px;padding:5px 10px;border:1px solid #d8cdb9;border-radius:11px;background:#fffbf1;cursor:pointer}
+button[aria-pressed=true]{background:#165746;color:white;border-color:transparent}select{width:100%;font-size:16px;font-weight:bold;margin-bottom:10px}#sizes button{flex:1 1 46%}
+label{display:flex;align-items:center}input{accent-color:#155646;width:17px;height:17px}
+#desc{background:#fbe0b5;color:#643919;padding:13px;border-radius:12px;font-weight:bold}
+#values,p{font-size:14px}article{display:flex;gap:16px;min-width:0;align-items:flex-start;justify-content:center}figure{margin:0;min-width:0}
+figcaption{color:#754828;font-weight:bold;margin-bottom:8px}figure+figure figcaption{color:#115745}
+.frame{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 5px 14px #59371726}img{display:block;width:100%}
+body.gray .frame{filter:grayscale(1)}
+a{color:#145746;margin-right:10px}
+@media(max-width:1080px){main{display:block}aside{width:min(100%,880px);margin:0 auto 14px}article{margin:auto}#sizes button{flex:1}#desc{margin:8px 0}}
+@media(max-width:670px){main{padding:10px 0}aside{padding:0 9px}article{flex-direction:column-reverse;align-items:center}figure{max-width:100%}h1{font-size:20px;margin-bottom:6px}figcaption{padding-left:6px}button,select,label{font-size:13px;padding:5px 6px}#sizes button{padding:3px;white-space:nowrap}#values{margin-bottom:6px}}
+
+canvas{width:100%;display:block}#next{touch-action:none;cursor:pointer}
+#desc{margin:7px 0 10px;padding:10px}#values{margin:8px 0}
+output{display:block;color:#164e3e;font-weight:bold;font-size:14px;min-height:44px}
+#tools{gap:4px}label{padding:4px 6px}p{margin:6px 0}
+#pager button{flex:1}#count{align-self:center;padding:0 8px;font-weight:bold}
+#tools input{margin:0 5px 0 1px}
+@media(max-width:1080px){#tools,#pager{margin-bottom:5px}#links{margin:0}h1{margin:0}}
+</style>
+<main><aside><small>驿站不慌　/　B31 · R01</small>
+<h1>首页和品牌</h1>
+<nav id="sizes"></nav>
+<select aria-label="首页状态" id="scene"></select>
+<nav id="pager"><button id="prev">← 上一张</button><span id="count"></span><button id="forward">下一张 →</button></nav>
+<div id="desc"></div>
+<nav id="tools"><label><input id="heat" type="checkbox">热区</label><label><input id="gray" type="checkbox">灰度</label><label><input id="live" type="checkbox">待机</label><label><input id="shop" type="checkbox">空店</label></nav>
+<p id="values"></p>
+<p>试按新版的三个模式、主键和四个经营入口。这里只提示去向，不跳转或读写存档。</p>
+<p id="links"><a href="reference.png">正式留档</a><a href="overview.png">整屏</a><a href="brand.png">店招</a><a href="progress.png">续关</a><a href="modes.png">模式</a><a href="tiers.png">解压</a><a href="notifications.png">提醒</a><a href="press.png">按下</a></p>
+<p>左侧按 B28 布局复排同一状态。新版的勾表示主键对应的模式。空店可查看阿柴背后的店面。手机上下排列，新版在前。</p></aside>
+<article>
+<figure><figcaption>改前　/　B28 同数据复排</figcaption><div class="frame"><canvas id="old"></canvas></div></figure>
+<figure><figcaption>改后　/　B31 独立设计</figcaption><div class="frame"><canvas id="next"></canvas></div><output id="readout" aria-live="polite"></output></figure>
+</article></main>
+<script src="data.js"></script><script src="../../../../../../art-review/B02/v0.0.1/actor/idle.js"></script>
+<script>
+'use strict'
+const $=s=>document.getElementById(s),{examples,groups,shots}=B31
+let id='390x845',idx=0,token=0,raf=0,owner=null,active=-1,start=0,scene=null
+const parts={},imgs=new Map()
+function pic(file){
+ if(!imgs.has(file)){
+  let i=new Image();i.src=file
+  imgs.set(file,i.decode().then(()=>i))
+ }
+ return imgs.get(file)
+}
+const actor=Promise.all(Object.entries(AchaiIdle.files).map(async([k,file])=>parts[k]=await pic('../../../../../../art-review/B02/v0.0.1/actor/'+file)))
+for(const size of Object.keys(shots)){
+ const b=document.createElement('button');b.textContent=size.replace('x',' × ')
+ b.dataset.size=size;b.onclick=()=>{id=size;show()};$('sizes').append(b)
+}
+for(let [title,...keys] of groups){
+ const g=document.createElement('optgroup');g.label=title
+ for(let k of keys){
+  const i=examples.findIndex(s=>s.key===k);g.append(new Option(examples[i].title,i))
+ }
+ $('scene').append(g)
+}
+$('scene').onchange=e=>{idx=Number(e.target.value);show()}
+function go(d){idx=(idx+d+examples.length)%examples.length;show()}
+$('prev').onclick=()=>go(-1);$('forward').onclick=()=>go(1)
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}
+}
+function paint(){
+ cancelAnimationFrame(raf)
+ if(!scene)return
+ const {s,a,base,bg,targets}=scene
+ const g=$('next').getContext('2d'),{w,h,pose:p}=s
+ g.setTransform(2,0,0,2,0,0);g.drawImage(base,0,0,w,h)
+ if($('live').checked||$('shop').checked){
+  g.save();const [,y,z]=s.bg
+  g.beginPath();g.rect(0,y,w,z-y);g.clip()
+  g.drawImage(bg,0,y,w,z-y)
+  if(!$('shop').checked){
+   AchaiIdle.draw(g,parts,p.x,p.y,p.w,(performance.now()-start)/1000,a.reduced)
+   if(!a.reduced&&!document.hidden)raf=requestAnimationFrame(paint)
+  }
+  g.restore()
+ }
+ targets.forEach(({x,y,w,h},i)=>{
+  if(!$('heat').checked&&i!==active)return
+  g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,i===3?h/2:9)
+  g.fillStyle=i===active?'#79340c39':'#00695422';g.fill()
+  g.strokeStyle='#fffcde';g.lineWidth=4;g.stroke()
+  g.strokeStyle=i===active?'#983913':'#065845';g.lineWidth=2;g.stroke()
+ })
+}
+function stop(msg=''){
+ owner=null;active=-1;$('readout').textContent=msg;paint()
+}
+async function show(){
+ const ticket=++token,s=shots[id],a=examples[idx],{pair,targets}=s.cases[a.key]
+ scene=null;stop();$('next').dataset.ready=''
+ $('scene').value=idx;$('count').textContent=(idx+1)+' / '+examples.length
+ $('desc').textContent=a.desc
+ $('values').textContent='主键 → '+a.routes[3]+'　·　'+(a.dots.some(Boolean)?'提醒 '+targets.slice(4).filter((r,i)=>a.dots[i]).map(r=>r.name).join('、'):'无提醒')
+ for(let b of $('sizes').children)b.setAttribute('aria-pressed',b.dataset.size===id)
+ const rows=[...pair.flat(),s.bg]
+ const pics=await Promise.all(rows.map(([key])=>pic('screens/'+key+'.png')))
+ await actor
+ if(ticket!==token)return
+ const base=document.createElement('canvas')
+ for(let [i,c] of [$('old'),base,$('next')].entries()){
+  c.width=2*s.w;c.height=2*s.h
+  if(c.parentElement)c.closest('figure').style.width=s.w+'px'
+  if(i<2)pair[i].forEach(([,y],k)=>c.getContext('2d').drawImage(pics[i*4+k],0,y*2))
+ }
+ scene={a,s,targets,base,bg:pics[8]};start=performance.now()
+ stop('试按入口查看去向');$('next').dataset.ready=id+'-'+a.key
+}
+$('heat').onchange=paint;$('gray').onchange=e=>document.body.classList.toggle('gray',e.target.checked)
+$('live').onchange=()=>{if($('live').checked)$('shop').checked=false;start=performance.now();paint()}
+$('shop').onchange=()=>{if($('shop').checked)$('live').checked=false;paint()}
+function hit(e){
+ if(!scene)return -1
+ const b=$('next').getBoundingClientRect(),X=(e.clientX-b.left)*scene.s.w/b.width,Y=(e.clientY-b.top)*scene.s.h/b.height
+ return scene.targets.findIndex(({x,y,w,h})=>X>=x&&X<x+w&&Y>=y&&Y<y+h)
+}
+const pad=$('next')
+pad.onpointerdown=e=>{
+ if(owner!==null||!scene||e.button!==0)return
+ const i=hit(e);if(i<0){stop('入口外 · 无动作');return}
+ owner=e.pointerId;active=i
+ if(pad.hasPointerCapture(e.pointerId)||e.isTrusted)pad.setPointerCapture(owner)
+ $('readout').textContent='按住 · '+scene.targets[i].name;paint()
+}
+function cancel(){if(owner!==null)stop('已取消 · 无动作')}
+pad.onpointermove=e=>{if(owner===e.pointerId&&hit(e)!==active)cancel()}
+pad.onpointerup=e=>{
+ if(e.pointerId!==owner)return
+ if(hit(e)!==active)return cancel()
+ stop(scene.targets[active].name+' → '+scene.a.routes[active])
+}
+pad.onpointercancel=pad.onlostpointercapture=e=>{if(e.pointerId===owner)cancel()}
+window.onblur=window.onresize=cancel
+document.onvisibilitychange=()=>{cancel();paint()}
+show()
+</script>

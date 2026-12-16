@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · 三屏视觉评审 R01</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#145649;--paper:#faf5ea;--ink:#35251f;--line:#e4d7c5}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'Microsoft YaHei',system-ui,sans-serif;border-top:6px solid var(--pine)}
+main{max-width:1240px;margin:auto;padding:24px 32px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+h1{font-size:23px;margin:0;color:var(--pine)}
+h2{font-size:22px;line-height:1.3;margin:9px 0 14px}
+em{color:#725747;font-size:13px;font-style:normal}
+button,a{font:inherit;color:var(--pine);cursor:pointer;font-weight:bold}
+button{border:1px solid #d8cbb9;border-radius:12px;background:#fffbf3;padding:8px 15px;min-height:44px;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+button:hover{box-shadow:0 2px 5px #60422d23}
+button:focus-visible,a:focus-visible{outline:3px solid #e88654;outline-offset:2px}
+article{display:grid;grid-template-columns:1fr 282px;gap:32px;margin-top:20px;align-items:start}
+section{display:flex;justify-content:center;gap:24px;min-width:0}
+figure{margin:0;width:min(390px,48%,max(267px,calc((100svh - 164px)*.46154)))}
+figure.single{width:min(var(--wid),100%)}
+figcaption{margin-bottom:8px;font-size:13px;font-weight:bold;color:#705944}
+figure:last-child figcaption{color:var(--pine)}
+figure img{display:block;width:100%;height:auto;box-shadow:0 5px 16px #47281322;border-radius:3px}
+aside{padding:6px 0 0}
+p{margin:8px 0 18px}
+.controls{padding:15px 0;border-top:1px solid var(--line)}
+.controls b{display:block;font-size:13px;margin-bottom:10px;color:#73513b}
+.row{justify-content:flex-start;gap:6px}
+.row button{font-size:14px;padding:7px 11px}
+a{font-size:14px;text-underline-offset:4px}
+#info{color:var(--pine);font-weight:bold}
+[hidden]{display:none}
+@media(max-width:950px){article{display:flex;flex-direction:column;gap:18px}aside,section{width:100%}figure{width:min(390px,48%)}main{padding:14px}section{gap:10px}header{padding-bottom:12px}h1{font-size:20px}nav button{padding:6px 12px}#note{margin:8px 0 14px}h2{font-size:19px}aside{order:2}.controls{padding:10px 0}}
+</style>
+<main>
+<header><div><h1>驿站不慌 · 三屏视觉评审</h1><em>v0.0.2　/　R01　·　静态设计稿，待确认</em></div><nav id="page"></nav></header>
+<article>
+<section>
+<figure id="old"><figcaption>改版前 · 历史运行截图</figcaption><a target="_blank"><img alt="改版前运行截图"></a></figure>
+<figure id="fresh"><figcaption id="tag"></figcaption><a target="_blank"><img alt="改版后设计稿"></a></figure>
+</section>
+<aside>
+<em id="count"></em><h2 id="topic"></h2>
+<p id="note"></p>
+<div class="controls"><b>查看方式</b><div id="mode" class="row"></div></div>
+<div class="controls"><b>设计稿画幅</b><div id="size" class="row"></div></div>
+<div class="controls"><b>补充状态</b><div id="state" class="row"></div></div>
+<p id="info" aria-live="polite"></p>
+<div class="row"><a id="pair" target="_blank">打开前后对比图</a>　<a id="raw" target="_blank">打开设计原图</a></div>
+<p><em>切换补充状态或短屏时单独展示提案。左右方向键切换场景，点击图片查看原图。所有状态只用于视觉评审。</em></p>
+</aside>
+</article>
+</main>
+<script>
+const pages=[
+ ['home','首页','店招、阿柴与开局','看第一眼能否找到主键。模式卡仍直接进入各自去向，底部经营入口保留四项。','../../../改版前基线/width845.png',[
+ ['','新档','第 1 章开局。余额和进度与左侧历史样本一致。'],
+ ['press','按下','同一新档。键帽与文字同步下沉，周围元素保持原位。'],
+ ['long','续玩','模拟长余额、第 99 关续玩和两个提醒点。']]],
+ ['l2','第 2 关','先认面单，再找柜格','三列单带，西区刚放入一件。对照面单、列牌和剩余格数。改前图取自早期调试帧。','../../../改版前基线/placed-2.png',[
+ ['','入架','东区两件、西区一件，下一件为南区。'],
+ ['teach','教学','固定供件。高亮东区整列和上方空格，暂停操作说明下移。'],
+ ['right','对准','南区件拖至南区，提示可以松手。'],
+ ['wrong','错列预告','南区件悬在西区。延续当前分类提示，松手前未作实际处理。'],
+ ['neutral','中性落点','同一悬停位置，只标落格。供比较信息量，暂不改变现有规则。']]],
+ ['l56','第 56 关','六列双带与双设备','核对六种分类、第一列剩余格位和下方两台设备。短屏保留文字，省去列牌插图。','../../../../v0.0.1/正式合并/56.png',[
+ ['','开场','生鲜已放五件，剩一个空格。两条传送带均为空。'],
+ ['gray','灰度','去掉色彩后，检查类名、面单图形和差一件的提示。'],
+ ['peak','高压连发','模拟八位分和三位连击。右下为三次发货合签，左上预留下一件。分数仅供试读。']]]
+]
+const $=id=>document.getElementById(id)
+let p=0,mode=0,size=0,state=0
+function buttons(id,texts,active,apply){
+ $(id).replaceChildren(...texts.map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',active===i);b.onclick=()=>{apply(i);render();$(id).children[i].focus({preventScroll:true})};return b}))
+}
+function select(i){p=i;state=size=mode=0}
+function display(id,src){const el=$(id);el.querySelector('img').src=src;el.querySelector('a').href=src}
+function render(){
+ const [key,name,title,note,old,opts]=pages[p], [slug,tag,info]=opts[state]
+ const src=key+(slug?'-'+slug:'')+(size?'-short':'')+'.png'
+ buttons('page',pages.map(r=>r[1]),p,select)
+ buttons('mode',['并排','仅看改前','仅看提案'],mode,i=>{mode=i;if(i!==2)state=size=0})
+ buttons('size',['390 × 845','360 × 640'],size,i=>{size=i;mode=size||state?2:0})
+ buttons('state',opts.map(r=>r[1]),state,i=>{state=i;mode=size||state?2:0})
+ $('topic').textContent=title;$('note').textContent=note
+ $('count').textContent='0'+(p+1)+'   /   03     ·     '+name
+ $('info').textContent=info.replace('左侧','改前')
+ $('tag').textContent='改版后 · '+tag+'提案'
+ $('old').hidden=mode===2;$('fresh').hidden=mode===1
+ for(const id of ['old','fresh'])$(id).classList.toggle('single',!!mode)
+ document.documentElement.style.setProperty('--wid',size?'360px':'390px')
+ display('old',old);display('fresh',src)
+ $('raw').href=src;$('pair').href=key+'-compare.png'
+}
+document.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){select((p+(e.key==='ArrowRight'?1:2))%3);render()}}
+render()
+</script>
+</html>

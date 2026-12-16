@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · B27 字形与配色 R01</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#145649;--paper:#faf5ea;--ink:#35251f;--line:#e4d7c5}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'Microsoft YaHei',system-ui,sans-serif;border-top:6px solid var(--pine)}
+main{max-width:1240px;margin:auto;padding:24px 32px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+h1{font-size:23px;margin:0;color:var(--pine)}
+h2{font-size:22px;line-height:1.3;margin:9px 0 14px}
+em{color:#725747;font-size:13px;font-style:normal}
+button,a{font:inherit;color:var(--pine);cursor:pointer;font-weight:bold}
+button{border:1px solid #d8cbb9;border-radius:12px;background:#fffbf3;padding:8px 15px;min-height:44px;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+button:hover{box-shadow:0 2px 5px #60422d23}
+button:focus-visible,a:focus-visible{outline:3px solid #e88654;outline-offset:2px}
+article{display:grid;grid-template-columns:1fr 282px;gap:32px;margin-top:20px;align-items:start}
+section{display:flex;justify-content:center;gap:24px;min-width:0}
+figure{margin:0;width:min(390px,48%,max(267px,calc((100svh - 164px)*.46154)))}
+figure{max-width:var(--wid)}figure.single{width:min(var(--wid),100%)}
+figcaption{margin-bottom:8px;font-size:13px;font-weight:bold;color:#705944}
+figure:last-child figcaption{color:var(--pine)}
+figure img{display:block;width:100%;height:auto;box-shadow:0 5px 16px #47281322;border-radius:3px}
+aside{padding:6px 0 0}
+p{margin:8px 0 18px}
+.controls{padding:15px 0;border-top:1px solid var(--line)}
+.controls b{display:block;font-size:13px;margin-bottom:10px;color:#73513b}
+.row{justify-content:flex-start;gap:6px}
+.row button{font-size:14px;padding:7px 11px}
+a{font-size:14px;text-underline-offset:4px}
+#info{color:var(--pine);font-weight:bold}
+[hidden]{display:none}
+@media(max-width:950px){article{display:flex;flex-direction:column;gap:18px}aside,section{width:100%}figure{width:min(390px,48%)}main{padding:14px}section{gap:10px}header{padding-bottom:12px}h1{font-size:20px}nav button{padding:6px 12px}#note{margin:8px 0 14px}h2{font-size:19px}aside{order:2}.controls{padding:10px 0}}
+</style>
+<main>
+<header><div><h1>驿站不慌 · B27 字形与配色</h1><em>v0.0.2　/　R01　·　静态设计稿，待确认</em></div><nav id="page"></nav></header>
+<article>
+<section>
+<figure id="old"><figcaption>精修前 · 三屏 R01</figcaption><a target="_blank"><img alt="精修前设计稿"></a></figure>
+<figure id="fresh"><figcaption id="tag"></figcaption><a target="_blank"><img alt="B27 设计稿"></a></figure>
+</section>
+<aside>
+<em id="count"></em><h2 id="topic"></h2>
+<p id="note"></p>
+<div class="controls"><b>查看方式</b><div id="mode" class="row"></div></div>
+<div class="controls"><b>设计稿画幅</b><div id="size" class="row"></div></div>
+<div class="controls"><b>补充状态</b><div id="state" class="row"></div></div>
+<p id="info" aria-live="polite"></p>
+<div class="row"><a id="pair" target="_blank">常态对比图</a>　<a id="raw" target="_blank">打开设计原图</a></div>
+<p><em>短屏和补充状态可并排查看。低动效按住以原静止帧作参照。左右方向键切换场景，点击图片查看原图。所有状态只用于视觉评审。</em></p>
+<div class="controls"><b>专项检查</b><div class="row"><a href="details.png" target="_blank">局部对照</a>　<a href="states.png" target="_blank">主键与长数字</a>　<a href="type.png" target="_blank">字形与色样</a>　<a href="lessons.png" target="_blank">教学试排</a>　<a href="themes.png" target="_blank">五套主题</a></div></div>
+</aside>
+</article>
+</main>
+<script>
+const pages=[
+ ['home','首页','模式与主键','确认过的店面与入口顺序保持原样。看「闯」与其余字是否同重，章节和主键是否容易区分。',[
+ ['','新档','数字、标点与汉字使用同一套圆体。'],['press','按下','键帽和文字一起下沉。'],['reduce','低动效按住','左边为 R01 静止参照。右侧描边保持按钮位置不动。'],['long','续玩','测试第 99 关续玩、满星和长余额。']]],
+ ['l2','第 2 关','成绩与余量','成绩与本次得分使用深松绿，目标与时间用深咖。列牌下方单独承托缺件数。',[
+ ['','入架','目标在两档画幅均为 16 逻辑像素。'],['wrong','错列','复核「分类不符」的符字。沿用当前提示。'],['right','对准','南区件与南区列的提示。'],['teach','教学','另附 11 步文案在小屏下的换行检查。']]],
+ ['l56','第 56 关','六列挂牌与读数','六块分类牌采用规范浅色，文字统一为深咖。短屏保留分类名称和缺件数。',[
+ ['','开场','生鲜余一格。六列类名由 17 调至 19，短屏由 16 调至 18。'],['peak','高压','八位分数、三位连击与低于 10 秒的计时使用测试数据。'],['gray','灰度','检查分类信息对颜色的依赖。']]]
+]
+const $=id=>document.getElementById(id)
+let p=0,mode=0,size=0,state=0
+function buttons(id,texts,active,apply){
+ $(id).replaceChildren(...texts.map((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',active===i);b.onclick=()=>{apply(i);render();$(id).children[i].focus({preventScroll:true})};return b}))
+}
+function select(i){p=i;state=size=mode=0}
+function display(id,src){const el=$(id);el.querySelector('img').src=src;el.querySelector('a').href=src}
+function render(){
+ const [key,name,title,note,all]=pages[p],opts=all.filter(([s])=>!size||!['teach','right','gray'].includes(s))
+ if(state>=opts.length)state=0
+ const [slug,tag,info]=opts[state]
+ const src=key+(slug?'-'+slug:'')+(size?'-short':'')+'.png'
+ buttons('page',pages.map(r=>r[1]),p,select)
+ buttons('mode',['并排','仅看 R01','仅看 B27'],mode,i=>{mode=i})
+ buttons('size',['390 × 845','360 × 640'],size,i=>{size=i})
+ buttons('state',opts.map(r=>r[1]),state,i=>{state=i})
+ $('topic').textContent=title;$('note').textContent=note
+ $('count').textContent='0'+(p+1)+'   /   03     ·     '+name
+ $('info').textContent=info.replace('左侧','改前')
+ $('tag').textContent='精修后 · B27 · '+tag+'提案'
+ $('old').hidden=mode===2;$('fresh').hidden=mode===1
+ for(const id of ['old','fresh'])$(id).classList.toggle('single',!!mode)
+ document.documentElement.style.setProperty('--wid',size?'360px':'390px')
+ display('old','../../三屏/r01/'+src.replace('-reduce',''));display('fresh',src)
+ $('raw').href=src;$('pair').href=key+'-compare.png'
+}
+document.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){select((p+(e.key==='ArrowRight'?1:2))%3);render()}}
+render()
+</script>
+</html>

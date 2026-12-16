@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · B29 顶栏和风险</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f0e3;color:#2e3d35;margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1260px;display:flex;justify-content:center;gap:24px;padding:22px 14px;margin:auto}
+aside{width:287px;flex:none}h1{font-size:27px;color:#124f40;margin:0 0 14px}small{color:#835130;font-weight:bold;letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}button,select,label{font:inherit;font-size:14px;color:inherit;min-height:44px;padding:5px 10px;border:1px solid #d8cdb9;border-radius:11px;background:#fffbf1;cursor:pointer}
+button[aria-pressed=true]{background:#165746;color:white;border-color:transparent}select{width:100%;font-size:16px;font-weight:bold;margin-bottom:10px}#sizes button{flex:1 1 46%}
+label{display:flex;align-items:center}input{accent-color:#155646;width:17px;height:17px}
+#desc{background:#fbe0b5;color:#643919;padding:13px;border-radius:12px;font-weight:bold}
+#values,p{font-size:14px}article{display:flex;gap:16px;min-width:0;align-items:flex-start;justify-content:center}figure{margin:0;min-width:0}
+figcaption{color:#754828;font-weight:bold;margin-bottom:8px}figure+figure figcaption{color:#115745}
+.frame{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 5px 14px #59371726}img{display:block;width:100%}
+#pop{position:absolute;pointer-events:none;background-size:cover;transform-origin:center;display:none}
+#pop.live{display:block;animation:bounce 140ms ease-out 1}
+@keyframes bounce{0%,100%{transform:scale(1)}48%{transform:scale(1.075)}}
+body.gray .frame{filter:grayscale(1)}
+a{color:#145746;margin-right:10px}
+@media(max-width:1080px){main{display:block}aside{width:min(100%,880px);margin:0 auto 14px}article{margin:auto}#sizes button{flex:1}#desc{margin:8px 0}}
+@media(max-width:670px){main{padding:10px 0}aside{padding:0 9px}article{flex-direction:column-reverse;align-items:center}figure{max-width:100%}h1{font-size:20px;margin-bottom:6px}figcaption{padding-left:6px}button,select,label{font-size:13px;padding:5px 6px}#sizes button{padding:3px;white-space:nowrap}#values{margin-bottom:6px}}
+</style>
+<main><aside>
+<small>驿站不慌　/　B29 · R01</small><h1>顶栏和风险</h1>
+<nav id="sizes"></nav>
+<select id="group" aria-label="主题"></select>
+<nav id="states"></nav>
+<nav><button id="prev">上一帧</button><button id="next">下一帧</button><label><input id="gray" type="checkbox">灰度</label></nav>
+<p id="desc" aria-live="polite"></p>
+<p id="values"></p>
+<nav><button id="pulse">演示进入 10 秒</button><label><input type="checkbox" id="reduce">低动效</label></nav>
+<a href="overview.png">总览</a><a id="sheet">本组对比图</a><a href="readings.csv">读数表</a>
+<p>同一组受控输入。改版前按 B28 版式和原有规则模拟。画幅含模拟菜单，窄窗口会缩放。可用方向键逐帧切换。</p>
+</aside><article>
+<figure><figcaption>改版前　·　模拟复排</figcaption><div class="frame"><img alt="改版前"></div></figure>
+<figure><figcaption>B29　·　精修后</figcaption><div class="frame"><img alt="改版后"><i id="pop"></i></div></figure>
+</article></main>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s),{scenes,groups,screens}=window.B29,pop=$('#pop')
+let screenIndex=0,groupIndex=2,index=0,run=0
+function button(container,label,on,fn){
+ const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',on);b.onclick=fn;$(container).append(b)
+}
+for(let [i,g] of groups.entries())$('#group').add(new Option('0'+(i+1)+'  /  '+g[1],i))
+function paint(){
+ ++run;pop.className=''
+ $('#sizes').replaceChildren();$('#states').replaceChildren()
+ const [name,title,keys]=groups[groupIndex],s=screens[screenIndex],a=scenes.find(x=>x.key===keys[index])
+ $('#group').value=groupIndex
+ screens.forEach((v,i)=>button('#sizes',v.id.replace('x',' × '),i===screenIndex,()=>{screenIndex=i;paint()}))
+ keys.forEach((v,i)=>button('#states',scenes.find(x=>x.key===v).title,i===index,()=>{index=i;paint()}))
+ $('#desc').textContent=a.desc;$('#sheet').href=name+'.png'
+ let u=a.urgent[0],items=['成绩 '+a.score,'连击 '+a.combo]
+ if(a.chain>=2)items.push(a.chain+' 连包')
+ if(a.mode==='daily')items.push('第 '+a.wave+' 波','用时 '+a.clock)
+ if(a.mode==='challenge')items.push('剩余 '+a.clock)
+ if(a.mode!=='relax')items.push('已漏 '+a.over+(a.noFail?' 件':' / '+a.limit))
+ if(a.stop)items.push('停带 '+a.stop+'s')
+ if(a.flow)items.push('加倍 '+a.flow+'s')
+ if(u)items.push('急件 '+(+u.left.toFixed(5))+' / '+u.total+'s')
+ $('#values').textContent=items.join('　')
+ document.querySelectorAll('img').forEach((im,i)=>{
+  im.parentElement.style.width=s.w+'px';im.parentElement.style.aspectRatio=s.w+'/'+s.h
+  im.src='screens/'+s.id+'-'+a.key+'-'+i+'.webp'
+ })
+}
+function step(dir){
+ let n=groups[groupIndex][2].length
+ if(index+dir<0){groupIndex=(groupIndex+groups.length-1)%groups.length;index=groups[groupIndex][2].length-1}
+ else if(index+dir>=n){groupIndex=(groupIndex+1)%groups.length;index=0}
+ else index+=dir
+ paint()
+}
+$('#group').onchange=e=>{groupIndex=+e.target.value;index=0;paint()}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+$('#gray').onchange=e=>document.body.classList.toggle('gray',e.target.checked)
+$('#reduce').checked=matchMedia('(prefers-reduced-motion: reduce)').matches
+$('#reduce').onchange=()=>{pop.className=''}
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)})
+$('#pulse').onclick=async()=>{
+ groupIndex=1;index=2;paint()
+ let token=run
+ await new Promise(r=>setTimeout(r,720));if(token!==run)return
+ index=3;paint();token=run
+ const im=document.querySelectorAll('img')[1]
+ try{await im.decode()}catch{return}
+ if(token!==run||$('#reduce').checked)return
+ const {w,h,nav,hud}=screens[screenIndex],x=w-112,y=nav+hud/2-24
+ Object.assign(pop.style,{left:x/w*100+'%',top:y/h*100+'%',width:51/w*100+'%',height:48/h*100+'%',backgroundImage:'url("'+im.src+'")',backgroundSize:(100*w/51)+'% '+(100*h/48)+'%',backgroundPosition:x/(w-51)*100+'% '+y/(h-48)*100+'%'})
+ pop.className='live'
+}
+pop.onanimationend=()=>pop.className=''
+paint()
+</script></html>

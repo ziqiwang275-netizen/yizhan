@@ -1,0 +1,17 @@
+{
+  "views": 108,
+  "rects": 296,
+  "inside": 1480,
+  "outside": 1184,
+  "cancel": 740,
+  "second": 148,
+  "drag": 12,
+  "touchScenarios": [
+    "南区件拖放",
+    "滑出移回",
+    "第二指",
+    "三弹窗各两处背景点按"
+  ],
+  "chrome": "159.0.8154.59",
+  "touchViewports": 6
+}
