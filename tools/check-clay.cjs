@@ -11,7 +11,17 @@ async function check(page) {
       errors.push(response.url())
     }
   })
-  const port = Number(process.argv[2] || 8126)
+  const local=process.argv[2]&&!/^\d+$/.test(process.argv[2])
+  const port=local?8126:Number(process.argv[2]||8126)
+  if(local){
+    const fs=require('node:fs'),path=require('node:path'),folder=path.resolve(process.argv[2])
+    await page.route('**/*',r=>{
+      const u=new URL(r.request().url())
+      const file=path.resolve(folder,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname))
+      if(u.host!=='127.0.0.1:8126'||!file.startsWith(folder+path.sep)||!fs.existsSync(file))return r.abort()
+      return r.fulfill({path:file})
+    })
+  }
   await page.goto('http://127.0.0.1:' + port + '/')
   await page.waitForFunction(() => window.cc?.director?.getScene() && cc.find('Canvas/Boot/AppRoot/home'))
   await page.evaluate(() => {
@@ -32,7 +42,7 @@ async function check(page) {
   await touch('touchEnd')
   assert.equal(await page.evaluate(() => flow.screen === 'home' && !flow.pending), true)
 
-  const coverage = {}
+  const coverage = {},draws=[]
   // 直接切关仅用于结构抽查，不代表玩家实际逐关通关。
   for (let id=1; id<=99; id++) {
     await page.evaluate(i => flow.startLevel(i), id)
@@ -45,7 +55,12 @@ async function check(page) {
       const fail = reason => { throw Error('Level ' + game.level.id + ' ' + reason) }
       if (tracks.children.length !== game.beltCount) fail('tracks')
       if (rack.getChildByName('frames').children.length !== game.zones.length) fail('zones')
-      if (node.getChildByName('room').children[0].name !== game.sortTheme.id) fail('theme')
+      const theme=game.sortTheme.id
+      const sky=node.getChildByName('room').getChildByName('transom')
+      if (!sky || sky.children[0].name!==theme+'Sky') fail('theme')
+      const tints=rack.getChildByName('cellLight').children
+      if(tints.length!==game.zones.length*game.slotsPerZone || tints.some(n=>n.name!==theme+'Cell')) fail('cell light')
+      if(!node.getChildByName('hudRoot').getChildByName('header').getChildByName('titleBadge').getChildByName(theme+'Badge')) fail('theme badge')
       const signs = rack.getChildByName('signs')
       for (const zone of game.zones) {
         const sign = signs.children[zone.index].getChildByName('sign')
@@ -62,9 +77,14 @@ async function check(page) {
       }
       return game.sortTheme.id
     })
+    draws.push(await page.evaluate(async()=>{
+      const frame=()=>new Promise(r=>cc.director.once(cc.Director.EVENT_AFTER_DRAW,()=>r(cc.director.root.device.numDrawCalls)))
+      return [await frame(),await frame(),await frame()]
+    }))
     coverage[theme] = (coverage[theme] || 0)+1
   }
-  console.log('Cocos scene coverage', coverage)
+  if(process.argv[3])require('node:fs').writeFileSync(process.argv[3],JSON.stringify(draws))
+  console.log('Cocos scene coverage', coverage, 'draw peak',Math.max(...draws.flat()))
   await wait(1700)
   await page.touchscreen.tap(320,750)
   await wait(160)
@@ -175,7 +195,9 @@ async function check(page) {
   await touch('touchCancel')
   assert.deepEqual(await clearState(), before)
   await page.touchscreen.tap(42, 425)
-  await wait(130)
+  assert.ok(await page.evaluate(()=>flow.gameView.video.busy))
+  assert.deepEqual(await clearState(),before)
+  await page.waitForFunction(()=>!flow.gameView.video.busy)
   assert.deepEqual(await clearState(), [before[0]-1, before[1]-1, before[2]+1, 0])
 
   await page.touchscreen.tap(334, 102)
@@ -183,7 +205,7 @@ async function check(page) {
   const frozen = await page.evaluate(() => flow.gameView.game.time)
   await wait(200)
   assert.equal(await page.evaluate(() => flow.gameView.game.time), frozen)
-  await page.touchscreen.tap(195, 408)
+  await page.touchscreen.tap(195, 443)
   await page.waitForFunction(() => !flow.gameView.pauseOverlay.visible && flow.gameView.game.time > 0)
   console.log('Clear cancellation, single use and pause edge passed')
   // B28 实际窗口变化仍保留当前关卡与暂停面板。按屏幕像素测试热区，独立于布局公式。
@@ -209,7 +231,7 @@ async function check(page) {
   await page.waitForFunction(() => flow.gameView.frame.height===2520)
   await wait(360)
   assert.equal(await page.evaluate(() => flow.gameView.game.time),paused)
-  await page.touchscreen.tap(180,403)
+  await page.touchscreen.tap(180,441)
   await page.waitForFunction(() => !flow.gameView.pauseOverlay.visible)
   console.log('Short screen, edge cancellation, modal isolation and paused resize passed')
   assert.deepEqual(errors, [])

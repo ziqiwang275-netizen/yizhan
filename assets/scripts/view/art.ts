@@ -1,17 +1,21 @@
+import { uiText, english } from './localization';
 import type { Game } from '../core/game';
 import type { SortTheme } from '../core/categories';
+import { reducedMotion } from './TapProxy';
+import { buildWindow } from './WindowView';
 import { dimensions, icon, picture } from './clay';
 import { urgentClock } from './hudState';
 import { Graphics, Label, Node } from 'cc';
-import { binPose, easeSpan, packPose, parcelFace } from './clayMotion';
+import { binPose, easeSpan, packPose, parcelFace, type Dispatch } from './clayMotion';
 import { SCALE_DURATION, SCAN_DURATION } from '../core/levels';
 import type { Package, ScaleSlot } from '../core/types';
 import type { Rect2D } from './coord';
-import { beltX, DESIGN_H, DESIGN_W, ICON, type Frame, type Layout } from './layout';
+import { beltX, DESIGN_W, ICON, type Frame, type Layout } from './layout';
 import {
   INK,
-  PAL,
+  PAL, patch,
   addGraphics,
+  setDesignPos,
   col,
   fillCircle,
   fillPoly,
@@ -50,46 +54,14 @@ export function drawSpotlight(g: Graphics, frame: Frame, source?: Rect2D, target
 
 export type CatMood = 'idle' | 'happy' | 'panic';
 
-/** 场景件与操作区分离，双带只收起可能遮挡的摆件。 */
-export function buildRoom(parent: Node, mode: 'game' | 'game_dual' | 'menu', theme = 'region', frame?: Frame, shelfTop = 702): Node {
-  const root = makeNode('room', parent);
-  const height = frame?.height ?? DESIGN_H;
-  const foot = frame ? frame.back.y-8*frame.k : 2176;
-  if (mode === 'menu') {
-    // 二级页沿用驿站柜台的材质，避开首页烘焙在店面上的大字招牌。
-    picture(root, 'common', 'teal', -24, -32, DESIGN_W+48, height+80, 'slice');
-    picture(root, 'home', 'base', 0, foot, DESIGN_W, height-foot+24);
-    picture(root, 'home', 'leaf', -20, -32, 300, 300);
-    picture(root, 'home', 'leaf', 894, -47, 216, 216).setScale(-1, 1, 1);
-    const shade = addGraphics(makeNode('scrim', root), DESIGN_W, height);
-    fillRect(shade, 0, -32, DESIGN_W, foot+32, '#113931', 102);
-    fillRect(shade, 0, foot, DESIGN_W, height-foot, '#59331A', 52);
-    return root;
-  }
-  const wall = makeNode(theme, root);
-  picture(wall, theme, 'transom', 0, 0, DESIGN_W, 250);
-  picture(wall, theme, 'window', 0, 220, DESIGN_W, shelfTop);
-  const part = (key: string, x: number, y: number, w: number) => {
-    const [, , width, height] = dimensions(theme, key);
-    picture(wall, theme, key, x, y, w, w * height/width);
-  };
-  if (theme === 'night') {
-    part('wheel', 820, 202, 158);
-    part('frame', 0, 173, DESIGN_W);
-    part('canopy', 0, 182, DESIGN_W);
-    part('lantern', 0, 216, DESIGN_W);
-  } else if (theme === 'mega') {
-    part('baskets', 0, 540, DESIGN_W);
-    part('arm', 0, 180, DESIGN_W);
-  } else if (theme === 'promo' || theme === 'fresh') {
-    part('canopy', 0, 184, theme === 'fresh' ? DESIGN_W : 390);
-    if (mode === 'game') part('display', 706, 550, 350);
-  } else if (mode === 'game') {
-    part('stamp', 910, 565, 90);
-    part('tape', 740, 585, 134);
-  }
-  picture(root, theme, 'worktop', 0, shelfTop-12, DESIGN_W, height-shelfTop+12);
-  return root;
+/** 室内基底和窗景都在传送带下方，色片不覆盖玩法层。 */
+export function buildRoom(parent:Node,theme:SortTheme['id'],frame:Frame,shelfTop:number,evening=false) {
+  const root=makeNode('room',parent);
+  picture(root,theme,'window',0,0,DESIGN_W,shelfTop+5*frame.k);
+  const y=shelfTop-7*frame.k;
+  picture(root,theme,'worktop',0,y,DESIGN_W,frame.height-y);
+  picture(root,'daylight',theme+'Desk',0,y,DESIGN_W,frame.height-y);
+  return buildWindow(root,theme,frame,evening);
 }
 
 /** 两端固定，带面与轴心读取本局累计行程。停带后只更新入口状态。 */
@@ -113,15 +85,17 @@ export function conveyor(parent: Node, layout: Layout) {
       fillCircle(bg,x,h*.79,radius+1,'#376e63');
       fillCircle(bg,x,h*.79,radius,'#ffdb9b');
       fillCircle(bg,x,h*.8,radius*.82,'#dda460');
-      const shaft = makeNode('axle',root,x,h*.79);
-      fillRoundRect(addGraphics(shaft,12,4),-radius*.65,-.85,radius*1.3,1.7,.8,'#6d4831');
+      const shaft = patch(root,x-radius*.65,h*.79-.85,radius*1.3,1.7,'#6d4831',0,255,'common','axle');
       rollers.push(shaft);
     }
     const slats = Array.from({length:Math.ceil(width/step)},() => {
-      const g = addGraphics(makeNode('tread',root),step,h);
-      strokePoly(g,[[2,h*.14],[-2,h*.61]],'#374867',1.2,false);
-      strokePoly(g,[[3,h*.14],[-1,h*.61]],'#c9deed',.8,false);
-      return g.node;
+      const tread=makeNode('tread',root);
+      // 与原斜线使用相同端点和行程，随转轴、箭头一次提交。
+      const length=Math.hypot(4,h*.47),y=h*.375-length/2;
+      const angle=-Math.atan2(4,h*.47)*180/Math.PI;
+      patch(tread,-.6,y,1.2,length,'#374867').angle=angle;
+      patch(tread,.6,y,.8,length,'#c9deed').angle=angle;
+      return tread;
     });
     const arrows = Array.from({length:Math.ceil(width/83)},() => icon(root,'beltArrow',0,h*.39,h*.41));
     const ports = addGraphics(makeNode('ports',root),width,h);
@@ -186,13 +160,38 @@ export function conveyor(parent: Node, layout: Layout) {
   };
 }
 
+// 英文片区面单与箱体共用同一图集的纯色片，问号件保持原样。
+function compass(n:Node,zone:number,size:number,storedLarge=false){
+  if(!english())return;
+  const plate=makeNode('direction',n,0,size*(storedLarge?.105:.09));
+  const group=storedLarge?'common':'region';
+  const bar=(x:number,y:number,w:number,h:number,angle=0,fill='#3a271e')=>{
+    const p=patch(plate,(x-w/2)*size,(y-h/2)*size,w*size,h*size,fill,0,255,group,storedLarge?'flat':'stripe');
+    p.angle=angle;
+  };
+  bar(0,0,.49,.39,0,'#fffbf1');
+  const vertical=(x:number)=>bar(x,0,.065,.305);
+  const horizontal=(y:number)=>bar(0,y,.225,.061);
+  if(zone===0){
+    vertical(-.09);horizontal(-.123);horizontal(.123);horizontal(0);
+  }else if(zone===1){
+    bar(-.122,0,.059,.31,11);bar(.122,0,.059,.31,-11);
+    bar(-.046,.035,.055,.235,-19);bar(.046,.035,.055,.235,19);
+  }else if(zone===2){
+    horizontal(-.123);horizontal(0);horizontal(.123);
+    bar(-.086,-.061,.06,.14);bar(.086,.061,.06,.14);
+  }else{
+    vertical(-.098);vertical(.098);bar(0,0,.057,.344,34);
+  }
+}
+
 export function createBoxNode(parent: Node, name: string, pkg: Package, theme: SortTheme,
   size = ICON, heightSlots = 1): Node {
   const n = makeNode(name, parent);
   const stored = name.startsWith('shelfPkg_');
   const h = stored ? size*(heightSlots===2 ? 2 : .891) : size;
   if (stored) {
-    picture(n,'common','rack_shadow',-size*.56,h*.5-size*.07,size*1.12,size*.135);
+    picture(n,theme.id,'rack_shadow',-size*.538,h*.5-size*.07,size*1.12,size*.135);
   }
   const key = parcelFace(theme,pkg);
   const hidden = key==='pkg_covered';
@@ -216,17 +215,18 @@ export function createBoxNode(parent: Node, name: string, pkg: Package, theme: S
       } else {
         picture(n,theme.id,key,-size*.39,-size*.32,size*.78,size*.695,'fit');
       }
+      if(theme.id==='region')compass(n,pkg.zone,size,true);
       if (pkg.shrunk) picture(n,'common','bigClasp',-size*.4,-h/2,size*.8,size*.26);
       return n;
     }
     picture(n, theme.id, key, -size/2, -size/2, size, size, 'fit');
+    if(theme.id==='region')compass(n,pkg.zone,size);
     if (pkg.kind === 'large') {
       picture(n,'common','pkg_straps',-size*.435,-size*.445,size*.87,size*.89);
       picture(n,'common','bigClasp',-size*.49,-size*.435,size*.98,size*.25);
     } else {
-      const bars = addGraphics(makeNode('category',n),size,size);
       const tint = ['#ffd4c5','#cbe7fb','#fbe5a8','#e4d6f5','#cdeedc','#f6d6b2'][pkg.zone];
-      for (const x of [-.34,.29]) fillRoundRect(bars,x*size,-.1*size,.05*size,.38*size,.02*size,tint);
+      for (const x of [-.34,.29]) patch(n,x*size,-.1*size,.05*size,.38*size,tint,0,255,theme.id,'stripe');
     }
     if (pkg.kind === 'fragile') {
       icon(n,'fragGuard',0,0,size);
@@ -304,6 +304,7 @@ export function updateBoxOverlay(node: Node, pkg: Package, size: number, timeSec
 
   const half = size / 2;
   if (pkg.kind === 'vip') {
+    if (reducedMotion()) timeSec=0;
     const pulse = 0.5 + 0.5 * Math.sin(timeSec * 8.5);
     const pad = 6 + 5 * pulse;
     strokeRoundRect(
@@ -332,13 +333,12 @@ export function updateBoxOverlay(node: Node, pkg: Package, size: number, timeSec
 
 // ---------- 4b. 磅秤台与异常箱 ----------
 
-function station(parent: Node, name: string, rect: Rect2D, k: number, isBin: boolean) {
+function station(parent: Node, name: string, rect: Rect2D, k: number, isBin: boolean, copy: Node) {
   const {x,y,w,h} = rect;
   const root = makeNode(name,parent,x,y);
   const accent = isBin ? '#65437b' : '#144b65';
   picture(root,'common','cream',0,0,w,h,'slice');
-  const bg = addGraphics(makeNode('tint',root),w,h);
-  fillRoundRect(bg,3*k,3*k,w*.33,h-9*k,10*k,isBin ? '#d7bfef' : '#a6dcef');
+  patch(root,3*k,3*k,w*.33,h-9*k,isBin ? '#d7bfef' : '#a6dcef',10*k);
   const rim = addGraphics(makeNode('focus',root),w,h);
   let last = '';
   const focus = (color: string) => {
@@ -348,8 +348,9 @@ function station(parent: Node, name: string, rect: Rect2D, k: number, isBin: boo
     if (color) strokeRoundRect(rim,k,k,w-2*k,h-5*k,13*k,color,2*k);
   };
   const mx = w*.668;
-  makeLabel(root,isBin ? '异常箱' : '磅秤',mx,h*.29,Math.round((h/k<52 ? 16 : 18)*k),accent);
-  const status = makeLabel(root,'',mx,h*.676,Math.round((w/k<150 || h/k<52 ? 13 : 14)*k),INK,
+  const caption = makeNode(name+'Caption',copy,x,y);
+  makeLabel(caption,isBin ? '异常箱' : '磅秤',mx,h*.29,Math.round((h/k<52 ? 16 : 18)*k),accent,{name:isBin?'returnTitle':'scaleTitle'});
+  const status = makeLabel(caption,'',mx,h*.676,Math.round((w/k<150 || h/k<52 ? 13 : 14)*k),INK,
     {name:isBin ? 'returnCount' : 'scaleStatus'}).label;
   return {root,focus,status,cx:w*.18,cy:h*.48,s:Math.min(h*.84,w*.29)};
 }
@@ -360,8 +361,8 @@ export function scaleOrigin(rect: Rect2D, k: number) {
   return {x:rect.x+rect.w*.18,y:rect.y+rect.h*.48-s*.48+4*k,size:s*.39};
 }
 
-export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme, k: number) {
-  const {root,focus,status,cx,cy,s} = station(parent,'scaleStation',rect,k,false);
+export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme, k: number, copy: Node) {
+  const {root,focus,status,cx,cy,s} = station(parent,'scaleStation',rect,k,false,copy);
   icon(root,'weighDial',cx,cy+s*.12,s*.69);
   const pivot = makeNode('needle',root,cx,cy+s*.12);
   picture(pivot,'common','weighHand',-s*.048,-s*.247,s*.096,s*.32);
@@ -381,8 +382,8 @@ export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme,
     idle = !hover && !slot && age>=.18;
     const elapsed = slot ? slot.total-slot.timeLeft : 0;
     if (slot) last = Math.min(1,elapsed/Math.max(.01,slot.total));
-    const sink = slot ? easeSpan(elapsed,0,.085) : 1-easeSpan(age,0,.125);
-    pivot.angle = 46-103*(slot ? last : last*(1-easeSpan(age,0,.175)));
+    const sink = reducedMotion() ? 0 : slot ? easeSpan(elapsed,0,.085) : 1-easeSpan(age,0,.125);
+    pivot.angle = reducedMotion()?0:46-103*(slot ? last : last*(1-easeSpan(age,0,.175)));
     pan.setPosition(cx,-cy+s*.25-4*k*sink);
     if (slot && !weight) {
       id = slot.pkg.id;
@@ -392,9 +393,9 @@ export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme,
     const waiting = slot && slot.timeLeft<=0;
     focus(slot ? '#144b65' : hover ? '#f29b34' : '');
     status.color = col(waiting ? '#a11e1b' : INK);
-    status.string = slot ? waiting ? '等待'+theme.zones[slot.pkg.zone].name+'解锁'
+    status.string = uiText(slot ? waiting ? '等待'+theme.zones[slot.pkg.zone].name+'解锁'
       : '称重中 '+(Math.ceil(slot.timeLeft*10)/10).toFixed(1)+'s'
-      : hover ? '松手称重' : '超重件 · '+SCALE_DURATION+'s';
+      : hover ? '松手称重' : '超重件 · '+SCALE_DURATION+'s');
     progress.clear();
     if (slot && !waiting) {
       fillRoundRect(progress,-35*k,0,70*k,3*k,k,'#b0b7ab');
@@ -403,15 +404,14 @@ export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme,
   };
 }
 
-export function createReturnBin(parent: Node, rect: Rect2D, count: number, k: number) {
-  const {root,focus,status,cx,cy,s} = station(parent,'returnBin',rect,k,true);
+export function createReturnBin(parent: Node, rect: Rect2D, count: number, k: number, copy: Node) {
+  const {root,focus,status,cx,cy,s} = station(parent,'returnBin',rect,k,true,copy);
   const box = makeNode('bin',root,cx,cy);
   picture(box,'common','rtnBed',-s*.5,-s*.155,s,s*.55);
   const lid = makeNode('lid',box,-s*.48,-s*.15);
   picture(lid,'common','rtnLid',-s*.02,-s*.085,s,s*.17);
   const mail = icon(box,'rtnMail',0,0,s*.5);
-  const face = addGraphics(makeNode('plate',box),s,s);
-  fillRoundRect(face,-s*.31,-.04*s,.62*s,s*.32,4*k,'#fff6e1');
+  patch(box,-s*.31,-.04*s,.62*s,s*.32,'#fff6e1',4*k);
   const turn = icon(box,'rtnArrow',0,s*.12,s*.45);
   const check = icon(box,'rtnCheck',0,s*.12,s*.3);
   let born = -1, open = false, changed = -1, from = 0, angle = 0, idle = false;
@@ -429,13 +429,13 @@ export function createReturnBin(parent: Node, rect: Rect2D, count: number, k: nu
     const t = easeSpan(now-changed,0,.1);
     angle = from+(pose.lid-from)*t;
     focus(hover ? '#f29b34' : pose.check ? '#185944' : '');
-    lid.angle = 21*angle;
-    box.setScale(1,1-.05*pose.press,1);
-    mail.active = pose.mail || hover;
+    lid.angle = reducedMotion()?0:21*angle;
+    box.setScale(1,reducedMotion()?1:1-.05*pose.press,1);
+    mail.active = hover || (!reducedMotion() && pose.mail);
     mail.setPosition(s*.18,cy+s*.06-(hover ? 0 : pose.drop*s*.65));
     check.active = pose.check && !hover;
     turn.active = !check.active;
-    status.string = hover ? '松手收件' : check.active ? '已收 '+count+' 件' : '退货 · '+count+' 件';
+    status.string = uiText(hover ? '松手收件' : check.active ? '已收 '+count+' 件' : '退货 · '+count+' 件');
     idle = !hover && t===1 && age>=.42;
   };
 }
@@ -460,8 +460,8 @@ export function createHelper(parent: Node, cx: number) {
     idle.active = !flying;
     drone.active = flying;
     if (!flying) return;
-    drone.setPosition(cx, -51+Math.sin(now*7)*5);
-    blades[0].angle = now*790 % 360;
+    drone.setPosition(cx, -51+(reducedMotion()?0:Math.sin(now*7)*5));
+    blades[0].angle = reducedMotion()?0:now*790 % 360;
     blades[1].angle = -blades[0].angle;
   };
 }
@@ -497,35 +497,119 @@ export function createCatWidget(parent: Node, x: number, y: number, scale = 1): 
   } };
 }
 
+/** 局部原点在箱心，脚线在 y=77。手柄、纸箱和落印共用同一个采样时刻。 */
 export function createPackFlyNode(parent: Node) {
   const node = makeNode('packFly', parent);
-  const box = makeNode('package', node);
-  picture(box, 'common', 'seal_body', -86, -77, 172, 154);
-  const flap = picture(box, 'common', 'seal_flap', -86, -77, 172, 60);
-  const tape = picture(box, 'common', 'seal_tape', -20, -76, 40, 48);
-  picture(box, 'common', 'seal_label', -68, -23, 136, 78);
-  const ink = icon(box, 'seal_ink', 32, 15, 52);
-  const stamp = makeNode('stamp', node);
-  picture(stamp, 'common', 'seal_block', -40, -52, 80, 58);
-  picture(stamp, 'common', 'seal_handle', -25, -111, 50, 64);
-  makeLabel(box, '发货', -25, 15, 29, INK, { name: 'flyText' });
-  return { node, animate(age: number) {
+  picture(node,'common','contact',-103,62,206,30);
+  const box = makeNode('package',node);
+  picture(box,'common','seal_body',-86,-77,172,154);
+  const lids = [-1,1].map(side => picture(box,'common','seal_flap',side*43-43,-77,86,23));
+  const tape = picture(box,'common','seal_tape',-19,-78,38,38);
+  const rim = addGraphics(makeNode('goldRim',box),126,99);
+  fillRoundRect(rim,-62,-25,124,98,15,'#ffca42');
+  const shine = addGraphics(makeNode('edgeShine',box),26,7);
+  fillRoundRect(shine,-13,-3,26,6,3,'#fffce3');
+  const label = picture(box,'common','seal_label',-56,-20,112,87);
+  const ink = icon(box,'seal_ink',0,23,80);
+  const stamp = makeNode('stamp',node);
+  picture(stamp,'common','seal_block',-49,-68,98,70);
+  picture(stamp,'common','seal_handle',-29,-138,60,77);
+  return { node, animate(age: number, lead: boolean, strong: boolean, low: boolean) {
     const p = packPose(age);
-    flap.angle = 12*(1-p.close);
-    tape.setScale(1, p.tape, 1);
-    tape.setPosition(0, 76-24*p.tape);
-    stamp.active = p.stampAlpha > 0;
-    if (stamp.active) {
-      stamp.setPosition(32, 85-100*p.seal);
-      stamp.angle = -12*(1-p.seal);
-      setNodeAlpha(stamp, p.stampAlpha);
+    for (let i=0; i<2; i++) {
+      const side = i===0 ? -1 : 1;
+      const a = (1-p.close)*.8;
+      lids[i].angle = -side*a*180/Math.PI;
+      lids[i].setPosition(side*(86-43*Math.cos(a)),66+43*Math.sin(a));
+    }
+    tape.active = p.tape>0;
+    tape.setScale(1,p.tape,1);
+    tape.setPosition(0,78-19*p.tape);
+    const on = easeSpan(age,.034,.099);
+    label.setScale(on,on,1);
+    rim.node.active = strong && on>0;
+    rim.node.setScale(on,on,1);
+    shine.node.active = strong && lead && !low && age>=.2 && age<.36;
+    if (shine.node.active) {
+      const u = (age-.2)/.16;
+      shine.node.setPosition((u-.5)*93,22);
+      setNodeAlpha(shine.node,Math.sin(u*Math.PI));
     }
     ink.active = p.marked;
-    box.setScale(p.sx, p.sy, 1);
-    box.setPosition(0, 77*(p.sy-1));
-    setNodeAlpha(node, p.alpha);
+    const press = low ? 0 : Math.sin(Math.PI*easeSpan(age,.2,.33));
+    const size = (lead ? strong ? 1.04 : .95 : .8)*(1+.1*press);
+    ink.setScale(size,size,1);
+    const sy = low ? 1 : p.sy;
+    box.setScale(low ? 1 : p.sx,sy,1);
+    box.setPosition(0,77*(sy-1));
+    stamp.active = lead && !low && p.stampAlpha>0;
+    if (stamp.active) {
+      stamp.setPosition(0,54*sy-77+122*(1-p.seal));
+      stamp.setScale(1+.05*p.seal,1-.05*p.seal,1);
+      setNodeAlpha(stamp,p.stampAlpha);
+    }
+    setNodeAlpha(node,low ? 1 : p.alpha*easeSpan(age,.024,.061));
     return p;
   } };
+}
+
+/** 两张常驻分签。复用同一层级的文字与图标，只有内容变化时重绘底板。 */
+export function createReceipt(parent: Node, k: number) {
+  const node = makeNode('receipt',parent);
+  const bg = addGraphics(node,280*k,75*k);
+  const head = makeLabel(node,'',0,12*k,Math.round(15*k),'#fff7da',{name:'dispatchTitle'});
+  const amount = makeLabel(node,'',0,35*k,Math.round(26*k),'#42291d',{name:'netGain'});
+  const danger = makeLabel(node,'危急 ×2',0,56*k,Math.round(14*k),'#fff7da');
+  const crown = icon(node,'rack_crown',0,12*k,20*k);
+  node.active = false;
+  let previous = '';
+  return {node, show(x: number, y: number, width: number, points: number, group?: Dispatch) {
+    node.active = true;
+    setDesignPos(node,x,y);
+    const order = group?.orderZone!==undefined && !group.vip && !group.alert && group.chain===1;
+    const key = [width,points,order,group?.vip,group?.chain,group?.alert].join('/');
+    if (key===previous) return;
+    previous = key;
+    const w = Math.min(width,(group ? 143 : 76)*k);
+    const h = (group?.alert ? 68 : 49)*k;
+    const r = 10*k;
+    head.node.active = !!group;
+    danger.node.active = !!group?.alert;
+    crown.active = !!group?.vip;
+    bg.clear();
+    const score = '+'+points;
+    amount.label.string = score;
+    amount.label.color = col(group ? '#42291d' : '#fff5d9');
+    amount.label.fontSize = Math.floor(Math.min((group ? 26 : 16)*k,(w-6*k)/(.63*score.length)));
+    setDesignPos(amount.node,0,(group ? 35 : 11)*k);
+    head.label.color = col(order ? '#145743' : '#fff7da');
+    if (order) {
+      fillRoundRect(bg,-w/2,2*k,w,68*k,r,'#623119',155);
+      fillRoundRect(bg,-w/2,0,w,68*k,r,'#fff3d5');
+      setDesignPos(head.node,0,23*k);
+      head.label.string = uiText('团购\n发货');
+      head.label.fontSize = Math.floor(15*k);
+      head.label.lineHeight = Math.round(17*k);
+      setDesignPos(amount.node,0,52*k);
+      amount.label.fontSize = Math.floor(Math.min(19*k,(w-4*k)/(.63*score.length)));
+      amount.label.color = col('#85241c');
+      return;
+    }
+    if (!group) {
+      fillRoundRect(bg,-w/2,0,w,23*k,8*k,'#6d3b21');
+      return;
+    }
+    fillRoundRect(bg,-w/2,3*k,w,h,r,'#632c18',156);
+    fillRoundRect(bg,-w/2,0,w,h,r,group.vip || group.chain>1 ? '#ffca48' : '#eab370');
+    fillRoundRect(bg,-w/2+2*k,2*k,w-4*k,h-4*k,8*k,'#fff5d9');
+    fillRoundRect(bg,-w/2+3*k,3*k,w-6*k,19*k,7*k,'#105441');
+    if (group.alert) fillRoundRect(bg,-w/2+5*k,48*k,w-10*k,16*k,6*k,'#982f25');
+    setDesignPos(crown,-w/2+16*k,12*k);
+    setDesignPos(head.node,group.vip ? 10*k : 0,12*k);
+    head.label.string = uiText(group.chain>1 ? group.chain+' 连包' : group.vip ? 'VIP 发货' : '已发货');
+    const units = group.chain>1 ? 2.3+.59*String(group.chain).length : group.vip ? 4.2 : 3;
+    head.label.fontSize = Math.floor(Math.min(15*k,(w-(group.vip ? 36 : 10)*k)/units));
+  }};
 }
 
 export function drawSparkle(g: Graphics, cx: number, cy: number, r: number, hex: string): void {
@@ -545,16 +629,22 @@ export function drawSparkle(g: Graphics, cx: number, cy: number, r: number, hex:
 }
 
 /** 引导从列牌下方进入，短距离用直线，箭头收在实际落格或设备上缘。 */
-export function drawFlowArrow(g: Graphics, x: number, y: number, toX: number, toY: number, k: number) {
+export function drawFlowArrow(g: Graphics, x: number, y: number, toX: number, toY: number, k: number, phase=0) {
   const points: Array<[number,number]> = [];
   const dx = toY-y<38*k ? 0 : x-toX;
   for (let i=0;i<=20;i++) {
     const t = i/20;
     points.push([toX+dx*(1-t*t*(3-2*t)),y+(toY-y)*t]);
   }
-  for (const [color,width] of [['#643817',6],['#ffe67c',3]] as const) {
+  for (const [color,width] of [['#613414',7],['#ffe67c',3.6]] as const) {
     strokePoly(g,points,color,width*k,false);
     strokePoly(g,[[toX-7*k,toY-7*k],[toX,toY],[toX+7*k,toY-7*k]],color,width*k,false);
+  }
+  if(phase>0){
+    const t=.04+.87*phase;
+    const sx=toX+dx*(1-t*t*(3-2*t)),sy=y+(toY-y)*t;
+    fillCircle(g,sx,sy,5*k,'#955923');
+    fillCircle(g,sx,sy,3.6*k,'#fffde9');
   }
 }
 

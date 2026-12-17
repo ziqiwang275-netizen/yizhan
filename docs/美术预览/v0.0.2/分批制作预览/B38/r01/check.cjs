@@ -64,7 +64,7 @@ async function evidence(){
  const card=sheet(996,914,'窄格面单与主题章','上方按 360 × 640 柜内小件原宽 30.4 排列。下方对照题目与局内章。')
  const seen=new Set()
  for(const [i,k] of ['fresh','night','mega'].entries()){
-  const atlas=await loadImage('assets/resources/clay/'+k+'.png'),ctx=im['360x640'+k+'Light']
+  const atlas=await loadImage('assets/resources/clay/'+k+'/'+k+'.png'),ctx=im['360x640'+k+'Light']
   const y=105+i*157
   card.drawImage(im['pin'+k],16,y+41,38,38)
   text(card,Room38.short[k],36,y+100,16)

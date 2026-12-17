@@ -1,0 +1,326 @@
+{
+  "comparison": {
+    "look": 57,
+    "send": 39,
+    "chain": 46,
+    "alarm": 55,
+    "cut": 64,
+    "dual": 43,
+    "scale": 24
+  },
+  "decoded": [
+    8467,
+    9900,
+    11567,
+    13633,
+    14700,
+    15967
+  ],
+  "live": {
+    "frames": 55,
+    "contact": {
+      "ms": 215,
+      "sound": 1,
+      "ink": true,
+      "scale": 0.83,
+      "ticket": true
+    }
+  },
+  "matrix": {
+    "after-proof-390": {
+      "scenes": 12,
+      "send": {
+        "t": 600,
+        "score": 1766,
+        "packs": 1,
+        "visible": true,
+        "scale": 0.83,
+        "y": -599.3054072893323,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "chain": {
+        "t": 600,
+        "score": 2259,
+        "packs": 3,
+        "visible": true,
+        "scale": 0.83,
+        "y": -599.3054072893323,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "cut": [
+        600,
+        1640
+      ],
+      "dual": {
+        "t": 600,
+        "score": 56790,
+        "packs": 3,
+        "visible": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "stable": {
+        "win": {
+          "frames": 4,
+          "changedRows": 3,
+          "maxDelta": 1
+        },
+        "loss": {
+          "frames": 5,
+          "changedRows": 0,
+          "maxDelta": 0
+        },
+        "rest": {
+          "frames": 5,
+          "changedRows": 0,
+          "maxDelta": 0
+        }
+      }
+    },
+    "after-proof-360x640": {
+      "scenes": 12,
+      "send": {
+        "t": 600,
+        "score": 1766,
+        "packs": 1,
+        "visible": true,
+        "scale": 0.83,
+        "y": -599.3054072893323,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "chain": {
+        "t": 600,
+        "score": 2259,
+        "packs": 3,
+        "visible": true,
+        "scale": 0.83,
+        "y": -599.3054072893323,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "cut": [
+        600,
+        1640
+      ],
+      "dual": {
+        "t": 600,
+        "score": 56790,
+        "packs": 3,
+        "visible": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "stable": {
+        "win": {
+          "frames": 4,
+          "changedRows": 1,
+          "maxDelta": 1
+        },
+        "loss": {
+          "frames": 5,
+          "changedRows": 3,
+          "maxDelta": 1
+        },
+        "rest": {
+          "frames": 5,
+          "changedRows": 4,
+          "maxDelta": 1
+        }
+      }
+    },
+    "after-proof-430x932": {
+      "scenes": 12,
+      "send": {
+        "t": 600,
+        "score": 1766,
+        "packs": 1,
+        "visible": true,
+        "scale": 0.83,
+        "y": -599.3054072893323,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "chain": {
+        "t": 600,
+        "score": 2259,
+        "packs": 3,
+        "visible": true,
+        "scale": 0.83,
+        "y": -599.3054072893323,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "cut": [
+        600,
+        1640
+      ],
+      "dual": {
+        "t": 600,
+        "score": 56790,
+        "packs": 3,
+        "visible": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "stable": {
+        "win": {
+          "frames": 4,
+          "changedRows": 2,
+          "maxDelta": 1
+        },
+        "loss": {
+          "frames": 5,
+          "changedRows": 0,
+          "maxDelta": 0
+        },
+        "rest": {
+          "frames": 5,
+          "changedRows": 0,
+          "maxDelta": 0
+        }
+      }
+    },
+    "after-proof-360x840": {
+      "scenes": 12,
+      "send": {
+        "t": 600,
+        "score": 1766,
+        "packs": 1,
+        "visible": true,
+        "scale": 0.83,
+        "y": -599.3054072893323,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "chain": {
+        "t": 600,
+        "score": 2259,
+        "packs": 3,
+        "visible": true,
+        "scale": 0.83,
+        "y": -599.3054072893323,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "cut": [
+        600,
+        1640
+      ],
+      "dual": {
+        "t": 600,
+        "score": 56790,
+        "packs": 3,
+        "visible": false,
+        "drag": false,
+        "stamp": true,
+        "cues": 1
+      },
+      "stable": {
+        "win": {
+          "frames": 4,
+          "changedRows": 0,
+          "maxDelta": 0
+        },
+        "loss": {
+          "frames": 5,
+          "changedRows": 1,
+          "maxDelta": 1
+        },
+        "rest": {
+          "frames": 5,
+          "changedRows": 1,
+          "maxDelta": 1
+        }
+      }
+    },
+    "after-low-390x845": {
+      "scenes": 12,
+      "send": {
+        "t": 600,
+        "score": 1766,
+        "packs": 1,
+        "visible": true,
+        "scale": 0.9218,
+        "y": -604,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": false,
+        "cues": 1
+      },
+      "chain": {
+        "t": 600,
+        "score": 2259,
+        "packs": 3,
+        "visible": true,
+        "scale": 0.9218,
+        "y": -604,
+        "angle": 8.021409131831525,
+        "tense": false,
+        "drag": false,
+        "stamp": false,
+        "cues": 1
+      },
+      "cut": [
+        600,
+        1640
+      ],
+      "dual": {
+        "t": 600,
+        "score": 56790,
+        "packs": 3,
+        "visible": false,
+        "drag": false,
+        "stamp": false,
+        "cues": 1
+      },
+      "stable": {
+        "win": {
+          "frames": 4,
+          "changedRows": 0,
+          "maxDelta": 0
+        },
+        "loss": {
+          "frames": 5,
+          "changedRows": 0,
+          "maxDelta": 0
+        },
+        "rest": {
+          "frames": 5,
+          "changedRows": 0,
+          "maxDelta": 0
+        }
+      }
+    }
+  }
+}

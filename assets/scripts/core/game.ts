@@ -94,6 +94,7 @@ const ALL_KINDS: PackageKind[] = [
 ];
 
 export interface GameEventLog {
+  shownInHud?: true;
   urgentLoss?: number;
   time: number;
   text: string;
@@ -169,6 +170,22 @@ export class Game {
   private firedEvents = new Set<number>();
   private urgeLeft = new Map<number, number>();
   private stallLeft = 0;
+  private breakdownAt = -Infinity;
+
+  /** 抛锚和喘息共用停带计时，车标只展示抛锚本身。 */
+  get breakdownAge(): number | null {
+    const elapsed = this.time - this.breakdownAt;
+    return this.stalled && elapsed < STALL_DURATION ? elapsed : null;
+  }
+
+  urgeRemaining(zone: number): number {
+    return this.urgeLeft.get(zone) ?? 0;
+  }
+
+  rescueProgress(zone: Zone): number {
+    const speed = this.isUrged(zone.index) ? URGE_SPEEDUP : 1;
+    return Math.min(1, zone.rescueTimer * speed / this.level.rescueInterval);
+  }
   private lastPackAt = -999;
   private flowLeft = 0;
 
@@ -581,7 +598,7 @@ export class Game {
     this.placeScore += placeGain;
 
     if (canPack(zone)) {
-      this.doPack(zone, false);
+      this.doPack(zone, false, placeGain);
     }
   }
 
@@ -600,16 +617,17 @@ export class Game {
     const z = zoneIndex ?? 0;
     if (kind === 'urge') {
       this.urgeLeft.set(z, URGE_DURATION);
-      this.log.push({ time: this.time, text: `${z + 1} 号区有人来催件了！` });
+      this.log.push({ time: this.time, shownInHud: true, text: `${z + 1} 号区有人来催件了！` });
     } else if (kind === 'stall') {
+      this.breakdownAt = this.time;
       this.stallLeft = Math.max(this.stallLeft, STALL_DURATION);
-      this.log.push({ time: this.time, text: '快递车抛锚，喘口气。' });
+      this.log.push({ time: this.time, shownInHud: true, text: '快递车抛锚，喘口气。' });
     } else if (kind === 'group') {
       // 团购到货：立即为该列免费打包一次（正面事件）。
       const zone = this.zones[z];
       if (zone.items.length > 0 && !isLocked(zone)) {
-        this.doPack(zone, true);
-        this.log.push({ time: this.time, text: `${z + 1} 号区团购到货，直接发货！` });
+        this.doPack(zone, true, 0, true);
+        this.log.push({ time: this.time, shownInHud: true, text: `${z + 1} 号区团购到货，直接发货！` });
       }
     }
   }
@@ -731,7 +749,7 @@ export class Game {
       // 喘息同时触发 6 秒顺手狂热 ×2：清空传送带绝不亏分，反手打出一波翻盘高分！
       this.flowLeft = Math.max(this.flowLeft, 6);
       this.propsUsed.breath += 1;
-      this.log.push({ time: this.time, text: '⏸ 喘息救场：传送带暂停 10 秒 + 6 秒得分 ×2！' });
+      this.log.push({ time: this.time, shownInHud: true, text: '⏸ 喘息救场：传送带暂停 10 秒 + 6 秒得分 ×2！' });
       return { ok: true };
     }
 
@@ -895,7 +913,7 @@ export class Game {
     let packGain = 0;
     if (canPack(zone)) {
       packed = true;
-      packGain = this.doPack(zone, false);
+      packGain = this.doPack(zone, false, placeGain);
     }
 
     return { accepted: true, gain: placeGain, comboBroken: false, packed, packGain, auto, fast, vip: isVip };
@@ -932,7 +950,7 @@ export class Game {
    * 执行打包：整列清空并计分。
    * free 为 true 表示事件（团购）或清仓道具触发的立即打包（同样计分、计打包链）。
    */
-  private doPack(zone: Zone, free: boolean): number {
+  private doPack(zone: Zone, free: boolean, placeGain = 0, groupOrder = false): number {
     // 设施打包链补偿：货架扩容（单列需件增多）与传送带改造（到达间隔放慢）会拉长两次打包的自然间隔，
     // 按同等比例放宽打包链窗口，确保花钱升级设施绝不因断链变成负收益（无设施时恒等于 PACK_CHAIN_WINDOW）。
     const addedSlots = Math.max(0, this.slotsPerZone - this.level.slotsPerZone);
@@ -964,6 +982,8 @@ export class Game {
     this.score += gain;
     this.packScore += gain;
     this.packEvents.push({
+      ...(groupOrder ? { groupOrder: true as const } : {}),
+      placeGain,
       zone: zone.index,
       at: this.time,
       gain,

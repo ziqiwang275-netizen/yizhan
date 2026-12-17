@@ -167,6 +167,10 @@ export interface PropResult {
 
 /** 一次打包事件，供渲染层播放动画。 */
 export interface PackEvent {
+  /** 仅在团购确实发货时标注，清仓与自动打包不带此标记。 */
+  groupOrder?: true;
+  /** 本次入架与打包同时发生时，供分签展示的上架分，已计入总分。 */
+  placeGain?: number;
   zone: number;
   at: number;
   gain: number;

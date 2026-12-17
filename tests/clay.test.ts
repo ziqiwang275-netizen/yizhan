@@ -11,6 +11,9 @@ import { DESIGN_W, makeFrame, computeLayout, hitZone, modalBounds, workbenchFram
 import { hudClock, overflowState, urgentClock } from '../assets/scripts/view/hudState';
 import { Game } from '../assets/scripts/core/game';
 
+import { collectDispatch, reserveReceipt, strikeOnce, type Dispatch } from '../assets/scripts/view/clayMotion';
+import { stampPcm } from '../assets/scripts/platform/sfx';
+
 const dir = 'assets/resources/clay/';
 const frames: Record<string, Record<string, number[]>> = JSON.parse(readFileSync(dir+'frames.json','utf8'));
 
@@ -78,9 +81,45 @@ test('挑战、解压及每日主题都具备实际可生成的分区和单品�
   }
 });
 
+test('B40 合批分件与使用它们的图集一起加载，不依赖其他主题常驻', () => {
+  for (const key of ['flat','curve','axle']) assert.ok(frames.common[key],key);
+  for (const key of ['rack_shadow','rack_rivet']) {
+    assert.deepEqual(frames.home[key].slice(2,4),frames.common[key].slice(2,4));
+  }
+  assert.ok(frames.daylight.flat);
+  for (const theme of ['region','promo','fresh','night','mega']) {
+    assert.deepEqual(frames[theme].stripe.slice(2,4),[10,76],theme);
+  }
+});
+
+const bundleOf:Record<string,string> = {
+  home:'lobby',entry:'lobby',actor:'workshop',daylight:'workshop',
+  common:'shared',tickets:'shared',book:'collection',
+};
+
+test('首页首包与关卡分包独立，图集路径及原生 UUID 唯一', () => {
+  const ids=new Set<string>();
+  for (const group of Object.keys(frames)) {
+    const bundle=bundleOf[group]??group;
+    const config=JSON.parse(readFileSync(dir+bundle+'.meta','utf8')).userData;
+    assert.equal(config.isBundle,true);
+    assert.equal(config.bundleName,bundle);
+    assert.equal(config.bundleConfigID,'clayLocal');
+    const id=JSON.parse(readFileSync(dir+bundle+'/'+group+'.png.meta','utf8')).uuid;
+    assert.ok(id&&!ids.has(id),group);
+    ids.add(id);
+  }
+  const config=JSON.parse(readFileSync('settings/v2/packages/builder.json','utf8')).bundleConfig.custom.clayLocal.configs;
+  assert.equal(config.miniGame.preferredOptions.compressionType,'subpackage');
+  assert.equal(config.web.preferredOptions.compressionType,'merge_dep');
+  for (const key of 'mint cream rack_rivet rack_shadow cash heart star clock flame cup upgrade book task calendar startCap play'.split(' ')) {
+    assert.deepEqual(frames.entry[key].slice(2),frames.common[key].slice(2),key);
+  }
+});
+
 test('原生图集尺寸、边距及帧间隔离', () => {
   for (const [group, entries] of Object.entries(frames)) {
-    const png = readFileSync(dir+group+'.png');
+    const png = readFileSync(dir+(bundleOf[group]??group)+'/'+group+'.png');
     const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
     assert.ok(width<=2048 && height<=2048);
     const boxes = Object.values(entries);
@@ -406,7 +445,8 @@ test('B32 五主题面单按当前商品取帧，扫码前与目标分类无关'
   const products = new Set<string>();
   for (const row of rows) {
     const [,column,category,itemName,file,key,...bounds] = row.split(',');
-    const theme = getSortTheme(file.slice(dir.length,-4) as Parameters<typeof getSortTheme>[0]);
+    const theme = getSortTheme(file.slice(file.lastIndexOf('/')+1,-4) as Parameters<typeof getSortTheme>[0]);
+    assert.equal(file,dir+theme.id+'/'+theme.id+'.png');
     const zone = Number(column)-1;
     assert.equal(theme.zones[zone].name,category);
     if (theme.subItemMode) products.add(itemName);
@@ -446,4 +486,88 @@ test('B32 店员工牌不接收投放，设备下沿和教学卡不侵入彼此'
     assert.ok(bin.y+bin.h<props[0].y && props[0].y+props[0].h<f.bottom);
     assert.deepEqual(props,f.props);
   }
+});
+
+test('B34 两列即时清空，分签包括上架分，第二包倍率仍为 1.5', () => {
+  const game = new Game(LEVELS[98],19,'challenge');
+  const groups: Dispatch[] = [];
+  game.time = game.level.duration*.25;
+  for (const zone of [0,1]) {
+    game.belt.push({id:900+zone,kind:'normal',zone,progress:.25,belt:0,dragging:true,graced:false,revealed:true,scanningLeft:0});
+    const before = game.score;
+    const result = game.place(900+zone,zone);
+    assert.ok(result.packed);
+    const event = game.packEvents[zone];
+    assert.equal(event.placeGain,result.gain);
+    assert.equal(event.gain,result.packGain);
+    assert.equal(event.gain+event.placeGain!,game.score-before);
+    assert.equal(game.zones[zone].items.length,0);
+    collectDispatch(groups,event,zone*.1);
+    game.time+=.1;
+  }
+  assert.equal(game.score,526);
+  assert.equal(game.packEvents[1].multipliers.chain,1.5);
+  assert.equal(groups.length,1);
+  assert.equal(groups[0].points,526);
+  assert.equal(groups[0].chain,2);
+});
+
+test('B34 第 56 关三笔合签按首笔计时，净增 8160，只触发一次落章', () => {
+  const groups: Dispatch[] = [];
+  const track = JSON.parse(readFileSync('art-review/B04/v0.0.1/pressure/source/tracks.json','utf8'));
+  for (const e of track.rush.events) {
+    if (!e.pack) continue;
+    collectDispatch(groups,{...e.pack,placeGain:e.gain},e.t/1000);
+  }
+  assert.equal(groups.length,1);
+  const [b] = groups;
+  assert.equal(b.chain,3);
+  assert.equal(b.points+48630,56790);
+  assert.ok(b.alert && b.vip);
+  assert.equal(b.born,1.21);
+  for (const hz of [20,30,60]) {
+    const sample = {...b};
+    const hits = Array.from({length:hz},(_,i)=>strikeOnce(sample,b.born+i/hz));
+    assert.equal(hits.filter(Boolean).length,1);
+    assert.ok(hits[hz/5]);
+  }
+  assert.ok(!strikeOnce(b,1.409));
+  assert.ok(strikeOnce(b,1.443));
+  assert.ok(!strikeOnce(b,1.46));
+});
+
+test('B34 危急与 VIP 混组，250 ms 更新原签不重响，251 ms 独立成组', () => {
+  const groups: Dispatch[] = [];
+  const normal = {zone:1,at:0,gain:400,placeGain:13,chain:1,count:6,multipliers:{chain:1,combo:1,alert:2,flow:1}};
+  const first = collectDispatch(groups,normal,.4);
+  assert.ok(first.alert && strikeOnce(first,.6));
+  const second = collectDispatch(groups,{...normal,zone:2,gain:450,placeGain:25,chain:2,vipBonus:150,
+    multipliers:{...normal.multipliers,alert:1,chain:1.5}},.65);
+  assert.equal(first,second);
+  assert.equal(first.points,888);
+  assert.equal(first.born,.4);
+  assert.ok(!first.alert && first.vip && !strikeOnce(first,.65));
+  const third = collectDispatch(groups,{...normal,zone:3,chain:3},.651);
+  assert.equal(groups.length,2);
+  assert.equal(third.points,413);
+  assert.ok(!strikeOnce(third,.85) && strikeOnce(third,.851));
+});
+
+test('B34 分签为瞄准列与教学让位，剩余空间不足时不叠签', () => {
+  const free = [false,true,true,true,false,true];
+  assert.equal(reserveReceipt(free,0,2),1);
+  assert.equal(reserveReceipt(free,0,2),-1);
+  assert.equal(reserveReceipt(free,2,1),3);
+  assert.deepEqual(free,[false,false,false,false,false,true]);
+});
+
+test('B34 落章木击有清晰音头，普通、危急、VIP 和连包尾音区分且不削波', () => {
+  const cues = [stampPcm(1,false,false),stampPcm(1,false,true),stampPcm(1,true,false),stampPcm(2,true,false)];
+  for (const pcm of cues) {
+    assert.equal(pcm.length,16320);
+    assert.ok(pcm.every(x=>Math.abs(x)<1));
+    assert.ok(pcm.subarray(0,240).some(x=>Math.abs(x)>.2));
+    assert.ok(pcm.subarray(-100).every(x=>Math.abs(x)<.01));
+  }
+  assert.equal(new Set(cues.map(s=>createHash('sha256').update(s).digest('hex'))).size,4);
 });

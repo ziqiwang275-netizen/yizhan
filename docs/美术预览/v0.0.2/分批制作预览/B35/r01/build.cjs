@@ -37,7 +37,7 @@ async function build(){
  for(const [k,f] of Object.entries(idle.files))files['home_'+k]=root+'B02/v0.0.1/actor/'+f
  for(const [k,f] of Object.entries(shift.files))files[k]=root+'B04/v0.0.1/actor/'+f
  for(const k of ['parcel','head','cap','dispatch'])files[k]=root+'B07/v0.0.1/results/actor/'+(k==='dispatch'?'slip':k)+'.png'
- files.old='../../../../../../assets/resources/clay/home.png'
+ files.old='../../../../../../assets/resources/clay/lobby/home.png'
  const frames=require(path.resolve('assets/resources/clay/frames.json')).home
  const atlas=Object.fromEntries(Object.entries(frames).filter(([k])=>k.startsWith('dog_')))
  assert.equal(Object.keys(atlas).length,7)

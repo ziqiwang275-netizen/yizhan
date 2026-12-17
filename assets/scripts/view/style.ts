@@ -13,6 +13,7 @@ import {
   Label,
   Layers,
   Node,
+  Sprite,
   UIOpacity,
   UITransform,
   Vec2,
@@ -23,7 +24,8 @@ import {
 } from 'cc';
 import { toLocalPoint, toLocalRect, uiLocationToDesign, type Point2D, type Rect2D } from './coord';
 
-import { clayFont, icon, picture } from './clay';
+import { uiText, english } from './localization';
+import { scoreFont, clayFont, icon, picture } from './clay';
 
 export const INK = '#533321';
 export const OUTLINE = 6;
@@ -155,6 +157,17 @@ export function touchToDesign(e: EventTouch, appRoot?: Node | null): Point2D {
   }
   const sz = view.getVisibleSize();
   return uiLocationToDesign(ui.x, ui.y, sz.width, sz.height);
+}
+
+/** 静态纯色片共用相邻图片的纹理。九宫格边距按原图的 14 像素还原圆角。 */
+export function patch(parent:Node,x:number,y:number,w:number,h:number,hex:string,
+  radius=0,alpha=255,group='common',key=radius?'curve':'flat'):Node {
+  const scale=radius ? Math.min(radius,w/2,h/2)/14 : 1;
+  const node=picture(parent,group,key,0,0,w/scale,h/scale,radius?'slice':'stretch');
+  node.setPosition(x+w/2,-y-h/2);
+  node.setScale(scale,scale,1);
+  node.getComponent(Sprite)!.color=col(hex,alpha);
+  return node;
 }
 
 // ---------- 设计稿坐标系下的基础几何封装 ----------
@@ -355,9 +368,9 @@ export function panel(
 
 /** 立体卡通按钮底板（带果冻高光点）。 */
 /** 页面和弹窗只移动绘制层，触控仍按设计坐标响应。 */
-export function enterPanel(node: Node): void {
+export function enterPanel(node: Node) {
   node.setPosition(0, -18);
-  tween(node).to(0.16, { position: new Vec3() }, { easing: 'cubicOut' }).start();
+  return tween(node).to(0.16, { position: new Vec3() }, { easing: 'cubicOut' }).start();
 }
 
 export function popIcon(node: Node, delay = 0): void {
@@ -403,13 +416,14 @@ export function drawStartButton(visual: Node, title: string, width: number, k: n
   const shade = addGraphics(shadow,w,h);
   fillRoundRect(shade,-w*.467,-h*.32,w*.934,h*.75,h*.375,'#7f3912',22);
   fillRoundRect(shade,-w*.455,-h*.32,w*.91,h*.725,h*.36,'#7f3912',30);
-  const cap = picture(visual, 'common', 'startCap', -w/2, -h/2, w, h);
+  const cap = picture(visual, 'entry', 'startCap', -w/2, -h/2, w, h);
   const x = (short ? 95 : 109)*k;
   const r = (short ? 16 : 18)*k;
   const mark = makeNode('playMark', visual, x, 0);
   fillCircle(addGraphics(mark, 2*r, 2*r), 0, 0, r, '#73351E');
-  const play = icon(visual, 'play', x+k, 0, (short ? 21 : 24)*k);
-  const {node, label} = makeLabel(visual, title, -16*k, -k, Math.round((short ? 29 : 34)*k), PAL.buttonText);
+  const d = (short ? 21 : 24)*k;
+  const play = picture(visual, 'entry', 'play', x+k-d/2, -d/2, d, d, 'fit');
+  const {node, label} = makeLabel(visual, title, -16*k, -k, Math.round((english()?short?25:29:short?29:34)*k), PAL.buttonText);
   label.enableShadow = true;
   label.shadowColor = col('#FFFFFF', 136);
   label.shadowOffset = new Vec2(0, -k);
@@ -449,8 +463,8 @@ export function drawHomeBack(root: Node, g: Graphics, rect: Rect2D): void {
 
 // B27 数字等宽 589/1000 em，斜线按一位数字预留。余额增长时保留右边界。
 export function drawResourceValue(root: Node, text: string, right: number, y: number, width: number, size: number): void {
-  const fit = Math.floor(width / (Math.max(1, text.length) * 0.589));
-  makeLabel(root, text, right, y, Math.min(size, fit), PAL.text, { align: 'right' });
+  const fit = Math.floor(width / (Math.max(1, text.length) * 0.62));
+  makeLabel(root, text, right, y, Math.min(size, fit), PAL.text, { align: 'right',name:'balance' });
 }
 
 /** 圆形徽章（设计稿圆心 cx, cy）。 */
@@ -548,10 +562,12 @@ export function groundShadow(g: Graphics, cx: number, cy: number, rx: number, ry
  *
  * 已修复旧版重复 `addComponent(UITransform)` 的运行时崩溃问题。
  */
-const cachedGlyphs = new Set([
-  'sign', 'status', 'urge', 'name', 'desc', 'count', 'score', 'timer', 'chain',
-  'overflowTitle', 'combo', 'scaleTitle', 'scaleStatus', 'returnTitle', 'returnCount',
-]);
+// 高频读数在所有画幅共享同一组栅格字号。换页的短句走页面位图，
+// 避免中英文切换后继续向 1024² 字符图集加入整套中文、英文和各档字号。
+const readings = new Set(['score','timer','combo','clockTitle','chain','comboUnit','target',
+  'paceText','riskNote','overflowTitle','urgentSeconds']);
+const pageWords = new Set(['sign','status','urge','name','desc','count','level','caption','effect',
+  'rescueTag','dailySeed','dailyTheme','summary','stats','relaxHint','scaleTitle','scaleStatus','returnTitle','returnCount']);
 
 export function makeLabel(
   parent: Node,
@@ -574,10 +590,13 @@ export function makeLabel(
   tf.setAnchorPoint(align === 'left' ? 0 : align === 'right' ? 1 : 0.5, 0.5);
 
   const l = n.addComponent(Label);
-  const font = clayFont();
+  const digits=['score','combo','timer','urgentSeconds','netGain','balance'].includes(o.name??'') ||
+    (o.name==='metaLabel' && size>=44 && /^[+]?\d+[\d /.:]*s?$/.test(text));
+  const font = digits?scoreFont():clayFont();
   if (font) l.font = font;
-  if (o.name && cachedGlyphs.has(o.name)) l.cacheMode = Label.CacheMode.CHAR;
-  l.string = text;
+  if(o.name&&readings.has(o.name))l.cacheMode=Label.CacheMode.CHAR;
+  else if(o.name&&pageWords.has(o.name))l.cacheMode=Label.CacheMode.BITMAP;
+  l.string = uiText(text);
   l.fontSize = size;
   l.lineHeight = Math.round(size * 1.2);
   l.isBold = (o.weight ?? (font ? 500 : 900)) >= 700;
@@ -595,6 +614,11 @@ export function makeLabel(
     l.enableOutline = true;
     l.outlineColor = col(o.stroke ?? INK);
     l.outlineWidth = Math.max(1, Math.round(outlineW * 0.45));
+  }
+  if(digits && o.name==='metaLabel' && size>=76){
+    l.enableShadow=true;
+    l.shadowColor=col('#582814',205);
+    l.shadowOffset=new Vec2(0,-Math.round(size*.056));
   }
   return { node: n, label: l };
 }

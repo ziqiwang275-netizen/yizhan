@@ -1,0 +1,124 @@
+{
+  "engine": "Cocos Creator 3.8.8 Web Mobile debug",
+  "matrix": [
+    {
+      "width": 360,
+      "height": 640,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    }
+  ],
+  "states": 424,
+  "controls": 4768,
+  "minimumGapVerified": 8,
+  "unitTests": 159,
+  "chapterOpenings": 99,
+  "clips": [
+    {
+      "name": "levels",
+      "samples": 88,
+      "endMs": 2988,
+      "screen": "levels",
+      "cash": 1280,
+      "praise": 386
+    },
+    {
+      "name": "up",
+      "samples": 71,
+      "endMs": 2299,
+      "screen": "upgrades",
+      "cash": 480,
+      "praise": 386
+    },
+    {
+      "name": "task",
+      "samples": 86,
+      "endMs": 2796,
+      "screen": "checkin",
+      "cash": 1480,
+      "praise": 386
+    },
+    {
+      "name": "sign",
+      "samples": 68,
+      "endMs": 2194,
+      "screen": "checkin",
+      "cash": 1280,
+      "praise": 436
+    },
+    {
+      "name": "rank",
+      "samples": 73,
+      "endMs": 2425,
+      "screen": "game",
+      "cash": 1280,
+      "praise": 386
+    },
+    {
+      "name": "book",
+      "samples": 151,
+      "endMs": 5027,
+      "screen": "codex",
+      "cash": 400,
+      "praise": 40
+    }
+  ]
+}

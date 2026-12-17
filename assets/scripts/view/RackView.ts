@@ -1,4 +1,5 @@
-import type { Node } from 'cc';
+import { uiText, english } from './localization';
+import { type Node, Sprite } from 'cc';
 import type { SortTheme } from '../core/categories';
 import { occupiedSlots } from '../core/shelf';
 import { WRAP_DURATION } from '../core/levels';
@@ -7,7 +8,7 @@ import { icon, picture } from './clay';
 import type { shelfState } from './clayMotion';
 import { DESIGN_W, type Layout, type ZoneRect } from './layout';
 import {
-  addGraphics, col, fillRect, fillRoundRect, makeLabel, makeNode, PAL, setDesignPos, strokeRoundRect,
+  addGraphics, col, patch, fillRect, fillRoundRect, makeLabel, makeNode, PAL, setDesignPos, strokeRoundRect,
 } from './style';
 
 const signs: Record<string,string[]> = {
@@ -31,14 +32,19 @@ export function buildRack(parent: Node, layout: Layout, zones: Zone[], theme: So
   const { stackTop:top, rowH, bottom } = shelfStackMetrics(rects[0],zones[0].slots);
   const body = makeNode('cabinet',parent,0,y);
   picture(body,'common','mint',3*k,0,DESIGN_W-6*k,shelfEnd-y,'slice');
+  picture(body,'daylight',theme.id+'Rim',5*k,2*k,DESIGN_W-10*k,shelfEnd-y-7*k);
   if (n === 2) {
     for (const x of [13*k,DESIGN_W-13*k]) {
       for (let j=0;j<4;j++) icon(body,'rack_rivet',x,23*k+j*(shelfEnd-y-51*k)/3,7*k);
     }
   }
   const slots = makeNode('slots',parent);
+  // 将所有格内渐变相邻绘制，木隔板、类名、反馈和实物保持自身颜色。
+  const light = makeNode('cellLight',parent,0,y);
   const wood = makeNode('boards',parent,0,y);
+  const shade=addGraphics(makeNode('recess',parent,0,y),DESIGN_W,shelfEnd-y);
   const frames = makeNode('frames',parent);
+  const plaques=makeNode('plaques',parent);
   const signsLayer = makeNode('signs',parent);
   const goods = makeNode('items',parent);
   const locks = makeNode('locks',parent);
@@ -56,16 +62,17 @@ export function buildRack(parent: Node, layout: Layout, zones: Zone[], theme: So
     const name = 'zone'+i;
     const cells = makeNode(name,slots,x,y);
     for (let j=0;j<zone.slots;j++) {
-      picture(cells,'common','rack_back',-3*k,bottom-(j+1)*rowH,w+6*k,rowH);
+      const sy=bottom-(j+1)*rowH;
+      picture(cells,'common','rack_back',-3*k,sy,w+6*k,rowH);
+      picture(light,'daylight',theme.id+'Cell',x-3*k,sy,w+6*k,rowH);
     }
     const fx = makeNode(name,frames,x,y);
-    const shade = addGraphics(makeNode('recess',fx),w,h);
     for (let j=0;j<zone.slots;j++) {
       const sy = top+j*rowH;
       for (let band=0;band<4;band++) {
         const alpha = 66-band*15;
-        fillRect(shade,-k,sy+band*rowH*.055,w+2*k,rowH*.056,'#56230f',alpha);
-        for (const edge of [band*k,w-(band+1)*k]) fillRect(shade,edge,sy,k,rowH-bar*.82,'#693313',alpha);
+        fillRect(shade,x-k,sy+band*rowH*.055,w+2*k,rowH*.056,'#56230f',alpha);
+        for (const edge of [band*k,w-(band+1)*k]) fillRect(shade,x+edge,sy,k,rowH-bar*.82,'#693313',alpha);
       }
     }
     const graphics = addGraphics(makeNode('feedback',fx),w,h);
@@ -74,35 +81,63 @@ export function buildRack(parent: Node, layout: Layout, zones: Zone[], theme: So
     const progress = addGraphics(makeNode('wrap',overlay),w,4*k);
     const crown = icon(fx,'rack_crown',m,top+11*k,26*k);
     const check = icon(fx,'rack_check',m,0,18*k);
+    const plate=makeNode(name,plaques,x,y);
     const sign = makeNode(name,signsLayer,x,y);
+    const sw=Math.min(w+k,Math.max(58*k,w*.75));
+    const backing=patch(plate,m-sw/2,top-20*k,sw,17*k,'#fff1d2',6*k).getComponent(Sprite)!;
     const capH = top-23*k;
-    picture(sign,'common','rack_plaque'+i,-.6*k,4*k,w+1.2*k,capH,'slice');
+    picture(plate,'common','rack_plaque'+i,-.6*k,4*k,w+1.2*k,capH,'slice');
     const region = theme.id === 'region', stack = !region && dense && !compact;
     const label = theme.zones[i].name+(region?'区':'');
     let textX = m, textY = 4*k+capH*.45;
     let font = (compact?21:24)*k;
     if (region) {
-      for (const px of [9*k,w-9*k]) icon(sign,'rack_rivet',px,textY,6*k);
+      for (const px of [9*k,w-9*k]) icon(plate,'rack_rivet',px,textY,6*k);
     } else {
       font = (dense && compact ? 16 : 18)*k;
       if (stack) textY = capH-10*k;
       else textX += (dense?8:12)*k;
       const key = signs[theme.id][i];
-      if (key) icon(sign,'rack_'+key,stack?m:m-font-k,stack?14*k:textY,(stack?19:dense?16:23)*k);
+      // 窄屏六列保留整行英文，其余宽度仍显示图标。
+      const showIcon=!english()||stack||!dense;
+      if (english()) {
+        const space=stack||!showIcon ? w-5*k : w-26*k;
+        font=Math.min((dense?13:16)*k,space/(uiText(label).length*.61));
+        textX=m+(stack||!showIcon?0:10*k);
+        if(stack)textY=capH-9*k;
+      }
+      if (key&&showIcon) icon(plate,'rack_'+key,stack?m:english()?12*k:m-font-k,stack?14*k:textY,
+        (stack?19:english()?18:dense?16:23)*k);
     }
-    makeLabel(sign,label,textX,textY,Math.floor(Math.min(font,(w-50)/2)),PAL.text,{name:'sign'});
+    makeLabel(sign,label,textX,textY,Math.floor(english()?(region?17*k:font):Math.min(font,(w-50)/2)),PAL.text,{name:'sign'});
     const status = makeLabel(sign,'',m,top-12*k,Math.round(14*k),PAL.text,{name:'status'});
-    const urge = makeLabel(sign,'催件中',m,h-5*k,Math.round(10*k),PAL.gold,{name:'urge',lw:4});
+    const urge = makeNode('urge',overlay,m,top+20*k);
+    const bell = picture(urge,'daylight','event_bell',-17*k,-17*k,34*k,34*k);
+    const arrows = picture(urge,'daylight','event_arrows',-4*k,-1*k,21*k,17*k);
+    const ring = (seconds:number,locked:boolean,empty:number,low:boolean) => {
+      urge.active=seconds>0;
+      if (!urge.active) return;
+      const angle=low||seconds<9.54?0:Math.sin((10-seconds)/.46*Math.PI*3)*(seconds-9.54)/.46;
+      bell.angle=-14*angle;
+      const s=locked?.86:1;
+      bell.setScale(s,s,1);
+      setDesignPos(bell,locked?-3*k:0,locked?-2*k:0);
+      arrows.active=locked;
+      const small=empty<=1;
+      const size=small?.5:1;
+      urge.setScale(size,size,1);
+      setDesignPos(urge,small?w-10*k:m,top+(small?11:20)*k);
+    };
     const itemsLayer = makeNode(name,goods,x,y);
-    return { graphics, lock, progress, crown, check, status, urge, itemsLayer };
+    return { backing, graphics, lock, progress, crown, check, status, ring, itemsLayer };
   });
 }
 
 type Column = ReturnType<typeof buildRack>[number];
 
 export function drawColumn(view: Column, layout: Layout, zone: Zone,
-  state: ReturnType<typeof shelfState>, flash: number, wrap: number, urged: boolean) {
-  const { graphics:g, lock, progress, crown, check, status, urge } = view;
+  state: ReturnType<typeof shelfState>, flash: number, wrap: number, urged: boolean, rescue: number, imprint:boolean) {
+  const { graphics:g, lock, progress, crown, check, status } = view;
   const { tone, last, landing, locked } = state;
   const { k } = layout.frame, rect = layout.zones[zone.index];
   const { stackTop:top, rowH, bottom } = shelfStackMetrics(rect,zone.slots);
@@ -112,11 +147,14 @@ export function drawColumn(view: Column, layout: Layout, zone: Zone,
     tone === 'aim' ? '#245e88' : dark ? '#14624f' : last ? '#ffda73' : '#fff1d2';
   const sw = Math.min(w+k,Math.max(58*k,w*.75));
   g.clear();
-  fillRoundRect(g,m-sw/2,top-20*k,sw,17*k,6*k,bg);
-  status.label.string = state.status;
-  status.label.fontSize = Math.floor(Math.min(14*k,(sw-2*k)/state.status.replace(/ /g,'').length));
-  status.label.color = col(dark?PAL.white:PAL.text);
-  urge.node.active = urged;
+  view.backing.color=col(bg);
+  // 常态只读已占格数。满列前一格、设备、锁列和瞄准仍给动作提示。
+  const label=tone==='idle'? (zone.slots-state.free)+' / '+zone.slots : state.status;
+  status.label.string=uiText(label);
+  status.label.fontSize=Math.floor(Math.min((tone==='idle'?13:14)*k,(sw-2*k)/label.replace(/ /g,'').length));
+  status.label.color = col(dark?PAL.white:tone==='idle'?'#684333':PAL.text);
+  if (imprint || (urged && !landing && !crown.active))
+    strokeRoundRect(g,2*k,top+2*k,w-4*k,bottom-top-4*k,5*k,imprint?'#fff3ab':'#f9db8c',2*k);
   lock.active = locked && tone !== 'clear';
   crown.active = state.crown;
   check.active = tone === 'accept';
@@ -127,7 +165,7 @@ export function drawColumn(view: Column, layout: Layout, zone: Zone,
     if (landing) strokeRoundRect(g,2*k,top+2*k,w-4*k,bottom-top-4*k,3*k,'#fffbe4',k);
   }
   if (crown.active) fillRoundRect(g,m-13*k,top+3*k,26*k,17*k,6*k,'#784821');
-  progress.node.active = lock.active && wrap>0;
+  progress.node.active = lock.active && (wrap>0 || urged);
   if (lock.active) {
     // 最后一格也可能是易碎件。此时把锁放在箱角，进度条仍在柜内。
     const empty = zone.slots-occupiedSlots(zone);
@@ -136,11 +174,11 @@ export function drawColumn(view: Column, layout: Layout, zone: Zone,
     const size = Math.min(32*k,empty ? height*.65 : 15*k);
     lock.setScale(size/(32*k),size/(32*k),1);
     setDesignPos(lock,empty?m:10*k,top+(empty?height/2:10*k));
-    if (wrap>0) {
+    if (progress.node.active) {
       progress.clear();
       const y = top+(empty?Math.min(height-6*k,height/2+size*.45):k);
       fillRoundRect(progress,m-w*.34,y,w*.68,4*k,2*k,'#67231c');
-      fillRoundRect(progress,m-w*.34,y,Math.max(k,w*.68*(1-wrap/WRAP_DURATION)),4*k,k,'#a1f9cd');
+      fillRoundRect(progress,m-w*.34,y,Math.max(k,w*.68*(wrap>0?1-wrap/WRAP_DURATION:rescue)),4*k,k,'#a1f9cd');
     }
   }
   if (landing || last) {

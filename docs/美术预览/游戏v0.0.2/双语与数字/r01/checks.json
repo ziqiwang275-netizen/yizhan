@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-18",
+  "engine": "Cocos Creator 3.8.8",
+  "build": "Web Mobile / Chromium, simulated windows and host callbacks",
+  "platformDevices": 0,
+  "tests": 180,
+  "changedAssetsVsVisual001": {
+    "assets/resources/clay/score.ttf": "fe4f850e3b09180575693201ae53f30f7e4bf111e10f204fca733ba3840804c6",
+    "assets/resources/clay/score.ttf.meta": "6b2a487ec91a5ef6b3dbe950360d9cc6cbe20dcc1d03b94590d925630836a96b",
+    "assets/scripts/view/AppFlow.ts": "f4a4075125cabfbfb5859f55f2ba663c43ecf62b00b6466835252e45306c133b",
+    "assets/scripts/view/art.ts": "95c8e9dbdc167e479f86e95a586b0efeda237f975e0f2115b944daee0eedf909",
+    "assets/scripts/view/clay.ts": "526bf6905ef121887698c325fce7aa3b133010e50ef2ff5604234b1ba7852754",
+    "assets/scripts/view/GameView.ts": "d8c91b3ebf2d777e4b8d82c0aeb1f4488c72711b1209f1c2bc16818070d543eb",
+    "assets/scripts/view/HomeView.ts": "88a10e4db69b1ea11962ee92c9a7112cb737b5a6d88220ecbe97507fa3d85bc5",
+    "assets/scripts/view/HudView.ts": "0f6759f8f9411f3555215efa904159781838750ffd78713b5896f31155bd6a58",
+    "assets/scripts/view/localization.ts": "38f4d3b0ce1aadda96db5cee2635e78dc7dee82d5d77f34651e5ac5d92861bf7",
+    "assets/scripts/view/localization.ts.meta": "e8c790293fa5676df2dcd62bc638feac1fe334b2c99735b0df3f98a9a948352c",
+    "assets/scripts/view/MetaViews.ts": "f99b3c5b50bdabe6d46fe8f497af5c1353333ae6aa495b59554c771ff63b4f8b",
+    "assets/scripts/view/RackView.ts": "7d6a1c01a82959afa0a8419730d81bbd1d89640186d5ba1af7a746ac18076236",
+    "assets/scripts/view/ResultView.ts": "4297479902268b2f3b4b6fd1d7a5fc41e4565bdf2c4e4eda4e55950c2b019673",
+    "assets/scripts/view/style.ts": "6d10dcd917a2db40ccc0c7116dd80d7bf7066c935e0fced054bbeacd2454deba",
+    "assets/scripts/view/WorkbenchView.ts": "9e6924f625c274e7eb58e5a7849724cdbac7fd158f618e64a654877d0ebbe639"
+  },
+  "exit": {
+    "english": {
+      "build": "verified",
+      "exitCode": 0
+    },
+    "english99": {
+      "build": "verified",
+      "exitCode": 0
+    },
+    "entouch": {
+      "build": "verified",
+      "exitCode": 0
+    },
+    "enmotion": {
+      "build": "verified",
+      "exitCode": 0
+    },
+    "open": {
+      "build": "verified",
+      "exitCode": 0
+    },
+    "ui": {
+      "build": "verified",
+      "exitCode": 0
+    },
+    "packages": {
+      "build": "verified",
+      "exitCode": 0
+    },
+    "adapters": {
+      "build": "verified",
+      "exitCode": 0
+    },
+    "motion": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "tutorial": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "shots": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "result": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "meta": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "modes": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "modesExtra": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "startup": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "day": {
+      "build": "gold",
+      "exitCode": 0
+    },
+    "host": {
+      "build": "gold",
+      "exitCode": 0
+    }
+  },
+  "locales": {
+    "390x845": {
+      "peak": 50,
+      "states": 131,
+      "persisted": true,
+      "zeroWidth": 0,
+      "untranslatedCJK": 0,
+      "zhPeak": 47,
+      "enPeak": 50
+    },
+    "360x640": {
+      "peak": 50,
+      "states": 131,
+      "persisted": true,
+      "zeroWidth": 0,
+      "untranslatedCJK": 0,
+      "zhPeak": 47,
+      "enPeak": 50
+    },
+    "430x932": {
+      "peak": 50,
+      "states": 131,
+      "persisted": true,
+      "zeroWidth": 0,
+      "untranslatedCJK": 0,
+      "zhPeak": 47,
+      "enPeak": 50
+    },
+    "360x840": {
+      "peak": 50,
+      "states": 131,
+      "persisted": true,
+      "zeroWidth": 0,
+      "untranslatedCJK": 0,
+      "zhPeak": 47,
+      "enPeak": 50
+    }
+  },
+  "dispatch": {
+    "rush": {
+      "frames": 63,
+      "peak001_002zh_002en": [
+        50,
+        50,
+        50
+      ],
+      "scorePacksPlacedFlightsParticlesEqual": true
+    },
+    "peak": {
+      "frames": 126,
+      "peak001_002zh_002en": [
+        46,
+        46,
+        46
+      ],
+      "scorePacksPlacedFlightsParticlesEqual": true
+    },
+    "stall": {
+      "frames": 126,
+      "peak001_002zh_002en": [
+        41,
+        41,
+        41
+      ],
+      "scorePacksPlacedFlightsParticlesEqual": true
+    },
+    "group": {
+      "frames": 60,
+      "peak001_002zh_002en": [
+        40,
+        40,
+        40
+      ],
+      "scorePacksPlacedFlightsParticlesEqual": true
+    }
+  },
+  "packages": {
+    "wechatgame": {
+      "mainBytes": 2773027,
+      "total": 15375128,
+      "margin": 426973,
+      "firstScreen": 5938979,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 1055238,
+        "fresh": 1008080,
+        "lobby": 3165952,
+        "mega": 910159,
+        "night": 944389,
+        "promo": 739324,
+        "region": 735460,
+        "shared": 2848483,
+        "workshop": 1195016
+      }
+    },
+    "bytedance-mini-game": {
+      "mainBytes": 2672973,
+      "total": 15275074,
+      "margin": 527027,
+      "firstScreen": 5838925,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 1055238,
+        "fresh": 1008080,
+        "lobby": 3165952,
+        "mega": 910159,
+        "night": 944389,
+        "promo": 739324,
+        "region": 735460,
+        "shared": 2848483,
+        "workshop": 1195016
+      }
+    }
+  },
+  "mockCallbacks": true,
+  "opening": {
+    "zh": 99,
+    "zhPeak": 35,
+    "en": 99,
+    "enLabels": 2770,
+    "themes": [
+      "fresh",
+      "mega",
+      "night",
+      "promo",
+      "region"
+    ]
+  },
+  "routes": {
+    "showTasks": {
+      "groups": [
+        "lobby",
+        "shared"
+      ],
+      "pngBytes": 6011677
+    },
+    "showCodex": {
+      "groups": [
+        "collection",
+        "lobby",
+        "shared"
+      ],
+      "pngBytes": 7065693
+    },
+    "start": {
+      "groups": [
+        "lobby",
+        "region",
+        "shared",
+        "workshop"
+      ],
+      "pngBytes": 7939550
+    },
+    "startLevel": {
+      "groups": [
+        "fresh",
+        "lobby",
+        "shared",
+        "workshop"
+      ],
+      "pngBytes": 8212176
+    },
+    "retry-lobby": {
+      "rejected": 4,
+      "screen": "home"
+    },
+    "retry-shared": {
+      "rejected": 4,
+      "screen": "levels"
+    },
+    "retry-collection": {
+      "rejected": 4,
+      "screen": "codex"
+    },
+    "retry-fresh": {
+      "rejected": 4,
+      "screen": "game"
+    }
+  },
+  "sha256": {
+    "book.webp": "6906dd3e07f0cff7626d76c714f2266305adad3442eafaa5491228c2531da0a4",
+    "daily.webp": "621f1553db75e69c142dd559bc81f1b9559865c420db20ba1627b7f61610de96",
+    "gate-details.webp": "6fb86f74e60b63bcaefbdcabdc1783496cabf1aa1520570af104685b3ca88656",
+    "gate.png": "277974f6b2349e89ca22f4d307a254efadd18d4be37b322d09486dc1d74368fb",
+    "guide.png": "3579179ccbfe77710f6ab4df7c6ca204861d2a0e5ae68509dde15190e20bf9bb",
+    "home.png": "d8c7b4db051091ec03f5196a64c663632d6b38b385d3d519c881b808f4b679c4",
+    "hover.webp": "2bd42c849164ed6b72c73a9a73081a9724ae1cc546fe36bc3a4ca243c3b4b595",
+    "index.html": "c4ca4478b0d97cf6bd85061ef13b82e28a22d97808c8eb746b0e64489a61702b",
+    "levels.webp": "32b05a7e6abf447472edfd38483864b1b10fcf36ea89a0669585b192b791dfe4",
+    "lv56.png": "f3431646be77b4b9a2999d7ee41959d160e39831690b5d7446f6ab46be528158",
+    "pause.webp": "98a2b141b2e76ad9e89f11b9ab2adc8d457448abab2119e9938a1c207d65ad47",
+    "play.mp4": "5e5f58ee26fbf82db5fc125e91867cfbb3d22780871ef64150f6e20c50a39c62",
+    "poor.webp": "112849eae35ea1c5550e78b62be8ea84aa9a9672a564230812e55a240315f72b",
+    "regionBusy.webp": "7da8b86e3f71258e5eb34bdfa58b533cbe674f6ae411c9e6ce43310f2e9a6bc3",
+    "rest.webp": "51c3083eefaf027b228b34972a5b80f034384837b5c220a973b962bb44a7aed3",
+    "revive.webp": "c9633e6880deee0ff875913ecb6502fdf745f9c00bfb7b1aa7f3107946f2ea3d",
+    "scan.webp": "a863a79a3558c11d58af8ec3631b606edee8cbbbc41365c68095d2a142037242",
+    "sign.webp": "abf5f3d8ab0a1de763d9dd6659d5f9873d0c2af1184bfa75c692c01d285e23b4",
+    "tasks.png": "7d1cae73508a12fb86b546fb8cf1e349cfc6be0d21518b82f85dc09733456c8c",
+    "time.webp": "a3f05660ab66604006ccfc182e77c60cc947853c8a2dceefe34970b8177e4a83",
+    "upgrades.webp": "94f5c98321dcfbdeb2374401417a5ae6874827faf1a2a9054810b919774a28ba",
+    "win.webp": "8fcf5e427e4e27db431b84c0176d68bf1e8c49fa47e76f7e87399765d631af63"
+  }
+}

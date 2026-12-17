@@ -1,0 +1,333 @@
+✔ B35 首页呼吸和接箱顺序，循环与减动不漂移 (1.5172ms)
+✔ B35 先转眼再转头，拖动收小头部动作 (0.2406ms)
+✔ B35 三笔复用首章，20 / 30 / 60 fps 都只压一次爪，尾巴跟随 (0.4756ms)
+✔ B35 危急只压爪，解除后 200 ms 松肩，教学中断不补播 (0.5263ms)
+✔ B35 举单爪贴单角，扶箱完成再正帽，收工双爪错开伸展 (2.5861ms)
+✔ B35 柜台和结算角色图集分件完整且不越界 (0.769ms)
+✔ 基础资源沿用 B27 字库和许可，主键与导航分件可用 (3.4009ms)
+✔ 合盖、贴带、落章、回弹与飞离按同一时间轴采样，跳帧不会丢印 (0.5456ms)
+✔ 异常箱在悬停时不开具回执，收件后先吞件再显示确认，超时复位 (0.1343ms)
+✔ 分层操作件全部来自常驻图集，评级章保留高清源帧 (0.1036ms)
+✔ 挑战、解压及每日主题都具备实际可生成的分区和单品图案 (0.6554ms)
+✔ B40 合批分件与使用它们的图集一起加载，不依赖其他主题常驻 (0.1274ms)
+✔ 首页首包与关卡分包独立，图集路径及原生 UUID 唯一 (1.971ms)
+✔ 原生图集尺寸、边距及帧间隔离 (9.3993ms)
+✔ 四种竖屏的暂停触控区域至少为 48 × 48，避开计时牌 (1.5345ms)
+✔ 首页沿用 B31 R02 触点，胶囊下移不挤走底部操作 (0.3106ms)
+✔ 悬停反馈区分分类错误、特殊装置、锁列与可上架状态 (0.4785ms)
+✔ B33 按键短按立即反馈，滑出和再次按下独立回位 (0.2118ms)
+✔ B33 静按抬起、回带中重抓、减动与落稳 (1.8025ms)
+✔ B29 教学保护、溢出预警、爆仓与复活分别读取真实状态 (0.906ms)
+✔ B29 挑战向上读秒，每日向下读用时，解压无警报和时限 (0.4558ms)
+✔ B29 急件按原始时长判末段，停带与加倍先后结束，拖起超时按实扣分 (0.5059ms)
+✔ B30 四档两至六列共用柜体与热区边界，左右列缝不接收 (0.5488ms)
+✔ B30 普通悬停不预判分类，大件按剩余格和缩格额度预览，锁列不亮皇冠 (0.4325ms)
+✔ B30 轨道与包裹共用行程，跨停带末帧与提速波次同步 (0.1967ms)
+✔ B31 分层店面随四档画幅定位，资源栏和柜台留在原触控区域外 (0.236ms)
+✔ B31 阿柴眨眼、动耳、看箱、握持和回稳分段播放，减动静止 (0.3112ms)
+✔ B32 五主题面单按当前商品取帧，扫码前与目标分类无关 (1.7862ms)
+✔ B32 教学框贴合大件双格、缩格、末格及易碎加固的真实位置 (0.2332ms)
+✔ B32 店员工牌不接收投放，设备下沿和教学卡不侵入彼此 (0.2786ms)
+✔ B34 两列即时清空，分签包括上架分，第二包倍率仍为 1.5 (0.5947ms)
+✔ B34 第 56 关三笔合签按首笔计时，净增 8160，只触发一次落章 (1.9179ms)
+✔ B34 危急与 VIP 混组，250 ms 更新原签不重响，251 ms 独立成组 (0.0898ms)
+✔ B34 分签为瞄准列与教学让位，剩余空间不足时不叠签 (0.085ms)
+✔ B34 落章木击有清晰音头，普通、危急、VIP 和连包尾音区分且不削波 (8.6566ms)
+✔ B38 各景关键动作和错时方向沿用 B12 (0.6467ms)
+✔ B38 五景 10.8 秒首尾闭合，20、30、60 Hz 采样无越界 (5.1685ms)
+✔ B38 急件降至 45%，警报与减动优先，抓取收静后恢复 (0.2095ms)
+✔ B38 小型图集、主题章、受光和同纹理接触影均可寻址 (0.7183ms)
+✔ P0-5：全部关卡 beltTime ≥ 2.0s 硬约束（含波次峰值与解压模式） (1.3654ms)
+✔ 连击倍率分档 (0.1253ms)
+✔ 打包链倍率：1 → ×1，5+ → ×3 (0.0857ms)
+✔ 打包频率 = 1 ÷ (格数 × 到达间隔)，与分区数无关 (0.0832ms)
+✔ 放错分区：清连击、包裹留在传送带 (0.363ms)
+✔ 正确放置：计分、连击递增、包裹离开传送带 (0.2221ms)
+✔ 连击倍率生效：第 5 件起 ×1.5 (0.5622ms)
+✔ 凑满整列 → 立即打包清空并给奖励 (0.1514ms)
+✔ 大件可一次性填满并触发打包 (0.1086ms)
+✔ 打包链：连续打包倍率递增，超时重置 (0.481ms)
+✔ 顺手狂热状态：连击达 12 触发，7 秒内得分 ×2 且缠泡泡纸速度 ×2 (0.2499ms)
+✔ 极速手速奖励：包裹在传送带前 38% 迅速上架触发 fast=+25% 加分 (0.0953ms)
+✔ 爆仓复活（看广告救场）：清空传送带、溢出归零、赠送 6 秒喘息且每局限 1 次 (0.6091ms)
+✔ 爆仓警报：溢出 ≥2 时打包奖励 ×2 (0.1543ms)
+✔ 大件只需 1 格可用：剩 1 格时放入并立即触发打包 (0.0721ms)
+✔ 易碎件可放入非空列，并冻结该列 (0.0519ms)
+✔ 易碎件兜底加固时长固定，未满列到点后就地加固并恢复可用 (0.078ms)
+✔ 回归：3 普通 + 1 易碎凑满 4 格，兜底加固瞬间立即整列打包消除全部 4 个包裹 (0.0677ms)
+✔ 方案 C：主动点击货架缠泡泡纸 0.4s 解锁（未满列恢复可用，满列立即整列打包） (0.1091ms)
+✔ 全装置首秀关时停教学：L3/L4/L14/L24/L33/L42/L51 均有正确标记且第 2 件必刷对应新装置 (3.3245ms)
+✔ 回归：帮手遇到队首目标列被冻结时，应跳过并继续自动上架后面可放置的包裹 (0.4481ms)
+✔ 挑战模式：溢出满 3 格即失败，记 C / 0 星 / 未通关 (0.2041ms)
+✔ 挑战模式：时长结束未失败 → 正常结算并评级 (0.8065ms)
+✔ 评级阈值与「通关 = 评级 ≥ B」 (0.2584ms)
+✔ 解压模式：无失败、无计时、到达更慢、不评级 (3.4665ms)
+✔ 解压模式到达间隔为挑战模式的 1.5 倍 (0.1206ms)
+✔ 确定性：同种子同操作序列结果一致 (3.3018ms)
+✔ 拖起的包裹暂停移动 (0.1243ms)
+✔ 抛锚：传送带停顿 3 秒，剩余时间仍推进传送带 (0.111ms)
+✔ 团购事件：立即为该列免费打包 (0.0887ms)
+✔ 开局预置：第 1 关开局即有「差 1 件满」的列 (0.0525ms)
+✔ 每一关都预置了「差 1 件满」的列（开局即爽） (0.0733ms)
+✔ 教学关不因溢出判负，但分数不达标仍不能通关 (0.326ms)
+✔ 教学关正常游玩即可达标（目标分足够低） (0.0775ms)
+✔ 任何关卡：未达 B 线都不能解锁下一关 (1.6838ms)
+✔ 「就差一点」：未达标时给出缺口与所需打包次数 (0.1737ms)
+✔ 各关已回填通关率（用于结算展示） (0.0938ms)
+✔ 解压档位：不设关卡进度，三档节奏可切换 (0.2941ms)
+✔ 解压档位的实际到达间隔 = 基准 × 1.5 (0.1723ms)
+✔ 解压模式进度与挑战模式完全隔离 (0.0835ms)
+✔ 放回传送带：给一次性进度缓冲，且每个包裹只能用一次 (0.13ms)
+✔ 放回缓冲不会把进度压到负数 (0.1032ms)
+✔ 命中测试必须校验 y：货架区外松手不算投放 (0.6042ms)
+✔ 喘息：传送带暂停 10 秒 (0.1353ms)
+✔ 喘息与抛锚取较大值，不累加 (0.07ms)
+✔ 清仓：立即清空指定列，且不计分、不计打包链 (0.0945ms)
+✔ 清仓（方案 B）：可直接打包并解冻被易碎件锁住的列 (0.0568ms)
+✔ 清仓：空列不消耗次数 (0.0458ms)
+✔ 清仓：未指定列或列不存在时失败 (0.0414ms)
+✔ 帮手：接下来 HELPER_COUNT 件自动正确上架，等价手动放置 (0.1729ms)
+✔ 帮手：放置失败不消耗次数 (0.0841ms)
+✔ 帮手：可触发打包 (0.0795ms)
+✔ 单局使用上限：喘息 2 / 清仓 1 / 帮手 2 (0.121ms)
+✔ 结算记录道具使用次数 (0.1713ms)
+✔ 结算后不能使用道具 (0.0841ms)
+✔ 装置 3（L14+ 面单遮挡 + 扫码枪）：未扫码不可上架，扫码 0.6s 期间传送带不暂停，显形后可上架 (0.185ms)
+✔ 装置 4（L24+ 超重件 + 磅秤）：不可直接上架，称重 0.8s 后自动入列计连击且满列即打包 (0.2045ms)
+✔ 装置 5（L33+ 急件）：倒计时内放置分 ×1.5 且不影响打包分 (0.0893ms)
+✔ 装置 5（L33+ 急件）：超时扣 50 分、连击清零并按溢出处理 (0.1021ms)
+✔ 装置 6（L42+ 退货件 + 异常箱）：放货架算错，投异常箱计连击但不触发打包也不计链 (0.1716ms)
+✔ 装置 7（L51+ 双传送带）：双带交替出件、总到达率不变且全 99 关满足 beltTime ≥ 2.0s (1.4642ms)
+✔ 金色 VIP 万能包裹：高连击自动预约生成、任意未锁定列可放、放置 ×2 与打包 +50% 黄金赏金 (0.2928ms)
+✔ 帮手自动处理 VIP 万能包裹：优先投入差 1 件即可打包的列 (0.1824ms)
+✔ 每日固定种子无尽爆单：同日期序列完全复现、波次阶梯加速且严格满足 beltTime ≥ 2.0s (2.8724ms)
+✔ 分章主题品类化（Ch3+ 品类分拣、Ch5+ 单品归类）与每日无尽品类确定性复现 (1.066ms)
+✔ 冲分关专属机制：Rush 关每 6 连击触发金色 VIP 万能件（普通关为 10 连击） (0.2027ms)
+✔ Boss 关三波高潮结构与 L99 终极总 Boss 双列预填机制 (0.1715ms)
+▶ 局外经济与设施公式（core/meta.ts）
+  ✔ 6 项设施全部升满总成本严格对齐策划案 5.3（37,337 钞票） (0.4027ms)
+  ✔ 单局钞票公式对齐 6.2 且第 3 次起重复通关 ×0.5 (0.1063ms)
+  ✔ 30 种包裹图鉴结构完整（普通 8 / 特殊 12 / 奇葩 10，合计 600 好评） (0.0884ms)
+✔ 局外经济与设施公式（core/meta.ts） (1.1333ms)
+▶ 局外设施增益接入局内（core/game.ts）
+  ✔ 货架扩容叠加受 6 格硬上限约束，且扩容后打包链窗口放宽并获得满仓加成（正收益） (1.3113ms)
+  ✔ 传送带改造减慢到达间隔（+5% / 级） (0.195ms)
+  ✔ 扫码枪升级使遮挡件出场自动显形 (0.4308ms)
+  ✔ 打包台将大件占格由 2 降为 1（每局 2×lv 次） (0.1562ms)
+  ✔ 店员按间隔自动分拣普通件，不处理特殊件且不计连击 (0.1439ms)
+  ✔ 容错篮把溢出失败上限扩至 5，但 S 级仍严格要求溢出 ≤1 (0.1916ms)
+✔ 局外设施增益接入局内（core/game.ts） (2.6613ms)
+▶ 局外存档闭环（platform/storage.ts）
+  ✔ 设施升级扣钞票并持久化，余额不足或满级时拒绝 (0.5437ms)
+  ✔ 每日任务推进、领取与跨日重置 (2.3045ms)
+  ✔ 7 日循环签到：断签不重置、第 7 天给 50 好评、第 8 天循环回第 1 天 (0.4502ms)
+  ✔ 图鉴按局内遭遇类型解锁并自动发放 +20 好评且不重复 (0.3018ms)
+  ✔ 每日无尽爆单榜：确定性 NPC 榜单合并排序、刷新纪录与跨日重置 (1.5436ms)
+✔ 局外存档闭环（platform/storage.ts） (5.358ms)
+✔ B36 四档配送票、升级和收藏格保留 44 像素触点与 8 像素间隔 (1.5326ms)
+✔ B36 四个筛选范围与末页六格，旧选择不覆盖新页首件 (0.293ms)
+✔ B36 设施短文案保留容量、每局次数和店员实际间隔 (0.2948ms)
+✔ B36 配送票标记、五题徽标和三十对收藏分件均在正式图集中 (0.7877ms)
+✔ B39 挑战营业事件总数不变，每日五题同种子重开，解压三档无事件 (5.2898ms)
+✔ B39 催件剩余时长独立于锁定，手动加固后仍可见 (0.5845ms)
+✔ B39 抛锚小车到期时喘息及加倍按各自时间继续，急件冻结 (1.2907ms)
+✔ B39 团购仅在实际发货时标记，空列锁列无补发，清仓无团购签 (1.0864ms)
+✔ B39 停带跨第二波，20、30、60 Hz 读数和得分一致 (1.0796ms)
+✔ B37 三种弹窗从徽章至末键均在安全区，连续画幅不挤占触点 (2.6978ms)
+✔ B37 结算常驻明细在短屏保留间隔，解压只占两行操作 (0.2867ms)
+✔ B37 复活提示区分分数不足、已达 B 线和每日冲榜 (0.167ms)
+✔ B37 章与星的入场时序可直接落稳，时间越界不反弹 (0.0727ms)
+✔ 空列：可用空格等于槽位数，不可打包 (0.5537ms)
+✔ 大件占 2 格 (0.1153ms)
+✔ 大件只需 1 格可用即可放入（避免高速下的死锁） (0.1257ms)
+✔ 大件放入后超出槽位 → 立即满足打包条件 (0.1202ms)
+✔ 易碎件可放入任何还有空格的列 (0.07ms)
+✔ 易碎件冻结该列：不可再放置、不可打包 (0.0667ms)
+✔ 易碎件即使在顶格（列已满）也冻结，不可打包 (0.0606ms)
+✔ 易碎件就地加固后保留在列内，满列直接满足打包条件 (0.1042ms)
+✔ 主动缠泡泡纸：startWrap + tickWrap 0.4s 完成加固解锁 (0.1467ms)
+✔ 满列即可打包（普通件永不因满格被挡） (0.1082ms)
+✔ 大件可以一次性把列填满并触发打包 (0.0575ms)
+✔ 打包：整列清空并计数 (0.0618ms)
+✔ 解冻计时仅对未解冻的易碎锁定列生效 (0.0831ms)
+✔ 易碎件解冻时长固定为 rescueInterval，不依赖下方堆叠深度 (0.0472ms)
+✔ 每日免费喘息：每天只能领 1 次 (1.3805ms)
+✔ 每日免费喘息：跨日重置 (0.1307ms)
+✔ 好评兑换喘息：余额不足时失败 (0.0929ms)
+✔ 消耗喘息库存：库存为 0 时失败 (0.073ms)
+✔ 章节首通发放好评：每章只发一次 (0.6816ms)
+✔ 章节首通好评：需要 Boss 关达 B 线以上 (0.0922ms)
+✔ 章节解锁按累计星章判定 (0.1326ms)
+✔ 关卡解锁同时受章节门槛与线性解锁约束 (0.1444ms)
+✔ 星章为累计值，不因解锁扣除 (0.1348ms)
+✔ 10 章 99 关扩展：10 章星章门槛严格递增，且第 10 章 Boss（L99）通关正常发放首通好评 (0.2142ms)
+✔ 教学完成持久化：记录/去重/跨重载保持/重置及旧存档兼容 (0.1526ms)
+✔ 最新已解锁关 highestUnlockedLevel 正确处理线性解锁与章节星章门槛 (0.2279ms)
+✔ 设施升级红点与最便宜可升项检测 hasAffordableFacilityUpgrade (0.1829ms)
+▶ 坐标系换算（coord.ts）
+  ✔ AppRoot 偏移将居中 Canvas 左上角映射为设计稿原点 (0,0) (0.3691ms)
+  ✔ toLocalPoint 满足任意层级线性叠加（不产生嵌套偏移） (0.0855ms)
+  ✔ toLocalRect 正确把设计稿左上角矩形转为 Cocos 左下角矩形 (0.0797ms)
+  ✔ uiLocationToDesign 在标准 1080×2340 下正确翻转 Y 轴 (0.4369ms)
+  ✔ uiLocationToDesign 在宽屏留白 (1400×2340) 下精准扣除左右留白 (0.0765ms)
+  ✔ 热区矩形校验：暂停按钮在 HUD 内、道具按钮在功能区内 (0.3825ms)
+✔ 坐标系换算（coord.ts） (2.038ms)
+▶ 激励广告单局额度池（platform/ad.ts）
+  ✔ 共享总上限 3 次、道具子上限 2 次，且取消播放不扣额度 (0.1892ms)
+✔ 激励广告单局额度池（platform/ad.ts） (0.257ms)
+▶ Q 弹压扁回弹与抓起弹性曲线（view/coord.ts）
+  ✔ squashStretchScale 依次经历压扁、过冲拉长并最终收敛到 (1, 1) (0.1774ms)
+  ✔ grabPopScale 在抓起瞬间弹性弹出并稳定在 1.07 (0.0961ms)
+✔ Q 弹压扁回弹与抓起弹性曲线（view/coord.ts） (0.3672ms)
+▶ 街机连包大字呼号与连击里程碑斩击（view/coord.ts）
+  ✔ chainCalloutFor 正确映射 DOUBLE / TRIPLE / QUADRA / UNSTOPPABLE 与 VIP JACKPOT (0.1794ms)
+  ✔ comboMilestoneFor 仅在 10 / 20 / 30 / 50 / 75 / 100 等里程碑触发 (0.0892ms)
+  ✔ slamBannerCurve 与 comboPulseScale 满足砸屏、扫光、淡出与脉冲收敛 (0.1279ms)
+✔ 街机连包大字呼号与连击里程碑斩击（view/coord.ts） (0.4535ms)
+▶ 道具角标一键直放状态与 Rush/Boss 开场横幅（view/coord.ts）
+  ✔ propBadgeInfo 准确区分库存直放、今日免费直放、看广告与次数用尽 (0.0823ms)
+  ✔ stageIntroCallout 为 Rush / Boss / Final Boss 返回专属开场横幅，普通关与教学关返回 null (0.0619ms)
+✔ 道具角标一键直放状态与 Rush/Boss 开场横幅（view/coord.ts） (0.1954ms)
+✔ 游戏视觉 0.0.1 · 99 关过关分与实际评分边界一致，目标条不溢出 (2.4954ms)
+✔ 游戏视觉 0.0.1 · 开场牌最大缩放避开胶囊、表盘和手势区 (0.6913ms)
+✔ 游戏视觉 0.0.1 · 窄提示保留真实损失、错误目标及模拟标识 (0.1904ms)
+ℹ tests 177
+ℹ suites 8
+ℹ pass 177
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.3324
+
+
+===== open =====
+Cocos scene coverage { region: 20, promo: 20, fresh: 20, night: 20, mega: 19 } draw peak 36
+Peak fixture {
+  placed: 16,
+  packs: 4,
+  belt: 0,
+  drag: false,
+  returning: 0,
+  flights: 0,
+  rush: true
+}
+Drag and uninterrupted seal { contact: true, press: true, imprint: true, clean: true }
+Clear cancellation, single use and pause edge passed
+Short screen, edge cancellation, modal isolation and paused resize passed
+
+
+===== tutorial =====
+9 lessons, 11 steps, alignment, wrong drop, combined risk and reduced press passed
+
+
+===== meta =====
+chapters 70
+upgrades 62662
+credit ok
+book ok
+{"width":360,"height":640,"states":106,"buttons":1192,"days":["2026-12-17","2026-12-16","2026-12-15","2026-12-14","2026-12-13"],"min":44,"chapters":70,"errors":[]}
+chapters 70
+upgrades 62662
+credit ok
+book ok
+{"width":390,"height":845,"states":106,"buttons":1192,"days":["2026-12-17","2026-12-16","2026-12-15","2026-12-14","2026-12-13"],"min":44,"chapters":70,"errors":[]}
+chapters 70
+upgrades 62662
+credit ok
+book ok
+{"width":430,"height":932,"states":106,"buttons":1192,"days":["2026-12-17","2026-12-16","2026-12-15","2026-12-14","2026-12-13"],"min":44,"chapters":70,"errors":[]}
+chapters 70
+upgrades 62662
+credit ok
+book ok
+{"width":360,"height":840,"states":106,"buttons":1192,"days":["2026-12-17","2026-12-16","2026-12-15","2026-12-14","2026-12-13"],"min":44,"chapters":70,"errors":[]}
+
+
+===== multiframe =====
+360 640 25 98 peak 48 {"pause":37,"helper":37,"revive":38,"win":45,"daily":48,"rest":33,"gate":45,"limit":45,"time":40,"end":48,"overflow":43,"repeat":48,"behind":48,"finish":33,"top":48,"today":48,"burst":40,"dailyPause":35,"relaxPause":31,"dailyRevive":35,"rescue":39,"clear":37,"buy":37,"poor":37,"empty":37}
+390 845 25 98 peak 48 {"pause":37,"helper":37,"revive":38,"win":45,"daily":48,"rest":33,"gate":45,"limit":45,"time":40,"end":48,"overflow":43,"repeat":48,"behind":48,"finish":33,"top":48,"today":48,"burst":40,"dailyPause":35,"relaxPause":31,"dailyRevive":35,"rescue":39,"clear":37,"buy":37,"poor":37,"empty":37}
+430 932 25 98 peak 48 {"pause":37,"helper":37,"revive":38,"win":45,"daily":48,"rest":33,"gate":45,"limit":45,"time":40,"end":48,"overflow":43,"repeat":48,"behind":48,"finish":33,"top":48,"today":48,"burst":40,"dailyPause":35,"relaxPause":31,"dailyRevive":35,"rescue":39,"clear":37,"buy":37,"poor":37,"empty":37}
+360 840 25 98 peak 48 {"pause":37,"helper":37,"revive":38,"win":45,"daily":48,"rest":33,"gate":45,"limit":45,"time":40,"end":48,"overflow":43,"repeat":48,"behind":48,"finish":33,"top":48,"today":48,"burst":40,"dailyPause":35,"relaxPause":31,"dailyRevive":35,"rescue":39,"clear":37,"buy":37,"poor":37,"empty":37}
+direct / disabled / cancel / blur / mask passed
+helper cancelled / unavailable / success passed
+buy cancelled / unavailable / success passed
+clear cancelled / unavailable / success passed
+revive cancelled / unavailable / success passed
+dailyRevive cancelled / unavailable / success passed
+win cancelled / unavailable / success passed
+daily cancelled / unavailable / success passed
+routing / resize / reward once passed
+
+
+===== ui =====
+390x845 pause 37, clear 37, poor 37, revive 38, gate 42, gate-details 39, win 42, win-details 39, time 40, time-details 37, daily 45, daily-details 41, rest 33, rest-details 27, scene2 38, scene14 39, scene56 33, scene99 34
+360x640 pause 37, clear 37, poor 37, revive 38, gate 42, gate-details 39, win 42, win-details 39, time 40, time-details 37, daily 45, daily-details 41, rest 33, rest-details 27, scene2 38, scene14 39, scene56 33, scene99 34
+360x840 pause 37, clear 37, poor 37, revive 38, gate 42, gate-details 39, win 42, win-details 39, time 40, time-details 37, daily 45, daily-details 41, rest 33, rest-details 27, scene2 38, scene14 39, scene56 33, scene99 34
+430x932 pause 37, clear 37, poor 37, revive 38, gate 42, gate-details 39, win 42, win-details 39, time 40, time-details 37, daily 45, daily-details 41, rest 33, rest-details 27, scene2 38, scene14 39, scene56 33, scene99 34
+
+
+===== shots =====
+390x845 home:46 levels:12 tasks:13 sign:15 upgrades:13 book:18 daily:14 lv1:34 lv2:34 lv8:34 lv24:36 lv33:36 lv41:34 lv42:30 lv51:33 lv56:33 lv72:33 lv78:33 lv99:34 regionBusy:39 promoBusy:46 freshBusy:41 nightBusy:41 megaBusy:41
+360x640 home:46 levels:12 tasks:13 sign:15 upgrades:13 book:18 daily:14 lv1:34 lv2:34 lv8:34 lv24:36 lv33:36 lv41:34 lv42:30 lv51:33 lv56:33 lv72:33 lv78:33 lv99:34 regionBusy:39 promoBusy:46 freshBusy:41 nightBusy:41 megaBusy:41
+430x932 home:46 levels:12 tasks:13 sign:15 upgrades:13 book:18 daily:14 lv1:34 lv2:34 lv8:34 lv24:36 lv33:36 lv41:34 lv42:30 lv51:33 lv56:33 lv72:33 lv78:33 lv99:34 regionBusy:39 promoBusy:46 freshBusy:41 nightBusy:41 megaBusy:41
+360x840 home:46 levels:12 tasks:13 sign:15 upgrades:13 book:18 daily:14 lv1:34 lv2:34 lv8:34 lv24:36 lv33:36 lv41:34 lv42:30 lv51:33 lv56:33 lv72:33 lv78:33 lv99:34 regionBusy:39 promoBusy:46 freshBusy:41 nightBusy:41 megaBusy:41
+
+
+===== motion =====
+rush 63 [ 36, 56790, 3, 3, 0, 0 ] 50
+peak 126 [ 34, 8447, 5, 21, 0, 0 ] 46
+stall 126 [ 40, 1860, 0, 0, 0, 0 ] 41
+group 60 [ 36, 2060, 1, 0, 0, 0 ] 40
+
+
+===== day =====
+390x845 22 70 {"lv8":23694,"lv33":2211,"lv56":5086,"lv78":21026,"lv99":3178,"regionBusy":0,"promoBusy":0,"freshBusy":0,"nightBusy":0,"megaBusy":0}
+360x640 22 70 {"lv8":13995,"lv33":1454,"lv56":2944,"lv78":12360,"lv99":1891,"regionBusy":0,"promoBusy":0,"freshBusy":0,"nightBusy":0,"megaBusy":0}
+430x932 22 70 {"lv8":29157,"lv33":2849,"lv56":6185,"lv78":25628,"lv99":3922,"regionBusy":0,"promoBusy":0,"freshBusy":0,"nightBusy":0,"megaBusy":0}
+360x840 22 70 {"lv8":17599,"lv33":1781,"lv56":3730,"lv78":15468,"lv99":2387,"regionBusy":0,"promoBusy":0,"freshBusy":0,"nightBusy":0,"megaBusy":0}
+
+
+===== modes =====
+390 845 74 passed
+360 640 74 passed
+430 932 74 passed
+360 840 74 passed
+
+
+===== modesExtra =====
+gestures 390 passed
+group 20 41 paired view samples
+group 30 61 paired view samples
+group 60 121 paired view samples
+stall 20 81 paired view samples
+stall 30 121 paired view samples
+stall 60 241 paired view samples
+urge 20 81 paired view samples
+urge 30 121 paired view samples
+urge 60 241 paired view samples
+wave 20 81 paired view samples
+wave 30 121 paired view samples
+wave 60 241 paired view samples
+gestures 360 passed
+gestures 430 passed
+gestures 360 passed
+
+
+===== startup =====
+showTasks [ 'lobby', 'shared' ]
+showCodex [ 'collection', 'lobby', 'shared' ]
+start [ 'lobby', 'region', 'shared', 'workshop' ]
+startLevel [ 'fresh', 'lobby', 'shared', 'workshop' ]
+lobby retry home 4
+shared retry levels 4
+collection retry codex 4
+fresh retry game 4
+
+
+===== host =====
+159.0.8154.108
+wx 393 852 true
+wx 360 640 true
+tt 430 932 true
+tt 360 840 true

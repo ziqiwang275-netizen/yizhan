@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process')
 const sharp=require('sharp')
 const root=path.resolve(__dirname,'..'),special=path.join(root,'art-review/review/v0.0.1/specials')
-const dir=path.join(root,'assets/resources/clay')
+const {dir,atlasPath}=require('./clay-paths.cjs')
 // B30 沿用原图集坐标。在基础件右侧追加独立木料、分类图形和挂牌，避免重复导出时扩宽。
 async function rackParts(table,pixels,width,height){
  const atlasW=width+196, out=Buffer.alloc(atlasW*height*4)
@@ -109,7 +109,7 @@ async function foundation(frames,common){
  if(require('node:crypto').createHash('sha256').update(font).digest('hex')!==spec.sha256)throw Error('B27 font hash mismatch')
  const license=fs.readFileSync(path.join(fontDir,'OFL.txt'))
  const png=await parcelParts(table,await rackParts(table,pixels,width,height))
- fs.writeFileSync(path.join(dir,'common.png'),png)
+ fs.writeFileSync(atlasPath('common'),png)
  fs.writeFileSync(path.join(dir,'frames.json'),JSON.stringify(frames,null,1)+'\n')
  fs.writeFileSync(path.join(dir,'round.ttf'),font)
  fs.writeFileSync(path.join(dir,'OFL.txt'),license)
@@ -195,15 +195,16 @@ async function main(){
  if(process.argv.includes('--packages')||process.argv.includes('--home')){
   const packages=process.argv.includes('--packages')
   const frames=JSON.parse(fs.readFileSync(path.join(dir,'frames.json'),'utf8'))
-  const file=path.join(dir,packages?'common.png':'home.png')
+  const file=atlasPath(packages?'common':'home')
   const png=packages?await parcelParts(frames.common,file):await storefront(frames,file)
   fs.writeFileSync(file,png)
   fs.writeFileSync(path.join(dir,'frames.json'),JSON.stringify(frames,null,1)+'\n')
-  return
+  return require('./build-batch-tiles.cjs')()
  }
  if(process.argv.includes('--foundation')){
   const frames=JSON.parse(fs.readFileSync(path.join(dir,'frames.json'),'utf8'))
-  return foundation(frames,path.join(dir,'common.png'))
+  await foundation(frames,atlasPath('common'))
+  return require('./build-batch-tiles.cjs')()
  }
  const {chromium}=require('playwright')
  const service=spawn(process.execPath,['server.cjs','127.0.0.1','8197'],{cwd:path.join(special,'full'),windowsHide:true})
@@ -339,9 +340,13 @@ async function main(){
   }
   const packed=new Map(outputs)
   packed.set('home',await storefront(frames,packed.get('home')))
+  await require('./build-actor.cjs')(frames)
+  await require('./build-tickets.cjs')(frames)
+  await require('./build-daylight.cjs')(frames,packed)
   await foundation(frames,packed.get('common'))
   packed.delete('common')
-  for(const [group,out]of packed)fs.writeFileSync(path.join(dir,group+'.png'),out)
+  for(const [group,out]of packed)fs.writeFileSync(atlasPath(group),out)
+  await require('./build-batch-tiles.cjs')()
  }finally{await browser?.close();service.kill()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

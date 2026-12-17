@@ -1,0 +1,14 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "5ba1d90f-ef56-4258-90c7-91ad735f13d2",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "workshop",
+    "bundleConfigID": "clayLocal",
+    "priority": 9
+  }
+}

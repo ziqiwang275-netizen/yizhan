@@ -1,0 +1,611 @@
+{
+  "same": {
+    "plain": 15,
+    "vip": 15,
+    "alert": 15,
+    "rush": 15,
+    "pair": 15,
+    "peak": 27,
+    "edge": 9,
+    "low-rush": 8
+  },
+  "contact": {
+    "ms": 203.1,
+    "wall": 211.7,
+    "sound": 1,
+    "ink": true,
+    "stamp": true,
+    "ticket": true,
+    "flight": true
+  },
+  "release": {
+    "ms": 488.2,
+    "wall": 489.8,
+    "sound": 1,
+    "ink": false,
+    "stamp": false,
+    "ticket": true,
+    "flight": false
+  },
+  "decoded": [
+    600,
+    2200,
+    3800,
+    5400,
+    7200,
+    8400,
+    9967
+  ],
+  "movie": [
+    {
+      "key": "plain",
+      "off": 0,
+      "count": 96,
+      "dust": 8,
+      "max": 1,
+      "cues": [
+        600
+      ]
+    },
+    {
+      "key": "vip",
+      "off": 96,
+      "count": 96,
+      "dust": 14,
+      "max": 1,
+      "cues": [
+        2200
+      ]
+    },
+    {
+      "key": "alert",
+      "off": 192,
+      "count": 96,
+      "dust": 8,
+      "max": 1,
+      "cues": [
+        3800
+      ]
+    },
+    {
+      "key": "rush",
+      "off": 288,
+      "count": 108,
+      "dust": 14,
+      "max": 1,
+      "cues": [
+        5400
+      ]
+    },
+    {
+      "key": "peak",
+      "off": 396,
+      "count": 264,
+      "dust": 14,
+      "max": 2,
+      "cues": [
+        7200,
+        8400,
+        9967
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "width": 360,
+      "height": 640,
+      "key": "plain",
+      "cues": [
+        600
+      ],
+      "score": 1833,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 8,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "key": "vip",
+      "cues": [
+        600
+      ],
+      "score": 1945,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "key": "alert",
+      "cues": [
+        600
+      ],
+      "score": 2033,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 8,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "key": "rush",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "key": "pair",
+      "cues": [
+        600
+      ],
+      "score": 526,
+      "placed": 2,
+      "packs": 2,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "key": "peak",
+      "cues": [
+        600,
+        1800,
+        3360
+      ],
+      "score": 8447,
+      "placed": 21,
+      "packs": 5,
+      "peakDust": 17,
+      "peakReceipts": 2,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "key": "edge",
+      "cues": [
+        600,
+        851
+      ],
+      "score": 1301,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 28,
+      "peakReceipts": 2,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "key": "low",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 0,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "key": "guide",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "plain",
+      "cues": [
+        600
+      ],
+      "score": 1833,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 8,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "vip",
+      "cues": [
+        600
+      ],
+      "score": 1945,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "alert",
+      "cues": [
+        600
+      ],
+      "score": 2033,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 8,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "rush",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "pair",
+      "cues": [
+        600
+      ],
+      "score": 526,
+      "placed": 2,
+      "packs": 2,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "peak",
+      "cues": [
+        600,
+        1800,
+        3360
+      ],
+      "score": 8447,
+      "placed": 21,
+      "packs": 5,
+      "peakDust": 17,
+      "peakReceipts": 2,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "edge",
+      "cues": [
+        600,
+        851
+      ],
+      "score": 1301,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 28,
+      "peakReceipts": 2,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "low",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 0,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "key": "guide",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "plain",
+      "cues": [
+        600
+      ],
+      "score": 1833,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 8,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "vip",
+      "cues": [
+        600
+      ],
+      "score": 1945,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "alert",
+      "cues": [
+        600
+      ],
+      "score": 2033,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 8,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "rush",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "pair",
+      "cues": [
+        600
+      ],
+      "score": 526,
+      "placed": 2,
+      "packs": 2,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "peak",
+      "cues": [
+        600,
+        1800,
+        3360
+      ],
+      "score": 8447,
+      "placed": 21,
+      "packs": 5,
+      "peakDust": 17,
+      "peakReceipts": 2,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "edge",
+      "cues": [
+        600,
+        851
+      ],
+      "score": 1301,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 28,
+      "peakReceipts": 2,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "low",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 0,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "key": "guide",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "plain",
+      "cues": [
+        600
+      ],
+      "score": 1833,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 8,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "vip",
+      "cues": [
+        600
+      ],
+      "score": 1945,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "alert",
+      "cues": [
+        600
+      ],
+      "score": 2033,
+      "placed": 1,
+      "packs": 1,
+      "peakDust": 8,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "rush",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "pair",
+      "cues": [
+        600
+      ],
+      "score": 526,
+      "placed": 2,
+      "packs": 2,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "peak",
+      "cues": [
+        600,
+        1800,
+        3360
+      ],
+      "score": 8447,
+      "placed": 21,
+      "packs": 5,
+      "peakDust": 17,
+      "peakReceipts": 2,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "edge",
+      "cues": [
+        600,
+        851
+      ],
+      "score": 1301,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 28,
+      "peakReceipts": 2,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "low",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 0,
+      "peakReceipts": 1,
+      "clean": true
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "key": "guide",
+      "cues": [
+        600
+      ],
+      "score": 56790,
+      "placed": 3,
+      "packs": 3,
+      "peakDust": 14,
+      "peakReceipts": 1,
+      "clean": true
+    }
+  ]
+}

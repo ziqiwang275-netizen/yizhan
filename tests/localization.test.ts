@@ -1,0 +1,46 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { CODEX_ENTRIES, DAILY_TASKS, CHECK_IN_REWARDS, FACILITIES } from '../assets/scripts/core/meta';
+import { SORT_THEMES } from '../assets/scripts/core/categories';
+import { briefEffect } from '../assets/scripts/view/metaLayout';
+import { english, setLanguage, uiText } from '../assets/scripts/view/localization';
+
+test('视觉 0.0.2 · 语言切换、异常偏好和回切不污染原始文本', () => {
+  setLanguage(undefined);
+  assert.equal(english(),false);
+  const source='点击问号包裹扫码';
+  assert.equal(uiText(source),'点问号扫码');
+  setLanguage('en');
+  assert.equal(uiText(source),'Tap ? to scan');
+  assert.equal(uiText('0123456789 / 297'),'0123456789 / 297');
+  assert.equal(uiText('未配置的测试文案'),'未配置的测试文案');
+  setLanguage('bad');
+  assert.equal(uiText(source),'点问号扫码');
+});
+
+test('视觉 0.0.2 · 所有主题、分区、图鉴名称与特性、设施等级、任务和签到奖励均能译出', () => {
+  setLanguage('en');
+  const words=[
+    ...Object.values(SORT_THEMES).flatMap(t=>[t.title,...t.zones.map(z=>z.name+(t.id==='region'?'区':''))]),
+    ...FACILITIES.flatMap(f=>[f.name,...Array.from({length:f.maxLevel+1},(_,i)=>briefEffect(f.id,i))]),
+    ...CODEX_ENTRIES.flatMap(p=>[p.name,p.trait,p.name+'  ·  '+p.trait]),
+    ...DAILY_TASKS.map(t=>t.desc), ...CHECK_IN_REWARDS.map(t=>t.label),
+  ];
+  for(const word of words)assert.doesNotMatch(uiText(word),/[一-鿿]|^$/,word);
+  setLanguage('zh');
+});
+
+test('视觉 0.0.2 · 嵌套目标、惩罚、奖励与排名保留数值及动作', () => {
+  setLanguage('en');
+  assert.equal(uiText('请按住亮框里的包裹，拖到「饮品」货架'),'Drag to Drinks');
+  assert.equal(uiText('请点击亮框里的「东区」货架缠泡泡纸'),'Tap East to wrap');
+  assert.equal(uiText('扣 25 分 · 连击清零 · 溢出 +1'),'-25 · Combo lost · +1 miss');
+  for(let chapter=1;chapter<=9;chapter++){
+    assert.equal(uiText('第 '+chapter+' 章 · 三波高峰'),'Ch. '+chapter+' · 3 waves');
+  }
+  assert.equal(uiText('今日爆单  ·  84000 分'),'Daily · 84000 pts');
+  assert.equal(uiText('图鉴「标准纸箱、文件袋」好评 +40'),'Box, Mail · +40 likes');
+  assert.equal(uiText('还差 1 颗星章解锁第 2 章'),'1 more star for Ch. 2');
+  assert.equal(uiText('还差 3 颗星章解锁第 9 章'),'Need 3 stars for Ch. 9');
+  setLanguage('zh');
+});

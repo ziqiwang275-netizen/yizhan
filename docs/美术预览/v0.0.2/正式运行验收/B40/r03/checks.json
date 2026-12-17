@@ -1,0 +1,411 @@
+{
+  "packages": {
+    "wechatgame": {
+      "mainBytes": 2743609,
+      "total": 15345710,
+      "margin": 456391,
+      "firstScreen": 5909561,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 1055238,
+        "fresh": 1008080,
+        "lobby": 3165952,
+        "mega": 910159,
+        "night": 944389,
+        "promo": 739324,
+        "region": 735460,
+        "shared": 2848483,
+        "workshop": 1195016
+      },
+      "fileCount": 82,
+      "contentDigest": "8995a167dfe3ff538f2f5cfce6fcffae7a263a839968385c7b568c23d47eeae2",
+      "orientation": "portrait",
+      "urlCheck": true,
+      "parsed": {
+        "js": 22,
+        "json": 44
+      },
+      "parseErrors": [],
+      "literalEntryRequires": 6,
+      "unresolvedEntryRequires": [],
+      "apiStrings": [
+        "createInnerAudioContext",
+        "getMenuButtonBoundingClientRect",
+        "getSystemInfoSync",
+        "getWindowInfo",
+        "loadSubpackage",
+        "onHide",
+        "onShow"
+      ],
+      "pngMatches": 12,
+      "ttfMatches": 1,
+      "adapterMock": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true,
+        "calls": 27
+      },
+      "officialTool": "not_run",
+      "iOS": "not_run",
+      "Android": "not_run"
+    },
+    "bytedance-mini-game": {
+      "mainBytes": 2643555,
+      "total": 15245656,
+      "margin": 556445,
+      "firstScreen": 5809507,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 1055238,
+        "fresh": 1008080,
+        "lobby": 3165952,
+        "mega": 910159,
+        "night": 944389,
+        "promo": 739324,
+        "region": 735460,
+        "shared": 2848483,
+        "workshop": 1195016
+      },
+      "fileCount": 79,
+      "contentDigest": "1dfccabdad62e5127df82259d23229cd1dd10443b31fa04fa9a98c23e41a7d47",
+      "orientation": "portrait",
+      "urlCheck": true,
+      "parsed": {
+        "js": 21,
+        "json": 43
+      },
+      "parseErrors": [],
+      "literalEntryRequires": 5,
+      "unresolvedEntryRequires": [],
+      "apiStrings": [
+        "createInnerAudioContext",
+        "getMenuButtonBoundingClientRect",
+        "getSystemInfoSync",
+        "getWindowInfo",
+        "loadSubpackage",
+        "onHide",
+        "onShow"
+      ],
+      "pngMatches": 12,
+      "ttfMatches": 1,
+      "adapterMock": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true,
+        "calls": 36
+      },
+      "officialTool": "not_run",
+      "iOS": "not_run",
+      "Android": "not_run"
+    }
+  },
+  "source": {
+    "fileCount": 114,
+    "scripts": 42,
+    "diff": 0,
+    "extra": 0
+  },
+  "assetsExactComparison": {
+    "all": 132,
+    "differences": 0
+  },
+  "webMock": {
+    "browser": "159.0.8154.108",
+    "type": "Web Mobile local synthetic window and lifecycle",
+    "output": [
+      {
+        "api": "wx",
+        "width": 393,
+        "height": 852,
+        "top": 59,
+        "inset": 34,
+        "left": 287,
+        "bottom": 101,
+        "legacy": false,
+        "geom": {
+          "width": 393,
+          "height": 852,
+          "top": 59.00000000000001,
+          "bottom": 818,
+          "titleRight": 239.99999999999997,
+          "pauseY": 115.225,
+          "pauseSize": 50,
+          "minTap": 77.525,
+          "footer": 812,
+          "start": [
+            196.5,
+            649.5000000000001
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "wx",
+        "width": 360,
+        "height": 640,
+        "top": 24,
+        "inset": 16,
+        "left": 230,
+        "bottom": 66,
+        "legacy": true,
+        "geom": {
+          "width": 360,
+          "height": 640,
+          "top": 24,
+          "bottom": 624,
+          "titleRight": 222,
+          "pauseY": 75,
+          "pauseSize": 50,
+          "minTap": 64,
+          "footer": 618,
+          "start": [
+            180,
+            480
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "tt",
+        "width": 430,
+        "height": 932,
+        "top": 59,
+        "inset": 34,
+        "left": 304,
+        "bottom": 106,
+        "legacy": false,
+        "geom": {
+          "width": 430,
+          "height": 932,
+          "top": 59.00000000000001,
+          "bottom": 898,
+          "titleRight": 240.00000000000003,
+          "pauseY": 123,
+          "pauseSize": 50,
+          "minTap": 84,
+          "footer": 892,
+          "start": [
+            215,
+            711
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "tt",
+        "width": 360,
+        "height": 840,
+        "top": 31,
+        "inset": 24,
+        "left": 232,
+        "bottom": 76,
+        "legacy": true,
+        "geom": {
+          "width": 360,
+          "height": 840,
+          "top": 31,
+          "bottom": 816,
+          "titleRight": 224,
+          "pauseY": 90,
+          "pauseSize": 50,
+          "minTap": 74,
+          "footer": 810,
+          "start": [
+            180,
+            642
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      }
+    ]
+  },
+  "unit": {
+    "tests": 174,
+    "passed": 174,
+    "skipped": 0,
+    "failed": 0
+  }
+}

@@ -40,7 +40,7 @@ async function prepare(){
  take(6,'fresh/market/packages','strawberry lobster fish milk_tea cake capsule bouquet ramen')
  take(6,'fresh/market/signs/png','chilled sip kit floral oven hot')
  for(const k of ['apricot','sky','mint','teal','biscuit','cream','oat','coral','brass','vermilion','jade','pin'])files[k]=path.join(root,'review/v0.0.1/specials/b16/parts',k+'.png')
- for (const key of ['fresh','region'])files[key]='assets/resources/clay/'+key+'.png'
+ for (const key of ['fresh','region'])files[key]='assets/resources/clay/'+key+'/'+key+'.png'
  for(let k in sources)files['old'+k]=sources[k]
  await Promise.all(Object.entries(files).map(async ([k,file])=>images[k]=await loadImage(file)))
  images.paths=files

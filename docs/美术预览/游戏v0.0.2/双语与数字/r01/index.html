@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · 双语与数字 v0.0.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f4e8;color:#114d41;font:16px system-ui,"Microsoft YaHei",sans-serif}main{max-width:1242px;margin:auto}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px}header{border-bottom:1px solid #e9dfc8}strong{font-size:21px;margin-right:auto}button,select{font:inherit;border:1px solid #b4c7b7;background:#fffdf5;cursor:pointer;min-height:44px;border-radius:12px;color:inherit;padding:8px 13px}button[aria-pressed=true]{background:#114d41;color:white}img,video{display:block;width:100%;margin:auto;max-height:calc(100svh - 200px);object-fit:contain}canvas{display:block;margin:auto;max-width:95%;height:auto;max-height:calc(100svh - 240px);object-fit:contain}footer{justify-content:center;text-align:center}#info{margin:0 12px;text-align:center}button:focus-visible,select:focus-visible{outline:3px solid #ec794b}[hidden]{display:none}small{color:#765437}
+@media(max-width:680px){nav{padding:7px 6px;gap:5px;justify-content:center}button,select{font-size:14px;padding:6px 8px}header{justify-content:center;padding:6px}strong{width:100%;font-size:16px;text-align:center}footer{font-size:14px;padding:6px}}
+</style><main><header><strong>驿站不慌　<small>双语与数字 v0.0.2</small></strong>
+<button id="prev" aria-label="上一张">←</button><select id="menu" aria-label="切换画面"></select><button id="next" aria-label="下一张">→</button></header>
+<nav><button>三版对照</button><button>旧版中文</button><button>新版中文</button><button>English</button><button>同步回放</button></nav>
+<img id="all" alt="旧版中文、新版中文和英文工程画面对照"><canvas width="390" height="845" hidden></canvas><video controls playsinline preload="none" src="play.mp4" hidden></video>
+<footer><span id="info" aria-live="polite"></span><small>本地 Web Mobile　·　390 × 845　·　测试存档</small></footer></main>
+<script>
+const list=[["home.png","首页","左上角直接切换语言，进度和主按钮保持原位。"],["tasks.png","每日任务","以达成条件作为标题，奖励和进度各显示一次。"],["guide.png","第 2 关教学","先给动作与目标，补充说明只保留必要规则。"],["hover.webp","拖动对准","对准后只提示松手，不在普通拖动时预告正误。"],["scan.webp","扫码揭晓","先扫后判断，译文和光圈均不提前暴露目标。"],["lv56.png","第 56 关","六列货架看品类，设备看动作和耗时。"],["regionBusy.webp","风险提示","英文面单使用方位首字母，与货架名称对应。"],["gate.png","章节结算","先读得分、差几颗星和下一步，分项留在明细。"],["gate-details.webp","结算明细","保留计分依据，打开和收起不会重复发奖。"],["poor.webp","好评不足","保留差额、时长、计时规则及模拟广告标识。"],["pause.webp","暂停","继续是主操作，重开与离开分开呈现。"],["revive.webp","续关","突出恢复效果、次数和退出后果。"],["time.webp","时间耗尽","突出所差分数与重试操作。"],["levels.webp","选关","保留章节、关号、时间、目标及星章。"],["sign.webp","签到","保留当天奖励、可领状态及断签规则。"],["upgrades.webp","设施升级","展示当前效果、下级变化与所需钞票。"],["book.webp","包裹图鉴","展示收集进度、选中物品及获得条件。"],["daily.webp","今日榜","保留日期、条件、成绩、名次和挑战入口。"],["rest.webp","解压结算","以整理件数为主，保留档位和重开入口。"],["win.webp","闯关结算","分数、评级和奖励为首屏重点。"]]
+const $=s=>document.querySelector(s),menu=$('#menu'),img=$('#all'),canvas=$('canvas'),ctx=canvas.getContext('2d'),movie=$('video'),tabs=[...document.querySelectorAll('nav button')]
+list.forEach(([f,t],i)=>menu.add(new Option(String(i+1).padStart(2,'0')+'　'+t,i)))
+let mode=innerWidth<680?2:0
+function render(){
+ const [file,title,note]=list[menu.selectedIndex]
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)))
+ img.hidden=mode!==0;canvas.hidden=mode===0||mode===4;movie.hidden=mode!==4
+ if(mode!==4)movie.pause()
+ $('#info').textContent=mode===4?'发货、连投、团购和停带，共 375 帧。':mode===0?'':note
+ if(img.getAttribute('src')!==file){img.src=file;return}
+ if(!canvas.hidden&&img.naturalWidth)ctx.drawImage(img,18+408*(mode-1),121,390,845,0,0,390,845)
+}
+img.onload=render
+tabs.forEach((b,i)=>b.onclick=()=>{mode=i;render()})
+function change(offset){menu.selectedIndex=(menu.selectedIndex+offset+list.length)%list.length;if(mode===4)mode=innerWidth<680?2:0;render()}
+menu.onchange=()=>change(0);$('#next').onclick=()=>change(1);$('#prev').onclick=()=>change(-1)
+document.onkeydown=e=>{if(e.target===menu||e.target===movie)return;if(e.key==='ArrowRight')change(1);if(e.key==='ArrowLeft')change(-1)}
+render()
+</script></html>

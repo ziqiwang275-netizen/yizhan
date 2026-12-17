@@ -96,7 +96,7 @@ take('B07/v0.0.1/levels/awards/mobile','S A B C full empty')
 take('B08/v0.0.1/station/mobile',facilities.map(f=>f.id).join(' ')+' gold legend bronze silver platinum')
 take('B06/v0.0.1/modes/daily/png',days.map(d=>d.card).join(' '))
 files.street=root+'art-review/B02/v0.0.1/scene/street.webp'
-files.atlas=root+'assets/resources/clay/book.png'
+files.atlas=root+'assets/resources/clay/collection/book.png'
 for(const e of book)for(const p of ['card_','lock_'])assert(bookFrames[p+e.id]?.length>=4,e.id)
 assert.equal(new Set(book.map(e=>e.id)).size,30)
 for(const f of Object.values(files))assert(fs.existsSync(path.join(__dirname,f)),f)

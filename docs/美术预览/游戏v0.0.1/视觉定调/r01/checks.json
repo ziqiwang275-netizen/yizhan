@@ -1,0 +1,2352 @@
+{
+  "date": "2026-12-18",
+  "version": "游戏视觉基准 v0.0.1 R01",
+  "baseline": "B40 R02 本地工程",
+  "scope": "Creator 3.8.8 Web Mobile 固定输入与本地模拟。开发者工具、真机、真人首玩未验。",
+  "browser": "159.0.8154.108",
+  "sourceFiles": 132,
+  "assetsSha256": "f22186bfc37c2cfb75df10eac906d2b2dd5682ae2cd3dcf05e47a0a4c54dbe60",
+  "baselineSha256": "22bfbfdb93a3febbd23de1bc78c5415ee703c609baee0e2cb3e81513ba04b9ba",
+  "viewChanges": [
+    "scripts/view/AppFlow.ts",
+    "scripts/view/art.ts",
+    "scripts/view/clayMotion.ts",
+    "scripts/view/Dialog.ts",
+    "scripts/view/GameView.ts",
+    "scripts/view/HomeView.ts",
+    "scripts/view/hudState.ts",
+    "scripts/view/HudView.ts",
+    "scripts/view/MetaSurface.ts",
+    "scripts/view/MetaViews.ts",
+    "scripts/view/PauseOverlay.ts",
+    "scripts/view/PropModal.ts",
+    "scripts/view/RackView.ts",
+    "scripts/view/ResultView.ts",
+    "scripts/view/WorkbenchView.ts"
+  ],
+  "exits": {
+    "day": 0,
+    "host": 0,
+    "meta": 0,
+    "modes": 0,
+    "modesExtra": 0,
+    "motion": 0,
+    "multiframe": 0,
+    "open": 0,
+    "result": 0,
+    "shots": 0,
+    "startup": 0,
+    "tutorial": 0,
+    "ui": 0
+  },
+  "strictTypeScript": "pass",
+  "tests": {
+    "pass": 177,
+    "fail": 0,
+    "skipped": 0
+  },
+  "openings": [
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      33,
+      33,
+      33
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      29,
+      29,
+      29
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      32,
+      32,
+      32
+    ],
+    [
+      34,
+      34,
+      34
+    ],
+    [
+      34,
+      34,
+      34
+    ],
+    [
+      35,
+      35,
+      35
+    ],
+    [
+      34,
+      34,
+      34
+    ],
+    [
+      36,
+      36,
+      36
+    ],
+    [
+      36,
+      36,
+      36
+    ],
+    [
+      36,
+      36,
+      36
+    ],
+    [
+      36,
+      36,
+      36
+    ]
+  ],
+  "openingPeak": 36,
+  "modesPairedFrames": 1552,
+  "menus": [
+    {
+      "width": 360,
+      "height": 640,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    }
+  ],
+  "touch": {
+    "L1": {
+      "badge": "按住",
+      "mode": "drag",
+      "caption": "按住包裹，拖到西区",
+      "zone": 1,
+      "help": true,
+      "draws": 38,
+      "aligned": "松手"
+    },
+    "L2": {
+      "badge": "按住",
+      "mode": "drag",
+      "caption": "拖到东区，补满最后一格",
+      "zone": 0,
+      "help": true,
+      "draws": 38,
+      "aligned": "松手"
+    },
+    "L2-hover": {
+      "draws": 40
+    },
+    "L3": {
+      "badge": "按住",
+      "mode": "drag",
+      "caption": "把大件拖到西区",
+      "zone": 1,
+      "help": true,
+      "draws": 39,
+      "aligned": "松手"
+    },
+    "L4": {
+      "badge": "按住",
+      "mode": "drag",
+      "caption": "先把易碎件拖到西区",
+      "zone": 1,
+      "help": true,
+      "draws": 39,
+      "aligned": "松手"
+    },
+    "wrap": {
+      "badge": "点击",
+      "mode": "tap_shelf",
+      "caption": "点击西区货架加固",
+      "zone": 1,
+      "help": true,
+      "draws": 39
+    },
+    "L14": {
+      "badge": "点击",
+      "mode": "tap_pkg",
+      "caption": "点击问号包裹扫码",
+      "help": true,
+      "draws": 39,
+      "aligned": "松手"
+    },
+    "scan": {
+      "badge": "按住",
+      "mode": "drag",
+      "caption": "面单已显形，拖到西区",
+      "zone": 1,
+      "help": true,
+      "draws": 38
+    },
+    "L24": {
+      "badge": "按住",
+      "mode": "drag_station",
+      "caption": "把超重件拖到左下磅秤",
+      "help": true,
+      "draws": 42,
+      "aligned": "松手"
+    },
+    "L24-hover": {
+      "draws": 47
+    },
+    "L33": {
+      "badge": "按住",
+      "mode": "drag",
+      "caption": "先把急件拖到食品货架",
+      "zone": 1,
+      "help": true,
+      "draws": 45,
+      "aligned": "松手"
+    },
+    "L42": {
+      "badge": "按住",
+      "mode": "drag_station",
+      "caption": "把退货件拖到右下异常箱",
+      "help": true,
+      "draws": 38,
+      "aligned": "松手"
+    },
+    "L42-hover": {
+      "draws": 42
+    },
+    "L51": {
+      "badge": "按住",
+      "mode": "drag",
+      "caption": "把下带的奶茶拖到饮品货架",
+      "zone": 1,
+      "help": true,
+      "draws": 40,
+      "aligned": "松手"
+    },
+    "L56": {
+      "badge": "按住",
+      "caption": "",
+      "help": false
+    },
+    "wrong": {
+      "message": "差 6 格",
+      "notice": "放错了 · 应放饮品",
+      "wrong": 1,
+      "custom": "饮品",
+      "draws": 35
+    },
+    "alarm": {
+      "tip": "放错了\n放饮品",
+      "warning": "就爆仓",
+      "head": true,
+      "icon": false,
+      "fontsize": 13,
+      "draws": 38
+    },
+    "press": {
+      "edge": true,
+      "scale": 1,
+      "cancelled": true
+    }
+  },
+  "hostSimulation": {
+    "browser": "159.0.8154.108",
+    "type": "Web Mobile local synthetic window and lifecycle",
+    "output": [
+      {
+        "api": "wx",
+        "width": 393,
+        "height": 852,
+        "top": 59,
+        "inset": 34,
+        "left": 287,
+        "bottom": 101,
+        "legacy": false,
+        "geom": {
+          "width": 393,
+          "height": 852,
+          "top": 59.00000000000001,
+          "bottom": 818,
+          "titleRight": 239.99999999999997,
+          "pauseY": 115.225,
+          "pauseSize": 50,
+          "minTap": 77.525,
+          "footer": 812,
+          "start": [
+            196.5,
+            649.5000000000001
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "wx",
+        "width": 360,
+        "height": 640,
+        "top": 24,
+        "inset": 16,
+        "left": 230,
+        "bottom": 66,
+        "legacy": true,
+        "geom": {
+          "width": 360,
+          "height": 640,
+          "top": 24,
+          "bottom": 624,
+          "titleRight": 222,
+          "pauseY": 75,
+          "pauseSize": 50,
+          "minTap": 64,
+          "footer": 618,
+          "start": [
+            180,
+            480
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "tt",
+        "width": 430,
+        "height": 932,
+        "top": 59,
+        "inset": 34,
+        "left": 304,
+        "bottom": 106,
+        "legacy": false,
+        "geom": {
+          "width": 430,
+          "height": 932,
+          "top": 59.00000000000001,
+          "bottom": 898,
+          "titleRight": 240.00000000000003,
+          "pauseY": 123,
+          "pauseSize": 50,
+          "minTap": 84,
+          "footer": 892,
+          "start": [
+            215,
+            711
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "tt",
+        "width": 360,
+        "height": 840,
+        "top": 31,
+        "inset": 24,
+        "left": 232,
+        "bottom": 76,
+        "legacy": true,
+        "geom": {
+          "width": 360,
+          "height": 840,
+          "top": 31,
+          "bottom": 816,
+          "titleRight": 224,
+          "pauseY": 90,
+          "pauseSize": 50,
+          "minTap": 74,
+          "footer": 810,
+          "start": [
+            180,
+            642
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      }
+    ]
+  },
+  "load": {
+    "showTasks": {
+      "groups": [
+        "lobby",
+        "shared"
+      ],
+      "pngBytes": 6011677
+    },
+    "showCodex": {
+      "groups": [
+        "collection",
+        "lobby",
+        "shared"
+      ],
+      "pngBytes": 7065693
+    },
+    "start": {
+      "groups": [
+        "lobby",
+        "region",
+        "shared",
+        "workshop"
+      ],
+      "pngBytes": 7939550
+    },
+    "startLevel": {
+      "groups": [
+        "fresh",
+        "lobby",
+        "shared",
+        "workshop"
+      ],
+      "pngBytes": 8212176
+    },
+    "retry-lobby": {
+      "rejected": 4,
+      "screen": "home"
+    },
+    "retry-shared": {
+      "rejected": 4,
+      "screen": "levels"
+    },
+    "retry-collection": {
+      "rejected": 4,
+      "screen": "codex"
+    },
+    "retry-fresh": {
+      "rejected": 4,
+      "screen": "game"
+    }
+  },
+  "assemblies": {
+    "wechatgame": {
+      "mainBytes": 2748590,
+      "total": 15350691,
+      "margin": 451410,
+      "firstScreen": 5914542,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 1055238,
+        "fresh": 1008080,
+        "lobby": 3165952,
+        "mega": 910159,
+        "night": 944389,
+        "promo": 739324,
+        "region": 735460,
+        "shared": 2848483,
+        "workshop": 1195016
+      }
+    },
+    "bytedance-mini-game": {
+      "mainBytes": 2648536,
+      "total": 15250637,
+      "margin": 551464,
+      "firstScreen": 5814488,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 1055238,
+        "fresh": 1008080,
+        "lobby": 3165952,
+        "mega": 910159,
+        "night": 944389,
+        "promo": 739324,
+        "region": 735460,
+        "shared": 2848483,
+        "workshop": 1195016
+      }
+    }
+  },
+  "mockAdapters": {
+    "type": "mock",
+    "success": true,
+    "platforms": {
+      "wechatgame": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true
+      },
+      "bytedance-mini-game": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true
+      }
+    }
+  },
+  "screens": {
+    "360x640": {
+      "batchPairs": {
+        "home": [
+          44,
+          46
+        ],
+        "levels": [
+          11,
+          12
+        ],
+        "tasks": [
+          12,
+          13
+        ],
+        "sign": [
+          14,
+          15
+        ],
+        "upgrades": [
+          12,
+          13
+        ],
+        "book": [
+          17,
+          18
+        ],
+        "daily": [
+          13,
+          14
+        ],
+        "lv1": [
+          33,
+          34
+        ],
+        "lv2": [
+          34,
+          34
+        ],
+        "lv8": [
+          34,
+          34
+        ],
+        "lv24": [
+          36,
+          36
+        ],
+        "lv33": [
+          36,
+          36
+        ],
+        "lv41": [
+          34,
+          34
+        ],
+        "lv42": [
+          30,
+          30
+        ],
+        "lv51": [
+          33,
+          33
+        ],
+        "lv56": [
+          33,
+          33
+        ],
+        "lv72": [
+          33,
+          33
+        ],
+        "lv78": [
+          33,
+          33
+        ],
+        "lv99": [
+          34,
+          34
+        ],
+        "regionBusy": [
+          38,
+          39
+        ],
+        "promoBusy": [
+          45,
+          46
+        ],
+        "freshBusy": [
+          40,
+          41
+        ],
+        "nightBusy": [
+          40,
+          41
+        ],
+        "megaBusy": [
+          40,
+          41
+        ]
+      },
+      "before": {
+        "pause": {
+          "draws": 54
+        },
+        "clear": {
+          "draws": 57
+        },
+        "poor": {
+          "draws": 61
+        },
+        "revive": {
+          "draws": 65
+        },
+        "gate": {
+          "draws": 36
+        },
+        "win": {
+          "draws": 36
+        },
+        "time": {
+          "draws": 34
+        },
+        "daily": {
+          "draws": 38
+        },
+        "rest": {
+          "draws": 27
+        },
+        "scene2": {
+          "draws": 37
+        },
+        "scene14": {
+          "draws": 38
+        },
+        "scene56": {
+          "draws": 35
+        },
+        "scene99": {
+          "draws": 38
+        }
+      },
+      "after": {
+        "pause": {
+          "draws": 37
+        },
+        "clear": {
+          "draws": 37
+        },
+        "poor": {
+          "draws": 37
+        },
+        "revive": {
+          "draws": 38
+        },
+        "gate": {
+          "draws": 42,
+          "toggle": true
+        },
+        "gate-details": {
+          "draws": 39
+        },
+        "win": {
+          "draws": 42,
+          "toggle": true
+        },
+        "win-details": {
+          "draws": 39
+        },
+        "time": {
+          "draws": 40,
+          "toggle": true
+        },
+        "time-details": {
+          "draws": 37
+        },
+        "daily": {
+          "draws": 45,
+          "toggle": true
+        },
+        "daily-details": {
+          "draws": 41
+        },
+        "rest": {
+          "draws": 33,
+          "toggle": true
+        },
+        "rest-details": {
+          "draws": 27
+        },
+        "scene2": {
+          "draws": 38
+        },
+        "scene14": {
+          "draws": 39
+        },
+        "scene56": {
+          "draws": 33
+        },
+        "scene99": {
+          "draws": 34,
+          "bounds": [
+            true,
+            12,
+            -3,
+            5,
+            -7
+          ]
+        }
+      },
+      "multiFrame": {
+        "pause": 37,
+        "helper": 37,
+        "revive": 38,
+        "win": 45,
+        "daily": 48,
+        "rest": 33,
+        "gate": 45,
+        "limit": 45,
+        "time": 40,
+        "end": 48,
+        "overflow": 43,
+        "repeat": 48,
+        "behind": 48,
+        "finish": 33,
+        "top": 48,
+        "today": 48,
+        "burst": 40,
+        "dailyPause": 35,
+        "relaxPause": 31,
+        "dailyRevive": 35,
+        "rescue": 39,
+        "clear": 37,
+        "buy": 37,
+        "poor": 37,
+        "empty": 37
+      },
+      "daylightCount": 22,
+      "faces": 70,
+      "lightMotion": {
+        "lv8": 13995,
+        "lv33": 1454,
+        "lv56": 2944,
+        "lv78": 12360,
+        "lv99": 1891,
+        "regionBusy": 0,
+        "promoBusy": 0,
+        "freshBusy": 0,
+        "nightBusy": 0,
+        "megaBusy": 0
+      },
+      "modesCount": 74,
+      "modesPeak": 45
+    },
+    "390x845": {
+      "batchPairs": {
+        "home": [
+          44,
+          46
+        ],
+        "levels": [
+          11,
+          12
+        ],
+        "tasks": [
+          12,
+          13
+        ],
+        "sign": [
+          14,
+          15
+        ],
+        "upgrades": [
+          12,
+          13
+        ],
+        "book": [
+          17,
+          18
+        ],
+        "daily": [
+          13,
+          14
+        ],
+        "lv1": [
+          33,
+          34
+        ],
+        "lv2": [
+          34,
+          34
+        ],
+        "lv8": [
+          34,
+          34
+        ],
+        "lv24": [
+          36,
+          36
+        ],
+        "lv33": [
+          36,
+          36
+        ],
+        "lv41": [
+          34,
+          34
+        ],
+        "lv42": [
+          30,
+          30
+        ],
+        "lv51": [
+          33,
+          33
+        ],
+        "lv56": [
+          33,
+          33
+        ],
+        "lv72": [
+          33,
+          33
+        ],
+        "lv78": [
+          33,
+          33
+        ],
+        "lv99": [
+          34,
+          34
+        ],
+        "regionBusy": [
+          38,
+          39
+        ],
+        "promoBusy": [
+          45,
+          46
+        ],
+        "freshBusy": [
+          40,
+          41
+        ],
+        "nightBusy": [
+          40,
+          41
+        ],
+        "megaBusy": [
+          40,
+          41
+        ]
+      },
+      "before": {
+        "pause": {
+          "draws": 54
+        },
+        "clear": {
+          "draws": 57
+        },
+        "poor": {
+          "draws": 61
+        },
+        "revive": {
+          "draws": 65
+        },
+        "gate": {
+          "draws": 36
+        },
+        "win": {
+          "draws": 36
+        },
+        "time": {
+          "draws": 34
+        },
+        "daily": {
+          "draws": 38
+        },
+        "rest": {
+          "draws": 27
+        },
+        "scene2": {
+          "draws": 37
+        },
+        "scene14": {
+          "draws": 38
+        },
+        "scene56": {
+          "draws": 35
+        },
+        "scene99": {
+          "draws": 38
+        }
+      },
+      "after": {
+        "pause": {
+          "draws": 37
+        },
+        "clear": {
+          "draws": 37
+        },
+        "poor": {
+          "draws": 37
+        },
+        "revive": {
+          "draws": 38
+        },
+        "gate": {
+          "draws": 42,
+          "toggle": true
+        },
+        "gate-details": {
+          "draws": 39
+        },
+        "win": {
+          "draws": 42,
+          "toggle": true
+        },
+        "win-details": {
+          "draws": 39
+        },
+        "time": {
+          "draws": 40,
+          "toggle": true
+        },
+        "time-details": {
+          "draws": 37
+        },
+        "daily": {
+          "draws": 45,
+          "toggle": true
+        },
+        "daily-details": {
+          "draws": 41
+        },
+        "rest": {
+          "draws": 33,
+          "toggle": true
+        },
+        "rest-details": {
+          "draws": 27
+        },
+        "scene2": {
+          "draws": 38
+        },
+        "scene14": {
+          "draws": 39
+        },
+        "scene56": {
+          "draws": 33
+        },
+        "scene99": {
+          "draws": 34,
+          "bounds": [
+            true,
+            11.999999999999998,
+            -2.9999999999999845,
+            5.000000000000008,
+            -8.000000000000012
+          ]
+        }
+      },
+      "multiFrame": {
+        "pause": 37,
+        "helper": 37,
+        "revive": 38,
+        "win": 45,
+        "daily": 48,
+        "rest": 33,
+        "gate": 45,
+        "limit": 45,
+        "time": 40,
+        "end": 48,
+        "overflow": 43,
+        "repeat": 48,
+        "behind": 48,
+        "finish": 33,
+        "top": 48,
+        "today": 48,
+        "burst": 40,
+        "dailyPause": 35,
+        "relaxPause": 31,
+        "dailyRevive": 35,
+        "rescue": 39,
+        "clear": 37,
+        "buy": 37,
+        "poor": 37,
+        "empty": 37
+      },
+      "daylightCount": 22,
+      "faces": 70,
+      "lightMotion": {
+        "lv8": 23694,
+        "lv33": 2211,
+        "lv56": 5086,
+        "lv78": 21026,
+        "lv99": 3178,
+        "regionBusy": 0,
+        "promoBusy": 0,
+        "freshBusy": 0,
+        "nightBusy": 0,
+        "megaBusy": 0
+      },
+      "modesCount": 74,
+      "modesPeak": 45
+    },
+    "360x840": {
+      "batchPairs": {
+        "home": [
+          44,
+          46
+        ],
+        "levels": [
+          11,
+          12
+        ],
+        "tasks": [
+          12,
+          13
+        ],
+        "sign": [
+          14,
+          15
+        ],
+        "upgrades": [
+          12,
+          13
+        ],
+        "book": [
+          17,
+          18
+        ],
+        "daily": [
+          13,
+          14
+        ],
+        "lv1": [
+          33,
+          34
+        ],
+        "lv2": [
+          34,
+          34
+        ],
+        "lv8": [
+          34,
+          34
+        ],
+        "lv24": [
+          36,
+          36
+        ],
+        "lv33": [
+          36,
+          36
+        ],
+        "lv41": [
+          34,
+          34
+        ],
+        "lv42": [
+          30,
+          30
+        ],
+        "lv51": [
+          33,
+          33
+        ],
+        "lv56": [
+          33,
+          33
+        ],
+        "lv72": [
+          33,
+          33
+        ],
+        "lv78": [
+          33,
+          33
+        ],
+        "lv99": [
+          34,
+          34
+        ],
+        "regionBusy": [
+          38,
+          39
+        ],
+        "promoBusy": [
+          45,
+          46
+        ],
+        "freshBusy": [
+          40,
+          41
+        ],
+        "nightBusy": [
+          40,
+          41
+        ],
+        "megaBusy": [
+          40,
+          41
+        ]
+      },
+      "before": {
+        "pause": {
+          "draws": 54
+        },
+        "clear": {
+          "draws": 57
+        },
+        "poor": {
+          "draws": 61
+        },
+        "revive": {
+          "draws": 65
+        },
+        "gate": {
+          "draws": 36
+        },
+        "win": {
+          "draws": 36
+        },
+        "time": {
+          "draws": 34
+        },
+        "daily": {
+          "draws": 38
+        },
+        "rest": {
+          "draws": 27
+        },
+        "scene2": {
+          "draws": 37
+        },
+        "scene14": {
+          "draws": 38
+        },
+        "scene56": {
+          "draws": 35
+        },
+        "scene99": {
+          "draws": 38
+        }
+      },
+      "after": {
+        "pause": {
+          "draws": 37
+        },
+        "clear": {
+          "draws": 37
+        },
+        "poor": {
+          "draws": 37
+        },
+        "revive": {
+          "draws": 38
+        },
+        "gate": {
+          "draws": 42,
+          "toggle": true
+        },
+        "gate-details": {
+          "draws": 39
+        },
+        "win": {
+          "draws": 42,
+          "toggle": true
+        },
+        "win-details": {
+          "draws": 39
+        },
+        "time": {
+          "draws": 40,
+          "toggle": true
+        },
+        "time-details": {
+          "draws": 37
+        },
+        "daily": {
+          "draws": 45,
+          "toggle": true
+        },
+        "daily-details": {
+          "draws": 41
+        },
+        "rest": {
+          "draws": 33,
+          "toggle": true
+        },
+        "rest-details": {
+          "draws": 27
+        },
+        "scene2": {
+          "draws": 38
+        },
+        "scene14": {
+          "draws": 39
+        },
+        "scene56": {
+          "draws": 33
+        },
+        "scene99": {
+          "draws": 34,
+          "bounds": [
+            true,
+            12,
+            -3,
+            5,
+            -8
+          ]
+        }
+      },
+      "multiFrame": {
+        "pause": 37,
+        "helper": 37,
+        "revive": 38,
+        "win": 45,
+        "daily": 48,
+        "rest": 33,
+        "gate": 45,
+        "limit": 45,
+        "time": 40,
+        "end": 48,
+        "overflow": 43,
+        "repeat": 48,
+        "behind": 48,
+        "finish": 33,
+        "top": 48,
+        "today": 48,
+        "burst": 40,
+        "dailyPause": 35,
+        "relaxPause": 31,
+        "dailyRevive": 35,
+        "rescue": 39,
+        "clear": 37,
+        "buy": 37,
+        "poor": 37,
+        "empty": 37
+      },
+      "daylightCount": 22,
+      "faces": 70,
+      "lightMotion": {
+        "lv8": 17599,
+        "lv33": 1781,
+        "lv56": 3730,
+        "lv78": 15468,
+        "lv99": 2387,
+        "regionBusy": 0,
+        "promoBusy": 0,
+        "freshBusy": 0,
+        "nightBusy": 0,
+        "megaBusy": 0
+      },
+      "modesCount": 74,
+      "modesPeak": 45
+    },
+    "430x932": {
+      "batchPairs": {
+        "home": [
+          44,
+          46
+        ],
+        "levels": [
+          11,
+          12
+        ],
+        "tasks": [
+          12,
+          13
+        ],
+        "sign": [
+          14,
+          15
+        ],
+        "upgrades": [
+          12,
+          13
+        ],
+        "book": [
+          17,
+          18
+        ],
+        "daily": [
+          13,
+          14
+        ],
+        "lv1": [
+          33,
+          34
+        ],
+        "lv2": [
+          34,
+          34
+        ],
+        "lv8": [
+          34,
+          34
+        ],
+        "lv24": [
+          36,
+          36
+        ],
+        "lv33": [
+          36,
+          36
+        ],
+        "lv41": [
+          34,
+          34
+        ],
+        "lv42": [
+          30,
+          30
+        ],
+        "lv51": [
+          33,
+          33
+        ],
+        "lv56": [
+          33,
+          33
+        ],
+        "lv72": [
+          33,
+          33
+        ],
+        "lv78": [
+          33,
+          33
+        ],
+        "lv99": [
+          34,
+          34
+        ],
+        "regionBusy": [
+          38,
+          39
+        ],
+        "promoBusy": [
+          45,
+          46
+        ],
+        "freshBusy": [
+          40,
+          41
+        ],
+        "nightBusy": [
+          40,
+          41
+        ],
+        "megaBusy": [
+          40,
+          41
+        ]
+      },
+      "before": {
+        "pause": {
+          "draws": 54
+        },
+        "clear": {
+          "draws": 57
+        },
+        "poor": {
+          "draws": 61
+        },
+        "revive": {
+          "draws": 65
+        },
+        "gate": {
+          "draws": 36
+        },
+        "win": {
+          "draws": 36
+        },
+        "time": {
+          "draws": 34
+        },
+        "daily": {
+          "draws": 38
+        },
+        "rest": {
+          "draws": 27
+        },
+        "scene2": {
+          "draws": 37
+        },
+        "scene14": {
+          "draws": 38
+        },
+        "scene56": {
+          "draws": 35
+        },
+        "scene99": {
+          "draws": 38
+        }
+      },
+      "after": {
+        "pause": {
+          "draws": 37
+        },
+        "clear": {
+          "draws": 37
+        },
+        "poor": {
+          "draws": 37
+        },
+        "revive": {
+          "draws": 38
+        },
+        "gate": {
+          "draws": 42,
+          "toggle": true
+        },
+        "gate-details": {
+          "draws": 39
+        },
+        "win": {
+          "draws": 42,
+          "toggle": true
+        },
+        "win-details": {
+          "draws": 39
+        },
+        "time": {
+          "draws": 40,
+          "toggle": true
+        },
+        "time-details": {
+          "draws": 37
+        },
+        "daily": {
+          "draws": 45,
+          "toggle": true
+        },
+        "daily-details": {
+          "draws": 41
+        },
+        "rest": {
+          "draws": 33,
+          "toggle": true
+        },
+        "rest-details": {
+          "draws": 27
+        },
+        "scene2": {
+          "draws": 38
+        },
+        "scene14": {
+          "draws": 39
+        },
+        "scene56": {
+          "draws": 33
+        },
+        "scene99": {
+          "draws": 34,
+          "bounds": [
+            true,
+            11.999999999999988,
+            -2.999999999999997,
+            5.000000000000006,
+            -8.000000000000004
+          ]
+        }
+      },
+      "multiFrame": {
+        "pause": 37,
+        "helper": 37,
+        "revive": 38,
+        "win": 45,
+        "daily": 48,
+        "rest": 33,
+        "gate": 45,
+        "limit": 45,
+        "time": 40,
+        "end": 48,
+        "overflow": 43,
+        "repeat": 48,
+        "behind": 48,
+        "finish": 33,
+        "top": 48,
+        "today": 48,
+        "burst": 40,
+        "dailyPause": 35,
+        "relaxPause": 31,
+        "dailyRevive": 35,
+        "rescue": 39,
+        "clear": 37,
+        "buy": 37,
+        "poor": 37,
+        "empty": 37
+      },
+      "daylightCount": 22,
+      "faces": 70,
+      "lightMotion": {
+        "lv8": 29157,
+        "lv33": 2849,
+        "lv56": 6185,
+        "lv78": 25628,
+        "lv99": 3922,
+        "regionBusy": 0,
+        "promoBusy": 0,
+        "freshBusy": 0,
+        "nightBusy": 0,
+        "megaBusy": 0
+      },
+      "modesCount": 74,
+      "modesPeak": 45
+    }
+  },
+  "allResults": {
+    "360x640": {
+      "pause": 37,
+      "helper": 37,
+      "revive": 38,
+      "win": 45,
+      "daily": 48,
+      "rest": 33,
+      "gate": 45,
+      "limit": 45,
+      "time": 40,
+      "end": 48,
+      "overflow": 43,
+      "repeat": 48,
+      "behind": 48,
+      "finish": 33,
+      "top": 48,
+      "today": 48,
+      "burst": 40,
+      "dailyPause": 35,
+      "relaxPause": 31,
+      "dailyRevive": 35,
+      "rescue": 39,
+      "clear": 37,
+      "buy": 37,
+      "poor": 37,
+      "empty": 37
+    },
+    "390x845": {
+      "pause": 37,
+      "helper": 37,
+      "revive": 38,
+      "win": 45,
+      "daily": 48,
+      "rest": 33,
+      "gate": 45,
+      "limit": 45,
+      "time": 40,
+      "end": 48,
+      "overflow": 43,
+      "repeat": 48,
+      "behind": 48,
+      "finish": 33,
+      "top": 48,
+      "today": 48,
+      "burst": 40,
+      "dailyPause": 35,
+      "relaxPause": 31,
+      "dailyRevive": 35,
+      "rescue": 39,
+      "clear": 37,
+      "buy": 37,
+      "poor": 37,
+      "empty": 37
+    },
+    "360x840": {
+      "pause": 37,
+      "helper": 37,
+      "revive": 38,
+      "win": 45,
+      "daily": 48,
+      "rest": 33,
+      "gate": 45,
+      "limit": 45,
+      "time": 40,
+      "end": 48,
+      "overflow": 43,
+      "repeat": 48,
+      "behind": 48,
+      "finish": 33,
+      "top": 48,
+      "today": 48,
+      "burst": 40,
+      "dailyPause": 35,
+      "relaxPause": 31,
+      "dailyRevive": 35,
+      "rescue": 39,
+      "clear": 37,
+      "buy": 37,
+      "poor": 37,
+      "empty": 37
+    },
+    "430x932": {
+      "pause": 37,
+      "helper": 37,
+      "revive": 38,
+      "win": 45,
+      "daily": 48,
+      "rest": 33,
+      "gate": 45,
+      "limit": 45,
+      "time": 40,
+      "end": 48,
+      "overflow": 43,
+      "repeat": 48,
+      "behind": 48,
+      "finish": 33,
+      "top": 48,
+      "today": 48,
+      "burst": 40,
+      "dailyPause": 35,
+      "relaxPause": 31,
+      "dailyRevive": 35,
+      "rescue": 39,
+      "clear": 37,
+      "buy": 37,
+      "poor": 37,
+      "empty": 37
+    }
+  },
+  "dispatch": {
+    "rush": {
+      "frames": 63,
+      "before": 50,
+      "after": 50,
+      "dataEqual": true,
+      "endValues": [
+        56790,
+        3,
+        3,
+        0,
+        0
+      ],
+      "particlePeak": 14
+    },
+    "peak": {
+      "frames": 126,
+      "before": 47,
+      "after": 46,
+      "dataEqual": true,
+      "endValues": [
+        8447,
+        5,
+        21,
+        0,
+        0
+      ],
+      "particlePeak": 17
+    },
+    "stall": {
+      "frames": 126,
+      "before": 40,
+      "after": 41,
+      "dataEqual": true,
+      "endValues": [
+        1860,
+        0,
+        0,
+        0,
+        0
+      ],
+      "particlePeak": 0
+    },
+    "group": {
+      "frames": 60,
+      "before": 40,
+      "after": 40,
+      "dataEqual": true,
+      "endValues": [
+        2060,
+        1,
+        0,
+        0,
+        0
+      ],
+      "particlePeak": 8
+    }
+  },
+  "extraClips": {
+    "home": {
+      "frames": 60,
+      "before": 44,
+      "after": 46
+    },
+    "guide": {
+      "frames": 87,
+      "before": 40,
+      "after": 41
+    },
+    "pause": {
+      "frames": 36,
+      "before": 54,
+      "after": 37
+    },
+    "gate": {
+      "frames": 54,
+      "before": 39,
+      "after": 45
+    }
+  },
+  "mediaSha256": {
+    "compare.png": "cca2eb21a4b603d9574450739df8092d39cb49a704eaed8f58cf220ee66d03df",
+    "details.png": "b20ad422d988c6e1da126737a8efd66c601466f5f85424eb5ab99c710eaec3bd",
+    "dialogs.png": "2c630f5365e805938a91e524410a552158000f430d5a28fffaf2ee0bab56f5d8",
+    "effects.png": "0ae5e9645b3e1507770b9ca1ae02643b65efc1d20b7e73f6faa87a35e1e023a8",
+    "interaction.png": "a2acc68f4c0c117f7fb2a3ed7b7ecc232fe001898bba6e21db9325566a113b83",
+    "meta.png": "963c17cdc1f14dbd7c883c5378e8112a814d88e527ce44b287ee311c210f7752",
+    "modes.png": "a9ca8088d2170d6480736f0a825b2807738afb9d9e4a3e3d22ae784ca6478311",
+    "play.mp4": "1147f36aaf2465fe4b44356ccbca0e005bee71bdfff9b7f6194b5948eb8a9486",
+    "short.png": "0f66d7b40febdc633084763043f5a4fa1fc0ca9ba7726dbff0bffa47e0a3e7ba"
+  }
+}

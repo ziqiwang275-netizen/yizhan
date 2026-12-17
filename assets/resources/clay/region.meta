@@ -1,0 +1,14 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "e2498220-6a91-45df-bdd0-a57af1434c5f",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "region",
+    "bundleConfigID": "clayLocal",
+    "priority": 9
+  }
+}

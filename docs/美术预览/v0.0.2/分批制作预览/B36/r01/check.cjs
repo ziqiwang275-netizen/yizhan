@@ -72,7 +72,7 @@ function data(){
 }
 async function pairs(){
  const {loadImage,createCanvas}=require('@napi-rs/canvas')
- const atlas=await loadImage(path.resolve('assets/resources/clay/book.png'))
+ const atlas=await loadImage(path.resolve('assets/resources/clay/collection/book.png'))
  const rows=[]
  for(const e of B36.book){
   const r={id:e.id,name:e.name}

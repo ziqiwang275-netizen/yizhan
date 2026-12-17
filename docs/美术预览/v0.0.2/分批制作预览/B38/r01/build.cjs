@@ -105,7 +105,7 @@ async function build(){
  asset('picker',art+'/B06/v0.0.1/mega/signs/png/picker.png')
  const clips={promo:{promoView:'window',promoShade:'canopy'},fresh:{freshSky:'transom',freshShade:'canopy',freshDisplay:'display'},night:{nightSky:'transom',wheel:'wheel',nightShade:'canopy'},mega:{megaSky:'transom',baskets:'baskets'}}
  for(const [k,cut] of Object.entries(clips)){
-  const a=await loadImage('assets/resources/clay/'+k+'.png')
+  const a=await loadImage('assets/resources/clay/'+k+'/'+k+'.png')
   for(const [name,part] of Object.entries(cut)){
    const [x,y,w,h]=frames[k][part],c=createCanvas(w,h)
    c.getContext('2d').drawImage(a,x,y,w,h,0,0,w,h);local(name,c)

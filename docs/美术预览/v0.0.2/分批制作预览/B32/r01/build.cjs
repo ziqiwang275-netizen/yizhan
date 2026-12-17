@@ -100,7 +100,7 @@ function mappings(){
   }
  }
  save(c,'mapping')
- out('mapping.csv','\ufeff主题,列序,类别,单品,图集,分件,左,上,宽,高\n'+catalog.map(a=>[theme[a.id],a.zone+1,a.name,a.item,'assets/resources/clay/'+a.id+'.png',a.key,...a.rect].join(',')).join('\n')+'\n')
+ out('mapping.csv','\ufeff主题,列序,类别,单品,图集,分件,左,上,宽,高\n'+catalog.map(a=>[theme[a.id],a.zone+1,a.name,a.item,'assets/resources/clay/'+a.id+'/'+a.id+'.png',a.key,...a.rect].join(',')).join('\n')+'\n')
 }
 function lessons(){
  for(let [i,keys] of [['a',['t1','t2','t3','t4','t5','wrap']],['b',['t6','t7','t8','t9','t10','t11']]]){

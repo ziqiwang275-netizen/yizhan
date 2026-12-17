@@ -1,5 +1,5 @@
 import type { SortTheme } from '../core/categories';
-import type { Package, Zone } from '../core/types';
+import type { Package, PackEvent, Zone } from '../core/types';
 import { occupiedSlots, availableSlots, isLocked, isWrapping, packageSlots } from '../core/shelf';
 import type { Point2D } from './coord';
 import { DESIGN_W, ICON, type Layout } from './layout';
@@ -140,6 +140,52 @@ export function shelfState(zone: Zone, held: Package | null, active: boolean, sh
 
 /** 整段演出与判定异步。曲线按绝对时间采样，跳帧不会漏掉盖印。 */
 export const PACK_TIME = 0.48;
+export const STAMP_AT = .2;
+export const RECEIPT_LIFE = .58;
+export interface Dispatch {
+  orderZone?: number;
+  born: number;
+  zone: number;
+  points: number;
+  vip: boolean;
+  alert: boolean;
+  chain: number;
+  struck: boolean;
+}
+
+/** 只合并演出。首笔定窗，连包数、危急和赏金均取自已结算事件。 */
+export function collectDispatch(groups: Dispatch[], ev: PackEvent, now: number): Dispatch {
+  let group = groups[groups.length-1];
+  if (!group || now-group.born > .25+1e-9) {
+    group = {born:now,zone:ev.zone,points:0,vip:false,alert:true,chain:1,struck:false};
+    groups.push(group);
+  }
+  if (ev.groupOrder) group.orderZone = ev.zone;
+  group.points += ev.gain + (ev.placeGain ?? 0);
+  group.chain = ev.chain;
+  group.vip ||= !!ev.vipBonus;
+  group.alert &&= ev.multipliers.alert === 2;
+  return group;
+}
+
+export function strikeOnce(group: Dispatch, now: number): boolean {
+  if (group.struck || now-group.born < STAMP_AT-1e-9) return false;
+  group.struck = true;
+  return true;
+}
+
+/** 从发货列向两侧寻找连续空位。分签优先于普通入架分。 */
+export function reserveReceipt(free: boolean[], origin: number, span: number): number {
+  for (let d=0; d<free.length; d++) {
+    for (const start of [origin-d,origin+d]) {
+      if (start<0 || start+span>free.length) continue;
+      if (!free.slice(start,start+span).every(Boolean)) continue;
+      free.fill(false,start,start+span);
+      return start;
+    }
+  }
+  return -1;
+}
 
 export function easeSpan(time: number, start: number, end: number): number {
   const u = Math.min(1, Math.max(0, (time-start)/(end-start)));
@@ -159,8 +205,8 @@ export function packPose(age: number) {
     seal: press*(1-lift),
     stampAlpha: easeSpan(age, 0.09, 0.135)*(1-lift),
     marked: age >= 0.2,
-    sx: 1 + impact*0.09 - rebound*0.035,
-    sy: 1 - impact*0.12 + rebound*0.055,
+    sx: 1 + impact*.135 - rebound*.045,
+    sy: 1 - impact*.165 + rebound*.074,
     alpha: 1-easeSpan(age, 0.31, PACK_TIME),
   };
 }

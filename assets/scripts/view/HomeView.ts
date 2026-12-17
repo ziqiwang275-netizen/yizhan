@@ -1,11 +1,12 @@
+import { english, uiText } from './localization';
 import type { Node } from 'cc';
 import { MAX_STARS } from '../core/levels';
 import type { Mode } from '../core/types';
 import { totalStars, type SaveData } from '../platform/storage';
 import { drawSparkle, type CatWidget } from './art';
-import { dimensions, icon, picture } from './clay';
+import { dimensions, picture } from './clay';
 import { reducedMotion } from './TapProxy';
-import { homeIdle } from './clayMotion';
+import { lobbyPose } from './actorMotion';
 import type { Rect2D } from './coord';
 import { DESIGN_W, type Frame } from './layout';
 import {
@@ -13,8 +14,12 @@ import {
   makeLabel, makeNode, strokePoly, strokeRoundRect,
 } from './style';
 
+function entryIcon(parent: Node, key: string, x: number, y: number, size: number) {
+  return picture(parent,'entry',key,x-size/2,y-size/2,size,size,'fit');
+}
+
 // 身体、爪子保留 440 × 396 原画布偏移。耳朵与头部的转轴从 1254 宽的母版换算。
-function mascot(parent: Node, f: Frame, reduced: boolean): CatWidget {
+function mascot(parent: Node, f: Frame): CatWidget {
   const {actorW, short} = f.brand;
   const w = actorW*f.k;
   const node = makeNode('mascotAChai', parent, DESIGN_W*.505-w/2, f.desk+(short ? 4 : 6)*f.k-w*.85);
@@ -25,7 +30,7 @@ function mascot(parent: Node, f: Frame, reduced: boolean): CatWidget {
     const [,,width,height,dx,dy] = dimensions('home',key);
     return picture(parent,'home',key,dx-x,dy-y,width,height);
   }
-  picture(node,'common','rack_shadow',89,347,241,14);
+  picture(node,'home','rack_shadow',89,347,241,14);
   const body = makeNode('breathing',node);
   const tail = makeNode('curl',body,120,320);
   layer(tail,'tail',120,320);
@@ -43,7 +48,7 @@ function mascot(parent: Node, f: Frame, reduced: boolean): CatWidget {
     strokePoly(lids,[[cx-10,cy+2],[cx-5,cy-1],[cx+3,cy-2],[cx+10,cy-1]],'#4b2d1c',3,false);
   }
   closed.active = false;
-  const shadow = picture(node,'common','rack_shadow',128,363,183,19);
+  const shadow = picture(node,'home','rack_shadow',128,363,183,19);
   const hold = makeNode('hold',node,158.4,374);
   layer(hold,'dog_parcel',158.4,374);
   const left = makeNode('leftPaw',hold);
@@ -53,8 +58,7 @@ function mascot(parent: Node, f: Frame, reduced: boolean): CatWidget {
   const cuffs = makeNode('sleeves',node);
   layer(cuffs,'dog_cuffs');
   return {node, redraw(_mood, time) {
-    if (reduced) return;
-    const a = homeIdle(time);
+    const a = lobbyPose(time,reducedMotion());
     const dy = (-6*a.breath+2*a.headDip+3*a.settle)*u;
     body.setPosition(0,-dy);
     cuffs.setPosition(0,-dy);
@@ -74,7 +78,7 @@ function mascot(parent: Node, f: Frame, reduced: boolean): CatWidget {
   }};
 }
 
-function storefront(root: Node, f: Frame, reduced: boolean) {
+function storefront(root: Node, f: Frame) {
   const scene = makeNode('storefront',root);
   const {width:W,k} = f;
   const H = f.height/k, y = f.desk/k, foot = f.entries[0].y/k;
@@ -82,7 +86,7 @@ function storefront(root: Node, f: Frame, reduced: boolean) {
   const part = (key: string, x: number, top: number, w: number, h: number, fit = false) =>
     picture(scene,'home',key,x*k,top*k,w*k,h*k,fit ? 'fit' : 'stretch');
   const shadow = (cx: number, cy: number, w: number, h: number) =>
-    picture(scene,'common','rack_shadow',(cx-w/2)*k,(cy-h/2)*k,w*k,h*k);
+    picture(scene,'home','rack_shadow',(cx-w/2)*k,(cy-h/2)*k,w*k,h*k);
   const side = Math.max(W,y+12), room = W*.803, roof = signY+signW*.19;
   const van = short ? 65 : W*.191;
   part('street',W-side,y+12-side,side,side);
@@ -92,25 +96,36 @@ function storefront(root: Node, f: Frame, reduced: boolean) {
   part('stockroom',-4,roof,room,Math.max(1,y+4-roof));
   part('canopy',-9,roof,room+26,short ? 44 : W*.146);
   const mid = W*.489, h = signW*.257;
-  const sign = part('sign',mid-signW/2,signY,signW,h);
+  const sign = english()?makeNode('sign',scene,mid*k,(signY+h/2)*k):part('sign',mid-signW/2,signY,signW,h);
+  if(english()){
+    const a=signW*k,b=h*k;
+    const board=addGraphics(sign,a,b);
+    fillRoundRect(board,-a/2,-b*.43,a,b*.94,b*.36,'#984024');
+    fillRoundRect(board,-a/2,-b*.5,a,b*.94,b*.36,'#ffb469');
+    fillRoundRect(board,-a/2+4*k,-b*.5+4*k,a-8*k,b*.94-8*k,b*.32,'#de5b31');
+    const word=makeLabel(sign,'Parcel Pal',0,b*.012,Math.round(a*.168),'#fff1c8',{lw:6,stroke:'#a74320',weight:700});
+    word.label.enableShadow=true;
+    word.label.shadowColor=word.label.outlineColor;
+  }
   sign.angle = 1.2;
-  for (const i of [-1,1]) icon(sign,'rack_rivet',i*signW*.459*k,0,(short ? 6 : 7)*k);
+  const pin=(short?6:7)*k;
+  for (const i of [-1,1]) picture(sign,'home','rack_rivet',i*signW*.459*k-pin/2,-pin/2,pin,pin);
   const d = signW*.26;
   part('parcel_wings',mid+6-d/2,signY+4-d/2,d,d,true);
   const spark = addGraphics(makeNode('shine',scene,(mid+6)*k,(signY+4)*k),d*k,d*k);
   drawSparkle(spark,d*.53*k,-3*k,d*.14*k,'#fffbe8');
   drawSparkle(spark,d*.62*k,5*k,d*.076*k,'#fffbe8');
   part('vine',mid-signW*.588,signY-8,signW*.238,signW*.317);
-  picture(scene,'common','mint',-3*k,(y+4)*k,(W+6)*k,(H-y)*k,'slice');
-  picture(scene,'common','cream',9*k,(y+12)*k,(W-18)*k,(H-y)*k,'slice');
-  for (const x of [6,W-6]) for (const cy of [y+35,foot+7]) icon(scene,'rack_rivet',x*k,cy*k,6*k);
+  picture(scene,'entry','mint',-3*k,(y+4)*k,(W+6)*k,(H-y)*k,'slice');
+  picture(scene,'entry','cream',9*k,(y+12)*k,(W-18)*k,(H-y)*k,'slice');
+  for (const x of [6,W-6]) for (const cy of [y+35,foot+7]) entryIcon(scene,'rack_rivet',x*k,cy*k,6*k);
   const wood = foot+(short ? 20 : 29);
   part('counter_top',0,wood,W,H-wood);
   part('counter',-2,foot+(short ? 17 : 24),W+4,short ? 22 : 28);
   part('counter_lip',0,H-15,W,16);
   const lip = short ? 23 : 32;
   part('counter',-6,y-lip*.44,W+12,lip);
-  const actor = mascot(scene,f,reduced);
+  const actor = mascot(scene,f);
   const s = short ? .76 : W/390;
   shadow(W*.114,y+4,58*s,9*s);
   part('flowers',W*.114-34*s,y-63.5*s,68*s,73*s,true);
@@ -129,80 +144,84 @@ function resources(root: Node, f: Frame, save: SaveData) {
   const d = dense ? 19*k : Math.min(width<=360 ? 23*k : 29*k,h*.79);
   const cx = (dense ? 13 : 17)*k;
   const pad = (dense ? 6 : 9)*k;
+  const pills=makeNode('pills',root),symbols=makeNode('balances',root);
   let x = 12*k;
   ['cash','heart','star'].forEach((key,i) => {
     const w = available*weights[i];
     // 九宫格按源像素留边，统一到资源条高的 48%，避免高分辨率下圆角变方。
     const scale = h*.48/Math.round(dimensions('home','pill')[3]*.38);
-    const pill = picture(root,'home','pill',0,0,w/scale,h/scale,'slice');
+    const pill = picture(pills,'home','pill',0,0,w/scale,h/scale,'slice');
     pill.setScale(scale,scale,1);
     pill.setPosition(x+w/2,-nav-h/2);
-    icon(root,key,x+cx,nav+h*.445,d);
+    entryIcon(symbols,key,x+cx,nav+h*.445,d);
     drawResourceValue(root,values[i],x+w-pad,nav+h*.44,w-pad-cx-d/2-3*k,
       Math.round((brand.short ? 19 : width>=420 ? 23 : 21)*k));
     x += w+7*k;
   });
 }
 
-function caption(root: Node, f: Frame, badge: string, text: string, challenge: boolean, count: number) {
+function caption(root: Node, f: Frame, badge: string, text: string, challenge: boolean) {
   const {k,chapter:y} = f;
   const size = Math.round((f.brand.short ? 15 : 16)*k);
   const w = (challenge ? 76 : 84)*k;
-  const x = (DESIGN_W-text.length*size-w-11*k)/2;
+  const x = (DESIGN_W-(english()?uiText(text).length*.58:text.length)*size-w-11*k)/2;
   const g = addGraphics(makeNode('chapter',root),DESIGN_W,f.height);
   fillRoundRect(g,x,y-11*k,w,22*k,11*k,'#185944');
   makeLabel(root,badge,x+w/2,y,size,'#fffbe7');
   makeLabel(root,text,x+w+11*k,y,size,'#694838',{align:'left'});
-  const bottom = f.bottom-12*k;
   for (const i of [-1,1]) {
     const end = x-16*k;
     fillRoundRect(g,i<0 ? 22*k : DESIGN_W-end,y-k,end-22*k,1.4*k,.7*k,'#dcb480');
-    icon(root,'rack_rivet',i<0 ? end : DESIGN_W-end,y,6*k);
-    const cx = DESIGN_W/2+i*78*k;
-    fillRoundRect(g,cx-13*k,bottom,26*k,1.3*k,.65*k,'#ad703f');
-    icon(root,'rack_rivet',cx-i*14*k,bottom,5*k);
+    entryIcon(root,'rack_rivet',i<0 ? end : DESIGN_W-end,y,6*k);
   }
-  makeLabel(root,'已收集 '+count+' 种包裹',DESIGN_W/2,bottom,Math.round(14*k),'#53311f');
+}
+
+function languageSwitch(root:Node,f:Frame) {
+  const k=f.k;
+  const rect=f.rect(12,f.top/k,72,44);
+  const holder=makeNode('language',root,rect.x+36*k,rect.y+22*k);
+  const g=addGraphics(holder,72*k,44*k);
+  fillRoundRect(g,-36*k,-16*k,72*k,32*k,16*k,'#155344');
+  strokeRoundRect(g,-35*k,-15*k,70*k,30*k,15*k,'#fff6dc',1.5*k);
+  makeLabel(holder,english()?'中文':'EN',0,-k,Math.round(16*k),'#fff6dc',{name:'languageText'});
+  return {rect,setPressed(depth:number){
+    holder.setPosition(rect.x+36*k,-rect.y-(22+depth*2)*k);
+  }};
 }
 
 const modes = [
-  ['clock','闯关挑战','mode_gold'], ['flame','今日爆单','mode_sky'], ['cup','解压分拣','mode_mint'],
+  ['clock','选择关卡','mode_gold'], ['flame','今日爆单','mode_sky'], ['cup','解压分拣','mode_mint'],
 ];
 const entries = [['upgrade','驿站升级'], ['book','包裹图鉴'], ['task','每日任务'], ['calendar','每日签到']];
 
-function menuEntry(root: Node, f: Frame, rect: Rect2D, selected: number, dot: boolean) {
+function menuEntry(root: Node, f: Frame, rect: Rect2D, dot: boolean) {
   const {k,width,brand:{short}} = f;
   const {x,y,w,h} = rect;
   const index = f.modes.indexOf(rect);
   const card = index>=0;
+  const inset = card ? (short?3:5)*k : 0;
+  const plateH = h-2*inset;
   const [key,title,tile] = card ? modes[index] : entries[f.entries.indexOf(rect)];
   const visual = makeNode(key,root,x,y);
-  const r = (card ? short ? 15 : 20 : 12)*k;
+  const r = (card ? short ? 14 : 18 : 12)*k;
   if (card) {
-    const rim = addGraphics(makeNode('rim',visual),w,h);
-    fillRoundRect(rim,-k,k,w+2*k,h+3*k,r+k,'#703517',22);
-    fillRoundRect(rim,0,2*k,w,h+k,r,'#703517',34);
-    if (index===selected) {
-      fillRoundRect(rim,-2*k,-2*k,w+4*k,h+5*k,r+2*k,'#267359');
-      fillRoundRect(rim,-.5*k,-.5*k,w+k,h+k,r,'#fff4c8');
-    }
+    const rim = addGraphics(makeNode('rim',visual,0,inset),w,h);
+    fillRoundRect(rim,k,2*k,w-2*k,plateH+k,r,'#703517',38);
   }
   const d = Math.min(w*.88,h*.79);
   const sy = (short ? 44 : width>=420 ? 59 : 54)*k;
-  if (!card) picture(visual,'common','rack_shadow',0,sy*.855-5*k,w,10*k);
+  if (!card) picture(visual,'entry','rack_shadow',0,sy*.855-5*k,w,10*k);
   const face = makeNode('face',visual);
-  const plate = card ? picture(face,'home',tile,0,0,w,h) : null;
-  if (card) icon(face,key,w/2,h*.317,h*.58);
-  else picture(face,'common',key,(w-d)/2,d*.37-sy/2,d,sy,'fit');
-  const size = card ? short ? 18 : width>=420 ? 22 : 20 : short ? 16 : 17;
-  makeLabel(face,title,w/2,card ? h*.765 : h-13*k,Math.round(Math.min(size*k,(w-4*k)/4)),PAL.text);
-  if (index===selected) {
-    const radius = (short ? 9 : 11)*k;
-    const tick = addGraphics(makeNode('check',visual,w-11*k,11*k),26*k,26*k);
-    fillCircle(tick,0,0,radius+1.8*k,'#fffbe7');
-    fillCircle(tick,0,0,radius,'#198461');
-    strokePoly(tick,[[-.48*radius,0],[-.13*radius,.33*radius],[.52*radius,-.37*radius]],'#ffffff',radius*.25,false);
-  }
+  const plate = card ? picture(face,'home',tile,0,inset,w,plateH) : null;
+  const size = card ? short ? 16 : width>=420 ? 19 : 18 : short ? 15 : 16;
+  if (card) {
+    entryIcon(face,key,w/2,inset+plateH*.289,plateH*.61);
+    // 三个入口点击即跳转。右箭头明确去向，当前主键的模式由章签说明。
+    const arrow=addGraphics(makeNode('go',face,w-14*k,inset+14*k),20*k,20*k);
+    fillCircle(arrow,0,0,8.5*k,'#fffaf0',206);
+    strokePoly(arrow,[[-1.5*k,-3.3*k],[2*k,0],[-1.5*k,3.3*k]],'#28513f',1.9*k,false);
+  } else picture(face,'entry',key,(w-d)/2,d*.37-sy/2,d,sy,'fit');
+  makeLabel(face,title,w/2,card ? inset+plateH*.739 : h-13*k,Math.round(Math.min(size*k,(w-4*k)/4)),PAL.text);
   if (dot) {
     const notice = makeNode('notice',visual,w/2+d*.401,3*k);
     const radius = (short ? 7 : 8)*k;
@@ -216,25 +235,41 @@ function menuEntry(root: Node, f: Frame, rect: Rect2D, selected: number, dot: bo
     edge.active = reducedMotion() && depth>0;
     const dip = edge.active ? 0 : depth*2*k;
     face.setPosition(0,-dip);
-    plate?.setScale(1,1-dip/h,1);
+    plate?.setScale(1,1-dip/plateH,1);
     plate?.setPosition(w/2,-(h-dip)/2);
   };
 }
 
 export function drawHome(root: Node, f: Frame, save: SaveData, mode: Mode, chapter: number,
   chapterName: string, tier: string) {
-  const reduced = reducedMotion();
-  const actor = storefront(root,f,reduced);
+  const actor = storefront(root,f);
   resources(root,f,save);
   const selected = mode==='daily' ? 1 : mode==='relax' ? 2 : 0;
   caption(root,f,['第 '+chapter+' 章','今日榜','不计时'][selected],
-    [chapterName,'每日无尽',tier][selected],selected===0,save.codexUnlocked.length);
+    [chapterName,'每日无尽',tier][selected],selected===0);
+  const language=languageSwitch(root,f);
+  let invite: ((t:number)=>void)|undefined;
   return {
-    actor,
-    entry: (rect: Rect2D, dot: boolean) => menuEntry(root,f,rect,selected,dot),
+    language,
+    actor:{node:actor.node,redraw(mood,time) {
+      actor.redraw(mood,time);
+      invite?.(time);
+    }} as CatWidget,
+    entry: (rect: Rect2D, dot: boolean) => menuEntry(root,f,rect,dot),
     start(title: string) {
       const {x,y,w,h} = f.start;
-      return drawStartButton(makeNode('start',root,x+w/2,y+h/2),title,DESIGN_W,f.k,f.brand.short,reducedMotion);
+      const visual=makeNode('start',root,x+w/2,y+h/2);
+      const press=drawStartButton(visual,title,DESIGN_W,f.k,f.brand.short,reducedMotion);
+      const arrow=visual.getChildByName('play')!;
+      const anchor=arrow.position.x;
+      let held=false;
+      invite=t=>{
+        // 仅播放符号做一次向右的邀请，底板、文字和热区都静止。
+        const phase=t%3.8;
+        const dx=held||reducedMotion()||phase<1.4||phase>2.1 ? 0 : Math.sin((phase-1.4)/.7*Math.PI)**2*2.8*f.k;
+        arrow.setPosition(anchor+dx,arrow.position.y);
+      };
+      return (depth:number)=>{held=depth>0;press(depth);};
     },
   };
 }

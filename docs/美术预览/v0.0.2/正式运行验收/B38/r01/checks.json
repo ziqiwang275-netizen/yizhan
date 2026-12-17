@@ -1,0 +1,382 @@
+{
+  "scene": "Main.scene",
+  "creator": "3.8.8 Web Mobile debug",
+  "renderer": "Chrome SwiftShader DPR 2",
+  "date": "2026-12-17",
+  "before": "B37",
+  "after": "B38",
+  "tests": 167,
+  "openings": 99,
+  "drawCallTarget": 50,
+  "drawTargetMet": false,
+  "video": {
+    "frames": 432,
+    "fps": 30,
+    "loopSeconds": 10.8,
+    "pressureStillSeconds": 3.6
+  },
+  "atlas": {
+    "count": 11,
+    "pngBytes": 15637372,
+    "totalRgba8Bytes": 55317536,
+    "addedPngBytes": 1020106
+  },
+  "sizes": {
+    "360x640": {
+      "beforeCount": 17,
+      "afterCount": 22,
+      "faceMatches": 70,
+      "changedChannelsAtPose": {
+        "lv8": 13996,
+        "lv33": 1454,
+        "lv56": 2944,
+        "lv78": 12360,
+        "lv99": 1891,
+        "regionBusy": 0,
+        "promoBusy": 0,
+        "freshBusy": 0,
+        "nightBusy": 0,
+        "megaBusy": 0
+      },
+      "loopMismatches": 0,
+      "belowWindowMismatches": 0,
+      "drawCallsBeforeAfter": {
+        "lv1": [
+          76,
+          82
+        ],
+        "lv2": [
+          79,
+          85
+        ],
+        "lv8": [
+          89,
+          93
+        ],
+        "lv24": [
+          92,
+          98
+        ],
+        "lv33": [
+          95,
+          100
+        ],
+        "lv41": [
+          99,
+          102
+        ],
+        "lv42": [
+          100,
+          103
+        ],
+        "lv51": [
+          138,
+          141
+        ],
+        "lv56": [
+          145,
+          147
+        ],
+        "lv72": [
+          145,
+          147
+        ],
+        "lv78": [
+          145,
+          147
+        ],
+        "lv99": [
+          160,
+          159
+        ],
+        "regionBusy": [
+          124,
+          119
+        ],
+        "promoBusy": [
+          134,
+          130
+        ],
+        "freshBusy": [
+          214,
+          197
+        ],
+        "nightBusy": [
+          214,
+          197
+        ],
+        "megaBusy": [
+          217,
+          201
+        ]
+      }
+    },
+    "360x840": {
+      "beforeCount": 17,
+      "afterCount": 22,
+      "faceMatches": 70,
+      "changedChannelsAtPose": {
+        "lv8": 17599,
+        "lv33": 1781,
+        "lv56": 3730,
+        "lv78": 15471,
+        "lv99": 2387,
+        "regionBusy": 0,
+        "promoBusy": 0,
+        "freshBusy": 0,
+        "nightBusy": 0,
+        "megaBusy": 0
+      },
+      "loopMismatches": 0,
+      "belowWindowMismatches": 0,
+      "drawCallsBeforeAfter": {
+        "lv1": [
+          71,
+          77
+        ],
+        "lv2": [
+          74,
+          80
+        ],
+        "lv8": [
+          84,
+          88
+        ],
+        "lv24": [
+          87,
+          93
+        ],
+        "lv33": [
+          90,
+          95
+        ],
+        "lv41": [
+          94,
+          97
+        ],
+        "lv42": [
+          95,
+          98
+        ],
+        "lv51": [
+          126,
+          129
+        ],
+        "lv56": [
+          133,
+          135
+        ],
+        "lv72": [
+          133,
+          135
+        ],
+        "lv78": [
+          133,
+          135
+        ],
+        "lv99": [
+          148,
+          147
+        ],
+        "regionBusy": [
+          119,
+          114
+        ],
+        "promoBusy": [
+          129,
+          125
+        ],
+        "freshBusy": [
+          202,
+          185
+        ],
+        "nightBusy": [
+          202,
+          185
+        ],
+        "megaBusy": [
+          205,
+          189
+        ]
+      }
+    },
+    "390x845": {
+      "beforeCount": 17,
+      "afterCount": 22,
+      "faceMatches": 70,
+      "changedChannelsAtPose": {
+        "lv8": 23694,
+        "lv33": 2211,
+        "lv56": 5086,
+        "lv78": 21026,
+        "lv99": 3178,
+        "regionBusy": 0,
+        "promoBusy": 0,
+        "freshBusy": 0,
+        "nightBusy": 0,
+        "megaBusy": 0
+      },
+      "loopMismatches": 0,
+      "belowWindowMismatches": 0,
+      "drawCallsBeforeAfter": {
+        "lv1": [
+          73,
+          79
+        ],
+        "lv2": [
+          76,
+          82
+        ],
+        "lv8": [
+          86,
+          90
+        ],
+        "lv24": [
+          89,
+          95
+        ],
+        "lv33": [
+          92,
+          97
+        ],
+        "lv41": [
+          96,
+          99
+        ],
+        "lv42": [
+          97,
+          100
+        ],
+        "lv51": [
+          132,
+          135
+        ],
+        "lv56": [
+          139,
+          141
+        ],
+        "lv72": [
+          139,
+          141
+        ],
+        "lv78": [
+          139,
+          141
+        ],
+        "lv99": [
+          154,
+          153
+        ],
+        "regionBusy": [
+          121,
+          116
+        ],
+        "promoBusy": [
+          131,
+          127
+        ],
+        "freshBusy": [
+          208,
+          191
+        ],
+        "nightBusy": [
+          208,
+          191
+        ],
+        "megaBusy": [
+          211,
+          195
+        ]
+      }
+    },
+    "430x932": {
+      "beforeCount": 17,
+      "afterCount": 22,
+      "faceMatches": 70,
+      "changedChannelsAtPose": {
+        "lv8": 29157,
+        "lv33": 2849,
+        "lv56": 6185,
+        "lv78": 25628,
+        "lv99": 3922,
+        "regionBusy": 0,
+        "promoBusy": 0,
+        "freshBusy": 0,
+        "nightBusy": 0,
+        "megaBusy": 0
+      },
+      "loopMismatches": 0,
+      "belowWindowMismatches": 0,
+      "drawCallsBeforeAfter": {
+        "lv1": [
+          76,
+          82
+        ],
+        "lv2": [
+          79,
+          85
+        ],
+        "lv8": [
+          89,
+          93
+        ],
+        "lv24": [
+          92,
+          98
+        ],
+        "lv33": [
+          95,
+          100
+        ],
+        "lv41": [
+          99,
+          102
+        ],
+        "lv42": [
+          100,
+          103
+        ],
+        "lv51": [
+          134,
+          137
+        ],
+        "lv56": [
+          141,
+          143
+        ],
+        "lv72": [
+          141,
+          143
+        ],
+        "lv78": [
+          141,
+          143
+        ],
+        "lv99": [
+          156,
+          155
+        ],
+        "regionBusy": [
+          124,
+          119
+        ],
+        "promoBusy": [
+          134,
+          130
+        ],
+        "freshBusy": [
+          210,
+          193
+        ],
+        "nightBusy": [
+          210,
+          193
+        ],
+        "megaBusy": [
+          213,
+          197
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2547 @@
+{
+  "creator": "3.8.8 Web Mobile debug",
+  "scene": "Main.scene",
+  "comparison": "B38 → B39",
+  "browser": "Chrome SwiftShader DPR2",
+  "unitTests": 172,
+  "openings": 99,
+  "video": {
+    "fps": 30,
+    "frames": 540,
+    "duration": 18
+  },
+  "cadencePairs": {
+    "20Hz": 284,
+    "30Hz": 424,
+    "60Hz": 844
+  },
+  "drawGoal": 50,
+  "drawGoalMet": false,
+  "platformTested": false,
+  "samples": {
+    "360x640": {
+      "urge-400": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          103,
+          103,
+          103
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          104,
+          105,
+          106
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-1650": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 9s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          105,
+          105,
+          105
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-3250": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 8s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          103,
+          104,
+          104
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-10650": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          100,
+          100,
+          101
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "manual-1010": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          107,
+          106,
+          106
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "manual-1230": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          104,
+          104,
+          105
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-500": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          165,
+          165,
+          163
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-1340": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 3,
+        "flow": 0,
+        "caption": "抛锚 3s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          166,
+          163,
+          163
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-3610": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          165,
+          164,
+          164
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-1430": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 9,
+        "flow": 5,
+        "caption": "9s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          168,
+          165,
+          165
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-3610": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 7,
+        "flow": 3,
+        "caption": "停带7s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          167,
+          166,
+          166
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-6400": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 4,
+        "flow": 0,
+        "caption": "停带4s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          166,
+          165,
+          165
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-10350": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          165,
+          164,
+          164
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "alarm-1380": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 3,
+        "flow": 0,
+        "caption": "抛锚 3s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          158,
+          155,
+          155
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "alarm-3630": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "再漏 1 件就爆仓",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          154,
+          154,
+          154
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-480": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          159,
+          159,
+          159
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-730": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          156,
+          153,
+          152
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-810": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          160,
+          157,
+          156
+        ],
+        "dustNormalReduced": [
+          8,
+          0
+        ]
+      },
+      "group-950": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          160,
+          157,
+          156
+        ],
+        "dustNormalReduced": [
+          8,
+          0
+        ]
+      },
+      "group-1470": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          155,
+          153,
+          153
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "empty-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          153,
+          153,
+          153
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "locked-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          159,
+          159,
+          159
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "locked-1640": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          158,
+          158,
+          158
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-500": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          137,
+          135,
+          135
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-1240": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 10,
+        "flow": 6,
+        "caption": "停带 10s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          141,
+          137,
+          137
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-2360": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 9,
+        "flow": 5,
+        "caption": "停带 9s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          140,
+          136,
+          136
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-6700": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 4,
+        "flow": 0,
+        "caption": "停带 4s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          136,
+          134,
+          134
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-10700": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          135,
+          134,
+          134
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "heavy_express-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "超级云仓年货潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          99,
+          98,
+          99
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "scan_mystery-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "盲盒潮玩夜市",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          90,
+          89,
+          90
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "night_rush-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "星夜双十一潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          96,
+          95,
+          96
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "dual_turbo-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          131,
+          130,
+          130
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "return_storm-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "电商售后退货潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          98,
+          97,
+          98
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "easy-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "悠闲档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          74,
+          68,
+          68
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "mild-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "舒缓档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          81,
+          75,
+          76
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "brisk-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "轻快档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          83,
+          77,
+          77
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      }
+    },
+    "360x840": {
+      "urge-400": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          98,
+          98,
+          98
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          100,
+          101,
+          101
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-1650": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 9s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          100,
+          100,
+          100
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-3250": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 8s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          97,
+          98,
+          99
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-10650": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          96,
+          96,
+          96
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "manual-1010": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          101,
+          100,
+          101
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "manual-1230": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          100,
+          100,
+          100
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-500": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          151,
+          151,
+          151
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-1340": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 3,
+        "flow": 0,
+        "caption": "抛锚 3s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          154,
+          151,
+          151
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-3610": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          155,
+          154,
+          152
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-1430": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 9,
+        "flow": 5,
+        "caption": "9s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          156,
+          153,
+          153
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-3610": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 7,
+        "flow": 3,
+        "caption": "停带7s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          155,
+          154,
+          154
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-6400": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 4,
+        "flow": 0,
+        "caption": "停带4s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          154,
+          153,
+          153
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-10350": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          155,
+          154,
+          152
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "alarm-1380": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 3,
+        "flow": 0,
+        "caption": "抛锚 3s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          146,
+          143,
+          143
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "alarm-3630": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "再漏 1 件就爆仓",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          142,
+          142,
+          142
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-480": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          149,
+          149,
+          147
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-730": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          144,
+          141,
+          140
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-810": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          148,
+          145,
+          144
+        ],
+        "dustNormalReduced": [
+          8,
+          0
+        ]
+      },
+      "group-950": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          148,
+          145,
+          144
+        ],
+        "dustNormalReduced": [
+          8,
+          0
+        ]
+      },
+      "group-1470": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          143,
+          141,
+          141
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "empty-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          141,
+          141,
+          141
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "locked-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          147,
+          147,
+          147
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "locked-1640": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          146,
+          146,
+          146
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-500": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          125,
+          123,
+          123
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-1240": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 10,
+        "flow": 6,
+        "caption": "停带 10s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          129,
+          125,
+          125
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-2360": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 9,
+        "flow": 5,
+        "caption": "停带 9s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          128,
+          124,
+          124
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-6700": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 4,
+        "flow": 0,
+        "caption": "停带 4s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          124,
+          122,
+          122
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-10700": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          123,
+          122,
+          122
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "heavy_express-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "超级云仓年货潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          95,
+          94,
+          94
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "scan_mystery-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "盲盒潮玩夜市",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          86,
+          85,
+          85
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "night_rush-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "星夜双十一潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          92,
+          91,
+          91
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "dual_turbo-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          119,
+          118,
+          118
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "return_storm-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "电商售后退货潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          94,
+          93,
+          93
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "easy-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "悠闲档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          69,
+          63,
+          63
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "mild-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "舒缓档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          77,
+          71,
+          71
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "brisk-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "轻快档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          77,
+          71,
+          72
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      }
+    },
+    "390x845": {
+      "urge-400": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          100,
+          100,
+          100
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          102,
+          103,
+          103
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-1650": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 9s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          102,
+          102,
+          102
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-3250": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 8s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          99,
+          100,
+          101
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-10650": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          98,
+          98,
+          98
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "manual-1010": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          104,
+          103,
+          103
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "manual-1230": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          102,
+          102,
+          102
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-500": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          157,
+          157,
+          157
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-1340": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 3,
+        "flow": 0,
+        "caption": "抛锚 3s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          160,
+          157,
+          157
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-3610": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          159,
+          158,
+          158
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-1430": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 9,
+        "flow": 5,
+        "caption": "9s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          162,
+          159,
+          159
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-3610": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 7,
+        "flow": 3,
+        "caption": "停带7s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          161,
+          160,
+          160
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-6400": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 4,
+        "flow": 0,
+        "caption": "停带4s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          160,
+          159,
+          159
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-10350": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          159,
+          158,
+          158
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "alarm-1380": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 3,
+        "flow": 0,
+        "caption": "抛锚 3s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          152,
+          149,
+          149
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "alarm-3630": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "再漏 1 件就爆仓",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          148,
+          148,
+          148
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-480": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          153,
+          153,
+          153
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-730": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          150,
+          147,
+          146
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-810": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          154,
+          151,
+          150
+        ],
+        "dustNormalReduced": [
+          8,
+          0
+        ]
+      },
+      "group-950": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          154,
+          151,
+          150
+        ],
+        "dustNormalReduced": [
+          8,
+          0
+        ]
+      },
+      "group-1470": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          149,
+          147,
+          147
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "empty-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          147,
+          147,
+          147
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "locked-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          153,
+          153,
+          153
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "locked-1640": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          152,
+          152,
+          152
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-500": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          131,
+          129,
+          129
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-1240": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 10,
+        "flow": 6,
+        "caption": "停带 10s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          135,
+          131,
+          131
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-2360": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 9,
+        "flow": 5,
+        "caption": "停带 9s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          134,
+          130,
+          130
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-6700": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 4,
+        "flow": 0,
+        "caption": "停带 4s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          130,
+          128,
+          128
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-10700": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          129,
+          128,
+          128
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "heavy_express-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "超级云仓年货潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          97,
+          96,
+          96
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "scan_mystery-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "盲盒潮玩夜市",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          88,
+          87,
+          87
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "night_rush-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "星夜双十一潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          94,
+          93,
+          93
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "dual_turbo-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          125,
+          124,
+          124
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "return_storm-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "电商售后退货潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          96,
+          95,
+          95
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "easy-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "悠闲档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          71,
+          65,
+          65
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "mild-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "舒缓档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          78,
+          72,
+          73
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "brisk-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "轻快档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          80,
+          74,
+          74
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      }
+    },
+    "430x932": {
+      "urge-400": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          103,
+          103,
+          103
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          104,
+          105,
+          106
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-1650": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 9s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          104,
+          104,
+          105
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-3250": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 8s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          103,
+          104,
+          104
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "urge-10650": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          101,
+          101,
+          101
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "manual-1010": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          107,
+          106,
+          106
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "manual-1230": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "西区催件 10s",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          104,
+          104,
+          105
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-500": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          159,
+          159,
+          159
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-1340": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 3,
+        "flow": 0,
+        "caption": "抛锚 3s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          162,
+          159,
+          159
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "stall-3610": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          159,
+          158,
+          160
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-1430": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 9,
+        "flow": 5,
+        "caption": "9s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          164,
+          161,
+          161
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-3610": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 7,
+        "flow": 3,
+        "caption": "停带7s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          163,
+          162,
+          162
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-6400": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 4,
+        "flow": 0,
+        "caption": "停带4s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          162,
+          161,
+          161
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "overlap-10350": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "急件优先",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          159,
+          158,
+          160
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "alarm-1380": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 3,
+        "flow": 0,
+        "caption": "抛锚 3s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          154,
+          151,
+          151
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "alarm-3630": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "再漏 1 件就爆仓",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          150,
+          150,
+          150
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-480": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          153,
+          153,
+          155
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-730": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          152,
+          149,
+          148
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "group-810": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          156,
+          153,
+          152
+        ],
+        "dustNormalReduced": [
+          8,
+          0
+        ]
+      },
+      "group-950": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "团购发货",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          156,
+          153,
+          152
+        ],
+        "dustNormalReduced": [
+          8,
+          0
+        ]
+      },
+      "group-1470": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          149,
+          147,
+          149
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "empty-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          149,
+          149,
+          149
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "locked-810": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          155,
+          155,
+          155
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "locked-1640": {
+        "score": 1860,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "爆单高峰",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          154,
+          154,
+          154
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-500": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "加速",
+        "drawsB38B39Reduced": [
+          131,
+          129,
+          131
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-1240": {
+        "score": 2060,
+        "wave": 1,
+        "stop": 10,
+        "flow": 6,
+        "caption": "停带 10s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          137,
+          133,
+          133
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-2360": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 9,
+        "flow": 5,
+        "caption": "停带 9s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          136,
+          132,
+          132
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-6700": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 4,
+        "flow": 0,
+        "caption": "停带 4s",
+        "pace": "停带",
+        "drawsB38B39Reduced": [
+          132,
+          130,
+          130
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "wave-10700": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          131,
+          130,
+          130
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "heavy_express-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "超级云仓年货潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          99,
+          98,
+          99
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "scan_mystery-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "盲盒潮玩夜市",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          90,
+          89,
+          90
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "night_rush-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "星夜双十一潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          96,
+          95,
+          96
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "dual_turbo-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "双带鲜活狂飙夜",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          127,
+          126,
+          126
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "return_storm-1300": {
+        "score": 2060,
+        "wave": 2,
+        "stop": 0,
+        "flow": 0,
+        "caption": "电商售后退货潮",
+        "pace": "",
+        "drawsB38B39Reduced": [
+          98,
+          97,
+          98
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "easy-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "悠闲档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          74,
+          68,
+          68
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "mild-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "舒缓档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          81,
+          75,
+          76
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      },
+      "brisk-1040": {
+        "score": 0,
+        "wave": 1,
+        "stop": 0,
+        "flow": 0,
+        "caption": "轻快档",
+        "pace": "不计时",
+        "drawsB38B39Reduced": [
+          83,
+          77,
+          77
+        ],
+        "dustNormalReduced": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

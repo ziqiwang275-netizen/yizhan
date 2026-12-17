@@ -1,0 +1,9860 @@
+{
+ "date": "2026-12-17",
+ "platforms": {
+  "wechatgame": {
+   "mainBytes": 2743609,
+   "total": 15345710,
+   "margin": 456391,
+   "firstScreen": 5909561,
+   "preload": [
+    "resources",
+    "main"
+   ],
+   "sizes": {
+    "collection": 1055238,
+    "fresh": 1008080,
+    "lobby": 3165952,
+    "mega": 910159,
+    "night": 944389,
+    "promo": 739324,
+    "region": 735460,
+    "shared": 2848483,
+    "workshop": 1195016
+   }
+  },
+  "bytedance-mini-game": {
+   "mainBytes": 2643555,
+   "total": 15245656,
+   "margin": 556445,
+   "firstScreen": 5809507,
+   "preload": [
+    "resources",
+    "main"
+   ],
+   "sizes": {
+    "collection": 1055238,
+    "fresh": 1008080,
+    "lobby": 3165952,
+    "mega": 910159,
+    "night": 944389,
+    "promo": 739324,
+    "region": 735460,
+    "shared": 2848483,
+    "workshop": 1195016
+   }
+  }
+ },
+ "baseline": {
+  "wechatgame": {
+   "debug": [
+    "false",
+    "false"
+   ],
+   "files": 54,
+   "size": 14926414,
+   "subpackages": 0,
+   "scripts": 2113226,
+   "atlases": 11,
+   "atlasBytes": 12182764,
+   "zipBytes": 13051698
+  },
+  "bytedance-mini-game": {
+   "debug": [
+    "false",
+    "false"
+   ],
+   "files": 51,
+   "size": 14826360,
+   "subpackages": 0,
+   "scripts": 2022839,
+   "atlases": 11,
+   "atlasBytes": 12182764,
+   "zipBytes": 13016211
+  }
+ },
+ "mainBudgetBytes": 3200000,
+ "device": null,
+ "hostIDE": null,
+ "logs": {
+  "check-meta": [
+   "chapters 70",
+   "upgrades 62662",
+   "credit ok",
+   "book ok",
+   "{\"width\":360,\"height\":640,\"states\":106,\"buttons\":1192,\"days\":[\"2026-12-17\",\"2026-12-16\",\"2026-12-15\",\"2026-12-14\",\"2026-12-13\"],\"min\":44,\"chapters\":70,\"errors\":[]}",
+   "chapters 70",
+   "upgrades 62662",
+   "credit ok",
+   "book ok",
+   "{\"width\":390,\"height\":845,\"states\":106,\"buttons\":1192,\"days\":[\"2026-12-17\",\"2026-12-16\",\"2026-12-15\",\"2026-12-14\",\"2026-12-13\"],\"min\":44,\"chapters\":70,\"errors\":[]}",
+   "chapters 70",
+   "upgrades 62662",
+   "credit ok",
+   "book ok",
+   "{\"width\":430,\"height\":932,\"states\":106,\"buttons\":1192,\"days\":[\"2026-12-17\",\"2026-12-16\",\"2026-12-15\",\"2026-12-14\",\"2026-12-13\"],\"min\":44,\"chapters\":70,\"errors\":[]}",
+   "chapters 70",
+   "upgrades 62662",
+   "credit ok",
+   "book ok",
+   "{\"width\":360,\"height\":840,\"states\":106,\"buttons\":1192,\"days\":[\"2026-12-17\",\"2026-12-16\",\"2026-12-15\",\"2026-12-14\",\"2026-12-13\"],\"min\":44,\"chapters\":70,\"errors\":[]}"
+  ],
+  "check-result": [
+   "360 640 25 84",
+   "390 845 25 84",
+   "430 932 25 84",
+   "360 840 25 84",
+   "direct / disabled / cancel / blur / mask passed",
+   "helper cancelled / unavailable / success passed",
+   "buy cancelled / unavailable / success passed",
+   "clear cancelled / unavailable / success passed",
+   "revive cancelled / unavailable / success passed",
+   "dailyRevive cancelled / unavailable / success passed",
+   "win cancelled / unavailable / success passed",
+   "daily cancelled / unavailable / success passed",
+   "routing / resize / reward once passed"
+  ],
+  "check-daylight": [
+   "390x845 22 70 {\"lv8\":23694,\"lv33\":2211,\"lv56\":5086,\"lv78\":21026,\"lv99\":3178,\"regionBusy\":0,\"promoBusy\":0,\"freshBusy\":0,\"nightBusy\":0,\"megaBusy\":0}",
+   "360x640 22 70 {\"lv8\":13995,\"lv33\":1454,\"lv56\":2944,\"lv78\":12360,\"lv99\":1891,\"regionBusy\":0,\"promoBusy\":0,\"freshBusy\":0,\"nightBusy\":0,\"megaBusy\":0}",
+   "430x932 22 70 {\"lv8\":29157,\"lv33\":2849,\"lv56\":6185,\"lv78\":25628,\"lv99\":3922,\"regionBusy\":0,\"promoBusy\":0,\"freshBusy\":0,\"nightBusy\":0,\"megaBusy\":0}",
+   "360x840 22 70 {\"lv8\":17599,\"lv33\":1781,\"lv56\":3730,\"lv78\":15468,\"lv99\":2387,\"regionBusy\":0,\"promoBusy\":0,\"freshBusy\":0,\"nightBusy\":0,\"megaBusy\":0}"
+  ],
+  "modes": [
+   "390 845 74 passed",
+   "360 640 74 passed",
+   "430 932 74 passed",
+   "360 840 74 passed"
+  ],
+  "extra": [
+   "gestures 390 passed",
+   "group 20 41 paired view samples",
+   "group 30 61 paired view samples",
+   "group 60 121 paired view samples",
+   "stall 20 81 paired view samples",
+   "stall 30 121 paired view samples",
+   "stall 60 241 paired view samples",
+   "urge 20 81 paired view samples",
+   "urge 30 121 paired view samples",
+   "urge 60 241 paired view samples",
+   "wave 20 81 paired view samples",
+   "wave 30 121 paired view samples",
+   "wave 60 241 paired view samples",
+   "gestures 360 passed",
+   "gestures 430 passed",
+   "gestures 360 passed"
+  ],
+  "open": [
+   "Cocos scene coverage { region: 20, promo: 20, fresh: 20, night: 20, mega: 19 }",
+   "Ignored attempt to cancel a touchcancel event with cancelable=false, for example because scrolling is in progress and cannot be in",
+   "Peak fixture {",
+   "  placed: 16,",
+   "  packs: 4,",
+   "  belt: 0,",
+   "  drag: false,",
+   "  returning: 0,",
+   "  flights: 0,",
+   "  rush: true",
+   "}",
+   "Drag and uninterrupted seal { contact: true, press: true, imprint: true, clean: true }",
+   "Ignored attempt to cancel a touchcancel event with cancelable=false, for example because scrolling is in progress and cannot be in",
+   "Clear cancellation, single use and pause edge passed",
+   "Short screen, edge cancellation, modal isolation and paused resize passed"
+  ],
+  "cycle": [
+   "0 [ 17, 46827448, 4839148, undefined ] [ 10, 44017984, 120116, undefined ] [ 42, 25408124, 21355760, undefined ]",
+   "1 [ 17, 46827448, 4839724, undefined ] [ 10, 44017984, 120692, undefined ] [ 42, 25408124, 21356336, undefined ]",
+   "2 [ 17, 46827448, 4839724, undefined ] [ 10, 44017984, 120692, undefined ] [ 42, 25408124, 21356336, undefined ]",
+   "3 [ 17, 46827448, 4839724, undefined ] [ 10, 44017984, 120692, undefined ] [ 42, 25408124, 21356336, undefined ]",
+   "4 [ 17, 46827448, 4839724, undefined ] [ 10, 44017984, 120692, undefined ] [ 42, 25408124, 21356336, undefined ]",
+   "1 [ 39, 2422 ]",
+   "2 [ 39, 11738 ]",
+   "51 [ 39, 113613 ]",
+   "56 [ 39, 93912 ]",
+   "97 [ 34, 173621 ]",
+   "98 [ 34, 169806 ]",
+   "99 [ 34, 170285 ]"
+  ],
+  "start": [
+   "showTasks [ 'lobby', 'shared' ]",
+   "showCodex [ 'collection', 'lobby', 'shared' ]",
+   "start [ 'lobby', 'region', 'shared', 'workshop' ]",
+   "startLevel [ 'fresh', 'lobby', 'shared', 'workshop' ]",
+   "lobby retry home 4",
+   "shared retry levels 4",
+   "collection retry codex 4",
+   "fresh retry game 4"
+  ],
+  "clip": [
+   "rush 63 [ 36, 56790, 3, 3, 0, 0 ] 50",
+   "peak 126 [ 33, 8447, 5, 21, 0, 0 ] 47",
+   "stall 126 [ 40, 1860, 0, 0, 0, 0 ] 40",
+   "group 60 [ 35, 2060, 1, 0, 0, 0 ] 40"
+  ]
+ },
+ "pngDelta": {
+  "390x845": {
+   "book.png": {
+    "pixels": 1318200,
+    "changed": 3003,
+    "meanAbs": 0.00297
+   },
+   "daily.png": {
+    "pixels": 1318200,
+    "changed": 4803,
+    "meanAbs": 0.00587
+   },
+   "freshBusy.png": {
+    "pixels": 1318200,
+    "changed": 1463,
+    "meanAbs": 0.00296
+   },
+   "home.png": {
+    "pixels": 1318200,
+    "changed": 2234,
+    "meanAbs": 0.00246
+   },
+   "levels.png": {
+    "pixels": 1318200,
+    "changed": 4526,
+    "meanAbs": 0.00639
+   },
+   "lv1.png": {
+    "pixels": 1318200,
+    "changed": 949,
+    "meanAbs": 0.00157
+   },
+   "lv2.png": {
+    "pixels": 1318200,
+    "changed": 967,
+    "meanAbs": 0.00145
+   },
+   "lv24.png": {
+    "pixels": 1318200,
+    "changed": 1091,
+    "meanAbs": 0.00149
+   },
+   "lv33.png": {
+    "pixels": 1318200,
+    "changed": 1157,
+    "meanAbs": 0.00153
+   },
+   "lv41.png": {
+    "pixels": 1318200,
+    "changed": 1203,
+    "meanAbs": 0.00203
+   },
+   "lv42.png": {
+    "pixels": 1318200,
+    "changed": 1198,
+    "meanAbs": 0.00257
+   },
+   "lv51.png": {
+    "pixels": 1318200,
+    "changed": 1212,
+    "meanAbs": 0.00257
+   },
+   "lv56.png": {
+    "pixels": 1318200,
+    "changed": 1321,
+    "meanAbs": 0.00272
+   },
+   "lv72.png": {
+    "pixels": 1318200,
+    "changed": 1327,
+    "meanAbs": 0.00244
+   },
+   "lv78.png": {
+    "pixels": 1318200,
+    "changed": 1330,
+    "meanAbs": 0.00245
+   },
+   "lv8.png": {
+    "pixels": 1318200,
+    "changed": 1173,
+    "meanAbs": 0.00181
+   },
+   "lv99.png": {
+    "pixels": 1318200,
+    "changed": 1265,
+    "meanAbs": 0.00236
+   },
+   "megaBusy.png": {
+    "pixels": 1318200,
+    "changed": 1410,
+    "meanAbs": 0.00262
+   },
+   "nightBusy.png": {
+    "pixels": 1318200,
+    "changed": 1479,
+    "meanAbs": 0.0027
+   },
+   "promoBusy.png": {
+    "pixels": 1318200,
+    "changed": 1315,
+    "meanAbs": 0.00184
+   },
+   "regionBusy.png": {
+    "pixels": 1318200,
+    "changed": 1276,
+    "meanAbs": 0.00202
+   },
+   "sign.png": {
+    "pixels": 1318200,
+    "changed": 2951,
+    "meanAbs": 0.00354
+   },
+   "tasks.png": {
+    "pixels": 1318200,
+    "changed": 2902,
+    "meanAbs": 0.00461
+   },
+   "upgrades.png": {
+    "pixels": 1318200,
+    "changed": 2745,
+    "meanAbs": 0.00336
+   }
+  },
+  "360x640": {
+   "book.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "daily.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "freshBusy.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "home.png": {
+    "pixels": 921600,
+    "changed": 320,
+    "meanAbs": 9e-05
+   },
+   "levels.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv1.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv2.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv24.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv33.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv41.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv42.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv51.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv56.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv72.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv78.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv8.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv99.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "megaBusy.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "nightBusy.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "promoBusy.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "regionBusy.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "sign.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "tasks.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "upgrades.png": {
+    "pixels": 921600,
+    "changed": 0,
+    "meanAbs": 0
+   }
+  },
+  "430x932": {
+   "book.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "daily.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "freshBusy.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "home.png": {
+    "pixels": 1603040,
+    "changed": 250,
+    "meanAbs": 4e-05
+   },
+   "levels.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv1.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv2.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv24.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv33.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv41.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv42.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv51.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv56.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv72.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv78.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv8.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv99.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "megaBusy.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "nightBusy.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "promoBusy.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "regionBusy.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "sign.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "tasks.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "upgrades.png": {
+    "pixels": 1603040,
+    "changed": 0,
+    "meanAbs": 0
+   }
+  },
+  "360x840": {
+   "book.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "daily.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "freshBusy.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "home.png": {
+    "pixels": 1209600,
+    "changed": 359,
+    "meanAbs": 8e-05
+   },
+   "levels.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv1.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv2.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv24.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv33.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv41.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv42.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv51.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv56.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv72.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv78.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv8.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "lv99.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "megaBusy.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "nightBusy.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "promoBusy.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "regionBusy.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "sign.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "tasks.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   },
+   "upgrades.png": {
+    "pixels": 1209600,
+    "changed": 0,
+    "meanAbs": 0
+   }
+  }
+ },
+ "routes": {
+  "showTasks": {
+   "groups": [
+    "lobby",
+    "shared"
+   ],
+   "pngBytes": 6011677
+  },
+  "showCodex": {
+   "groups": [
+    "collection",
+    "lobby",
+    "shared"
+   ],
+   "pngBytes": 7065693
+  },
+  "start": {
+   "groups": [
+    "lobby",
+    "region",
+    "shared",
+    "workshop"
+   ],
+   "pngBytes": 7939550
+  },
+  "startLevel": {
+   "groups": [
+    "fresh",
+    "lobby",
+    "shared",
+    "workshop"
+   ],
+   "pngBytes": 8212176
+  },
+  "retry-lobby": {
+   "rejected": 4,
+   "screen": "home"
+  },
+  "retry-shared": {
+   "rejected": 4,
+   "screen": "levels"
+  },
+  "retry-collection": {
+   "rejected": 4,
+   "screen": "codex"
+  },
+  "retry-fresh": {
+   "rejected": 4,
+   "screen": "game"
+  }
+ },
+ "artwork": {
+  "originalAtlasesUnchanged": 11,
+  "originalRects": 412,
+  "exactCopies": 16
+ },
+ "cold": {
+  "before": [
+   {
+    "ms": 2181,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 2224,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 2227,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 2220,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 2238,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 2241,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 2234,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   }
+  ],
+  "after": [
+   {
+    "ms": 2221,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 2241,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 2226,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 2231,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 2231,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 2206,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 2225,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   }
+  ]
+ },
+ "limited": {
+  "before": [
+   {
+    "ms": 6592,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 6623,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 6653,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   },
+   {
+    "ms": 6673,
+    "groups": [
+     "resources"
+    ],
+    "pngBytes": 5603733
+   }
+  ],
+  "after": [
+   {
+    "ms": 4646,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 4717,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 4738,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   },
+   {
+    "ms": 4718,
+    "groups": [
+     "lobby"
+    ],
+    "pngBytes": 3164579
+   }
+  ]
+ },
+ "unit": [
+  "B35 首页呼吸和接箱顺序，循环与减动不漂移",
+  "B35 先转眼再转头，拖动收小头部动作",
+  "B35 三笔复用首章，20 / 30 / 60 fps 都只压一次爪，尾巴跟随",
+  "B35 危急只压爪，解除后 200 ms 松肩，教学中断不补播",
+  "B35 举单爪贴单角，扶箱完成再正帽，收工双爪错开伸展",
+  "B35 柜台和结算角色图集分件完整且不越界",
+  "基础资源沿用 B27 字库和许可，主键与导航分件可用",
+  "合盖、贴带、落章、回弹与飞离按同一时间轴采样，跳帧不会丢印",
+  "异常箱在悬停时不开具回执，收件后先吞件再显示确认，超时复位",
+  "分层操作件全部来自常驻图集，评级章保留高清源帧",
+  "挑战、解压及每日主题都具备实际可生成的分区和单品图案",
+  "B40 合批分件与使用它们的图集一起加载，不依赖其他主题常驻",
+  "首页首包与关卡分包独立，图集路径及原生 UUID 唯一",
+  "原生图集尺寸、边距及帧间隔离",
+  "四种竖屏的暂停触控区域至少为 48 × 48，避开计时牌",
+  "首页沿用 B31 R02 触点，胶囊下移不挤走底部操作",
+  "悬停反馈区分分类错误、特殊装置、锁列与可上架状态",
+  "B33 按键短按立即反馈，滑出和再次按下独立回位",
+  "B33 静按抬起、回带中重抓、减动与落稳",
+  "B29 教学保护、溢出预警、爆仓与复活分别读取真实状态",
+  "B29 挑战向上读秒，每日向下读用时，解压无警报和时限",
+  "B29 急件按原始时长判末段，停带与加倍先后结束，拖起超时按实扣分",
+  "B30 四档两至六列共用柜体与热区边界，左右列缝不接收",
+  "B30 普通悬停不预判分类，大件按剩余格和缩格额度预览，锁列不亮皇冠",
+  "B30 轨道与包裹共用行程，跨停带末帧与提速波次同步",
+  "B31 分层店面随四档画幅定位，资源栏和柜台留在原触控区域外",
+  "B31 阿柴眨眼、动耳、看箱、握持和回稳分段播放，减动静止",
+  "B32 五主题面单按当前商品取帧，扫码前与目标分类无关",
+  "B32 教学框贴合大件双格、缩格、末格及易碎加固的真实位置",
+  "B32 店员工牌不接收投放，设备下沿和教学卡不侵入彼此",
+  "B34 两列即时清空，分签包括上架分，第二包倍率仍为 1.5",
+  "B34 第 56 关三笔合签按首笔计时，净增 8160，只触发一次落章",
+  "B34 危急与 VIP 混组，250 ms 更新原签不重响，251 ms 独立成组",
+  "B34 分签为瞄准列与教学让位，剩余空间不足时不叠签",
+  "B34 落章木击有清晰音头，普通、危急、VIP 和连包尾音区分且不削波",
+  "B38 各景关键动作和错时方向沿用 B12",
+  "B38 五景 10.8 秒首尾闭合，20、30、60 Hz 采样无越界",
+  "B38 急件降至 45%，警报与减动优先，抓取收静后恢复",
+  "B38 小型图集、主题章、受光和同纹理接触影均可寻址",
+  "P0-5：全部关卡 beltTime ≥ 2.0s 硬约束（含波次峰值与解压模式）",
+  "连击倍率分档",
+  "打包链倍率：1 → ×1，5+ → ×3",
+  "打包频率 = 1 ÷",
+  "放错分区：清连击、包裹留在传送带",
+  "正确放置：计分、连击递增、包裹离开传送带",
+  "连击倍率生效：第 5 件起 ×1.5",
+  "凑满整列 → 立即打包清空并给奖励",
+  "大件可一次性填满并触发打包",
+  "打包链：连续打包倍率递增，超时重置",
+  "顺手狂热状态：连击达 12 触发，7 秒内得分 ×2 且缠泡泡纸速度 ×2",
+  "极速手速奖励：包裹在传送带前 38% 迅速上架触发 fast=+25% 加分",
+  "爆仓复活（看广告救场）：清空传送带、溢出归零、赠送 6 秒喘息且每局限 1 次",
+  "爆仓警报：溢出 ≥2 时打包奖励 ×2",
+  "大件只需 1 格可用：剩 1 格时放入并立即触发打包",
+  "易碎件可放入非空列，并冻结该列",
+  "易碎件兜底加固时长固定，未满列到点后就地加固并恢复可用",
+  "回归：3 普通 + 1 易碎凑满 4 格，兜底加固瞬间立即整列打包消除全部 4 个包裹",
+  "方案 C：主动点击货架缠泡泡纸 0.4s 解锁（未满列恢复可用，满列立即整列打包）",
+  "全装置首秀关时停教学：L3/L4/L14/L24/L33/L42/L51 均有正确标记且第 2 件必刷对应新装置",
+  "回归：帮手遇到队首目标列被冻结时，应跳过并继续自动上架后面可放置的包裹",
+  "挑战模式：溢出满 3 格即失败，记 C / 0 星 / 未通关",
+  "挑战模式：时长结束未失败 → 正常结算并评级",
+  "评级阈值与「通关 = 评级 ≥ B」",
+  "解压模式：无失败、无计时、到达更慢、不评级",
+  "解压模式到达间隔为挑战模式的 1.5 倍",
+  "确定性：同种子同操作序列结果一致",
+  "拖起的包裹暂停移动",
+  "抛锚：传送带停顿 3 秒，剩余时间仍推进传送带",
+  "团购事件：立即为该列免费打包",
+  "开局预置：第 1 关开局即有「差 1 件满」的列",
+  "每一关都预置了「差 1 件满」的列（开局即爽）",
+  "教学关不因溢出判负，但分数不达标仍不能通关",
+  "教学关正常游玩即可达标（目标分足够低）",
+  "任何关卡：未达 B 线都不能解锁下一关",
+  "「就差一点」：未达标时给出缺口与所需打包次数",
+  "各关已回填通关率（用于结算展示）",
+  "解压档位：不设关卡进度，三档节奏可切换",
+  "解压档位的实际到达间隔 = 基准 × 1.5",
+  "解压模式进度与挑战模式完全隔离",
+  "放回传送带：给一次性进度缓冲，且每个包裹只能用一次",
+  "放回缓冲不会把进度压到负数",
+  "命中测试必须校验 y：货架区外松手不算投放",
+  "喘息：传送带暂停 10 秒",
+  "喘息与抛锚取较大值，不累加",
+  "清仓：立即清空指定列，且不计分、不计打包链",
+  "清仓（方案 B）：可直接打包并解冻被易碎件锁住的列",
+  "清仓：空列不消耗次数",
+  "清仓：未指定列或列不存在时失败",
+  "帮手：接下来 HELPER_COUNT 件自动正确上架，等价手动放置",
+  "帮手：放置失败不消耗次数",
+  "帮手：可触发打包",
+  "单局使用上限：喘息 2 / 清仓 1 / 帮手 2",
+  "结算记录道具使用次数",
+  "结算后不能使用道具",
+  "装置 3（L14+ 面单遮挡 + 扫码枪）：未扫码不可上架，扫码 0.6s 期间传送带不暂停，显形后可上架",
+  "装置 4（L24+ 超重件 + 磅秤）：不可直接上架，称重 0.8s 后自动入列计连击且满列即打包",
+  "装置 5（L33+ 急件）：倒计时内放置分 ×1.5 且不影响打包分",
+  "装置 5（L33+ 急件）：超时扣 50 分、连击清零并按溢出处理",
+  "装置 6（L42+ 退货件 + 异常箱）：放货架算错，投异常箱计连击但不触发打包也不计链",
+  "装置 7（L51+ 双传送带）：双带交替出件、总到达率不变且全 99 关满足 beltTime ≥ 2.0s",
+  "金色 VIP 万能包裹：高连击自动预约生成、任意未锁定列可放、放置 ×2 与打包 +50% 黄金赏金",
+  "帮手自动处理 VIP 万能包裹：优先投入差 1 件即可打包的列",
+  "每日固定种子无尽爆单：同日期序列完全复现、波次阶梯加速且严格满足 beltTime ≥ 2.0s",
+  "分章主题品类化（Ch3+ 品类分拣、Ch5+ 单品归类）与每日无尽品类确定性复现",
+  "冲分关专属机制：Rush 关每 6 连击触发金色 VIP 万能件（普通关为 10 连击）",
+  "Boss 关三波高潮结构与 L99 终极总 Boss 双列预填机制",
+  "6 项设施全部升满总成本严格对齐策划案 5.3（37,337 钞票）",
+  "单局钞票公式对齐 6.2 且第 3 次起重复通关 ×0.5",
+  "30 种包裹图鉴结构完整（普通 8 / 特殊 12 / 奇葩 10，合计 600 好评）",
+  "货架扩容叠加受 6 格硬上限约束，且扩容后打包链窗口放宽并获得满仓加成（正收益）",
+  "传送带改造减慢到达间隔（+5% / 级）",
+  "扫码枪升级使遮挡件出场自动显形",
+  "打包台将大件占格由 2 降为 1（每局 2×lv 次）",
+  "店员按间隔自动分拣普通件，不处理特殊件且不计连击",
+  "容错篮把溢出失败上限扩至 5，但 S 级仍严格要求溢出 ≤1",
+  "设施升级扣钞票并持久化，余额不足或满级时拒绝",
+  "每日任务推进、领取与跨日重置",
+  "7 日循环签到：断签不重置、第 7 天给 50 好评、第 8 天循环回第 1 天",
+  "图鉴按局内遭遇类型解锁并自动发放 +20 好评且不重复",
+  "每日无尽爆单榜：确定性 NPC 榜单合并排序、刷新纪录与跨日重置",
+  "B36 四档配送票、升级和收藏格保留 44 像素触点与 8 像素间隔",
+  "B36 四个筛选范围与末页六格，旧选择不覆盖新页首件",
+  "B36 设施短文案保留容量、每局次数和店员实际间隔",
+  "B36 配送票标记、五题徽标和三十对收藏分件均在正式图集中",
+  "B39 挑战营业事件总数不变，每日五题同种子重开，解压三档无事件",
+  "B39 催件剩余时长独立于锁定，手动加固后仍可见",
+  "B39 抛锚小车到期时喘息及加倍按各自时间继续，急件冻结",
+  "B39 团购仅在实际发货时标记，空列锁列无补发，清仓无团购签",
+  "B39 停带跨第二波，20、30、60 Hz 读数和得分一致",
+  "B37 三种弹窗从徽章至末键均在安全区，连续画幅不挤占触点",
+  "B37 结算常驻明细在短屏保留间隔，解压只占两行操作",
+  "B37 复活提示区分分数不足、已达 B 线和每日冲榜",
+  "B37 章与星的入场时序可直接落稳，时间越界不反弹",
+  "空列：可用空格等于槽位数，不可打包",
+  "大件占 2 格",
+  "大件只需 1 格可用即可放入（避免高速下的死锁）",
+  "大件放入后超出槽位 → 立即满足打包条件",
+  "易碎件可放入任何还有空格的列",
+  "易碎件冻结该列：不可再放置、不可打包",
+  "易碎件即使在顶格（列已满）也冻结，不可打包",
+  "易碎件就地加固后保留在列内，满列直接满足打包条件",
+  "主动缠泡泡纸：startWrap + tickWrap 0.4s 完成加固解锁",
+  "满列即可打包（普通件永不因满格被挡）",
+  "大件可以一次性把列填满并触发打包",
+  "打包：整列清空并计数",
+  "解冻计时仅对未解冻的易碎锁定列生效",
+  "易碎件解冻时长固定为 rescueInterval，不依赖下方堆叠深度",
+  "每日免费喘息：每天只能领 1 次",
+  "每日免费喘息：跨日重置",
+  "好评兑换喘息：余额不足时失败",
+  "消耗喘息库存：库存为 0 时失败",
+  "章节首通发放好评：每章只发一次",
+  "章节首通好评：需要 Boss 关达 B 线以上",
+  "章节解锁按累计星章判定",
+  "关卡解锁同时受章节门槛与线性解锁约束",
+  "星章为累计值，不因解锁扣除",
+  "10 章 99 关扩展：10 章星章门槛严格递增，且第 10 章 Boss（L99）通关正常发放首通好评",
+  "教学完成持久化：记录/去重/跨重载保持/重置及旧存档兼容",
+  "最新已解锁关 highestUnlockedLevel 正确处理线性解锁与章节星章门槛",
+  "设施升级红点与最便宜可升项检测 hasAffordableFacilityUpgrade",
+  "AppRoot 偏移将居中 Canvas 左上角映射为设计稿原点",
+  "toLocalPoint 满足任意层级线性叠加（不产生嵌套偏移）",
+  "toLocalRect 正确把设计稿左上角矩形转为 Cocos 左下角矩形",
+  "uiLocationToDesign 在标准 1080×2340 下正确翻转 Y 轴",
+  "uiLocationToDesign 在宽屏留白",
+  "热区矩形校验：暂停按钮在 HUD 内、道具按钮在功能区内",
+  "共享总上限 3 次、道具子上限 2 次，且取消播放不扣额度",
+  "squashStretchScale 依次经历压扁、过冲拉长并最终收敛到",
+  "grabPopScale 在抓起瞬间弹性弹出并稳定在 1.07",
+  "chainCalloutFor 正确映射 DOUBLE / TRIPLE / QUADRA / UNSTOPPABLE 与 VIP JACKPOT",
+  "comboMilestoneFor 仅在 10 / 20 / 30 / 50 / 75 / 100 等里程碑触发",
+  "slamBannerCurve 与 comboPulseScale 满足砸屏、扫光、淡出与脉冲收敛",
+  "propBadgeInfo 准确区分库存直放、今日免费直放、看广告与次数用尽",
+  "stageIntroCallout 为 Rush / Boss / Final Boss 返回专属开场横幅，普通关与教学关返回 null"
+ ],
+ "testSummary": [
+  "ℹ tests 174",
+  "ℹ suites 8",
+  "ℹ pass 174",
+  "ℹ fail 0",
+  "ℹ cancelled 0",
+  "ℹ skipped 0",
+  "ℹ todo 0",
+  "ℹ duration_ms 148.76"
+ ],
+ "opening": [
+  [
+   32,
+   32,
+   32
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   35,
+   35,
+   35
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   35,
+   35,
+   35
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   37,
+   37,
+   37
+  ],
+  [
+   35,
+   35,
+   35
+  ],
+  [
+   29,
+   29,
+   29
+  ],
+  [
+   31,
+   31,
+   31
+  ],
+  [
+   31,
+   31,
+   31
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   31,
+   31,
+   31
+  ],
+  [
+   31,
+   31,
+   31
+  ],
+  [
+   31,
+   31,
+   31
+  ],
+  [
+   31,
+   31,
+   31
+  ],
+  [
+   33,
+   33,
+   33
+  ],
+  [
+   32,
+   32,
+   32
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   36,
+   36,
+   36
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   34,
+   34,
+   34
+  ],
+  [
+   37,
+   37,
+   37
+  ]
+ ],
+ "static": {
+  "390x845": {
+   "home": [
+    44,
+    44,
+    44
+   ],
+   "levels": [
+    11,
+    11,
+    11
+   ],
+   "tasks": [
+    12,
+    12,
+    12
+   ],
+   "sign": [
+    14,
+    14,
+    14
+   ],
+   "upgrades": [
+    12,
+    12,
+    12
+   ],
+   "book": [
+    17,
+    17,
+    17
+   ],
+   "daily": [
+    13,
+    13,
+    13
+   ],
+   "lv1": [
+    33,
+    33,
+    33
+   ],
+   "lv2": [
+    34,
+    34,
+    34
+   ],
+   "lv8": [
+    34,
+    34,
+    34
+   ],
+   "lv24": [
+    36,
+    36,
+    36
+   ],
+   "lv33": [
+    36,
+    36,
+    36
+   ],
+   "lv41": [
+    34,
+    34,
+    34
+   ],
+   "lv42": [
+    30,
+    30,
+    30
+   ],
+   "lv51": [
+    33,
+    33,
+    33
+   ],
+   "lv56": [
+    33,
+    33,
+    33
+   ],
+   "lv72": [
+    33,
+    33,
+    33
+   ],
+   "lv78": [
+    33,
+    33,
+    33
+   ],
+   "lv99": [
+    34,
+    34,
+    34
+   ],
+   "regionBusy": [
+    38,
+    38,
+    38
+   ],
+   "promoBusy": [
+    45,
+    45,
+    45
+   ],
+   "freshBusy": [
+    40,
+    40,
+    40
+   ],
+   "nightBusy": [
+    40,
+    40,
+    40
+   ],
+   "megaBusy": [
+    40,
+    40,
+    40
+   ]
+  },
+  "360x640": {
+   "home": [
+    44,
+    44,
+    44
+   ],
+   "levels": [
+    11,
+    11,
+    11
+   ],
+   "tasks": [
+    12,
+    12,
+    12
+   ],
+   "sign": [
+    14,
+    14,
+    14
+   ],
+   "upgrades": [
+    12,
+    12,
+    12
+   ],
+   "book": [
+    17,
+    17,
+    17
+   ],
+   "daily": [
+    13,
+    13,
+    13
+   ],
+   "lv1": [
+    33,
+    33,
+    33
+   ],
+   "lv2": [
+    34,
+    34,
+    34
+   ],
+   "lv8": [
+    34,
+    34,
+    34
+   ],
+   "lv24": [
+    36,
+    36,
+    36
+   ],
+   "lv33": [
+    36,
+    36,
+    36
+   ],
+   "lv41": [
+    34,
+    34,
+    34
+   ],
+   "lv42": [
+    30,
+    30,
+    30
+   ],
+   "lv51": [
+    33,
+    33,
+    33
+   ],
+   "lv56": [
+    33,
+    33,
+    33
+   ],
+   "lv72": [
+    33,
+    33,
+    33
+   ],
+   "lv78": [
+    33,
+    33,
+    33
+   ],
+   "lv99": [
+    34,
+    34,
+    34
+   ],
+   "regionBusy": [
+    38,
+    38,
+    38
+   ],
+   "promoBusy": [
+    45,
+    45,
+    45
+   ],
+   "freshBusy": [
+    40,
+    40,
+    40
+   ],
+   "nightBusy": [
+    40,
+    40,
+    40
+   ],
+   "megaBusy": [
+    40,
+    40,
+    40
+   ]
+  },
+  "430x932": {
+   "home": [
+    44,
+    44,
+    44
+   ],
+   "levels": [
+    11,
+    11,
+    11
+   ],
+   "tasks": [
+    12,
+    12,
+    12
+   ],
+   "sign": [
+    14,
+    14,
+    14
+   ],
+   "upgrades": [
+    12,
+    12,
+    12
+   ],
+   "book": [
+    17,
+    17,
+    17
+   ],
+   "daily": [
+    13,
+    13,
+    13
+   ],
+   "lv1": [
+    33,
+    33,
+    33
+   ],
+   "lv2": [
+    34,
+    34,
+    34
+   ],
+   "lv8": [
+    34,
+    34,
+    34
+   ],
+   "lv24": [
+    36,
+    36,
+    36
+   ],
+   "lv33": [
+    36,
+    36,
+    36
+   ],
+   "lv41": [
+    34,
+    34,
+    34
+   ],
+   "lv42": [
+    30,
+    30,
+    30
+   ],
+   "lv51": [
+    33,
+    33,
+    33
+   ],
+   "lv56": [
+    33,
+    33,
+    33
+   ],
+   "lv72": [
+    33,
+    33,
+    33
+   ],
+   "lv78": [
+    33,
+    33,
+    33
+   ],
+   "lv99": [
+    34,
+    34,
+    34
+   ],
+   "regionBusy": [
+    38,
+    38,
+    38
+   ],
+   "promoBusy": [
+    45,
+    45,
+    45
+   ],
+   "freshBusy": [
+    40,
+    40,
+    40
+   ],
+   "nightBusy": [
+    40,
+    40,
+    40
+   ],
+   "megaBusy": [
+    40,
+    40,
+    40
+   ]
+  },
+  "360x840": {
+   "home": [
+    44,
+    44,
+    44
+   ],
+   "levels": [
+    11,
+    11,
+    11
+   ],
+   "tasks": [
+    12,
+    12,
+    12
+   ],
+   "sign": [
+    14,
+    14,
+    14
+   ],
+   "upgrades": [
+    12,
+    12,
+    12
+   ],
+   "book": [
+    17,
+    17,
+    17
+   ],
+   "daily": [
+    13,
+    13,
+    13
+   ],
+   "lv1": [
+    33,
+    33,
+    33
+   ],
+   "lv2": [
+    34,
+    34,
+    34
+   ],
+   "lv8": [
+    34,
+    34,
+    34
+   ],
+   "lv24": [
+    36,
+    36,
+    36
+   ],
+   "lv33": [
+    36,
+    36,
+    36
+   ],
+   "lv41": [
+    34,
+    34,
+    34
+   ],
+   "lv42": [
+    30,
+    30,
+    30
+   ],
+   "lv51": [
+    33,
+    33,
+    33
+   ],
+   "lv56": [
+    33,
+    33,
+    33
+   ],
+   "lv72": [
+    33,
+    33,
+    33
+   ],
+   "lv78": [
+    33,
+    33,
+    33
+   ],
+   "lv99": [
+    34,
+    34,
+    34
+   ],
+   "regionBusy": [
+    38,
+    38,
+    38
+   ],
+   "promoBusy": [
+    45,
+    45,
+    45
+   ],
+   "freshBusy": [
+    40,
+    40,
+    40
+   ],
+   "nightBusy": [
+    40,
+    40,
+    40
+   ],
+   "megaBusy": [
+    40,
+    40,
+    40
+   ]
+  }
+ },
+ "modes": {
+  "390x845": {
+   "urge-400": 41,
+   "urge-810": 44,
+   "urge-1650": 43,
+   "urge-3250": 41,
+   "urge-10650": 38,
+   "urge-400-low": 41,
+   "urge-810-low": 44,
+   "urge-1650-low": 43,
+   "urge-3250-low": 41,
+   "urge-10650-low": 38,
+   "manual-1010": 44,
+   "manual-1230": 43,
+   "manual-1010-low": 44,
+   "manual-1230-low": 43,
+   "stall-500": 39,
+   "stall-1340": 39,
+   "stall-3610": 40,
+   "stall-500-low": 39,
+   "stall-1340-low": 39,
+   "stall-3610-low": 40,
+   "overlap-1430": 40,
+   "overlap-3610": 41,
+   "overlap-6400": 40,
+   "overlap-10350": 40,
+   "overlap-1430-low": 40,
+   "overlap-3610-low": 41,
+   "overlap-6400-low": 40,
+   "overlap-10350-low": 40,
+   "alarm-1380": 39,
+   "alarm-3630": 40,
+   "alarm-1380-low": 39,
+   "alarm-3630-low": 40,
+   "group-480": 35,
+   "group-730": 36,
+   "group-810": 40,
+   "group-950": 40,
+   "group-1470": 35,
+   "group-480-low": 35,
+   "group-730-low": 35,
+   "group-810-low": 39,
+   "group-950-low": 39,
+   "group-1470-low": 35,
+   "empty-810": 35,
+   "empty-810-low": 35,
+   "locked-810": 39,
+   "locked-1640": 37,
+   "locked-810-low": 39,
+   "locked-1640-low": 37,
+   "wave-500": 40,
+   "wave-1240": 41,
+   "wave-2360": 40,
+   "wave-6700": 39,
+   "wave-10700": 38,
+   "wave-500-low": 40,
+   "wave-1240-low": 41,
+   "wave-2360-low": 40,
+   "wave-6700-low": 39,
+   "wave-10700-low": 38,
+   "heavy_express-1300": 31,
+   "heavy_express-1300-low": 31,
+   "scan_mystery-1300": 31,
+   "scan_mystery-1300-low": 31,
+   "night_rush-1300": 36,
+   "night_rush-1300-low": 36,
+   "dual_turbo-1300": 33,
+   "dual_turbo-1300-low": 33,
+   "return_storm-1300": 33,
+   "return_storm-1300-low": 33,
+   "easy-1040": 27,
+   "easy-1040-low": 27,
+   "mild-1040": 30,
+   "mild-1040-low": 30,
+   "brisk-1040": 28,
+   "brisk-1040-low": 28
+  },
+  "360x640": {
+   "urge-400": 41,
+   "urge-810": 44,
+   "urge-1650": 43,
+   "urge-3250": 41,
+   "urge-10650": 38,
+   "urge-400-low": 41,
+   "urge-810-low": 44,
+   "urge-1650-low": 43,
+   "urge-3250-low": 41,
+   "urge-10650-low": 38,
+   "manual-1010": 44,
+   "manual-1230": 43,
+   "manual-1010-low": 44,
+   "manual-1230-low": 43,
+   "stall-500": 39,
+   "stall-1340": 39,
+   "stall-3610": 40,
+   "stall-500-low": 39,
+   "stall-1340-low": 39,
+   "stall-3610-low": 40,
+   "overlap-1430": 40,
+   "overlap-3610": 41,
+   "overlap-6400": 40,
+   "overlap-10350": 40,
+   "overlap-1430-low": 40,
+   "overlap-3610-low": 41,
+   "overlap-6400-low": 40,
+   "overlap-10350-low": 40,
+   "alarm-1380": 39,
+   "alarm-3630": 40,
+   "alarm-1380-low": 39,
+   "alarm-3630-low": 40,
+   "group-480": 35,
+   "group-730": 36,
+   "group-810": 40,
+   "group-950": 40,
+   "group-1470": 35,
+   "group-480-low": 35,
+   "group-730-low": 35,
+   "group-810-low": 39,
+   "group-950-low": 39,
+   "group-1470-low": 35,
+   "empty-810": 35,
+   "empty-810-low": 35,
+   "locked-810": 39,
+   "locked-1640": 37,
+   "locked-810-low": 39,
+   "locked-1640-low": 37,
+   "wave-500": 40,
+   "wave-1240": 41,
+   "wave-2360": 40,
+   "wave-6700": 39,
+   "wave-10700": 38,
+   "wave-500-low": 40,
+   "wave-1240-low": 41,
+   "wave-2360-low": 40,
+   "wave-6700-low": 39,
+   "wave-10700-low": 38,
+   "heavy_express-1300": 31,
+   "heavy_express-1300-low": 31,
+   "scan_mystery-1300": 31,
+   "scan_mystery-1300-low": 31,
+   "night_rush-1300": 36,
+   "night_rush-1300-low": 36,
+   "dual_turbo-1300": 33,
+   "dual_turbo-1300-low": 33,
+   "return_storm-1300": 33,
+   "return_storm-1300-low": 33,
+   "easy-1040": 27,
+   "easy-1040-low": 27,
+   "mild-1040": 30,
+   "mild-1040-low": 30,
+   "brisk-1040": 28,
+   "brisk-1040-low": 28
+  },
+  "430x932": {
+   "urge-400": 41,
+   "urge-810": 44,
+   "urge-1650": 43,
+   "urge-3250": 41,
+   "urge-10650": 38,
+   "urge-400-low": 41,
+   "urge-810-low": 44,
+   "urge-1650-low": 43,
+   "urge-3250-low": 41,
+   "urge-10650-low": 38,
+   "manual-1010": 44,
+   "manual-1230": 43,
+   "manual-1010-low": 44,
+   "manual-1230-low": 43,
+   "stall-500": 39,
+   "stall-1340": 39,
+   "stall-3610": 40,
+   "stall-500-low": 39,
+   "stall-1340-low": 39,
+   "stall-3610-low": 40,
+   "overlap-1430": 40,
+   "overlap-3610": 41,
+   "overlap-6400": 40,
+   "overlap-10350": 40,
+   "overlap-1430-low": 40,
+   "overlap-3610-low": 41,
+   "overlap-6400-low": 40,
+   "overlap-10350-low": 40,
+   "alarm-1380": 39,
+   "alarm-3630": 40,
+   "alarm-1380-low": 39,
+   "alarm-3630-low": 40,
+   "group-480": 35,
+   "group-730": 36,
+   "group-810": 40,
+   "group-950": 40,
+   "group-1470": 35,
+   "group-480-low": 35,
+   "group-730-low": 35,
+   "group-810-low": 39,
+   "group-950-low": 39,
+   "group-1470-low": 35,
+   "empty-810": 35,
+   "empty-810-low": 35,
+   "locked-810": 39,
+   "locked-1640": 37,
+   "locked-810-low": 39,
+   "locked-1640-low": 37,
+   "wave-500": 40,
+   "wave-1240": 41,
+   "wave-2360": 40,
+   "wave-6700": 39,
+   "wave-10700": 38,
+   "wave-500-low": 40,
+   "wave-1240-low": 41,
+   "wave-2360-low": 40,
+   "wave-6700-low": 39,
+   "wave-10700-low": 38,
+   "heavy_express-1300": 31,
+   "heavy_express-1300-low": 31,
+   "scan_mystery-1300": 31,
+   "scan_mystery-1300-low": 31,
+   "night_rush-1300": 36,
+   "night_rush-1300-low": 36,
+   "dual_turbo-1300": 33,
+   "dual_turbo-1300-low": 33,
+   "return_storm-1300": 33,
+   "return_storm-1300-low": 33,
+   "easy-1040": 28,
+   "easy-1040-low": 28,
+   "mild-1040": 31,
+   "mild-1040-low": 31,
+   "brisk-1040": 29,
+   "brisk-1040-low": 29
+  },
+  "360x840": {
+   "urge-400": 41,
+   "urge-810": 44,
+   "urge-1650": 43,
+   "urge-3250": 41,
+   "urge-10650": 38,
+   "urge-400-low": 41,
+   "urge-810-low": 44,
+   "urge-1650-low": 43,
+   "urge-3250-low": 41,
+   "urge-10650-low": 38,
+   "manual-1010": 44,
+   "manual-1230": 43,
+   "manual-1010-low": 44,
+   "manual-1230-low": 43,
+   "stall-500": 39,
+   "stall-1340": 39,
+   "stall-3610": 40,
+   "stall-500-low": 39,
+   "stall-1340-low": 39,
+   "stall-3610-low": 40,
+   "overlap-1430": 40,
+   "overlap-3610": 41,
+   "overlap-6400": 40,
+   "overlap-10350": 40,
+   "overlap-1430-low": 40,
+   "overlap-3610-low": 41,
+   "overlap-6400-low": 40,
+   "overlap-10350-low": 40,
+   "alarm-1380": 39,
+   "alarm-3630": 40,
+   "alarm-1380-low": 39,
+   "alarm-3630-low": 40,
+   "group-480": 35,
+   "group-730": 36,
+   "group-810": 40,
+   "group-950": 40,
+   "group-1470": 35,
+   "group-480-low": 35,
+   "group-730-low": 35,
+   "group-810-low": 39,
+   "group-950-low": 39,
+   "group-1470-low": 35,
+   "empty-810": 35,
+   "empty-810-low": 35,
+   "locked-810": 39,
+   "locked-1640": 37,
+   "locked-810-low": 39,
+   "locked-1640-low": 37,
+   "wave-500": 40,
+   "wave-1240": 41,
+   "wave-2360": 40,
+   "wave-6700": 39,
+   "wave-10700": 38,
+   "wave-500-low": 40,
+   "wave-1240-low": 41,
+   "wave-2360-low": 40,
+   "wave-6700-low": 39,
+   "wave-10700-low": 38,
+   "heavy_express-1300": 31,
+   "heavy_express-1300-low": 31,
+   "scan_mystery-1300": 31,
+   "scan_mystery-1300-low": 31,
+   "night_rush-1300": 36,
+   "night_rush-1300-low": 36,
+   "dual_turbo-1300": 33,
+   "dual_turbo-1300-low": 33,
+   "return_storm-1300": 33,
+   "return_storm-1300-low": 33,
+   "easy-1040": 27,
+   "easy-1040-low": 27,
+   "mild-1040": 30,
+   "mild-1040-low": 30,
+   "brisk-1040": 28,
+   "brisk-1040-low": 28
+  }
+ },
+ "clipFields": [
+  "draws",
+  "score",
+  "packs",
+  "placed",
+  "flying",
+  "dust"
+ ],
+ "clip": {
+  "rush": [
+   [
+    36,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    36,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    36,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    36,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    36,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    50,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    48,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    48,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    48,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    48,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    48,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    48,
+    48630,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    51110,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    36,
+    51110,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    38,
+    51110,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    38,
+    53550,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    38,
+    53550,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    40,
+    53550,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    46,
+    56790,
+    3,
+    3,
+    3,
+    14
+   ],
+   [
+    47,
+    56790,
+    3,
+    3,
+    3,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    3,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    3,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    2,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    2,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    2,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    2,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    2,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    2,
+    14
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    2,
+    12
+   ],
+   [
+    49,
+    56790,
+    3,
+    3,
+    2,
+    7
+   ],
+   [
+    45,
+    56790,
+    3,
+    3,
+    1,
+    0
+   ],
+   [
+    45,
+    56790,
+    3,
+    3,
+    1,
+    0
+   ],
+   [
+    45,
+    56790,
+    3,
+    3,
+    1,
+    0
+   ],
+   [
+    42,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    42,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    42,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    37,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    37,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    37,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    36,
+    56790,
+    3,
+    3,
+    0,
+    0
+   ]
+  ],
+  "peak": [
+   [
+    35,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    38,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    213,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    39,
+    213,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    40,
+    213,
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    38,
+    526,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    41,
+    526,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    42,
+    526,
+    2,
+    2,
+    2,
+    0
+   ],
+   [
+    43,
+    539,
+    2,
+    3,
+    1,
+    17
+   ],
+   [
+    46,
+    539,
+    2,
+    3,
+    1,
+    17
+   ],
+   [
+    47,
+    539,
+    2,
+    3,
+    1,
+    17
+   ],
+   [
+    39,
+    552,
+    2,
+    4,
+    0,
+    6
+   ],
+   [
+    42,
+    552,
+    2,
+    4,
+    0,
+    6
+   ],
+   [
+    42,
+    552,
+    2,
+    4,
+    0,
+    6
+   ],
+   [
+    39,
+    571,
+    2,
+    5,
+    0,
+    6
+   ],
+   [
+    42,
+    571,
+    2,
+    5,
+    0,
+    6
+   ],
+   [
+    43,
+    571,
+    2,
+    5,
+    0,
+    6
+   ],
+   [
+    39,
+    590,
+    2,
+    6,
+    0,
+    6
+   ],
+   [
+    42,
+    590,
+    2,
+    6,
+    0,
+    6
+   ],
+   [
+    42,
+    590,
+    2,
+    6,
+    0,
+    6
+   ],
+   [
+    39,
+    609,
+    2,
+    7,
+    0,
+    6
+   ],
+   [
+    42,
+    609,
+    2,
+    7,
+    0,
+    6
+   ],
+   [
+    43,
+    609,
+    2,
+    7,
+    0,
+    6
+   ],
+   [
+    39,
+    628,
+    2,
+    8,
+    0,
+    6
+   ],
+   [
+    42,
+    628,
+    2,
+    8,
+    0,
+    6
+   ],
+   [
+    42,
+    628,
+    2,
+    8,
+    0,
+    6
+   ],
+   [
+    38,
+    647,
+    2,
+    9,
+    0,
+    6
+   ],
+   [
+    41,
+    647,
+    2,
+    9,
+    0,
+    6
+   ],
+   [
+    42,
+    647,
+    2,
+    9,
+    0,
+    6
+   ],
+   [
+    38,
+    672,
+    2,
+    10,
+    0,
+    6
+   ],
+   [
+    41,
+    672,
+    2,
+    10,
+    0,
+    6
+   ],
+   [
+    41,
+    672,
+    2,
+    10,
+    0,
+    6
+   ],
+   [
+    39,
+    697,
+    2,
+    11,
+    0,
+    6
+   ],
+   [
+    42,
+    697,
+    2,
+    11,
+    0,
+    6
+   ],
+   [
+    43,
+    697,
+    2,
+    11,
+    0,
+    6
+   ],
+   [
+    40,
+    747,
+    2,
+    12,
+    0,
+    6
+   ],
+   [
+    43,
+    747,
+    2,
+    12,
+    0,
+    6
+   ],
+   [
+    43,
+    747,
+    2,
+    12,
+    0,
+    6
+   ],
+   [
+    38,
+    2397,
+    3,
+    13,
+    1,
+    3
+   ],
+   [
+    42,
+    2397,
+    3,
+    13,
+    1,
+    3
+   ],
+   [
+    45,
+    2397,
+    3,
+    13,
+    1,
+    3
+   ],
+   [
+    38,
+    4447,
+    4,
+    14,
+    2,
+    0
+   ],
+   [
+    41,
+    4447,
+    4,
+    14,
+    2,
+    0
+   ],
+   [
+    42,
+    4447,
+    4,
+    14,
+    2,
+    0
+   ],
+   [
+    43,
+    4497,
+    4,
+    15,
+    1,
+    17
+   ],
+   [
+    46,
+    4497,
+    4,
+    15,
+    1,
+    17
+   ],
+   [
+    47,
+    4497,
+    4,
+    15,
+    1,
+    17
+   ],
+   [
+    39,
+    4547,
+    4,
+    16,
+    0,
+    6
+   ],
+   [
+    39,
+    4547,
+    4,
+    16,
+    0,
+    6
+   ],
+   [
+    39,
+    4547,
+    4,
+    16,
+    0,
+    6
+   ],
+   [
+    39,
+    4547,
+    4,
+    16,
+    0,
+    3
+   ],
+   [
+    39,
+    4547,
+    4,
+    16,
+    0,
+    3
+   ],
+   [
+    39,
+    4547,
+    4,
+    16,
+    0,
+    3
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    38,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    33,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    33,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    33,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    33,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    33,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    36,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    37,
+    4547,
+    4,
+    16,
+    0,
+    0
+   ],
+   [
+    36,
+    4597,
+    4,
+    17,
+    0,
+    3
+   ],
+   [
+    36,
+    4597,
+    4,
+    17,
+    0,
+    3
+   ],
+   [
+    40,
+    4597,
+    4,
+    17,
+    0,
+    3
+   ],
+   [
+    40,
+    4597,
+    4,
+    17,
+    0,
+    3
+   ],
+   [
+    36,
+    4647,
+    4,
+    18,
+    0,
+    3
+   ],
+   [
+    36,
+    4647,
+    4,
+    18,
+    0,
+    3
+   ],
+   [
+    40,
+    4647,
+    4,
+    18,
+    0,
+    3
+   ],
+   [
+    40,
+    4647,
+    4,
+    18,
+    0,
+    3
+   ],
+   [
+    36,
+    4697,
+    4,
+    19,
+    0,
+    3
+   ],
+   [
+    36,
+    4697,
+    4,
+    19,
+    0,
+    3
+   ],
+   [
+    39,
+    4697,
+    4,
+    19,
+    0,
+    3
+   ],
+   [
+    40,
+    4697,
+    4,
+    19,
+    0,
+    3
+   ],
+   [
+    37,
+    4772,
+    4,
+    20,
+    0,
+    3
+   ],
+   [
+    37,
+    4772,
+    4,
+    20,
+    0,
+    3
+   ],
+   [
+    40,
+    4772,
+    4,
+    20,
+    0,
+    3
+   ],
+   [
+    41,
+    4772,
+    4,
+    20,
+    0,
+    3
+   ],
+   [
+    34,
+    8447,
+    5,
+    21,
+    1,
+    0
+   ],
+   [
+    35,
+    8447,
+    5,
+    21,
+    1,
+    0
+   ],
+   [
+    37,
+    8447,
+    5,
+    21,
+    1,
+    0
+   ],
+   [
+    37,
+    8447,
+    5,
+    21,
+    1,
+    0
+   ],
+   [
+    37,
+    8447,
+    5,
+    21,
+    1,
+    0
+   ],
+   [
+    37,
+    8447,
+    5,
+    21,
+    1,
+    0
+   ],
+   [
+    41,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    42,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    42,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    42,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    42,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    41,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    41,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    41,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    41,
+    8447,
+    5,
+    21,
+    1,
+    14
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    36,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    33,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    33,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    33,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    33,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    33,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    33,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ],
+   [
+    33,
+    8447,
+    5,
+    21,
+    0,
+    0
+   ]
+  ],
+  "stall": [
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    39,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    40,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "group": [
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    1860,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    36,
+    2060,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    36,
+    2060,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    36,
+    2060,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    36,
+    2060,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    36,
+    2060,
+    1,
+    0,
+    1,
+    0
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    40,
+    2060,
+    1,
+    0,
+    1,
+    8
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    37,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    35,
+    2060,
+    1,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "simulation": {
+  "profile": {
+   "name": "高手",
+   "delay": 0.35,
+   "dragTime": 0.45,
+   "errorRate": 0,
+   "retry": true
+  },
+  "hz": 60,
+  "themes": {
+   "region": 20,
+   "promo": 20,
+   "fresh": 20,
+   "night": 20,
+   "mega": 19
+  },
+  "challenge": {
+   "repeatMatches": 99,
+   "cleared": 96,
+   "overflow": [
+    97,
+    98,
+    99
+   ],
+   "below": []
+  },
+  "games": [
+   {
+    "mode": "challenge",
+    "key": 1,
+    "seed": 19,
+    "theme": "region",
+    "cols": 2,
+    "belts": 1,
+    "stock": [
+     2,
+     0
+    ],
+    "score": 2422,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 19,
+    "overflow": 0,
+    "placed": 19,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 7,
+    "maxChain": 2,
+    "placeScore": 547,
+    "packScore": 1875,
+    "duration": 30.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 1,
+    "target": 200
+   },
+   {
+    "mode": "challenge",
+    "key": 2,
+    "seed": 19,
+    "theme": "region",
+    "cols": 3,
+    "belts": 1,
+    "stock": [
+     2,
+     0,
+     0
+    ],
+    "score": 11738,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 37,
+    "overflow": 0,
+    "placed": 37,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 12,
+    "maxChain": 7,
+    "placeScore": 1663,
+    "packScore": 10075,
+    "duration": 45.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 3,
+    "target": 8700
+   },
+   {
+    "mode": "challenge",
+    "key": 3,
+    "seed": 19,
+    "theme": "region",
+    "cols": 3,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0
+    ],
+    "score": 22662,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 50,
+    "overflow": 0,
+    "placed": 50,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 15,
+    "maxChain": 9,
+    "placeScore": 2628,
+    "packScore": 20034,
+    "duration": 55.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 4,
+    "target": 15600
+   },
+   {
+    "mode": "challenge",
+    "key": 4,
+    "seed": 19,
+    "theme": "region",
+    "cols": 3,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0
+    ],
+    "score": 36795,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 58,
+    "overflow": 0,
+    "placed": 58,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 16,
+    "maxChain": 15,
+    "placeScore": 3560,
+    "packScore": 33235,
+    "duration": 60.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 9,
+    "target": 20600
+   },
+   {
+    "mode": "challenge",
+    "key": 5,
+    "seed": 19,
+    "theme": "region",
+    "cols": 3,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0
+    ],
+    "score": 33254,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 68,
+    "overflow": 0,
+    "placed": 68,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 19,
+    "maxChain": 8,
+    "placeScore": 4054,
+    "packScore": 29200,
+    "duration": 65.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 6,
+    "target": 22900
+   },
+   {
+    "mode": "challenge",
+    "key": 6,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 26917,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 76,
+    "overflow": 0,
+    "placed": 76,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 20,
+    "maxChain": 7,
+    "placeScore": 4617,
+    "packScore": 22300,
+    "duration": 70.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 7,
+    "target": 26500
+   },
+   {
+    "mode": "challenge",
+    "key": 7,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 39918,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 84,
+    "overflow": 0,
+    "placed": 84,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 22,
+    "maxChain": 9,
+    "placeScore": 5218,
+    "packScore": 34700,
+    "duration": 75.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 8,
+    "target": 30500
+   },
+   {
+    "mode": "challenge",
+    "key": 8,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 54288,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 92,
+    "overflow": 0,
+    "placed": 92,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 19,
+    "maxChain": 9,
+    "placeScore": 6412,
+    "packScore": 47876,
+    "duration": 80.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 15,
+    "target": 36200
+   },
+   {
+    "mode": "challenge",
+    "key": 9,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 51250,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 102,
+    "overflow": 0,
+    "placed": 102,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 22,
+    "maxChain": 9,
+    "placeScore": 6792,
+    "packScore": 44458,
+    "duration": 85.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 10,
+    "target": 37900
+   },
+   {
+    "mode": "challenge",
+    "key": 10,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 49564,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 107,
+    "overflow": 0,
+    "placed": 107,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 21,
+    "maxChain": 6,
+    "placeScore": 6981,
+    "packScore": 42583,
+    "duration": 90.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 10,
+    "target": 36600
+   },
+   {
+    "mode": "challenge",
+    "key": 11,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 56063,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 107,
+    "overflow": 0,
+    "placed": 107,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 28,
+    "maxChain": 14,
+    "placeScore": 6796,
+    "packScore": 49267,
+    "duration": 95.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 10,
+    "target": 40000
+   },
+   {
+    "mode": "challenge",
+    "key": 12,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 56100,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 107,
+    "overflow": 0,
+    "placed": 107,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 28,
+    "maxChain": 14,
+    "placeScore": 6833,
+    "packScore": 49267,
+    "duration": 95.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 10,
+    "target": 40800
+   },
+   {
+    "mode": "challenge",
+    "key": 13,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 58649,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 108,
+    "overflow": 0,
+    "placed": 108,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 28,
+    "maxChain": 14,
+    "placeScore": 6982,
+    "packScore": 51667,
+    "duration": 95.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 10,
+    "target": 41800
+   },
+   {
+    "mode": "challenge",
+    "key": 14,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 52554,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 109,
+    "overflow": 0,
+    "placed": 109,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 27,
+    "maxChain": 11,
+    "placeScore": 7020,
+    "packScore": 45534,
+    "duration": 95.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 10,
+    "target": 42300
+   },
+   {
+    "mode": "challenge",
+    "key": 15,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 69817,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 115,
+    "overflow": 0,
+    "placed": 115,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 30,
+    "maxChain": 19,
+    "placeScore": 8215,
+    "packScore": 61602,
+    "duration": 100.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 19,
+    "target": 53200
+   },
+   {
+    "mode": "challenge",
+    "key": 16,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 53008,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 112,
+    "overflow": 0,
+    "placed": 112,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 29,
+    "maxChain": 7,
+    "placeScore": 7208,
+    "packScore": 45800,
+    "duration": 100.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 11,
+    "target": 41100
+   },
+   {
+    "mode": "challenge",
+    "key": 17,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 66665,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 117,
+    "overflow": 0,
+    "placed": 117,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 31,
+    "maxChain": 16,
+    "placeScore": 7732,
+    "packScore": 58933,
+    "duration": 100.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 11,
+    "target": 46500
+   },
+   {
+    "mode": "challenge",
+    "key": 18,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 74065,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 117,
+    "overflow": 0,
+    "placed": 117,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 31,
+    "maxChain": 28,
+    "placeScore": 7732,
+    "packScore": 66333,
+    "duration": 100.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 11,
+    "target": 46700
+   },
+   {
+    "mode": "challenge",
+    "key": 19,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 64853,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 113,
+    "overflow": 0,
+    "placed": 113,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 29,
+    "maxChain": 22,
+    "placeScore": 7320,
+    "packScore": 57533,
+    "duration": 100.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 11,
+    "target": 44000
+   },
+   {
+    "mode": "challenge",
+    "key": 20,
+    "seed": 19,
+    "theme": "region",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 67578,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 119,
+    "overflow": 0,
+    "placed": 119,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 31,
+    "maxChain": 10,
+    "placeScore": 7845,
+    "packScore": 59733,
+    "duration": 100.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 11,
+    "target": 49200
+   },
+   {
+    "mode": "challenge",
+    "key": 21,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 74252,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 119,
+    "overflow": 0,
+    "placed": 119,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 31,
+    "maxChain": 28,
+    "placeScore": 7919,
+    "packScore": 66333,
+    "duration": 100.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 11,
+    "target": 49100
+   },
+   {
+    "mode": "challenge",
+    "key": 22,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 65115,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 116,
+    "overflow": 0,
+    "placed": 116,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 29,
+    "maxChain": 22,
+    "placeScore": 7582,
+    "packScore": 57533,
+    "duration": 100.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 11,
+    "target": 46300
+   },
+   {
+    "mode": "challenge",
+    "key": 23,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 74252,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 126,
+    "overflow": 0,
+    "placed": 126,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 33,
+    "maxChain": 22,
+    "placeScore": 8519,
+    "packScore": 65733,
+    "duration": 105.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 12,
+    "target": 54300
+   },
+   {
+    "mode": "challenge",
+    "key": 24,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 65699,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 128,
+    "overflow": 0,
+    "placed": 128,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 33,
+    "maxChain": 9,
+    "placeScore": 8465,
+    "packScore": 57234,
+    "duration": 105.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 12,
+    "target": 54500
+   },
+   {
+    "mode": "challenge",
+    "key": 25,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 86540,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 124,
+    "overflow": 0,
+    "placed": 124,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 34,
+    "maxChain": 26,
+    "placeScore": 8807,
+    "packScore": 77733,
+    "duration": 105.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 20,
+    "target": 58900
+   },
+   {
+    "mode": "challenge",
+    "key": 26,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 69243,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 129,
+    "overflow": 0,
+    "placed": 129,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 28,
+    "maxChain": 7,
+    "placeScore": 8535,
+    "packScore": 60708,
+    "duration": 105.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 12,
+    "target": 48500
+   },
+   {
+    "mode": "challenge",
+    "key": 27,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 69355,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 130,
+    "overflow": 0,
+    "placed": 130,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 28,
+    "maxChain": 7,
+    "placeScore": 8647,
+    "packScore": 60708,
+    "duration": 105.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 12,
+    "target": 48600
+   },
+   {
+    "mode": "challenge",
+    "key": 28,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 64409,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 126,
+    "overflow": 0,
+    "placed": 126,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 28,
+    "maxChain": 7,
+    "placeScore": 8451,
+    "packScore": 55958,
+    "duration": 105.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 12,
+    "target": 46300
+   },
+   {
+    "mode": "challenge",
+    "key": 29,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 68329,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 132,
+    "overflow": 0,
+    "placed": 132,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 29,
+    "maxChain": 9,
+    "placeScore": 8871,
+    "packScore": 59458,
+    "duration": 105.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 13,
+    "target": 50500
+   },
+   {
+    "mode": "challenge",
+    "key": 30,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 77862,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 134,
+    "overflow": 0,
+    "placed": 134,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 29,
+    "maxChain": 12,
+    "placeScore": 9029,
+    "packScore": 68833,
+    "duration": 105.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 13,
+    "target": 51200
+   },
+   {
+    "mode": "challenge",
+    "key": 31,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 70281,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 136,
+    "overflow": 0,
+    "placed": 136,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 29,
+    "maxChain": 13,
+    "placeScore": 8948,
+    "packScore": 61333,
+    "duration": 110.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 13,
+    "target": 51300
+   },
+   {
+    "mode": "challenge",
+    "key": 32,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 70012,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 138,
+    "overflow": 0,
+    "placed": 138,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 29,
+    "maxChain": 12,
+    "placeScore": 9179,
+    "packScore": 60833,
+    "duration": 110.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 13,
+    "target": 53600
+   },
+   {
+    "mode": "challenge",
+    "key": 33,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 71022,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 142,
+    "overflow": 0,
+    "placed": 142,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 29,
+    "maxChain": 11,
+    "placeScore": 10021,
+    "packScore": 61001,
+    "duration": 110.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 14,
+    "target": 56400
+   },
+   {
+    "mode": "challenge",
+    "key": 34,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 79759,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 138,
+    "overflow": 0,
+    "placed": 138,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 31,
+    "maxChain": 13,
+    "placeScore": 9508,
+    "packScore": 70251,
+    "duration": 110.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 13,
+    "target": 53700
+   },
+   {
+    "mode": "challenge",
+    "key": 35,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 94057,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 139,
+    "overflow": 0,
+    "placed": 139,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 32,
+    "maxChain": 12,
+    "placeScore": 10806,
+    "packScore": 83251,
+    "duration": 110.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 23,
+    "target": 65600
+   },
+   {
+    "mode": "challenge",
+    "key": 36,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 95215,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 145,
+    "overflow": 0,
+    "placed": 145,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 32,
+    "maxChain": 18,
+    "placeScore": 10507,
+    "packScore": 84708,
+    "duration": 110.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 14,
+    "target": 59100
+   },
+   {
+    "mode": "challenge",
+    "key": 37,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 88353,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 141,
+    "overflow": 0,
+    "placed": 141,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 31,
+    "maxChain": 17,
+    "placeScore": 10020,
+    "packScore": 78333,
+    "duration": 110.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 13,
+    "target": 56200
+   },
+   {
+    "mode": "challenge",
+    "key": 38,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 87976,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 142,
+    "overflow": 0,
+    "placed": 142,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 32,
+    "maxChain": 14,
+    "placeScore": 10393,
+    "packScore": 77583,
+    "duration": 110.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 14,
+    "target": 58900
+   },
+   {
+    "mode": "challenge",
+    "key": 39,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 101082,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 155,
+    "overflow": 0,
+    "placed": 155,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 35,
+    "maxChain": 14,
+    "placeScore": 11374,
+    "packScore": 89708,
+    "duration": 115.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 15,
+    "target": 63500
+   },
+   {
+    "mode": "challenge",
+    "key": 40,
+    "seed": 19,
+    "theme": "promo",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 94143,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 152,
+    "overflow": 0,
+    "placed": 152,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 35,
+    "maxChain": 11,
+    "placeScore": 10935,
+    "packScore": 83208,
+    "duration": 115.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 15,
+    "target": 61700
+   },
+   {
+    "mode": "challenge",
+    "key": 41,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 92255,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 154,
+    "overflow": 0,
+    "placed": 154,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 34,
+    "maxChain": 14,
+    "placeScore": 11172,
+    "packScore": 81083,
+    "duration": 115.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 15,
+    "target": 62300
+   },
+   {
+    "mode": "challenge",
+    "key": 42,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 93296,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 158,
+    "overflow": 0,
+    "placed": 158,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 33,
+    "maxChain": 12,
+    "placeScore": 11671,
+    "packScore": 81625,
+    "duration": 115.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 15,
+    "target": 60800
+   },
+   {
+    "mode": "challenge",
+    "key": 43,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 88531,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 155,
+    "overflow": 0,
+    "placed": 155,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 32,
+    "maxChain": 12,
+    "placeScore": 11238,
+    "packScore": 77293,
+    "duration": 115.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 15,
+    "target": 56800
+   },
+   {
+    "mode": "challenge",
+    "key": 44,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 93893,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 156,
+    "overflow": 0,
+    "placed": 156,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 32,
+    "maxChain": 12,
+    "placeScore": 11350,
+    "packScore": 82543,
+    "duration": 115.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 15,
+    "target": 58700
+   },
+   {
+    "mode": "challenge",
+    "key": 45,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 107516,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 160,
+    "overflow": 0,
+    "placed": 160,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 33,
+    "maxChain": 14,
+    "placeScore": 12535,
+    "packScore": 94981,
+    "duration": 115.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 26,
+    "target": 71200
+   },
+   {
+    "mode": "challenge",
+    "key": 46,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 81476,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 157,
+    "overflow": 0,
+    "placed": 157,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 33,
+    "maxChain": 7,
+    "placeScore": 11433,
+    "packScore": 70043,
+    "duration": 115.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 15,
+    "target": 58900
+   },
+   {
+    "mode": "challenge",
+    "key": 47,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 95478,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 166,
+    "overflow": 0,
+    "placed": 166,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 35,
+    "maxChain": 12,
+    "placeScore": 12435,
+    "packScore": 83043,
+    "duration": 120.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 16,
+    "target": 64100
+   },
+   {
+    "mode": "challenge",
+    "key": 48,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 85614,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 169,
+    "overflow": 0,
+    "placed": 169,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 34,
+    "maxChain": 6,
+    "placeScore": 12571,
+    "packScore": 73043,
+    "duration": 120.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 16,
+    "target": 66200
+   },
+   {
+    "mode": "challenge",
+    "key": 49,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 88887,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 167,
+    "overflow": 0,
+    "placed": 167,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 34,
+    "maxChain": 11,
+    "placeScore": 12344,
+    "packScore": 76543,
+    "duration": 120.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 16,
+    "target": 64900
+   },
+   {
+    "mode": "challenge",
+    "key": 50,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 100888,
+    "grade": "S",
+    "stars": 3,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 168,
+    "overflow": 0,
+    "placed": 168,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 34,
+    "maxChain": 9,
+    "placeScore": 12345,
+    "packScore": 88543,
+    "duration": 120.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 16,
+    "target": 65700
+   },
+   {
+    "mode": "challenge",
+    "key": 51,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 2,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 113613,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 175,
+    "overflow": 0,
+    "placed": 175,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 35,
+    "maxChain": 18,
+    "placeScore": 13071,
+    "packScore": 100542,
+    "duration": 120.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 17,
+    "target": 88700
+   },
+   {
+    "mode": "challenge",
+    "key": 52,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 2,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 88407,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 170,
+    "overflow": 0,
+    "placed": 170,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 34,
+    "maxChain": 10,
+    "placeScore": 12614,
+    "packScore": 75793,
+    "duration": 120.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 16,
+    "target": 83500
+   },
+   {
+    "mode": "challenge",
+    "key": 53,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 2,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 96171,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 173,
+    "overflow": 0,
+    "placed": 173,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 35,
+    "maxChain": 10,
+    "placeScore": 12878,
+    "packScore": 83293,
+    "duration": 120.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 17,
+    "target": 87300
+   },
+   {
+    "mode": "challenge",
+    "key": 54,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 2,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 94493,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 176,
+    "overflow": 0,
+    "placed": 176,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 34,
+    "maxChain": 10,
+    "placeScore": 13200,
+    "packScore": 81293,
+    "duration": 120.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 17,
+    "target": 88900
+   },
+   {
+    "mode": "challenge",
+    "key": 55,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 5,
+    "belts": 2,
+    "stock": [
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 124557,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 181,
+    "overflow": 0,
+    "placed": 181,
+    "wrong": 0,
+    "rejected": 3,
+    "packs": 36,
+    "maxChain": 27,
+    "placeScore": 14576,
+    "packScore": 109981,
+    "duration": 125.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 30,
+    "target": 103100
+   },
+   {
+    "mode": "challenge",
+    "key": 56,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 93912,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 182,
+    "overflow": 0,
+    "placed": 182,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 30,
+    "maxChain": 13,
+    "placeScore": 13662,
+    "packScore": 80250,
+    "duration": 125.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 17,
+    "target": 85300
+   },
+   {
+    "mode": "challenge",
+    "key": 57,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 102073,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 188,
+    "overflow": 0,
+    "placed": 188,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 30,
+    "maxChain": 10,
+    "placeScore": 14173,
+    "packScore": 87900,
+    "duration": 125.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 18,
+    "target": 86600
+   },
+   {
+    "mode": "challenge",
+    "key": 58,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 99016,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 184,
+    "overflow": 0,
+    "placed": 184,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 29,
+    "maxChain": 10,
+    "placeScore": 13666,
+    "packScore": 85350,
+    "duration": 125.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 18,
+    "target": 84900
+   },
+   {
+    "mode": "challenge",
+    "key": 59,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 89369,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 186,
+    "overflow": 0,
+    "placed": 186,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 29,
+    "maxChain": 7,
+    "placeScore": 14219,
+    "packScore": 75150,
+    "duration": 125.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 18,
+    "target": 87200
+   },
+   {
+    "mode": "challenge",
+    "key": 60,
+    "seed": 19,
+    "theme": "fresh",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 98943,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 191,
+    "overflow": 0,
+    "placed": 191,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 30,
+    "maxChain": 8,
+    "placeScore": 14793,
+    "packScore": 84150,
+    "duration": 125.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 19,
+    "target": 91400
+   },
+   {
+    "mode": "challenge",
+    "key": 61,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 93293,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 189,
+    "overflow": 0,
+    "placed": 189,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 30,
+    "maxChain": 8,
+    "placeScore": 14243,
+    "packScore": 79050,
+    "duration": 125.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 18,
+    "target": 89000
+   },
+   {
+    "mode": "challenge",
+    "key": 62,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 91249,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 190,
+    "overflow": 0,
+    "placed": 190,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 30,
+    "maxChain": 8,
+    "placeScore": 14449,
+    "packScore": 76800,
+    "duration": 125.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 18,
+    "target": 89000
+   },
+   {
+    "mode": "challenge",
+    "key": 63,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 123414,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 203,
+    "overflow": 0,
+    "placed": 203,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 32,
+    "maxChain": 12,
+    "placeScore": 15864,
+    "packScore": 107550,
+    "duration": 130.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 20,
+    "target": 98600
+   },
+   {
+    "mode": "challenge",
+    "key": 64,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 121086,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 199,
+    "overflow": 0,
+    "placed": 199,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 32,
+    "maxChain": 12,
+    "placeScore": 15336,
+    "packScore": 105750,
+    "duration": 130.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 19,
+    "target": 94500
+   },
+   {
+    "mode": "challenge",
+    "key": 65,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 122506,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 201,
+    "overflow": 0,
+    "placed": 201,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 31,
+    "maxChain": 11,
+    "placeScore": 16531,
+    "packScore": 105975,
+    "duration": 130.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 33,
+    "target": 109200
+   },
+   {
+    "mode": "challenge",
+    "key": 66,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 113409,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 205,
+    "overflow": 0,
+    "placed": 205,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 32,
+    "maxChain": 11,
+    "placeScore": 16059,
+    "packScore": 97350,
+    "duration": 130.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 20,
+    "target": 100900
+   },
+   {
+    "mode": "challenge",
+    "key": 67,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 121506,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 202,
+    "overflow": 0,
+    "placed": 202,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 32,
+    "maxChain": 12,
+    "placeScore": 15606,
+    "packScore": 105900,
+    "duration": 130.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 20,
+    "target": 96700
+   },
+   {
+    "mode": "challenge",
+    "key": 68,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 117339,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 204,
+    "overflow": 0,
+    "placed": 204,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 32,
+    "maxChain": 10,
+    "placeScore": 15939,
+    "packScore": 101400,
+    "duration": 130.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 20,
+    "target": 99600
+   },
+   {
+    "mode": "challenge",
+    "key": 69,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 115877,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 208,
+    "overflow": 0,
+    "placed": 208,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 31,
+    "maxChain": 10,
+    "placeScore": 16277,
+    "packScore": 99600,
+    "duration": 130.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 20,
+    "target": 101900
+   },
+   {
+    "mode": "challenge",
+    "key": 70,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 121165,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 204,
+    "overflow": 0,
+    "placed": 204,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 32,
+    "maxChain": 9,
+    "placeScore": 15865,
+    "packScore": 105300,
+    "duration": 130.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 20,
+    "target": 101600
+   },
+   {
+    "mode": "challenge",
+    "key": 71,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 131382,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 217,
+    "overflow": 0,
+    "placed": 217,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 36,
+    "maxChain": 11,
+    "placeScore": 17082,
+    "packScore": 114300,
+    "duration": 135.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 21,
+    "target": 110300
+   },
+   {
+    "mode": "challenge",
+    "key": 72,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 113062,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 217,
+    "overflow": 0,
+    "placed": 217,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 34,
+    "maxChain": 8,
+    "placeScore": 17062,
+    "packScore": 96000,
+    "duration": 135.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 21,
+    "target": 105800
+   },
+   {
+    "mode": "challenge",
+    "key": 73,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 125621,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 219,
+    "overflow": 0,
+    "placed": 219,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 35,
+    "maxChain": 14,
+    "placeScore": 17321,
+    "packScore": 108300,
+    "duration": 135.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 21,
+    "target": 113400
+   },
+   {
+    "mode": "challenge",
+    "key": 74,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 125099,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 219,
+    "overflow": 0,
+    "placed": 219,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 35,
+    "maxChain": 12,
+    "placeScore": 17249,
+    "packScore": 107850,
+    "duration": 135.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 21,
+    "target": 111800
+   },
+   {
+    "mode": "challenge",
+    "key": 75,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 137576,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 218,
+    "overflow": 0,
+    "placed": 218,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 35,
+    "maxChain": 9,
+    "placeScore": 17801,
+    "packScore": 119775,
+    "duration": 135.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 36,
+    "target": 121000
+   },
+   {
+    "mode": "challenge",
+    "key": 76,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 114452,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 220,
+    "overflow": 0,
+    "placed": 220,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 36,
+    "maxChain": 8,
+    "placeScore": 17102,
+    "packScore": 97350,
+    "duration": 135.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 21,
+    "target": 113800
+   },
+   {
+    "mode": "challenge",
+    "key": 77,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 131087,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 221,
+    "overflow": 0,
+    "placed": 221,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 38,
+    "maxChain": 9,
+    "placeScore": 17237,
+    "packScore": 113850,
+    "duration": 135.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 22,
+    "target": 113300
+   },
+   {
+    "mode": "challenge",
+    "key": 78,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 123143,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 220,
+    "overflow": 0,
+    "placed": 220,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 37,
+    "maxChain": 9,
+    "placeScore": 17093,
+    "packScore": 106050,
+    "duration": 135.017,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 21,
+    "target": 109400
+   },
+   {
+    "mode": "challenge",
+    "key": 79,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 131760,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 231,
+    "overflow": 0,
+    "placed": 231,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 39,
+    "maxChain": 8,
+    "placeScore": 17910,
+    "packScore": 113850,
+    "duration": 140,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 23,
+    "target": 119700
+   },
+   {
+    "mode": "challenge",
+    "key": 80,
+    "seed": 19,
+    "theme": "night",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 135493,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 231,
+    "overflow": 0,
+    "placed": 231,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 38,
+    "maxChain": 10,
+    "placeScore": 18043,
+    "packScore": 117450,
+    "duration": 140,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 23,
+    "target": 118700
+   },
+   {
+    "mode": "challenge",
+    "key": 81,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 151727,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 233,
+    "overflow": 0,
+    "placed": 233,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 38,
+    "maxChain": 17,
+    "placeScore": 18377,
+    "packScore": 133350,
+    "duration": 140,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 23,
+    "target": 119400
+   },
+   {
+    "mode": "challenge",
+    "key": 82,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 146522,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 235,
+    "overflow": 0,
+    "placed": 235,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 39,
+    "maxChain": 12,
+    "placeScore": 18272,
+    "packScore": 128250,
+    "duration": 140,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 23,
+    "target": 124400
+   },
+   {
+    "mode": "challenge",
+    "key": 83,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 146194,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 236,
+    "overflow": 0,
+    "placed": 236,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 38,
+    "maxChain": 16,
+    "placeScore": 18544,
+    "packScore": 127650,
+    "duration": 140,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 23,
+    "target": 123400
+   },
+   {
+    "mode": "challenge",
+    "key": 84,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 149201,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 236,
+    "overflow": 0,
+    "placed": 236,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 38,
+    "maxChain": 16,
+    "placeScore": 18551,
+    "packScore": 130650,
+    "duration": 140,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 23,
+    "target": 121500
+   },
+   {
+    "mode": "challenge",
+    "key": 85,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 160109,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 238,
+    "overflow": 0,
+    "placed": 238,
+    "wrong": 0,
+    "rejected": 1,
+    "packs": 40,
+    "maxChain": 14,
+    "placeScore": 19634,
+    "packScore": 140475,
+    "duration": 140,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 39,
+    "target": 139400
+   },
+   {
+    "mode": "challenge",
+    "key": 86,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 163230,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 239,
+    "overflow": 0,
+    "placed": 239,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 40,
+    "maxChain": 17,
+    "placeScore": 18780,
+    "packScore": 144450,
+    "duration": 140,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 23,
+    "target": 124500
+   },
+   {
+    "mode": "challenge",
+    "key": 87,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 160081,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 245,
+    "overflow": 0,
+    "placed": 245,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 41,
+    "maxChain": 15,
+    "placeScore": 19231,
+    "packScore": 140850,
+    "duration": 145,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 127800
+   },
+   {
+    "mode": "challenge",
+    "key": 88,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 145259,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 248,
+    "overflow": 0,
+    "placed": 248,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 41,
+    "maxChain": 13,
+    "placeScore": 19109,
+    "packScore": 126150,
+    "duration": 145,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 131800
+   },
+   {
+    "mode": "challenge",
+    "key": 89,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 164423,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 249,
+    "overflow": 0,
+    "placed": 249,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 43,
+    "maxChain": 15,
+    "placeScore": 19073,
+    "packScore": 145350,
+    "duration": 145,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 130500
+   },
+   {
+    "mode": "challenge",
+    "key": 90,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 143634,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 249,
+    "overflow": 0,
+    "placed": 249,
+    "wrong": 0,
+    "rejected": 3,
+    "packs": 41,
+    "maxChain": 9,
+    "placeScore": 19584,
+    "packScore": 124050,
+    "duration": 145,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 130800
+   },
+   {
+    "mode": "challenge",
+    "key": 91,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 160986,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 249,
+    "overflow": 0,
+    "placed": 249,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 42,
+    "maxChain": 24,
+    "placeScore": 18936,
+    "packScore": 142050,
+    "duration": 145,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 133100
+   },
+   {
+    "mode": "challenge",
+    "key": 92,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 157478,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 249,
+    "overflow": 0,
+    "placed": 249,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 41,
+    "maxChain": 20,
+    "placeScore": 19028,
+    "packScore": 138450,
+    "duration": 145,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 130100
+   },
+   {
+    "mode": "challenge",
+    "key": 93,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 142455,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 248,
+    "overflow": 0,
+    "placed": 248,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 40,
+    "maxChain": 10,
+    "placeScore": 19305,
+    "packScore": 123150,
+    "duration": 145,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 130100
+   },
+   {
+    "mode": "challenge",
+    "key": 94,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 142349,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 249,
+    "overflow": 1,
+    "placed": 249,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 42,
+    "maxChain": 8,
+    "placeScore": 18899,
+    "packScore": 123450,
+    "duration": 145,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 131800
+   },
+   {
+    "mode": "challenge",
+    "key": 95,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 191852,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 260,
+    "overflow": 0,
+    "placed": 260,
+    "wrong": 0,
+    "rejected": 3,
+    "packs": 43,
+    "maxChain": 17,
+    "placeScore": 21002,
+    "packScore": 170850,
+    "duration": 150,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 42,
+    "target": 158600
+   },
+   {
+    "mode": "challenge",
+    "key": 96,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 174576,
+    "grade": "A",
+    "stars": 2,
+    "cleared": true,
+    "failed": false,
+    "maxCombo": 257,
+    "overflow": 2,
+    "placed": 257,
+    "wrong": 0,
+    "rejected": 5,
+    "packs": 43,
+    "maxChain": 15,
+    "placeScore": 19476,
+    "packScore": 155100,
+    "duration": 150,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 25,
+    "target": 140900
+   },
+   {
+    "mode": "challenge",
+    "key": 97,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 173621,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": true,
+    "maxCombo": 249,
+    "overflow": 3,
+    "placed": 249,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 42,
+    "maxChain": 18,
+    "placeScore": 18821,
+    "packScore": 154800,
+    "duration": 145.383,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 135600
+   },
+   {
+    "mode": "challenge",
+    "key": 98,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 169806,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": true,
+    "maxCombo": 248,
+    "overflow": 3,
+    "placed": 248,
+    "wrong": 0,
+    "rejected": 4,
+    "packs": 41,
+    "maxChain": 12,
+    "placeScore": 18906,
+    "packScore": 150900,
+    "duration": 145.117,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 24,
+    "target": 133000
+   },
+   {
+    "mode": "challenge",
+    "key": 99,
+    "seed": 19,
+    "theme": "mega",
+    "cols": 6,
+    "belts": 2,
+    "stock": [
+     5,
+     5,
+     0,
+     0,
+     0,
+     0
+    ],
+    "score": 170285,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": true,
+    "maxCombo": 257,
+    "overflow": 3,
+    "placed": 257,
+    "wrong": 0,
+    "rejected": 3,
+    "packs": 43,
+    "maxChain": 10,
+    "placeScore": 19935,
+    "packScore": 150350,
+    "duration": 148.967,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 25,
+    "target": 141800
+   },
+   {
+    "mode": "daily",
+    "key": "2026-12-13",
+    "seed": 3652600588,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 315887,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": true,
+    "maxCombo": 447,
+    "overflow": 3,
+    "placed": 447,
+    "wrong": 0,
+    "rejected": 2,
+    "packs": 109,
+    "maxChain": 39,
+    "placeScore": 32686,
+    "packScore": 283201,
+    "duration": 283.067,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 44,
+    "target": 3000
+   },
+   {
+    "mode": "daily",
+    "key": "2026-12-14",
+    "seed": 3635822969,
+    "theme": "fresh",
+    "cols": 4,
+    "belts": 2,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 321960,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": true,
+    "maxCombo": 404,
+    "overflow": 3,
+    "placed": 404,
+    "wrong": 0,
+    "rejected": 9,
+    "packs": 88,
+    "maxChain": 74,
+    "placeScore": 31292,
+    "packScore": 290668,
+    "duration": 244.65,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 38,
+    "target": 3000
+   },
+   {
+    "mode": "daily",
+    "key": "2026-12-15",
+    "seed": 3619045350,
+    "theme": "promo",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 418133,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": true,
+    "maxCombo": 478,
+    "overflow": 3,
+    "placed": 478,
+    "wrong": 0,
+    "rejected": 8,
+    "packs": 132,
+    "maxChain": 109,
+    "placeScore": 37100,
+    "packScore": 381033,
+    "duration": 295.6,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 47,
+    "target": 3000
+   },
+   {
+    "mode": "daily",
+    "key": "2026-12-16",
+    "seed": 3602267731,
+    "theme": "night",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0,
+     0
+    ],
+    "score": 335789,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": true,
+    "maxCombo": 448,
+    "overflow": 3,
+    "placed": 448,
+    "wrong": 0,
+    "rejected": 5,
+    "packs": 120,
+    "maxChain": 79,
+    "placeScore": 33323,
+    "packScore": 302466,
+    "duration": 288.283,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 44,
+    "target": 3000
+   },
+   {
+    "mode": "daily",
+    "key": "2026-12-17",
+    "seed": 3585490112,
+    "theme": "mega",
+    "cols": 4,
+    "belts": 1,
+    "stock": [
+     4,
+     0,
+     0,
+     0
+    ],
+    "score": 380633,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": false,
+    "maxCombo": 497,
+    "overflow": 0,
+    "placed": 497,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 108,
+    "maxChain": 61,
+    "placeScore": 39508,
+    "packScore": 341125,
+    "duration": 300,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 49,
+    "target": 3000
+   },
+   {
+    "mode": "relax",
+    "key": "easy",
+    "seed": 19,
+    "theme": "region",
+    "cols": 2,
+    "belts": 1,
+    "stock": [
+     2,
+     0
+    ],
+    "score": 374720,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": false,
+    "maxCombo": 1599,
+    "overflow": 0,
+    "placed": 1599,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 533,
+    "maxChain": 3,
+    "placeScore": 87920,
+    "packScore": 286800,
+    "duration": 3600,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 159,
+    "target": 0
+   },
+   {
+    "mode": "relax",
+    "key": "mild",
+    "seed": 19,
+    "theme": "promo",
+    "cols": 3,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0
+    ],
+    "score": 692434,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": false,
+    "maxCombo": 2181,
+    "overflow": 0,
+    "placed": 2181,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 619,
+    "maxChain": 6,
+    "placeScore": 126768,
+    "packScore": 565666,
+    "duration": 3600,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 218,
+    "target": 0
+   },
+   {
+    "mode": "relax",
+    "key": "brisk",
+    "seed": 19,
+    "theme": "mega",
+    "cols": 3,
+    "belts": 1,
+    "stock": [
+     3,
+     0,
+     0
+    ],
+    "score": 1022720,
+    "grade": "C",
+    "stars": 0,
+    "cleared": false,
+    "failed": false,
+    "maxCombo": 2823,
+    "overflow": 0,
+    "placed": 2823,
+    "wrong": 0,
+    "rejected": 0,
+    "packs": 749,
+    "maxChain": 9,
+    "placeScore": 174753,
+    "packScore": 847967,
+    "duration": 3600,
+    "propsUsed": {
+     "breath": 0,
+     "clear": 0,
+     "helper": 0
+    },
+    "shortfall": 0,
+    "packsNeeded": 0,
+    "vipPlaced": 282,
+    "target": 0
+   }
+  ]
+ },
+ "cycle": {
+  "cycling": [
+   {
+    "lv8": [
+     34,
+     34069992,
+     18967420
+    ],
+    "lv33": [
+     36,
+     34317376,
+     18968020
+    ],
+    "lv56": [
+     33,
+     36220600,
+     23711736
+    ],
+    "lv78": [
+     33,
+     37891768,
+     23711892
+    ],
+    "lv99": [
+     34,
+     36494380,
+     26074792
+    ],
+    "showCodex": [
+     17,
+     46827448,
+     4839148
+    ],
+    "showLevels": [
+     10,
+     44017984,
+     120116
+    ],
+    "showHome": [
+     42,
+     25408124,
+     21355760
+    ]
+   },
+   {
+    "lv8": [
+     34,
+     34069992,
+     18996244
+    ],
+    "lv33": [
+     36,
+     34317376,
+     18996244
+    ],
+    "lv56": [
+     33,
+     36220600,
+     23715276
+    ],
+    "lv78": [
+     33,
+     37891768,
+     23715276
+    ],
+    "lv99": [
+     34,
+     36494380,
+     26075368
+    ],
+    "showCodex": [
+     17,
+     46827448,
+     4839724
+    ],
+    "showLevels": [
+     10,
+     44017984,
+     120692
+    ],
+    "showHome": [
+     42,
+     25408124,
+     21356336
+    ]
+   },
+   {
+    "lv8": [
+     34,
+     34069992,
+     18996820
+    ],
+    "lv33": [
+     36,
+     34317376,
+     18996820
+    ],
+    "lv56": [
+     33,
+     36220600,
+     23715852
+    ],
+    "lv78": [
+     33,
+     37891768,
+     23715852
+    ],
+    "lv99": [
+     34,
+     36494380,
+     26075368
+    ],
+    "showCodex": [
+     17,
+     46827448,
+     4839724
+    ],
+    "showLevels": [
+     10,
+     44017984,
+     120692
+    ],
+    "showHome": [
+     42,
+     25408124,
+     21356336
+    ]
+   },
+   {
+    "lv8": [
+     34,
+     34069992,
+     18996820
+    ],
+    "lv33": [
+     36,
+     34317376,
+     18996820
+    ],
+    "lv56": [
+     33,
+     36220600,
+     23715852
+    ],
+    "lv78": [
+     33,
+     37891768,
+     23715852
+    ],
+    "lv99": [
+     34,
+     36494380,
+     26075368
+    ],
+    "showCodex": [
+     17,
+     46827448,
+     4839724
+    ],
+    "showLevels": [
+     10,
+     44017984,
+     120692
+    ],
+    "showHome": [
+     42,
+     25408124,
+     21356336
+    ]
+   },
+   {
+    "lv8": [
+     34,
+     34069992,
+     18996820
+    ],
+    "lv33": [
+     36,
+     34317376,
+     18996820
+    ],
+    "lv56": [
+     33,
+     36220600,
+     23715852
+    ],
+    "lv78": [
+     33,
+     37891768,
+     23715852
+    ],
+    "lv99": [
+     34,
+     36494380,
+     26075368
+    ],
+    "showCodex": [
+     17,
+     46827448,
+     4839724
+    ],
+    "showLevels": [
+     10,
+     44017984,
+     120692
+    ],
+    "showHome": [
+     42,
+     25408124,
+     21356336
+    ]
+   }
+  ],
+  "results": {
+   "1": [
+    39,
+    2422
+   ],
+   "2": [
+    39,
+    11738
+   ],
+   "51": [
+    39,
+    113613
+   ],
+   "56": [
+    39,
+    93912
+   ],
+   "97": [
+    34,
+    173621
+   ],
+   "98": [
+    34,
+    169806
+   ],
+   "99": [
+    34,
+    170285
+   ]
+  }
+ },
+ "cycleFields": [
+  "draws",
+  "textureBytes",
+  "bufferBytes"
+ ],
+ "corePlatformSceneMatch": true,
+ "assets": {
+  "collection/book.png": "7f82ca17b7368f97d804f10ad4d7a2fb5f5e8d75e29170387394123acdc8fc84",
+  "fresh/fresh.png": "9bf4d4a5a1992d50c16049152db6afff3e76d8160a523a93a42c219eeca28571",
+  "lobby/entry.png": "151eaeb9ad4f9b021cc15153733d53186e026a52632bbd744ce5798e3b4f2a93",
+  "lobby/home.png": "af082097683318c1d448255ff50c7f7205e7c4fc9aa1b2b9e4c9f813de15b44d",
+  "mega/mega.png": "b8adbccc63c3df2f82f27f4126b5e23e041f1d88ea202bbe4eb53cffec2931d3",
+  "night/night.png": "ed9959175322df10335ec56213bd1891191632a041b1e90a82e50ef92f08f3f5",
+  "promo/promo.png": "16c9b0473b10f7d191a71710c5a6df0dfc5b2b0922ecbb0a080cd5675d25fbc7",
+  "region/region.png": "af228c020f274e7afa5ab15145b48126dfa97dc4862fdfe7f5aae0d7c6bf149f",
+  "shared/common.png": "fd7cd50279e38d6c86fea2f99b88647c46e6f8115991fa6bdce9c8627ce4fbc2",
+  "shared/tickets.png": "b73940eb47ae12f1b65372aae642ddcaa3a48604ed474941b7c16f0a900e7ea5",
+  "workshop/actor.png": "418b078563d6d66b3d4e94fc8320b79f2542283fc1b3c6045d25e3c0656b19eb",
+  "workshop/daylight.png": "e8f54b120f899d824cd94fd2ef36e1a6939da847d88234facddedb59ae0de592"
+ }
+}

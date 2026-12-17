@@ -19,9 +19,11 @@ const motion = host.matchMedia?.('(prefers-reduced-motion: reduce)');
 export const reducedMotion = () => !!motion?.matches;
 export function watchGestureChanges(cancel: () => void) {
   host.addEventListener?.('blur',cancel);
+  host.addEventListener?.('pagehide',cancel);
   motion?.addEventListener?.('change',cancel);
   return () => {
     host.removeEventListener?.('blur',cancel);
+    host.removeEventListener?.('pagehide',cancel);
     motion?.removeEventListener?.('change',cancel);
   };
 }

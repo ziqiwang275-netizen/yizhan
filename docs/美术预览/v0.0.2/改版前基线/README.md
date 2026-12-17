@@ -65,10 +65,10 @@
 
 | 图集 | 帧数 | 对照重点 |
 |---|---:|---|
-| [home](../../../../assets/resources/clay/home.png) | 13 | 街景、柜台、阿柴部件 |
-| [common](../../../../assets/resources/clay/common.png) | 79 | 设备、道具、印章、按钮、设施和评级 |
-| [book](../../../../assets/resources/clay/book.png) | 60 | 30 个条目各有已收集图与剪影 |
-| [region](../../../../assets/resources/clay/region.png) · [promo](../../../../assets/resources/clay/promo.png) | 9 + 10 | 社区四种片区面单、大促五种分类面单 |
-| [fresh](../../../../assets/resources/clay/fresh.png) · [night](../../../../assets/resources/clay/night.png) · [mega](../../../../assets/resources/clay/mega.png) | 29 + 31 + 29 | 鲜活、夜市、云仓各 24 个商品配置位置及主题部件 |
+| [home](../../../../assets/resources/clay/lobby/home.png) | 13 | 街景、柜台、阿柴部件 |
+| [common](../../../../assets/resources/clay/shared/common.png) | 79 | 设备、道具、印章、按钮、设施和评级 |
+| [book](../../../../assets/resources/clay/collection/book.png) | 60 | 30 个条目各有已收集图与剪影 |
+| [region](../../../../assets/resources/clay/region/region.png) · [promo](../../../../assets/resources/clay/promo/promo.png) | 9 + 10 | 社区四种片区面单、大促五种分类面单 |
+| [fresh](../../../../assets/resources/clay/fresh/fresh.png) · [night](../../../../assets/resources/clay/night/night.png) · [mega](../../../../assets/resources/clay/mega/mega.png) | 29 + 31 + 29 | 鲜活、夜市、云仓各 24 个商品配置位置及主题部件 |
 
 图集仅作改版前参照。后续复核以每批实际导出、运行取图和画面为准，保留原始矩形表。

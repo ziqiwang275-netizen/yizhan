@@ -1,0 +1,191 @@
+{
+  "engine": "Cocos Creator 3.8.8 Web Mobile debug",
+  "scene": "Main.scene",
+  "mock": true,
+  "results": [
+    {
+      "size": "360x640",
+      "states": 25,
+      "controls": 84,
+      "minimumSide": 44,
+      "minGap": 8
+    },
+    {
+      "size": "390x845",
+      "states": 25,
+      "controls": 84,
+      "minimumSide": 52,
+      "minGap": 8
+    },
+    {
+      "size": "430x932",
+      "states": 25,
+      "controls": 84,
+      "minimumSide": 56,
+      "minGap": 8.0
+    },
+    {
+      "size": "360x840",
+      "states": 25,
+      "controls": 84,
+      "minimumSide": 53.037,
+      "minGap": 8.0
+    }
+  ],
+  "cases": [
+    "pause",
+    "helper",
+    "revive",
+    "win",
+    "daily",
+    "rest",
+    "gate",
+    "limit",
+    "time",
+    "end",
+    "overflow",
+    "repeat",
+    "behind",
+    "finish",
+    "top",
+    "today",
+    "burst",
+    "dailyPause",
+    "relaxPause",
+    "dailyRevive",
+    "rescue",
+    "clear",
+    "buy",
+    "poor",
+    "empty"
+  ],
+  "interactions": [
+    "direct / disabled / cancel / blur / mask passed",
+    "helper cancelled / unavailable / success passed",
+    "buy cancelled / unavailable / success passed",
+    "clear cancelled / unavailable / success passed",
+    "revive cancelled / unavailable / success passed",
+    "dailyRevive cancelled / unavailable / success passed",
+    "win cancelled / unavailable / success passed",
+    "daily cancelled / unavailable / success passed",
+    "routing / resize / reward once passed"
+  ],
+  "unitTests": 163,
+  "chapterOpenings": 99,
+  "metaScreens": [
+    {
+      "width": 360,
+      "height": 640,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 845,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "height": 840,
+      "states": 106,
+      "buttons": 1192,
+      "days": [
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14",
+        "2026-12-13"
+      ],
+      "min": 44,
+      "chapters": 70,
+      "errors": []
+    }
+  ],
+  "clips": [
+    {
+      "name": "pause",
+      "samples": 52,
+      "endMs": 1923,
+      "screen": "game",
+      "cash": 0,
+      "praise": 50
+    },
+    {
+      "name": "helper",
+      "samples": 77,
+      "endMs": 3160,
+      "screen": "game",
+      "cash": 0,
+      "praise": 50
+    },
+    {
+      "name": "revive",
+      "samples": 91,
+      "endMs": 3683,
+      "screen": "game",
+      "cash": 0,
+      "praise": 0
+    },
+    {
+      "name": "win",
+      "samples": 115,
+      "endMs": 4488,
+      "screen": "settle",
+      "cash": 600,
+      "praise": 40
+    },
+    {
+      "name": "daily",
+      "samples": 61,
+      "endMs": 2390,
+      "screen": "settle",
+      "cash": 10000769,
+      "praise": 40
+    },
+    {
+      "name": "finish",
+      "samples": 61,
+      "endMs": 2461,
+      "screen": "settle",
+      "cash": 0,
+      "praise": 0
+    }
+  ]
+}

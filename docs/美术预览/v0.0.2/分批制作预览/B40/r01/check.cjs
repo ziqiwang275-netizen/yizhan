@@ -40,7 +40,7 @@ async function resources(){
  const base='assets/resources/clay/',frames=json(base+'frames.json'),sheets=[]
  let bytes=0,rgba=0,parts=0,maxSide=0
  for(const [key,entries] of Object.entries(frames)){
-  const buf=fs.readFileSync(base+key+'.png'),{width,height}=await loadImage(buf)
+  const buf=fs.readFileSync(require(path.resolve('tools/clay-paths.cjs')).atlasPath(key)),{width,height}=await loadImage(buf)
   assert(Math.max(width,height)<=2048)
   const shapes=Object.values(entries)
   for(let j=0;j<shapes.length;j++){

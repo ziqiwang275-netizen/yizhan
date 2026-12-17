@@ -3,7 +3,7 @@
  *
  * 设计目标：
  * - 上架音阶随连击数逐级升高（五声音阶 C5 → D5 → E5 → G5 → A5 → C6），越连击越上瘾
- * - 打包音效随打包链层层加厚和弦，制造强烈的清列爽感
+ * - 发货按合签首笔落章播放木击，连包和赏金改变尾音
  * - 缠泡泡纸清脆「啵啵啵」、顺手狂热升调和弦、爆单高峰警示音、失误滑稽弹回音
  * - 在 Node 单测或无音频环境下自动静默降级，绝不抛错
  */
@@ -13,6 +13,8 @@ interface MiniAudioContext {
   readonly state: string;
   readonly destination: unknown;
   resume(): Promise<void> | void;
+  createBuffer(channels: number, length: number, rate: number): {getChannelData(i: number): Float32Array};
+  createBufferSource(): {buffer: unknown; connect(dest: unknown): void; start(time: number): void};
   createOscillator(): {
     type: string;
     frequency: { setValueAtTime(v: number, t: number): void; exponentialRampToValueAtTime(v: number, t: number): void };
@@ -31,6 +33,22 @@ interface MiniAudioContext {
 }
 
 const PENTATONIC_HZ = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+export function stampPcm(chain: number, vip: boolean, alert: boolean): Float32Array {
+  const data = new Float32Array(16320);
+  const note = chain>=2 ? 784 : alert ? 587.33 : 659.25;
+  let seed = 314;
+  for (let i=0; i<data.length; i++) {
+    const t=i/48000, phase=2*Math.PI*t;
+    seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+    const hit = .48*Math.sin(phase*(142+110*Math.exp(-t*55)))*Math.exp(-t*32)
+      +.19*Math.sin(phase*492)*Math.exp(-t*68)+.23*(seed/2147483648-1)*Math.exp(-t*170);
+    const ring = (.14*Math.sin(phase*note)+.07*Math.sin(phase*note*1.5)+(vip ? .085*Math.sin(phase*note*2) : 0))
+      *(1-Math.exp(-t*115))*Math.exp(-t*(vip ? 13 : 18));
+    data[i]=(hit+ring)*Math.min(1,(.34-t)*100);
+  }
+  return data;
+}
 
 class CartoonSfx {
   private ctx: MiniAudioContext | null = null;
@@ -109,15 +127,21 @@ class CartoonSfx {
     }
   }
 
-  /** 满列打包：清脆厚实和弦爆发，打包链越高越华丽。 */
-  playPack(chain: number): void {
-    const shift = 1 + Math.min(chain - 1, 4) * 0.12;
-    this.tone(240 * shift, 160 * shift, 0.09, 'triangle', 0.22); // 封箱咔嚓低频质感
-    this.tone(523.25 * shift, 523.25 * shift, 0.18, 'triangle', 0.18, 0.03);
-    this.tone(659.25 * shift, 659.25 * shift, 0.2, 'triangle', 0.16, 0.08);
-    this.tone(783.99 * shift, 880 * shift, 0.26, 'sine', 0.18, 0.13);
-    if (chain >= 2) {
-      this.tone(1046.5 * shift, 1174.66 * shift, 0.28, 'sine', 0.16, 0.18);
+  /** 与 B34 校样同源的短木击。尾音共用包络，整组只触发一次。 */
+  playPack(chain: number, vip = false, alert = false): void {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    try {
+      const buffer = ctx.createBuffer(1,16320,48000);
+      buffer.getChannelData(0).set(stampPcm(chain,vip,alert));
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.start(ctx.currentTime);
+    } catch {
+      // 平台若仅支持振荡器，仍在接触帧保留短击。
+      this.tone(250,142,.09,'triangle',.24);
+      this.tone(chain>1 ? 784 : alert ? 587 : 659,660,.22,'sine',.14);
     }
   }
 

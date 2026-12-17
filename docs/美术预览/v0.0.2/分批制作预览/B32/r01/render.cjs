@@ -60,10 +60,10 @@ async function prepare(){
  take(6,'fresh/market/packages','strawberry lobster fish milk_tea cake capsule bouquet ramen')
  take(6,'fresh/market/signs/png','chilled sip kit floral oven hot')
  for(const k of ['apricot','sky','mint','teal','biscuit','cream','oat','coral','brass','vermilion','jade','pin'])files[k]=path.join(root,'review/v0.0.1/specials/b16/parts',k+'.png')
- for (const key of ['fresh','region'])files[key]='assets/resources/clay/'+key+'.png'
- files.common='assets/resources/clay/common.png';files.bookAtlas='assets/resources/clay/book.png'
+ for (const key of ['fresh','region'])files[key]='assets/resources/clay/'+key+'/'+key+'.png'
+ files.common='assets/resources/clay/shared/common.png';files.bookAtlas='assets/resources/clay/collection/book.png'
  take(1,'foundation/icons/png','prev next lock back')
- for(const k of ['promo','mega','night'])files[k]='assets/resources/clay/'+k+'.png'
+ for(const k of ['promo','mega','night'])files[k]='assets/resources/clay/'+k+'/'+k+'.png'
  for(const name of ['large/parts/straps','large/parts/clasp','fragile/parts/cup','fragile/parts/corners','fragile/parts/sleeve_ready','scan/png/covered','scan/png/scanning','weigh/parts/guard','weigh/parts/badge','weigh/parts/hand','urgent/parts/bolt','returns/png/mail','crew/png/idle','crew/png/tag']){
    files[name]=art(5,name+'.png')
  }

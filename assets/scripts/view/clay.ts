@@ -1,14 +1,39 @@
 /** 原生资源按场景加载。跨屏共用首页角色、材质和字体，其余图集随页面释放。 */
-import { Font, JsonAsset, Layers, Node, Rect, resources, Size, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
+import { assetManager, type AssetManager, Font, JsonAsset, Layers, Node, Rect, resources, Size, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
 
 type Table = Record<string, Record<string, number[]>>;
 let table: Table;
 let face: Font;
+let displayDigits: Font;
+export function scoreFont():Font {return displayDigits;}
 const textures = new Map<string, Texture2D>();
 const frames = new Map<string, SpriteFrame>();
 const loading = new Map<string, Promise<void>>();
 
 export function clayFont(): Font { return face; }
+
+// 目录与 Creator Bundle 同名。页面同时请求同一包内多张纹理时只启动一次下载。
+const packages: Record<string, string> = {
+  home:'lobby', entry:'lobby', common:'shared', tickets:'shared',
+  actor:'workshop', daylight:'workshop', book:'collection',
+};
+const bundles = new Map<string, Promise<AssetManager.Bundle>>();
+function bundleFor(group: string): Promise<AssetManager.Bundle> {
+  const name = packages[group] ?? group;
+  const existing = bundles.get(name);
+  if (existing) return existing;
+  const request = new Promise<AssetManager.Bundle>((resolve, reject) => {
+    assetManager.loadBundle(name, (error, bundle) => {
+      if (error) reject(error);
+      else resolve(bundle);
+    });
+  }).catch(error => {
+    bundles.delete(name);
+    throw error;
+  });
+  bundles.set(name, request);
+  return request;
+}
 
 function load(group: string): Promise<void> {
   const existing = loading.get(group);
@@ -20,32 +45,49 @@ function load(group: string): Promise<void> {
         table = asset.json as Table;
         resolve();
       });
-    } else if (group === 'round') {
-      resources.load('clay/round', Font, (err, font) => {
+    } else if (group === 'round' || group === 'score') {
+      resources.load('clay/'+group, Font, (err, font) => {
         if (err) return reject(err);
-        face = font.addRef();
+        if(group==='round')face=font.addRef();
+        else displayDigits=font.addRef();
         resolve();
       });
     } else {
-      resources.load('clay/' + group + '/texture', Texture2D, (err, texture) => {
-        if (err) return reject(err);
-        texture.addRef();
-        textures.set(group, texture);
-        resolve();
-      });
+      bundleFor(group).then(bundle => {
+        bundle.load(group + '/texture', Texture2D, (err, texture) => {
+          if (err) return reject(err);
+          texture.addRef();
+          textures.set(group, texture);
+          resolve();
+        });
+      }).catch(reject);
     }
   }).catch(err => { loading.delete(group); throw err; });
   loading.set(group, task);
   return task;
 }
 
+export function menuReady(): boolean {
+  return textures.has('common') && textures.has('tickets');
+}
+
 export function loadClay(group = 'home'): Promise<void[]> {
-  return Promise.all(['frames', 'round', 'common', 'home', group].map(load));
+  // 主场景先与首页包并行取字库和索引。首页不依赖经营页、图鉴或任何关卡。
+  const groups = ['frames', 'round', 'score', 'home'];
+  if (group === 'home' && !textures.has('common')) groups.push('entry');
+  if (group !== 'home') groups.push('common', 'tickets');
+  if (group === 'book') groups.push('book');
+  else if (group !== 'home' && group !== 'menu') groups.push('actor', 'daylight', group);
+  return Promise.all(groups.map(load));
 }
 
 export function releaseScenes(keep: string): void {
   for (const [group, texture] of textures) {
-    if (group === keep || group === 'home' || group === 'common') continue;
+    if (group === keep || group === 'home' || group === 'common' || group === 'tickets') continue;
+    // 首页副本只用于冷启。销毁旧首页后即可复用常驻通用图集的同尺寸原件。
+    if (group === 'entry' && !textures.has('common')) continue;
+    if (group === 'daylight' && table[keep]?.window) continue;
+    if (group === 'actor' && (table[keep]?.window || keep === 'settle' || keep === 'dailySettle')) continue;
     for (const [id, frame] of frames) {
       if (!id.startsWith(group + '/')) continue;
       frame.destroy();
@@ -63,6 +105,7 @@ export function dimensions(group: string, key: string): number[] {
 
 export function picture(parent: Node, group: string, key: string, x: number, y: number,
   w: number, h: number, mode: 'stretch' | 'fit' | 'slice' = 'stretch'): Node {
+  if (group === 'entry' && textures.has('common')) group = 'common';
   const id = group + '/' + key + (mode === 'slice' ? ':9' : '');
   const [u, v, width, height] = dimensions(group, key);
   let frame = frames.get(id);

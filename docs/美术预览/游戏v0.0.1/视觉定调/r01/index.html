@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>驿站不慌 · 视觉对照 v0.0.1</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;color:#16483d;background:#f7f3e8}
+body,h1,h2,p,figure{margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1px solid #d6d6c8;background:#fffef8;border-radius:11px;padding:0 14px;font-weight:600}
+button:hover,select:hover{border-color:#42715b}button[aria-pressed=true]{background:#18584a;color:white;border-color:#18584a}
+:focus-visible{outline:3px solid #d97a3c;outline-offset:2px}
+a{font-weight:bold;color:#21594b;text-underline-offset:4px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#124e42;color:#fffbec;padding:13px max(18px,(100vw - 1140px)/2)}
+h1{font-size:21px}small{font-weight:normal;color:#ffe3a3;font-size:14px}
+header button{background:#ffd08c;border:0;color:#52351d}
+main{width:min(1140px,100%);margin:auto;padding:24px 12px;display:grid;grid-template-columns:282px 1fr;gap:32px}
+aside{padding-top:3px;display:flex;flex-direction:column;gap:18px}
+#nav{display:flex;gap:7px;align-items:center}select{width:100%;min-width:0;padding:0 8px}#nav button{font-size:21px;padding:0;width:44px;flex-shrink:0}
+#num{font:700 14px/1.5 Consolas,monospace;color:#985027;letter-spacing:1px}
+h2{font-size:24px;line-height:1.4;padding-top:5px}
+#desc{font-size:16px;color:#664b35;margin-top:12px;line-height:1.75}
+#choices{display:flex;flex-wrap:wrap;gap:6px}#choices button{font-size:15px;flex:1;padding:0 7px;white-space:nowrap}
+#links{display:grid;gap:8px;font-size:14px;border-top:1px solid #ddd6c3;padding-top:16px}
+#links p{font-size:13px;color:#765d44}
+#scene{display:flex;gap:16px;justify-content:center;align-items:flex-start}
+figure{min-width:0;width:100%;max-width:min(390px,calc((100dvh - 159px) * var(--ar,.4615)))}
+canvas{width:100%;height:auto;display:block;background:#e6decb;border-radius:10px;box-shadow:0 5px 18px #3c28101c}
+figcaption{font-size:15px;text-align:center;font-weight:700;color:#614b30;padding-bottom:9px}
+#after figcaption{color:#145643}
+#movie{width:min(1100px,100%);margin:auto;padding:16px}
+video{display:block;width:100%;max-height:calc(100dvh - 220px);background:#10463c;border-radius:12px}
+#pick{margin:14px auto;display:flex;gap:8px;flex-wrap:wrap}
+#movie p{font-size:14px;color:#765d44}
+[hidden]{display:none!important}
+@media(max-width:760px){
+header{padding:10px 14px}h1{font-size:18px}header small{font-size:12px}main{padding:12px;display:flex;flex-direction:column;gap:12px}aside{display:contents}
+#nav{order:1}#choices{order:2}#scene{order:3;gap:9px}#info{order:4}#links{order:5}#desc{margin-top:6px;font-size:15px}h2{font-size:19px;display:inline}
+#num{margin-right:6px}figure{max-width:min(390px,calc((100dvh - 232px) * var(--ar,.4615)))}#scene:has(figure[hidden]) figcaption{display:none}
+#movie{padding:10px}#pick button{flex:auto;font-size:14px;padding:0 8px}}
+@media(max-height:605px){figure{max-width:360px}video{max-height:none}}
+</style>
+<header><h1>驿站不慌　<small>视觉基准 v0.0.1</small></h1><button id="flip">看动画</button></header>
+<main id="still">
+<aside>
+<div id="nav"><button id="prev" aria-label="上一组">‹</button><select id="list" aria-label="选择画面"></select><button id="next" aria-label="下一组">›</button></div>
+<div id="info" aria-live="polite"><span id="num"></span><h2 id="title"></h2><p id="desc"></p></div>
+<div id="choices"><button>并排</button><button>调整前</button><button>调整后</button></div>
+<div id="links"><a id="source" target="_blank" rel="noopener">查看整张对照图</a>
+<a href="interaction.png" target="_blank">教学与错放反馈</a><a href="effects.png" target="_blank">爪印落下的六帧</a>
+<a href="details.png" target="_blank">结算摘要与明细</a>
+<p>画面取自本地 Cocos 工程回放，数据为固定测试样本。可用左右方向键切换，手机上可单独查看任一版本。</p></div>
+</aside>
+<section id="scene">
+<figure id="before"><figcaption>调整前　·　B40 R02</figcaption><canvas aria-label="调整前游戏画面"></canvas></figure>
+<figure id="after"><figcaption>调整后　·　视觉基准 v0.0.1</figcaption><canvas aria-label="调整后游戏画面"></canvas></figure>
+</section>
+</main>
+<section id="movie" hidden><video src="play.mp4" controls playsinline preload="metadata" aria-label="调整前后同步回放"></video><div id="pick"></div>
+<p>工程画面按每秒 30 帧同步采样，时长 20.4 秒，无声。右下角是当前帧的绘制调用次数。开发者工具与真机另验。</p></section>
+<script>
+const $=id=>document.getElementById(id)
+const groups=[
+ ['compare','核心画面',[
+ ['首页','三张卡直接进入对应页面。主按钮保留原有大小，播放符号轻轻向右移动。'],
+ ['第 2 关','看下方教学卡和箭头。玩家先按住东区包裹，对准最后一格后再松手。'],
+ ['第 56 关','先显示过关分。原先挡住设备的开场提示已经移除。空闲货架显示已用格数。'],
+ ['章节结算','先看缺几颗星，再看上架、打包和最高连击。明细随时可以展开。']]],
+ ['short','短屏',[
+ ['终章开场','第 99 关的开场说明收进安全顶栏，短屏也能看到。'],
+ ['首次扫码','问号包裹只提示点击。扫码结束前，画面不标出正确列。'],
+ ['六列双带','设备处留给秤与异常箱。停带时长直接写在喘息道具上。'],
+ ['短屏结算','奖励和下一步保持可见。更多统计折进明细。']]],
+ ['meta','局外',[
+ ['选关','暖色标出当前关，未开放的票面收淡。'],
+ ['包裹图鉴','未收集项用剪影和锁标记。解锁条件集中在当前选中项下方。'],
+ ['驿站升级','区分能直接升级的设施和资源不足的设施。'],
+ ['每日任务','进度中的任务降低按钮感，突出下一个可以做的操作。'],
+ ['每日签到','把当天和领取操作留在视线中心。'],
+ ['今日榜','顶部街景按原比例取景，返回按钮保持一致。']]],
+ ['dialogs','弹窗',[
+ ['暂停','继续分拣、重开、返回按重要程度依次减轻。'],
+ ['清仓','先看选列和视频条件，再决定是否继续。'],
+ ['好评不足','差额只说一次，明确停带时关卡计时仍在继续。'],
+ ['爆仓救场','保留救场的实际效果，退出操作降低视觉重量。']]],
+ ['modes','结算',[
+ ['过关','成绩与下一关优先，分数明细不再挤占首屏。'],
+ ['时间到','先看到离过关还差多少分。'],
+ ['今日爆单','先看排名、存活时间和个人最好成绩。'],
+ ['解压分拣','整理量和档位优先，保留轻松的收工气氛。']]]
+]
+const entries=[], buttons=[...$('choices').children], list=$('list')
+for(const [id,label,items] of groups){
+ const group=document.createElement('optgroup');group.label=label
+ items.forEach(([name,desc],i)=>{
+   group.append(new Option(name,entries.length))
+   entries.push({id,name,desc,i})
+ })
+ list.append(group)
+}
+let pos=0,sequence=0
+function mode(which){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===which)))
+ $('before').hidden=which===2;$('after').hidden=which===1
+}
+function show(index){
+ pos=(entries.length+index)%entries.length;list.selectedIndex=pos
+ const {id,name,desc,i}=entries[pos],w=id==='short'?360:390,h=w===360?640:845
+ $('scene').style.setProperty('--ar',String(w/h))
+ $('num').textContent=String(pos+1).padStart(2,'0')+' / '+entries.length+'　'
+ $('title').textContent=name
+ $('desc').textContent=desc
+ $('source').href=id+'.png'
+ const im=new Image(),s=++sequence
+ im.onload=()=>{
+   if(s!==sequence)return
+   document.querySelectorAll('canvas').forEach((c,j)=>{
+    c.width=w;c.height=h
+    c.getContext('2d').drawImage(im,37+(i%2)*(2*w+86)+j*(w+23),226+Math.floor(i/2)*(h+131),w,h,0,0,w,h)
+   })
+   $('scene').dataset.current=String(pos)
+ }
+ im.onerror=()=>{if(s===sequence)$('desc').textContent='请把本页和同目录的 PNG、MP4 文件放在一起。'}
+ im.src=id+'.png'
+}
+buttons.forEach((b,i)=>b.onclick=()=>mode(i))
+list.onchange=()=>show(list.selectedIndex)
+$('next').onclick=()=>show(pos+1);$('prev').onclick=()=>show(pos-1)
+const video=document.querySelector('video')
+$('flip').onclick=()=>{
+ const film=$('movie').hidden
+ $('movie').hidden=!film;$('still').hidden=film
+ $('flip').textContent=film?'看画面':'看动画'
+ if(film)video.play().catch(()=>{});else video.pause()
+}
+for(const [name,frame] of [['首页',0],['教学',60],['混合发货',147],['连续投放',210],['团购发货',336],['车辆抛锚',396],['暂停',522],['结算',558]]){
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=()=>{video.currentTime=frame/30;video.play().catch(()=>{})}
+ $('pick').append(b)
+}
+document.addEventListener('keydown',e=>{
+ if($('still').hidden||e.target===list||e.metaKey||e.ctrlKey||e.altKey)return
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}
+})
+mode(matchMedia('(max-width:660px)').matches?2:0);show(0)
+</script>
+</html>

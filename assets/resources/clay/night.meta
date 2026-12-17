@@ -1,0 +1,14 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "678f1f1f-7636-484b-8096-d06008ca89f4",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "night",
+    "bundleConfigID": "clayLocal",
+    "priority": 9
+  }
+}
