@@ -3,14 +3,13 @@
  * 主界面 ⇄ 关卡选择 / 驿站升级 / 每日任务 / 7 日签到 / 包裹图鉴 → 局内 → 结算。
  */
 
-import { _decorator, Component, Node, Sprite } from 'cc';
+import { _decorator, Component, Node, Sprite, view, game as engine, Game as EngineGame } from 'cc';
 import { getSortTheme, sortThemeForChapter } from '../core/categories';
 import { buildDailyLeaderboard, buildDailyLevel, dailyRankTier } from '../core/daily';
 import { Game } from '../core/game';
 import {
   CHAPTER_CLEAR_PRAISE,
   CHAPTER_COUNT,
-  MAX_STARS,
   RELAX_TIERS,
   chapterLevels,
   getLevel,
@@ -50,10 +49,12 @@ import {
 import { icon, loadClay, picture, releaseScenes } from './clay';
 import { buildRoom, createCatWidget, type CatWidget } from './art';
 import { inRect, type Rect2D } from './coord';
+import { drawHome } from './HomeView';
 import { GameView } from './GameView';
-import { DESIGN_H, DESIGN_W } from './layout';
+import { DESIGN_H, DESIGN_W, makeFrame, type Frame } from './layout';
 import {
   buildCheckInScreen,
+  pageTitle,
   buildCodexScreen,
   buildDailyBoardScreen,
   buildTasksScreen,
@@ -69,7 +70,11 @@ import {
   popIcon,
   badge,
   drawButtonPanel,
+  drawHomeBack,
+  drawPager,
+  ensureTransform,
   fillRect,
+  fillRoundRect,
   makeLabel,
   makeNode,
   panel,
@@ -106,8 +111,36 @@ type Screen =
 interface MenuButton {
   rect: Rect2D;
   disabled?: boolean;
-  visual?: Node;
+  setPressed?: (depth: number) => void;
   action: () => void;
+}
+
+// 宿主尺寸和菜单与视图使用同一窗口坐标。开发环境缺少 API 时按 B28 预留。
+interface HostWindow {
+  getWindowInfo?: () => { windowWidth: number; windowHeight: number; safeArea?: { top: number; bottom: number } };
+  getSystemInfoSync?: HostWindow['getWindowInfo'];
+  getMenuButtonBoundingClientRect?: () => { left: number; bottom: number };
+}
+
+function readFrame(): Frame {
+  const env = globalThis as { wx?: HostWindow; tt?: HostWindow; innerWidth?: number; innerHeight?: number };
+  const host = env.tt ?? env.wx;
+  const size = view.getFrameSize();
+  let info, menu;
+  try { info = host?.getWindowInfo?.() ?? host?.getSystemInfoSync?.(); } catch { /* 低版本宿主 */ }
+  try { menu = host?.getMenuButtonBoundingClientRect?.(); } catch { /* 无胶囊数据 */ }
+  const w = info?.windowWidth || size.width || env.innerWidth || 390;
+  const h = info?.windowHeight || size.height || env.innerHeight || 845;
+  const safe = info?.safeArea;
+  const valid = safe && safe.top >= 0 && safe.bottom > safe.top && safe.bottom <= h;
+  const capsule = menu && menu.left > w/2 && menu.bottom > 0 && menu.bottom < h/3 ? menu : undefined;
+  // 横屏预览仍按竖向内容居中。小于最短校验画幅时保住可见内容。
+  const width = Math.min(w, h*0.62);
+  const factor = Math.max(1, 640/h, 340/width);
+  return makeFrame(width*factor, h*factor, {
+    top: valid ? safe.top*factor : undefined, bottom: valid ? (h-safe.bottom)*factor : undefined,
+    menuBottom: capsule && capsule.bottom*factor, menuLeft: capsule && (capsule.left-(w-width)/2)*factor,
+  });
 }
 
 @ccclass('AppFlow')
@@ -139,6 +172,52 @@ export class AppFlow extends Component {
   private homeCat: CatWidget | null = null;
   private homeTime = 0;
 
+  private frame = makeFrame(390,845);
+
+  override onLoad(): void {
+    view.on('canvas-resize', this.queueFit, this);
+    engine.on(EngineGame.EVENT_SHOW, this.queueFit, this);
+  }
+
+  override onDestroy(): void {
+    view.off('canvas-resize', this.queueFit, this);
+    engine.off(EngineGame.EVENT_SHOW, this.queueFit, this);
+  }
+
+  private queueFit(): void {
+    this.unschedule(this.reflow);
+    this.scheduleOnce(this.reflow);
+  }
+
+  private fit(name: string): void {
+    const size = view.getVisibleSize();
+    this.frame = readFrame();
+    const adaptive = ['home', 'game', 'levels', 'upgrades', 'codex'].includes(name);
+    // SHOW_ALL 的可视尺寸不含黑边，短屏需按实际窗口高度还原横向可用范围。
+    const scale = adaptive ? Math.max(1, DESIGN_H / this.frame.height)
+      : Math.min(size.width / DESIGN_W, size.height / DESIGN_H);
+    const height = adaptive ? this.frame.height : DESIGN_H;
+    this.node.setScale(scale,scale,1);
+    this.node.setPosition(-DESIGN_W*scale/2, height*scale/2);
+    ensureTransform(this.node).setContentSize(DESIGN_W,height);
+  }
+
+  private reflow(): void {
+    if (!this.screenNode || this.pending) return;
+    const old = this.frame;
+    this.fit(this.screenNode.name);
+    const f = this.frame;
+    if (old.width === f.width && old.height === f.height && old.top === f.top && old.nav === f.nav &&
+        old.titleRight === f.titleRight && old.bottom === f.bottom) return;
+    switch (this.current) {
+      case 'home': this.showHome(); break;
+      case 'levels': this.showLevels(); break;
+      case 'codex': this.renderCodex(); break;
+      case 'upgrades': this.showUpgrades(); break;
+      case 'game': this.view?.reflow(f); break;
+    }
+  }
+
   begin(appRoot: Node): void {
     this.appRoot = appRoot;
     this.save = loadSave();
@@ -153,22 +232,35 @@ export class AppFlow extends Component {
     this.pending = true;
     const previous = this.screenNode?.getComponent(TapProxy);
     if (previous) previous.enabled = false;
-    const tip = makeLabel(this.node, '正在整理驿站…', 540, 1170, 44, PAL.white, { lw: 10 });
+    // 只在首页实际等待进局资源时覆盖主键，失败仍走原来的重试入口。
+    const start = group!=='book' ? this.screenNode?.getChildByName('start') : null;
+    const status = makeNode('loading',start ?? this.node,start ? 0 : 540,start ? 0 : 1170);
+    const { k, brand } = this.frame;
+    const w = (DESIGN_W-(brand.short ? 62 : 51)*k)*.84;
+    const h = (brand.short ? 60 : 78)*k;
+    const plate = start ? addGraphics(status,w,h) : null;
+    if (plate) fillRoundRect(plate,-w/2,-h/2-2*k,w,h,h/2,'#145743');
+    const tip = makeLabel(status,'正在整理驿站…',0,start ? -2*k : 0,start ? Math.round(21*k) : 44,PAL.white,{lw:start ? 0 : 10});
     loadClay(group).then(() => {
       if (!this.isValid) return;
       this.pending = false;
-      tip.node.destroy();
+      status.destroy();
       show();
     }, error => {
       console.error(error);
       if (!this.isValid) return;
       this.pending = false;
+      if (plate) {
+        plate.clear();
+        fillRoundRect(plate,-w/2,-h/2-2*k,w,h,h/2,'#67554c');
+        tip.label.fontSize = Math.floor(Math.min(18*k,(w-18*k)/11));
+      }
       tip.label.string = '资源加载失败，请点击重试';
       const proxy = tip.node.addComponent(TapProxy);
       proxy.appRoot = this.appRoot;
       proxy.handler = point => {
         if (!point || this.pending || !this.isValid) return;
-        tip.node.destroy();
+        status.destroy();
         this.prepare(group, show);
       };
     });
@@ -195,6 +287,7 @@ export class AppFlow extends Component {
   private newScreen(name: string, group = name): Node {
     const entering = name !== this.screenNode?.name;
     this.clearScreen();
+    this.fit(name);
     this.screenNode = makeNode(name, this.node);
     const screen = this.screenNode;
     if (entering && name !== 'game' && name !== 'home') enterPanel(screen);
@@ -211,69 +304,37 @@ export class AppFlow extends Component {
     this.homeTime = 0;
     this.metaToast = null;
     const root = this.newScreen('home');
-    const k = DESIGN_W / 390;
-    const scene = makeNode('storefront', root);
-    scene.setScale(k, k, 1);
-    picture(scene, 'home', 'shop', 0, 0, 390, 440);
-    picture(scene, 'home', 'counter', 0, 440, 390, 304);
-    picture(scene, 'home', 'base', 0, 744, 390, 101);
-    picture(scene, 'home', 'leaf', 0, 0, 134, 134);
-    this.homeCat = createCatWidget(scene, 195.85, 360.15, 264.36 / 440);
-    picture(scene, 'home', 'flowers', 13, 384, 66.5, 80.5);
-    picture(scene, 'home', 'tape', 284, 401, 66.5, 59.5);
-    const stats = [String(this.save.cash), String(this.save.praise), totalStars(this.save) + '/' + MAX_STARS];
-    ['cash', 'heart', 'star'].forEach((key, i) => {
-      const x = [14, 145, 260][i] * k;
-      const w = [124, 108, 116][i] * k;
-      picture(root, 'common', 'paper', x, 96*k, w, 36*k, 'slice');
-      icon(root, key, x + 18*k, 113*k, 27*k);
-      makeLabel(root, stats[i], x + w/2 + 13*k, 112*k, Math.min(42, (w-96)/stats[i].length*1.55), INK);
-    });
+    const f = this.frame;
     const latest = highestUnlockedLevel(this.save);
+    const chapter = Math.ceil(latest/10);
+    const home = drawHome(root, f, this.save, this.mode, chapter, CHAPTER_NAMES[chapter-1],
+      getRelaxTier(this.relaxTier).label);
+    this.homeCat = home.actor;
     const buttons: MenuButton[] = [];
-    const entry = (key: string, mat: string, title: string, x: number, y: number, w: number, h: number,
-      action: () => void, dot = false): void => {
-      const rect = { x: x*k, y: y*k, w: w*k, h: h*k };
-      const visual = makeNode(key || 'start', root, (x+w/2)*k, (y+h/2)*k);
-      picture(visual, 'common', mat, -rect.w/2, -rect.h/2, rect.w, rect.h, 'slice');
-      if (key) {
-        const large = w > 100;
-        icon(visual, key, 0, -12*k, (large ? 50 : 42)*k);
-        makeLabel(visual, title, 0, (large ? 23 : 18)*k, large ? 44 : 34, INK);
-        if (dot) {
-          const mark = addGraphics(makeNode('notice', visual), 36, 36);
-          badge(mark, rect.w/2-22, -rect.h/2+22, 16, PAL.danger, { lw: 3 });
-        }
-      } else {
-        makeLabel(visual, title, 0, -7, 68, PAL.white, { lw: 9, stroke: PAL.primaryDark });
-      }
-      buttons.push({ rect, visual, action });
+    const entry = (rect: Rect2D, action: () => void, dot = false): void => {
+      buttons.push({rect, action, setPressed:home.entry(rect, dot)});
     };
-    entry('clock', 'mint', '闯关挑战', 13, 484, 115, 96, () => {
+    entry(f.modes[0], () => {
       this.mode = 'challenge';
-      this.chapter = Math.min(CHAPTER_COUNT, Math.ceil(latest/10));
+      this.chapter = Math.min(CHAPTER_COUNT, chapter);
       this.showLevels();
     });
-    entry('flame', 'apricot', '今日爆单', 137.5, 484, 115, 96, () => {
+    entry(f.modes[1], () => {
       this.mode = 'daily';
       this.showDailyBoard();
     });
-    entry('cup', 'sky', '解压分拣', 262, 484, 115, 96, () => this.startRelax());
-    const subtitle = this.mode === 'daily' ? '每日无尽' : this.mode === 'relax' ? getRelaxTier(this.relaxTier).label :
-      '第 ' + Math.ceil(latest/10) + ' 章   ·   ' + CHAPTER_NAMES[Math.ceil(latest/10)-1];
-    makeLabel(root, subtitle, 540, 596*k, 37, PAL.secondaryDark);
+    entry(f.modes[2], () => this.startRelax());
     const title = this.mode === 'daily' ? '进入今日爆单' : this.mode === 'relax' ? '开始解压分拣' :
       (latest > 1 || this.save.records[1] ? '继续第 ' : '开始第 ') + latest + ' 关';
-    entry('', 'coral', title, 48, 614, 294, 74, () => {
+    buttons.push({rect:f.start, setPressed:home.start(title), action:() => {
       if (this.mode === 'relax') this.startRelax();
       else if (this.mode === 'daily') this.showDailyBoard();
       else this.startLevel(latest);
-    });
-    entry('upgrade', 'cream', '驿站升级', 9, 703, 86, 82, () => this.showUpgrades(), hasAffordableFacilityUpgrade(this.save).affordable);
-    entry('book', 'cream', '包裹图鉴', 104, 703, 86, 82, () => this.showCodex());
-    entry('task', 'cream', '每日任务', 200, 703, 86, 82, () => this.showTasks(), hasClaimableDailyTask(this.save));
-    entry('calendar', 'cream', '每日签到', 295, 703, 86, 82, () => this.showCheckIn(), canCheckInToday(this.save));
-    makeLabel(root, '已收集 ' + this.save.codexUnlocked.length + ' 种包裹', 540, 812*k, 32, INK);
+    }});
+    entry(f.entries[0], () => this.showUpgrades(), hasAffordableFacilityUpgrade(this.save).affordable);
+    entry(f.entries[1], () => this.showCodex());
+    entry(f.entries[2], () => this.showTasks(), hasClaimableDailyTask(this.save));
+    entry(f.entries[3], () => this.showCheckIn(), canCheckInToday(this.save));
     this.bindMenuTap(root, buttons);
   }
 
@@ -284,6 +345,7 @@ export class AppFlow extends Component {
     const root = this.newScreen('upgrades');
     const buttons = buildUpgradesScreen(
       root,
+      this.frame,
       this.save,
       this.metaToast,
       (id: FacilityId) => {
@@ -355,6 +417,7 @@ export class AppFlow extends Component {
     const root = this.newScreen('codex', 'book');
     const buttons = buildCodexScreen(
       root,
+      this.frame,
       this.save,
       this.codexFilter,
       this.codexPage,
@@ -396,34 +459,20 @@ export class AppFlow extends Component {
   private showLevels(): void {
     this.current = 'levels';
     const root = this.newScreen('levels');
-    buildRoom(root, 'menu');
-
-    const gNode = makeNode('levelsUi', root);
-    const g = addGraphics(gNode, DESIGN_W, DESIGN_H);
+    const f = this.frame;
+    const { k,nav } = f;
+    buildRoom(root, 'menu', 'region', f);
+    const g = addGraphics(makeNode('levelsUi', root), DESIGN_W, f.height);
     const buttons: MenuButton[] = [];
-
     const ch = this.chapter;
     const chOpen = isChapterUnlocked(this.save, ch);
     const stars = totalStars(this.save);
-
-    makeLabel(root, `第 ${ch} 章 · ${CHAPTER_NAMES[ch - 1]}`, DESIGN_W / 2, 108, 52, PAL.white, {
-      lw: 12,
-    });
-
+    pageTitle(root, f, `第 ${ch} 章 · ${CHAPTER_NAMES[ch - 1]}`);
     const chTheme = getSortTheme(sortThemeForChapter(ch));
-    panel(g, DESIGN_W / 2 - 205, 168, 410, 58, {
-      fill: chTheme.subItemMode ? PAL.flow : chTheme.id === 'promo' ? PAL.secondaryDark : PAL.primary,
-      shade: chTheme.subItemMode ? PAL.flowDark : chTheme.id === 'promo' ? '#0B7A60' : PAL.primaryDark,
-      r: 22,
-      lw: 5,
-      shadow: 5,
-    });
-    makeLabel(root, `${chTheme.badge} · 星章 ${stars}`, DESIGN_W / 2, 197, 25, PAL.white, { lw: 6 });
-
-    const prevRect: Rect2D = { x: 40, y: 168, w: 140, h: 58 };
-    const nextRect: Rect2D = { x: DESIGN_W - 180, y: 168, w: 140, h: 58 };
-    drawButtonPanel(g, prevRect.x, prevRect.y, prevRect.w, prevRect.h, ch > 1 ? 'secondary' : 'disabled');
-    makeLabel(root, '‹ 上章', prevRect.x + 70, prevRect.y + 29, 26, ch > 1 ? INK : '#A79C90');
+    makeLabel(root, `${chTheme.badge} · 星章 ${stars}`, 540, nav+24*k, Math.floor(13*k), PAL.white);
+    const prevRect = f.rect(12,nav/k,85,48);
+    const nextRect = f.rect(f.width-97,nav/k,85,48);
+    drawPager(root, g, prevRect, 'prev', '章', ch > 1);
     buttons.push({
       rect: prevRect,
       disabled: ch <= 1,
@@ -433,15 +482,7 @@ export class AppFlow extends Component {
       },
     });
 
-    drawButtonPanel(
-      g,
-      nextRect.x,
-      nextRect.y,
-      nextRect.w,
-      nextRect.h,
-      ch < CHAPTER_COUNT ? 'secondary' : 'disabled',
-    );
-    makeLabel(root, '下章 ›', nextRect.x + 70, nextRect.y + 29, 26, ch < CHAPTER_COUNT ? INK : '#A79C90');
+    drawPager(root, g, nextRect, 'next', '章', ch < CHAPTER_COUNT);
     buttons.push({
       rect: nextRect,
       disabled: ch >= CHAPTER_COUNT,
@@ -452,12 +493,11 @@ export class AppFlow extends Component {
     });
 
     const levels = chapterLevels(ch);
-    const cardW = 460;
-    const cardH = 302;
-    const gapX = 60;
-    const gapY = 48;
-    const startX = (DESIGN_W - (2 * cardW + gapX)) / 2;
-    const startY = 308;
+    const cardW = (DESIGN_W-32*k)/2;
+    const gapX = 8*k, gapY = 8*k;
+    const startX = 12*k, startY = nav+56*k;
+    const backRect = f.back;
+    const cardH = (backRect.y-startY-5*gapY-(chOpen ? 0 : 22*k))/5;
 
     levels.forEach((lv, i) => {
       // 第 10 章共 9 关：最后 1 关（第 99 关终极总 Boss）横跨双列居中展示，突出终章仪式感
@@ -486,7 +526,7 @@ export class AppFlow extends Component {
         fillRect(g, x + w - 196, dy, 4, 10, unlocked ? PAL.white : '#BEDED3', 135);
       }
 
-      makeLabel(root, `${lv.id}`, x + 84, y + 82, 84, unlocked ? PAL.white : '#D5E7DF', { lw: 12 });
+      makeLabel(root, `${lv.id}`, x + 84, y + cardH*.236, Math.min(84,cardH*.31), unlocked ? PAL.white : '#D5E7DF', { lw: 12 });
       const tag =
         isFinalWide
           ? '👑 终极总 Boss'
@@ -497,25 +537,25 @@ export class AppFlow extends Component {
               : lv.type === 'boss'
                 ? 'Boss'
                 : '普通';
-      makeLabel(root, `${tag} · ${lv.duration}s`, x + 30, y + 176, 30, unlocked ? INK : '#E4F5EB', {
+      makeLabel(root, `${tag} · ${lv.duration}s`, x + 30, y + cardH*.528, 30, unlocked ? INK : '#E4F5EB', {
         align: 'left',
       });
-      makeLabel(root, `目标 ${lv.targetScore}`, x + 30, y + 236, 30, unlocked ? INK : '#E4F5EB', {
+      makeLabel(root, `目标 ${lv.targetScore}`, x + 30, y + cardH*.777, 30, unlocked ? INK : '#E4F5EB', {
         align: 'left',
       });
 
       if (rec) {
-        icon(root, 'grade_' + rec.grade, x+w-98, y+110, 136);
+        icon(root, 'grade_' + rec.grade, x+w-98, y+cardH*.34, Math.min(136,cardH*.42));
         for (let k = 0; k < 3; k++) {
-          const earned = icon(root, 'star', x+w-140+k*40, y+220, 36);
+          const earned = icon(root, 'star', x+w-140+k*40, y+cardH*.73, 36);
           if (k >= rec.stars) earned.getComponent(Sprite)!.color = col('#9A8872');
         }
       } else if (!unlocked) {
-        icon(root, 'lock', x+w-98, y+116, 92);
-        makeLabel(root, chOpen ? '未解锁' : '章节未解锁', x+w-98, y+212, 28, '#F4EFE1');
+        icon(root, 'lock', x+w-98, y+cardH*.34, Math.min(92,cardH*.4));
+        makeLabel(root, chOpen ? '未解锁' : '章节未解锁', x+w-98, y+cardH*.71, 28, '#F4EFE1');
       } else {
-        icon(root, 'clock', x+w-98, y+113, 112);
-        makeLabel(root, '开始', x+w-98, y+217, 36, INK);
+        icon(root, 'clock', x+w-98, y+cardH*.35, Math.min(112,cardH*.42));
+        makeLabel(root, '开始', x+w-98, y+cardH*.72, 36, INK);
       }
 
       if (unlocked) {
@@ -531,16 +571,14 @@ export class AppFlow extends Component {
         root,
         `需累计 ${CHAPTER_STARS[ch - 1]} 星章解锁本章（当前 ${stars}）`,
         DESIGN_W / 2,
-        DESIGN_H - 190,
+        backRect.y - 14*k,
         30,
         PAL.danger,
         { lw: 9 },
       );
     }
 
-    const backRect: Rect2D = { x: 340, y: DESIGN_H - 130, w: 400, h: 100 };
-    drawButtonPanel(g, backRect.x, backRect.y, backRect.w, backRect.h, 'secondary');
-    makeLabel(root, '返回主界面', DESIGN_W / 2, backRect.y + 50, 36, INK);
+    drawHomeBack(root, g, backRect);
     buttons.push({ rect: backRect, action: () => this.showHome() });
 
     this.bindMenuTap(root, buttons);
@@ -582,7 +620,7 @@ export class AppFlow extends Component {
     this.view = view;
     const tierLabel = getRelaxTier(this.relaxTier).label;
 
-    view.beginGame(this.appRoot!, game, this.save, tierLabel, {
+    view.beginGame(this.appRoot!, this.frame, game, this.save, tierLabel, {
       onFinish: (adQuota) => this.finish(game, levelId, adQuota),
       onRestart: () => {
         if (game.mode === 'relax') this.startRelax();
@@ -1137,13 +1175,14 @@ export class AppFlow extends Component {
     comp.inside = p => !!held && held === find(p);
     comp.press = p => {
       held = p && !this.pending ? find(p) : undefined;
-      held?.visual?.setScale(0.96, 0.96, 1);
+      if (held?.setPressed) comp.feedback.begin(held.setPressed);
     };
     comp.handler = p => {
       const b = held;
       held = undefined;
-      b?.visual?.setScale(1, 1, 1);
-      if (p && b && !this.pending && b === find(p)) b.action();
+      const valid = !!p && !!b && !this.pending && b === find(p);
+      comp.feedback.release(valid);
+      if (valid) b.action();
     };
   }
 

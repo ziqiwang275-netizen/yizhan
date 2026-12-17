@@ -94,6 +94,7 @@ const ALL_KINDS: PackageKind[] = [
 ];
 
 export interface GameEventLog {
+  urgentLoss?: number;
   time: number;
   text: string;
 }
@@ -141,6 +142,7 @@ export class Game {
 
   /** 本局是否已使用过「爆仓复活」（每局最多 1 次）。 */
   revived = false;
+  private revivedAt = -Infinity;
   /** 本局极速精准上架次数（统计与爽感反馈）。 */
   fastPlacements = 0;
   /** 本局生成的金色 VIP 万能包裹数。 */
@@ -152,6 +154,10 @@ export class Game {
   packEvents: PackEvent[] = [];
   /** 事件日志，供 UI 弹窗展示。 */
   log: GameEventLog[] = [];
+
+  // 累计实际带面位移，以整条轨道为单位。停带、跨波次时和包裹共用同一步长。
+  private travel = 0;
+  get beltTravel(): number { return this.travel; }
 
   private spawnTimer = 0;
   private spawnedCount = 0;
@@ -276,6 +282,14 @@ export class Game {
     return 7 * this.spawnInterval;
   }
 
+  get stallLeftTime(): number {
+    return Math.max(0, this.stallLeft);
+  }
+
+  get reviveBreath(): boolean {
+    return this.stalled && this.time - this.revivedAt < REVIVE_BREATH_DURATION;
+  }
+
   get stalled(): boolean {
     return this.stallLeft > 0;
   }
@@ -327,6 +341,7 @@ export class Game {
   revive(): boolean {
     if (!this.canRevive) return false;
     this.revived = true;
+    this.revivedAt = this.time;
     this.belt = [];
     this.overflow = 0;
     this.stallLeft = Math.max(this.stallLeft, REVIVE_BREATH_DURATION);
@@ -431,6 +446,7 @@ export class Game {
     }
 
     const step = dt / this.beltTime;
+    this.travel += step;
     const remain: Package[] = [];
     for (const pkg of this.belt) {
       // 急件倒计时推进（拖起时也持续计时，制造紧迫感；喘息/抛锚已跳过 advanceBelt）
@@ -438,10 +454,11 @@ export class Game {
         pkg.urgentLeft = Math.max(0, pkg.urgentLeft - dt);
         if (pkg.urgentLeft <= 0) {
           // 急件超时：扣 50 分、连击清零、按溢出处理（策划案 3.5）
-          this.score = Math.max(0, this.score - URGENT_TIMEOUT_PENALTY);
+          const urgentLoss = Math.min(this.score, URGENT_TIMEOUT_PENALTY);
+          this.score -= urgentLoss;
           this.combo = 0;
           this.overflow += 1;
-          this.log.push({ time: this.time, text: `急件超时！-${URGENT_TIMEOUT_PENALTY} 分` });
+          this.log.push({ time: this.time, urgentLoss, text: `急件超时！扣 ${urgentLoss} 分` });
           continue;
         }
       }

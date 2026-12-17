@@ -1,4 +1,8 @@
-import { PACK_TIME, arrivalTime, heldCenter, remaining, shelfHint } from './clayMotion';
+import {
+  ButtonPress, LANDING_TIME, PACK_TIME, RETURN_TIME, arrivalTime, guideRows,
+  heldPose, landingSquash, remaining, returnPose, shelfState, type ParcelPose,
+} from './clayMotion';
+import { reducedMotion, watchGestureChanges } from './TapProxy';
 import { icon, picture } from './clay';
 /**
  * 局内主视图（@ccclass('GameView')）。
@@ -11,11 +15,11 @@ import { icon, picture } from './clay';
  */
 
 import { _decorator, Component, EventTouch, Graphics, Input, input, Node, Vec3, game as engine, Game as EngineGame, view } from 'cc';
-import { zoneDisplayName, zoneSignLabel } from '../core/categories';
+import { zoneDisplayName } from '../core/categories';
 import { Game } from '../core/game';
 import { BREATH_PRICE, PROP_LIMIT } from '../core/levels';
-import { availableSlots, canPack, isLocked, isWrapping, occupiedSlots, packageSlots } from '../core/shelf';
-import type { Mode, PropKind, Zone } from '../core/types';
+import { isLocked, isWrapping, occupiedSlots, packageSlots } from '../core/shelf';
+import type { Mode, Package, PropKind, Zone } from '../core/types';
 import { RunAdQuota } from '../platform/ad';
 import { sfx } from '../platform/sfx';
 import {
@@ -34,15 +38,10 @@ import {
   createPackFlyNode,
   conveyor,
   drawFlowArrow,
-  drawGlowCircle,
-  drawGlowRoundRect,
-  createHelper,
-  createReturnBin,
-  createScaleStation,
-  drawShelfFrame,
+  drawGuideSlot,
+  drawSpotlight,
+  scaleOrigin,
   drawSparkle,
-  drawSpotlightMask,
-  shelfStackMetrics,
   updateBoxOverlay,
   type CatMood,
   type CatWidget,
@@ -50,42 +49,34 @@ import {
 import {
   chainCalloutFor,
   comboMilestoneFor,
-  grabPopScale,
   inRect,
   propBadgeInfo,
   slamBannerCurve,
-  squashStretchScale,
   stageIntroCallout,
   type ArcadeCallout,
   type Rect2D,
 } from './coord';
+import { overflowState } from './hudState';
+import { buildRack, drawColumn, shelfStackMetrics } from './RackView';
+import { buildWorkbench, PROP_LABEL } from './WorkbenchView';
 import { HudView } from './HudView';
 import {
-  BELT_BOTTOM,
-  DESIGN_H,
   DESIGN_W,
-  FUNC_TOP,
-  HUD_H,
   ICON,
-  PAUSE_BUTTON_RECT,
-  RETURN_BIN_RECT,
-  SCALE_STATION_RECT,
-  SHELF_TOP,
   beltX,
   computeLayout,
+  workbenchFrame,
   hitZone,
-  propButtons,
   type Layout,
+  type Frame,
 } from './layout';
 import { PauseOverlay } from './PauseOverlay';
 import { PropModal, type PropAcquireMethod } from './PropModal';
 import { ReviveOverlay } from './ReviveOverlay';
 import {
   INK,
-  OUTLINE,
   PAL,
   addGraphics,
-  badge,
   col,
   fillRoundRect,
   makeLabel,
@@ -95,7 +86,6 @@ import {
   setNodeAlpha,
   strokeRoundRect,
   touchToDesign,
-  zoneTheme,
   type LabelHandle,
 } from './style';
 
@@ -119,23 +109,9 @@ interface ShelfItemEntry {
   settled: boolean;
 }
 
-interface ZoneViewState {
-  node: Node;
-  graphics: Graphics;
-  itemsLayer: Node;
-  statusText: LabelHandle;
-  urgeText: LabelHandle;
+type ZoneViewState = ReturnType<typeof buildRack>[number] & {
   itemNodes: Map<number, ShelfItemEntry>;
   lastRenderKey: string;
-}
-
-interface PropCardState {
-  key: PropKind;
-  badgeGraphics: Graphics;
-  body: Node;
-  badgeText: LabelHandle;
-  descText: LabelHandle;
-  lastStateKey: string;
 }
 
 interface FloatItem {
@@ -166,44 +142,13 @@ interface ConfettiParticle {
   life: number;
 }
 
-type ActiveTutorialStep =
-  | {
-      mode: 'drag';
-      pkgId: number;
-      targetZone: number;
-      badge: string;
-      title: string;
-      sub: string;
-    }
-  | {
-      mode: 'tap_shelf';
-      targetZone: number;
-      badge: string;
-      title: string;
-      sub: string;
-    }
-  | {
-      mode: 'tap_pkg';
-      pkgId: number;
-      badge: string;
-      title: string;
-      sub: string;
-    }
-  | {
-      mode: 'drag_station';
-      pkgId: number;
-      station: 'scale' | 'return_bin';
-      badge: string;
-      title: string;
-      sub: string;
-    };
+type ActiveTutorialStep = { title: string; sub: string } & (
+  | { mode:'drag'; pkgId:number; targetZone:number }
+  | { mode:'tap_shelf'; targetZone:number }
+  | { mode:'tap_pkg'; pkgId:number }
+  | { mode:'drag_station'; pkgId:number; station:'scale' | 'return_bin' }
+);
 
-const PROP_LABEL: Record<PropKind, string> = { breath: '喘息', clear: '清仓', helper: '帮手' };
-const PROP_DESC: Record<PropKind, string> = {
-  breath: '暂停10秒 + 得分×2',
-  clear: '指定列立即打包',
-  helper: '5 件自动上架',
-};
 const CHAIN_CALLOUTS = ['', '打包', '🔥 双倍发货！', '⚡ 三连爆单！', '💥 四连狂飙！', '👑 无敌神手！'];
 const CONFETTI_PALETTE = [PAL.gold, PAL.primary, PAL.secondary, PAL.sky, PAL.flow, '#FF8FB1'];
 
@@ -212,7 +157,8 @@ export class GameView extends Component {
   private appRoot: Node | null = null;
   private game: Game | null = null;
   private save: SaveData | null = null;
-  private layout: Layout | null = null;
+  private layout!: Layout;
+  private get frame(): Frame { return this.layout.frame; }
   private callbacks: GameViewCallbacks | null = null;
   private relaxTierLabel = '悠闲';
   private readonly adQuota = new RunAdQuota();
@@ -221,12 +167,8 @@ export class GameView extends Component {
   private shelfLayer: Node | null = null;
   private beltLayer: Node | null = null;
   private animateBelt?: ReturnType<typeof conveyor>;
-  private beltStatusText: LabelHandle | null = null;
   private funcLayer: Node | null = null;
-  private funcSummaryText: LabelHandle | null = null;
-  private scaleArt?: ReturnType<typeof createScaleStation>;
-  private returnArt?: ReturnType<typeof createReturnBin>;
-  private helperArt?: ReturnType<typeof createHelper>;
+  private bench?: ReturnType<typeof buildWorkbench>;
   private contact: Node | null = null;
   private confetti: Graphics | null = null;
   private animLayer: Node | null = null;
@@ -234,14 +176,12 @@ export class GameView extends Component {
   private tutorialLayer: Node | null = null;
   private tutorialGraphics: Graphics | null = null;
   private tutorialCardLayer: Node | null = null;
-  private tutorialBadgeText: LabelHandle | null = null;
+  private guideHand: Node | null = null;
   private tutorialTitleText: LabelHandle | null = null;
   private tutorialSubText: LabelHandle | null = null;
   private floatLayer: Node | null = null;
   private fxLayer: Node | null = null;
   private fxGraphics: Graphics | null = null;
-  private rushBannerText: LabelHandle | null = null;
-  private feverBannerText: LabelHandle | null = null;
   private rescueTagText: LabelHandle | null = null;
   // 常驻复用：街机连包大字横幅（DOUBLE / TRIPLE / QUADRA / UNSTOPPABLE）
   private chainBannerNode: Node | null = null;
@@ -261,8 +201,7 @@ export class GameView extends Component {
 
   // 常驻复用集合
   private zoneViews: ZoneViewState[] = [];
-  private propCards: PropCardState[] = [];
-  private beltPkgNodes = new Map<number, { node: Node; revealed: boolean }>();
+  private beltPkgNodes = new Map<number, { node: Node; revealed: boolean; ghost: boolean }>();
   private floats: FloatItem[] = [];
   private packFlys: PackFlyAnim[] = [];
   private particles: ConfettiParticle[] = [];
@@ -271,11 +210,16 @@ export class GameView extends Component {
   private dragNode: Node | null = null;
   private dragPkgId = -1;
   private dragBorn = -1;
-  private finger = -1;
+  private finger: number | null = null;
   private pressed: { rect: Readonly<Rect2D>; action: () => void } | null = null;
-  private returning = new Map<number, { x: number; y: number; born: number }>();
+  private feedback = new ButtonPress();
+  private unwatch?: () => void;
+  private returning = new Map<number, { node: Node; from: ParcelPose; born: number; duration: number }>();
+  private result!: LabelHandle;
+  private resultUntil = 0;
+  private resultPlate!: Graphics;
   private down = { x: 0, y: 0 };
-  private original = { x: 0, y: 0 };
+  private original!: ParcelPose;
   private arrivals = new Map<number, { x: number; y: number; size?: number }>();
   private lastBurst = -1;
 
@@ -286,9 +230,9 @@ export class GameView extends Component {
   private tutorialTrackedPkgId = -1;
   private seenPackEvents = 0;
   private seenLogs = 0;
+  private urgentNotice = '';
+  private urgentUntil = 0;
   private toastBorn = -999;
-  private lastSummaryKey = '';
-  private lastStalled = false;
   private lastInFlow = false;
   private lastRushActive = false;
   private lastOverflow = 0;
@@ -299,11 +243,11 @@ export class GameView extends Component {
   private shakeDur = 0.2;
   private shakeAmp = 0;
   private now = 0;
-  private beltAnimTime = 0;
 
   /** 启动一局游戏（避免命名为 Component 保留钩子 `start`）。 */
   beginGame(
     appRoot: Node,
+    frame: Frame,
     game: Game,
     save: SaveData,
     relaxTierLabel: string,
@@ -314,7 +258,7 @@ export class GameView extends Component {
     this.save = save;
     this.relaxTierLabel = relaxTierLabel;
     this.callbacks = callbacks;
-    this.layout = computeLayout(game.level.zones, game.slotsPerZone, game.beltCount);
+    this.layout = computeLayout(game.level.zones, game.slotsPerZone, game.beltCount, workbenchFrame(frame,game.buffs.clerkInterval>0));
 
     this.adQuota.reset();
     this.dragging = null;
@@ -325,6 +269,7 @@ export class GameView extends Component {
     this.tutorialTrackedPkgId = -1;
     this.seenPackEvents = 0;
     this.seenLogs = 0;
+    this.urgentUntil = 0;
     this.packFlash.clear();
     this.zoneBounceAt.clear();
     this.arrivals.clear();
@@ -332,8 +277,6 @@ export class GameView extends Component {
     this.pressed = null;
     this.lastBurst = -1;
     this.particles = [];
-    this.lastSummaryKey = '';
-    this.lastStalled = false;
     this.lastInFlow = false;
     this.lastRushActive = false;
     this.lastOverflow = 0;
@@ -346,7 +289,6 @@ export class GameView extends Component {
     this.shakeAmp = 0;
     this.toastBorn = -999;
     this.now = 0;
-    this.beltAnimTime = 0;
     this.node.setPosition(new Vec3(0, 0, 0));
 
     this.buildLayers();
@@ -378,6 +320,7 @@ export class GameView extends Component {
   }
 
   override onLoad(): void {
+    this.unwatch = watchGestureChanges(() => this.interrupt());
     engine.on(EngineGame.EVENT_HIDE, this.interrupt, this);
     view.on('canvas-resize', this.interrupt, this);
     input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
@@ -387,6 +330,7 @@ export class GameView extends Component {
   }
 
   override onDestroy(): void {
+    this.unwatch?.();
     engine.off(EngineGame.EVENT_HIDE, this.interrupt, this);
     view.off('canvas-resize', this.interrupt, this);
     input.off(Input.EventType.TOUCH_START, this.onTouchStart, this);
@@ -396,6 +340,7 @@ export class GameView extends Component {
   }
 
   override update(dt: number): void {
+    this.feedback.update(dt);
     const g = this.game;
     const layout = this.layout;
     if (!g || !layout) return;
@@ -421,7 +366,6 @@ export class GameView extends Component {
     // 教学时停期间仍然推进引导动效。
     this.now += clampedDt;
     if (!tutorialPaused) {
-      if (!g.stalled) this.beltAnimTime += clampedDt;
       // 拖拽状态自愈：若包裹已不在传送带则清理拖拽态
       if (this.dragging && !g.belt.some((p) => p.id === this.dragging!.id)) {
         this.clearDraggingNode();
@@ -431,7 +375,7 @@ export class GameView extends Component {
       const weighed = g.scaleSlot?.pkg;
       g.update(clampedDt);
       if (weighed && !g.scaleSlot) {
-        this.arrivals.set(weighed.id, { x: SCALE_STATION_RECT.x+90, y: SCALE_STATION_RECT.y+68, size: 86 });
+        this.arrivals.set(weighed.id, scaleOrigin(this.frame.station,this.frame.k));
       }
       this.consumePackEvents();
       this.consumeGameLogs();
@@ -449,7 +393,7 @@ export class GameView extends Component {
       }
       this.lastRushActive = g.rushActive;
 
-      if (g.overflow > this.lastOverflow) {
+      if (g.mode !== 'relax' && !g.noFail && g.overflow > this.lastOverflow) {
         sfx.playWrong();
         this.triggerShake(8, 0.22);
       }
@@ -479,7 +423,6 @@ export class GameView extends Component {
         this.lastDailyWave = g.dailyWave;
         sfx.playRush();
         this.triggerShake(4.5, 0.2);
-        this.pushFloat(`🔥 第 ${g.dailyWave} 波加速！`, DESIGN_W / 2, BELT_BOTTOM + 36, PAL.gold, 46);
       }
 
       if (g.phase === 'settled') {
@@ -495,13 +438,39 @@ export class GameView extends Component {
       }
     }
 
+    this.redraw(clampedDt,tutorialStep);
+  }
+
+  /** 只重排视图，不重建对局、重置广告额度或重新发奖。 */
+  reflow(frame: Frame): void {
+    const g = this.game;
+    if (!g) return;
+    this.interrupt();
+    const paused = this.pauseOverlay?.visible;
+    const revive = this.reviveOverlay?.visible;
+    const prop = this.propModal?.visible ? this.propModal.kind : undefined;
+    this.layout = computeLayout(g.level.zones,g.slotsPerZone,g.beltCount,workbenchFrame(frame,g.buffs.clerkInterval>0));
+    this.zoneBounceAt.clear();
+    this.returning.clear();
+    this.arrivals.clear();
+    this.particles = [];
+    this.buildLayers();
+    this.redraw(0,this.resolveTutorialStep());
+    if (paused) this.openPause();
+    else if (revive) this.openReviveModal();
+    else if (prop) this.openPropModal(prop);
+  }
+
+  private redraw(clampedDt: number, tutorialStep: ActiveTutorialStep | null): void {
+    const tutorialPaused = tutorialStep !== null;
     this.syncBelt();
-    this.syncShelves();
+    this.syncShelves(tutorialPaused);
     this.arrivals.clear();
     this.syncShelfSprings();
     this.syncStations();
     this.syncHudAndFunc();
     this.syncPackFlys();
+    if (this.resultPlate.node.active && this.now>=this.resultUntil) this.resultPlate.node.active = false;
     this.syncFloats(tutorialStep?.mode === 'tap_shelf' ? tutorialStep.targetZone : undefined);
     if (this.fxLayer) this.fxLayer.active = !tutorialPaused;
     this.syncFx(clampedDt, tutorialPaused);
@@ -514,100 +483,73 @@ export class GameView extends Component {
   // ---------- 1. 节点树搭建 ----------
 
   private buildLayers(): void {
+    this.feedback.clear();
     this.node.destroyAllChildren();
     this.zoneViews = [];
-    this.propCards = [];
     this.beltPkgNodes.clear();
     this.floats = [];
     this.packFlys = [];
     this.dragNode = null;
     this.dragPkgId = -1;
-    this.scaleArt = this.returnArt = this.helperArt = undefined;
 
     const g = this.game!;
     const layout = this.layout!;
 
     // 背景（元气暖阳卡通室内场景；双传送带关卡自动隐藏上墙小物防遮挡）
-    buildRoom(this.node, g.beltCount === 2 ? 'game_dual' : 'game', g.sortTheme.id);
+    buildRoom(this.node, g.beltCount === 2 ? 'game_dual' : 'game', g.sortTheme.id, this.frame, layout.shelfTop);
 
     // 货架层
     this.shelfLayer = makeNode('shelves', this.node);
     this.buildShelves(g, layout);
 
-    // 传送带层（提示文字放在最下条传送带左下空旷墙面，避开墙面海报）
+    // 传送带与包裹层
     this.beltLayer = makeNode('belt', this.node);
     const beltBg = makeNode('beltBg', this.beltLayer);
     this.animateBelt = conveyor(beltBg, layout);
     this.contact = picture(this.beltLayer!, 'common', 'contact', 0, 0, ICON*1.15, 34);
     this.contact.active = false;
-    const lastBeltY = layout.beltYs[layout.beltYs.length - 1];
-    const tipY = layout.beltYs.length === 2 ? lastBeltY + 104 : lastBeltY + 132;
-    this.beltStatusText = makeLabel(this.beltLayer, '← 末端溢出', 60, tipY, 24, '#FFE599', {
-      name: 'beltTip',
-      align: 'left',
-      lw: 5,
-    });
-
     // 功能区与道具栏层
     this.funcLayer = makeNode('func', this.node);
-    this.buildFuncArea(g);
+    this.bench = buildWorkbench(this.funcLayer,layout,g);
 
     // 吉祥物「阿柴」（挑战模式右下角缩小避让道具栏，解压模式放大）
     const catLayer = makeNode('mascot', this.node);
     if (g.mode === 'relax') {
-      this.cat = createCatWidget(catLayer, 940, FUNC_TOP + 380, 0.4);
+      this.cat = createCatWidget(catLayer, 940, this.frame.bottom-142, 0.4);
     } else {
-      this.cat = createCatWidget(catLayer, 990, DESIGN_H - 78, 0.26);
+      this.cat = createCatWidget(catLayer, 990, this.frame.height-36, 0.17);
     }
 
     // HUD（含爆仓警报）
-    this.hud = new HudView(this.node, g);
+    this.hud = new HudView(this.node, g, this.frame);
 
-    // 飞箱动画 / 教学聚光遮罩与亮光圈 / 拖拽 / 教学文字指导卡片 / 飘字 / Toast / 弹窗
-    // 教学聚光遮罩位于 dragLayer 之下，保证拖起的包裹始终 100% 透亮；文字指导卡片位于底部功能区
-    this.confetti = addGraphics(makeNode('confetti', this.node), DESIGN_W, DESIGN_H);
+    // 飞箱动画 / 教学落格与手势 / 拖拽 / 教学文字指导卡片 / 飘字 / Toast / 弹窗
+    // 教学落格标记位于 dragLayer 之下，保证拖起的包裹始终 100% 透亮；文字指导卡片位于底部功能区
+    this.confetti = addGraphics(makeNode('confetti', this.node), DESIGN_W, this.frame.height);
     this.animLayer = makeNode('anim', this.node);
     this.tutorialLayer = makeNode('tutorial', this.node);
-    this.tutorialGraphics = addGraphics(this.tutorialLayer, DESIGN_W, DESIGN_H);
+    this.tutorialGraphics = addGraphics(this.tutorialLayer, DESIGN_W, this.frame.height);
     this.tutorialLayer.active = false;
 
-    this.dragLayer = makeNode('drag', this.node);
     this.buildTutorialCard();
+    this.dragLayer = makeNode('drag', this.node);
 
     this.floatLayer = makeNode('floats', this.node);
+    const result = makeNode('releaseResult',this.floatLayer);
+    this.resultPlate = addGraphics(result,DESIGN_W,100);
+    this.result = makeLabel(result,'',0,0,Math.round(15*this.frame.k),PAL.white);
+    result.active = false;
     this.buildFxLayer();
     this.buildToastNode();
 
-    this.propModal = new PropModal(this.node);
-    this.pauseOverlay = new PauseOverlay(this.node);
-    this.reviveOverlay = new ReviveOverlay(this.node);
+    this.propModal = new PropModal(this.node, this.frame);
+    this.pauseOverlay = new PauseOverlay(this.node, this.frame);
+    this.reviveOverlay = new ReviveOverlay(this.node, this.frame);
   }
 
   private buildFxLayer(): void {
     this.fxLayer = makeNode('fxLayer', this.node);
-    this.fxGraphics = addGraphics(this.fxLayer, DESIGN_W, DESIGN_H);
-    this.rushBannerText = makeLabel(
-      this.fxLayer,
-      '🔥 爆单高峰来袭！手速拉满！',
-      DESIGN_W / 2,
-      HUD_H + 34,
-      30,
-      PAL.white,
-      { name: 'rushBanner', lw: 7 },
-    );
-    this.rushBannerText.node.active = false;
-
-    this.feverBannerText = makeLabel(
-      this.fxLayer,
-      '顺手 ×2 · 加固加速',
-      DESIGN_W / 2,
-      HUD_H + 78,
-      28,
-      PAL.gold,
-      { name: 'feverBanner', lw: 7 },
-    );
-    this.feverBannerText.node.active = false;
-
+    this.fxGraphics = addGraphics(this.fxLayer, DESIGN_W, this.frame.height);
     this.rescueTagText = makeLabel(this.fxLayer, '救场！', 0, 0, 22, PAL.white, {
       name: 'rescueTag',
       lw: 5,
@@ -639,172 +581,32 @@ export class GameView extends Component {
   }
 
   private buildTutorialCard(): void {
-    const cardW = DESIGN_W - 104;
-    const cardH = 232;
-    const cardX = 52;
-    const cardY = FUNC_TOP + 136;
-
-    this.tutorialCardLayer = makeNode('tutorialCard', this.node, cardX, cardY);
-    const g = addGraphics(this.tutorialCardLayer, cardW + 24, cardH + 64);
-
-    // 柔和外金边 + 暖白卡通指导卡
-    panel(g, 0, 0, cardW, cardH, {
-      fill: PAL.paper,
-      shade: '#F1E2CC',
-      light: PAL.white,
-      r: 28,
-      lw: OUTLINE,
-      shadow: 10,
-      hi: 0.14,
-      lo: 0.16,
-    });
-    fillRoundRect(g, 10, 10, cardW - 20, 12, 6, PAL.gold, 190);
-
-    // 顶部状态胶囊（时间暂停提示）
-    const pillW = 480;
-    const pillH = 54;
-    const pillX = (cardW - pillW) / 2;
-    panel(g, pillX, -28, pillW, pillH, {
-      fill: PAL.primary,
-      shade: PAL.primaryDark,
-      light: '#FFB57A',
-      r: 27,
-      lw: 5,
-      shadow: 5,
-    });
-
-    this.tutorialBadgeText = makeLabel(this.tutorialCardLayer, '', cardW / 2, -1, 27, PAL.white, {
-      name: 'tutorialBadge',
-      lw: 5,
-    });
-    this.tutorialTitleText = makeLabel(this.tutorialCardLayer, '', cardW / 2, 92, 36, INK, {
-      name: 'tutorialTitle',
-    });
-    this.tutorialSubText = makeLabel(this.tutorialCardLayer, '', cardW / 2, 164, 25, PAL.inkSoft, {
-      name: 'tutorialSub',
-    });
-    this.tutorialCardLayer.active = false;
+    const {k,props,compact} = this.frame;
+    const w = DESIGN_W-16*k, h = props[0].h;
+    const card = makeNode('tutorialCard',this.node,8*k,props[0].y);
+    this.tutorialCardLayer = card;
+    picture(card,'common','cream',0,0,w,h,'slice');
+    const g = addGraphics(makeNode('pauseTag',card),w,h);
+    fillRoundRect(g,8*k,6*k,58*k,h-15*k,12*k,'#145743');
+    for (const x of [30,40]) fillRoundRect(g,x*k,h*.33-8*k,4*k,14*k,2*k,'#fff1bb');
+    makeLabel(card,'已暂停',37*k,h*.655,Math.round(13*k),PAL.white,{name:'tutorialBadge'});
+    const cx = w/2+32*k;
+    this.tutorialTitleText = makeLabel(card,'',cx,h*.294,Math.round((compact ? 16 : 18)*k),INK,{name:'tutorialTitle'});
+    this.tutorialSubText = makeLabel(card,'',cx,h*.675,Math.round((compact ? 13 : 14)*k),PAL.inkSoft,{name:'tutorialSub'});
+    this.guideHand = icon(this.tutorialLayer!,'pkg_hand',0,0,(compact ? 32 : 40)*k);
+    card.active = false;
   }
 
   private buildShelves(game: Game, layout: Layout): void {
-    const isCategory = game.sortTheme.id !== 'region';
-    const zoneCount = game.zones.length;
-    const signFontSize = isCategory ? (zoneCount >= 6 ? 36 : 40) : (zoneCount >= 5 ? 34 : 46);
-
-    // 同材质相邻，避免每一列在木框、格子、文字和商品图集间反复切换。
-    const frames = makeNode('frames', this.shelfLayer!);
-    const cells = makeNode('slots', this.shelfLayer!);
-    const signs = makeNode('signs', this.shelfLayer!);
-    const goods = makeNode('items', this.shelfLayer!);
-    for (const zone of game.zones) {
-      const rect = layout.zones[zone.index];
-      const name = 'zone' + zone.index;
-      const n = makeNode(name, signs, rect.x, rect.y);
-      const gr = addGraphics(makeNode(name, frames, rect.x, rect.y), rect.w + 24, rect.h + 24);
-      // 常驻招牌（匹配分区主题色，片区/品类/单品归类自动适配字号防裁切）
-      const theme = zoneTheme(zone.index);
-      const signText = isCategory ? game.sortTheme.zones[zone.index].name : zoneSignLabel(game.level.sortTheme, zone.index);
-      makeLabel(n, signText, rect.w / 2, 52, signFontSize, theme.accentDark, { name: 'sign' });
-      const statusText = makeLabel(n, '', rect.w / 2, 146, 24, PAL.white, { name: 'status', lw: 4 });
-      const urgeText = makeLabel(n, '催件中', rect.w / 2, rect.h - 14, 22, PAL.gold, {
-        name: 'urge',
-        lw: 4,
-      });
-      urgeText.node.active = false;
-      const wells = makeNode(name, cells, rect.x, rect.y);
-      const { stackTop, rowH } = shelfStackMetrics(rect, zone.slots);
-      for (let i = 0; i < zone.slots; i++) {
-        picture(wells, 'common', 'well', 16, stackTop+i*rowH+6, rect.w-32, rowH-12);
-      }
-      const itemsLayer = makeNode(name, goods, rect.x, rect.y);
-
-      this.zoneViews.push({
-        node: n,
-        graphics: gr,
-        itemsLayer,
-        statusText,
-        urgeText,
-        itemNodes: new Map(),
-        lastRenderKey: '',
-      });
-    }
-  }
-
-  private buildFuncArea(game: Game): void {
-    const bgNode = makeNode('funcBg', this.funcLayer!);
-    picture(bgNode, 'common', 'teal', 0, FUNC_TOP, DESIGN_W, DESIGN_H-FUNC_TOP, 'slice');
-    const hasStations = game.hasOverweight || game.hasReturn;
-    if (hasStations) {
-      // 有磅秤/异常箱的关卡：顶部压缩为一行摘要，腾出 FUNC_TOP+46..194 给装置投放台
-      this.funcSummaryText = makeLabel(this.funcLayer!, '', DESIGN_W / 2, FUNC_TOP + 24, 23, PAL.white, {
-        name: 'summary',
-        lw: 5,
-      });
-
-      if (game.hasOverweight) this.scaleArt = createScaleStation(this.funcLayer!, SCALE_STATION_RECT, game.sortTheme);
-      if (game.hasReturn) this.returnArt = createReturnBin(this.funcLayer!, RETURN_BIN_RECT, game.returnsHandled);
-    } else {
-      panel(addGraphics(makeNode('summaryPanel', this.funcLayer!), DESIGN_W, DESIGN_H), 60, FUNC_TOP + 42, DESIGN_W - 120, 82, {
-        fill: PAL.paper,
-        shade: '#E4DCF2',
-        light: PAL.white,
-        r: 24,
-        lw: 5,
-        shadow: 6,
-        gloss: true,
-      });
-      this.funcSummaryText = makeLabel(this.funcLayer!, '', DESIGN_W / 2, FUNC_TOP + 83, 30, INK, {
-        name: 'summary',
-      });
-      const hintText = game.sortTheme.subItemMode
-        ? '🧠 看清包裹里的物品，拖入对应大类货架打包发货'
-        : game.sortTheme.id !== 'region'
-          ? '🎯 按商品种类拖入对应货架 · 凑满整列打包发货'
-          : game.hasObscured
-            ? '点击遮挡件扫码显形 · 凑满整列打包发货'
-            : '凑满整列 → 打包发货；连续打包倍率递增';
-      makeLabel(this.funcLayer!, hintText, DESIGN_W / 2, FUNC_TOP + 168, 24, '#D6DCFF', {
-        name: 'hint',
-        lw: 5,
-      });
-    }
-
-    if (game.mode !== 'relax') {
-      const tiles = makeNode('propTiles', this.funcLayer!);
-      const markers = makeNode('propBadges', this.funcLayer!);
-      const captions = makeNode('propTexts', this.funcLayer!);
-      const clay = { breath: 'sky', clear: 'oat', helper: 'mint' };
-      for (const b of propButtons()) {
-        const body = makeNode(b.key, tiles, b.x, b.y);
-        picture(body, 'common', clay[b.key], 0, 0, b.w, b.h, 'slice');
-        if (b.key === 'helper') this.helperArt = createHelper(body, b.w/2);
-        else icon(body, b.key, b.w/2, 53, 90);
-        const cardNode = makeNode(b.key, captions, b.x, b.y);
-        const cardG = addGraphics(makeNode(b.key, markers, b.x, b.y), b.w, b.h);
-        makeLabel(cardNode, PROP_LABEL[b.key], b.w / 2, 114, 32, INK, { name: 'name' });
-        const descText = makeLabel(cardNode, PROP_DESC[b.key], b.w / 2, 152, 22, PAL.inkSoft, { name: 'desc' });
-        const badgeText = makeLabel(cardNode, '', b.w - 38, 34, 24, PAL.white, {
-          name: 'count',
-          lw: 4,
-        });
-        this.propCards.push({ key: b.key, body, badgeGraphics: cardG, badgeText, descText, lastStateKey: '' });
-      }
-    } else {
-      makeLabel(
-        this.funcLayer!,
-        '解压模式不提供道具——没有需要救援的压力',
-        DESIGN_W / 2,
-        FUNC_TOP + 240,
-        28,
-        PAL.white,
-        { name: 'relaxHint', lw: 6 },
-      );
-    }
+    this.zoneViews = buildRack(this.shelfLayer!,layout,game.zones,game.sortTheme).map(column => ({
+      ...column, itemNodes:new Map(), lastRenderKey:'',
+    }));
   }
 
   private buildToastNode(): void {
     const stations = this.game!.hasOverweight || this.game!.hasReturn;
-    this.toastNode = makeNode('toast', this.node, DESIGN_W/2, FUNC_TOP+(stations ? 24 : 83));
+    const y = stations ? (this.layout.shelfEnd+this.frame.station.y)/2 : this.frame.station.y+this.frame.station.h/2;
+    this.toastNode = makeNode('toast',this.node,DESIGN_W/2,y);
     const height = stations ? 42 : 76;
     const g = addGraphics(this.toastNode, 900, height);
     panel(g, -450, -height/2, 900, height, {
@@ -820,52 +622,49 @@ export class GameView extends Component {
     const g = this.game!;
     const layout = this.layout!;
 
-    // 动态斜纹传送带（教学时停期间 beltAnimTime 冻结，爆单高峰切换炽热橙金箭头）
-    this.animateBelt?.(this.beltAnimTime, g.rushActive, g.stalled);
-    if (this.beltStatusText && g.stalled !== this.lastStalled) {
-      this.lastStalled = g.stalled;
-      this.beltStatusText.label.string = g.stalled ? '传送带停顿中…' : '← 末端溢出';
-    }
+    this.animateBelt?.(g.beltTravel,g.rushActive,g.stalled,overflowState(g) === 'critical');
 
     const alive = new Set<number>();
     const pkgSize = layout.beltYs.length === 2 ? Math.round(ICON * 0.86) : ICON;
     for (const pkg of g.belt) {
       alive.add(pkg.id);
-      if (this.dragging?.id === pkg.id) {
-        const existing = this.beltPkgNodes.get(pkg.id);
-        if (existing) existing.node.active = false;
-        continue;
-      }
       let entry = this.beltPkgNodes.get(pkg.id);
       if (!entry || entry.revealed !== pkg.revealed) {
         if (entry) entry.node.destroy();
         const node = createBoxNode(this.beltLayer!, `pkg_${pkg.id}`, pkg, g.sortTheme, pkgSize, 1);
-        entry = { node, revealed: pkg.revealed };
+        entry = { node, revealed: pkg.revealed, ghost: false };
         this.beltPkgNodes.set(pkg.id, entry);
       }
-      entry.node.active = true;
       const by = layout.beltYs[pkg.belt] ?? layout.beltY;
-      // 临近末端溢出（≥72%）包裹急促抖动，放大紧迫感
-      const dangerJitter =
-        !g.stalled && pkg.progress >= 0.72 ? Math.sin(this.now * 42 + pkg.id) * 5 : 0;
-      const x = beltX(pkg.progress) + dangerJitter;
+      const jitter = !reducedMotion() && !g.stalled && pkg.progress>=.72 ? Math.sin(this.now*42+pkg.id)*5 : 0;
+      const x = beltX(pkg.progress)+jitter;
+      entry.node.setPosition(x,-by);
       const back = this.returning.get(pkg.id);
       if (back) {
-        const r = remaining(this.now-back.born, 0.12);
-        entry.node.setPosition(x+(back.x-x)*r, -by-(back.y-by)*r);
-        if (!r) this.returning.delete(pkg.id);
-      } else entry.node.setPosition(x, -by);
-      updateBoxOverlay(entry.node, pkg, pkgSize, this.now);
+        const age = this.now-back.born;
+        if (age>=back.duration || reducedMotion()) this.endReturn(pkg.id);
+        else {
+          const dest = { x, y: by, size: pkgSize, angle: 0, sy: 1 };
+          this.poseNode(back.node,returnPose(back.from,dest,age,back.duration,this.frame.k));
+          updateBoxOverlay(back.node,pkg,ICON,this.now,g,layout);
+        }
+      }
+      const ghost = this.dragging?.id===pkg.id || this.returning.has(pkg.id);
+      if (entry.ghost!==ghost) {
+        entry.ghost = ghost;
+        setNodeAlpha(entry.node,ghost ? .24 : 1);
+        const badge = entry.node.getChildByName('urgentBadge');
+        if (badge) badge.active = !ghost;
+      }
+      if (!ghost) updateBoxOverlay(entry.node, pkg, pkgSize, this.now, g, layout);
     }
-
     for (const [id, entry] of this.beltPkgNodes) {
       if (!alive.has(id)) {
         entry.node.destroy();
         this.beltPkgNodes.delete(id);
       }
     }
-
-    for (const id of this.returning.keys()) if (!alive.has(id)) this.returning.delete(id);
+    for (const id of this.returning.keys()) if (!alive.has(id)) this.endReturn(id);
     this.syncDragged();
   }
 
@@ -874,12 +673,36 @@ export class GameView extends Component {
     const g = this.game!;
     const dragPkg = this.dragging ? g.belt.find((p) => p.id === this.dragging!.id) : null;
 
-    const hoverScale = !!this.dragging && dragPkg?.kind === 'overweight' && inRect(this.dragging, SCALE_STATION_RECT);
-    const hoverReturn = !!this.dragging && dragPkg?.kind === 'return' && inRect(this.dragging, RETURN_BIN_RECT);
-    this.scaleArt?.(this.now, g.scaleSlot, hoverScale,
-      g.scaleSlot ? zoneDisplayName(g.level.sortTheme, g.scaleSlot.pkg.zone) : '');
-    this.returnArt?.(this.now, g.returnsHandled, hoverReturn);
-    this.helperArt?.(this.now, g.helperLeft > 0);
+    const hoverScale = !!this.dragging && dragPkg?.kind === 'overweight' && inRect(this.dragging, this.frame.station);
+    const hoverReturn = !!this.dragging && dragPkg?.kind === 'return' && inRect(this.dragging, this.frame.bin);
+    this.bench?.scale?.(this.now,g.scaleSlot,hoverScale);
+    this.bench?.returns?.(this.now,g.returnsHandled,hoverReturn);
+  }
+
+  private endReturn(id: number): void {
+    this.returning.get(id)?.node.destroy();
+    this.returning.delete(id);
+  }
+
+  private visiblePose(pkg: Package): ParcelPose {
+    const air = this.returning.get(pkg.id)?.node;
+    const node = air ?? this.beltPkgNodes.get(pkg.id)?.node;
+    const size = this.layout.beltYs.length===2 ? Math.round(ICON*.86) : ICON;
+    return {
+      x: node?.position.x ?? beltX(pkg.progress), y: node ? -node.position.y : this.layout.beltYs[pkg.belt],
+      size: air ? ICON*air.scale.x : size, angle: air?.angle ?? 0, sy: air ? air.scale.y/air.scale.x : 1,
+    };
+  }
+
+  private poseNode(node: Node, pose: ParcelPose): void {
+    const scale = pose.size/ICON;
+    node.setScale(scale,scale*pose.sy,1);
+    node.angle = pose.angle;
+    setDesignPos(node,pose.x,pose.y);
+  }
+
+  private heldAt(p: { x: number; y: number }): ParcelPose {
+    return heldPose(p,this.down,this.original,this.now-this.dragBorn,this.layout,reducedMotion());
   }
 
   private syncDragged(): void {
@@ -898,12 +721,10 @@ export class GameView extends Component {
     if (!this.dragNode || this.dragPkgId !== pkg.id) {
       this.clearDraggingNode();
       this.dragNode = createBoxNode(this.dragLayer!, 'dragPkg', pkg, g.sortTheme, ICON, 1);
-      setNodeAlpha(this.dragNode, 0.94);
       this.dragPkgId = pkg.id;
       this.dragBorn = this.now;
     }
     const age = this.now - this.dragBorn;
-    const pop = grabPopScale(age);
     if (this.contact) {
       this.contact.active = true;
       const lifted = 1-remaining(age, 0.16);
@@ -912,10 +733,8 @@ export class GameView extends Component {
       this.contact.setScale(size/ICON*(0.85+0.25*lifted), 1, 1);
       setNodeAlpha(this.contact, 1-0.35*lifted);
     }
-    this.dragNode.setScale(new Vec3(pop.sx, pop.sy, 1));
-    const center = heldCenter(d, this.down, this.original);
-    this.dragNode.setPosition(center.x, -center.y);
-    updateBoxOverlay(this.dragNode, pkg, ICON, this.now);
+    this.poseNode(this.dragNode,this.heldAt(d));
+    updateBoxOverlay(this.dragNode, pkg, ICON, this.now, g, this.layout!);
   }
 
   private clearDraggingNode(): void {
@@ -927,13 +746,13 @@ export class GameView extends Component {
     }
   }
 
-  private syncShelves(): void {
+  private syncShelves(teaching: boolean): void {
     const g = this.game!;
     const layout = this.layout!;
     const dragPkg = this.dragging ? g.belt.find((p) => p.id === this.dragging!.id) : null;
-    const draggingVip = dragPkg?.kind === 'vip';
+    const critical = overflowState(g) === 'critical';
     const hoverZone =
-      this.dragging && this.dragging.y >= BELT_BOTTOM
+      this.dragging && this.dragging.y >= this.layout.shelfTop
         ? hitZone(layout, this.dragging.x, this.dragging.y)
         : -1;
 
@@ -946,83 +765,34 @@ export class GameView extends Component {
       if (flashStart !== undefined && flashT >= 1) this.packFlash.delete(zone.index);
 
       const urged = g.isUrged(zone.index);
-      const locked = isLocked(zone);
-      const used = occupiedSlots(zone);
-      const ready = canPack(zone);
-      const vipTargetable = draggingVip && !locked && availableSlots(zone) >= 1;
-      const hint = hoverZone === zone.index && dragPkg ? shelfHint(dragPkg, zone) : '';
-      const canDrop = hint === '松手入架';
-      const highlight =
-        this.pickingClear && zone.items.length > 0
-          ? PAL.flow
-          : hint
-            ? (canDrop ? PAL.gold : PAL.danger)
-            : vipTargetable
-              ? '#FFE566'
-              : undefined;
-
-      const itemsSig = zone.items.map((it) => `${it.id}:${it.wrapped ? 1 : 0}`).join(',');
-      const wrapping = isWrapping(zone);
-      const top = zone.items[zone.items.length - 1];
-      const wrapLeft = locked && top?.wrappingLeft ? top.wrappingLeft : 0;
-      const wrapTick = wrapping ? Math.ceil(wrapLeft * 20) : 0;
-      const lockedHintColor =
-        !highlight && locked && !wrapping ? PAL.danger : highlight;
-      // 差 1 件即可打包时呼吸预热（勾起玩家追逐打包链的爽感）
-      const almostFull = !locked && !ready && zone.slots - used === 1;
-      const almostPulse = almostFull ? 0.5 + 0.5 * Math.sin(this.now * 7.5 + zone.index) : 0;
-      const pulseTick = almostFull ? Math.round(almostPulse * 8) : 0;
-      const renderKey = `${itemsSig}|${locked ? 1 : 0}|${wrapTick}|${urged ? 1 : 0}|${Math.round(flashVal * 20)}|${lockedHintColor ?? ''}|${pulseTick}|${hint}|${this.pickingClear ? 1 : 0}`;
-      if (renderKey === zv.lastRenderKey) continue;
-      zv.lastRenderKey = renderKey;
-
-      // 1. 重绘货架木框、进度点、缠泡泡纸进度条与差 1 件预热金光
-      drawShelfFrame(zv.graphics, zone, rect, flashVal, lockedHintColor, almostPulse);
-
-      // 2. 悬停时先说明实际去向，离开后立即恢复剩余格数或加固进度。
-      if (this.pickingClear && zone.items.length) {
-        zv.statusText.label.string = '点此清仓';
-        zv.statusText.label.color = col(PAL.white);
-      } else if (hint) {
-        zv.statusText.label.string = hint;
-        zv.statusText.label.color = col(canDrop ? PAL.gold : '#FFF4ED');
-      } else if (locked) {
-        if (wrapping) {
-          zv.statusText.label.string = `加固 ${wrapLeft.toFixed(1)}s`;
-          zv.statusText.label.color = col('#52FFE0');
-        } else {
-          zv.statusText.label.string = '点此加固';
-          zv.statusText.label.color = col('#FF829B');
-        }
-      } else if (ready) {
-        zv.statusText.label.string = '打包！';
-        zv.statusText.label.color = col('#52FFE0');
-      } else if (almostFull) {
-        zv.statusText.label.string = '差1件';
-        zv.statusText.label.color = col(PAL.gold);
-      } else {
-        zv.statusText.label.string = `还差 ${Math.max(0, zone.slots - used)} 件`;
-        zv.statusText.label.color = col(PAL.white);
-      }
-      zv.urgeText.node.active = urged;
-
-      // 3. 差异化同步堆叠包裹节点（只增删变化或加固状态改变的包裹）
+      const state = shelfState(zone,dragPkg ?? null,hoverZone === zone.index,g.shrinkLargeLeft,
+        critical,!!this.pickingClear,teaching,flashVal>0);
+      const wrap = isWrapping(zone) ? zone.items[zone.items.length-1].wrappingLeft ?? 0 : 0;
+      const items = zone.items.map(it => it.id+':'+Number(!!it.wrapped)).join(',');
+      const key = [items,state.status,state.tone,state.crown,state.landing,urged,
+        Math.ceil(wrap*30),Math.round(flashVal*20)].join('|');
+      if (key === zv.lastRenderKey) continue;
+      zv.lastRenderKey = key;
+      drawColumn(zv,layout,zone,state,flashVal,wrap,urged);
       this.syncZoneItemNodes(zv, zone, rect);
     }
   }
 
   private syncZoneItemNodes(zv: ZoneViewState, zone: Zone, rect: Layout['zones'][number]): void {
     const { rowH, bottom } = shelfStackMetrics(rect, zone.slots);
-    const boxSize = Math.min(194, rect.w - 44, rowH - 14);
+    const k = this.frame.k;
+    const bar = (this.layout.zones.length<=3 ? 8 : 5)*k;
     const alive = new Set<number>();
-    let addedNew = false;
 
     let usedH = 0;
     for (const item of zone.items) {
       alive.add(item.id);
       const slots = packageSlots(item);
       const h = rowH * slots;
-      const cy = bottom - usedH - h / 2;
+      const aspect = slots===2 ? 2 : .891;
+      const boxSize = Math.min(rect.w-6*k,(h-bar*.8-k)/aspect);
+      const boxH = boxSize*aspect;
+      const cy = bottom-usedH-bar*.65-boxH/2;
       const wrapped = Boolean(item.wrapped);
       let entry = zv.itemNodes.get(item.id);
       if (!entry || entry.wrapped !== wrapped) {
@@ -1030,14 +800,14 @@ export class GameView extends Component {
         if (entry) entry.node.destroy();
         const node = createBoxNode(zv.itemsLayer, `shelfPkg_${item.id}`, item, this.game!.sortTheme, boxSize, slots);
         // 开局预置包裹（now <= 0.05）不做压扁动画；局内新落位或缠泡泡纸完成瞬间触发 Q 弹压扁回弹
-        const shouldBounce = this.now > 0.05;
+        const shouldBounce = !reducedMotion() && (this.arrivals.has(item.id) || this.now > .05);
         entry = {
           node,
           wrapped,
           born: shouldBounce ? this.now : -1,
           baseX: rect.w / 2,
           baseY: cy,
-          boxH: boxSize * slots,
+          boxH,
           settled: !shouldBounce,
         };
         const start = this.arrivals.get(item.id);
@@ -1049,21 +819,17 @@ export class GameView extends Component {
           entry.born += duration;
         }
         zv.itemNodes.set(item.id, entry);
-        if (isFirstAppearance && shouldBounce) addedNew = true;
+        if (isFirstAppearance && shouldBounce) this.zoneBounceAt.set(zone.index,entry.born);
       } else {
         entry.baseX = rect.w / 2;
         entry.baseY = cy;
-        entry.boxH = boxSize * slots;
+        entry.boxH = boxH;
       }
       if (entry.settled) {
-        entry.node.setScale(new Vec3(1, 1, 1));
+        entry.node.setScale(1,1,1);
         setDesignPos(entry.node, entry.baseX, entry.baseY);
       }
       usedH += h;
-    }
-
-    if (addedNew) {
-      this.zoneBounceAt.set(zone.index, this.now);
     }
 
     for (const [id, entry] of zv.itemNodes) {
@@ -1078,22 +844,19 @@ export class GameView extends Component {
   private syncShelfSprings(): void {
     const g = this.game;
     if (!g) return;
-    const bounceDur = g.rushActive ? 0.13 : 0.18;
-    const rippleDur = 0.2;
-
+    const reduced = reducedMotion();
     for (const zone of g.zones) {
       const zv = this.zoneViews[zone.index];
-      const rippleAt = this.zoneBounceAt.get(zone.index);
-      const rippleActive = rippleAt !== undefined && this.now - rippleAt < rippleDur;
-      if (rippleAt !== undefined && !rippleActive) {
-        this.zoneBounceAt.delete(zone.index);
-      }
-
+      const impact = this.zoneBounceAt.get(zone.index);
+      const ripple = impact===undefined || reduced ? 0 : .3*landingSquash(this.now-impact);
+      if (impact!==undefined && (reduced || this.now-impact>=LANDING_TIME)) this.zoneBounceAt.delete(zone.index);
       for (const entry of zv.itemNodes.values()) {
-        if (!entry.settled && entry.born >= 0) {
+        if (entry.settled && !ripple && entry.node.scale.y===1) continue;
+        let squash = ripple;
+        if (!entry.settled) {
           const age = this.now-entry.born;
           const a = entry.approach;
-          if (a && age < 0) {
+          if (a && age < 0 && !reduced) {
             const r = remaining(age+a.duration, a.duration);
             const scale = 1 + (a.scale-1)*r;
             entry.node.setScale(scale, scale, 1);
@@ -1101,79 +864,26 @@ export class GameView extends Component {
             continue;
           }
           entry.approach = undefined;
-          const s = squashStretchScale(age, bounceDur, 0.58);
-          if (s.done) {
-            entry.settled = true;
-            entry.node.setScale(new Vec3(1, 1, 1));
-            setDesignPos(entry.node, entry.baseX, entry.baseY);
-          } else {
-            // 压扁时向下贴紧层板，弹起拉长时略微腾空，增强物理果冻手感
-            const yShift = (1 - s.sy) * entry.boxH * 0.34;
-            entry.node.setScale(new Vec3(s.sx, s.sy, 1));
-            setDesignPos(entry.node, entry.baseX, entry.baseY + yShift);
-          }
-        } else if (rippleActive && rippleAt !== undefined) {
-          // 同列既有包裹随新件落位产生 35% 幅度共振微弹
-          const s = squashStretchScale(this.now - rippleAt, rippleDur, 0.35);
-          const yShift = (1 - s.sy) * entry.boxH * 0.25;
-          entry.node.setScale(new Vec3(s.sx, s.sy, 1));
-          setDesignPos(entry.node, entry.baseX, entry.baseY + yShift);
-        } else if (entry.node.scale.x !== 1 || entry.node.scale.y !== 1) {
-          entry.node.setScale(new Vec3(1, 1, 1));
-          setDesignPos(entry.node, entry.baseX, entry.baseY);
+          entry.settled = reduced || age>=LANDING_TIME;
+          if (!entry.settled) squash = landingSquash(age);
         }
+        // 下沿贴住层板，回弹只影响视觉，不占用下一次落格。
+        entry.node.setScale(1+squash*.5,1-squash,1);
+        setDesignPos(entry.node,entry.baseX,entry.baseY+squash*entry.boxH*.5);
       }
     }
   }
 
   private syncHudAndFunc(): void {
     const g = this.game!;
-    this.hud?.sync(g, this.now);
-
-    const summaryKey = `${g.packs}|${g.placed}|${this.relaxTierLabel}|${g.dailyWave}`;
-    if (this.funcSummaryText && summaryKey !== this.lastSummaryKey) {
-      this.lastSummaryKey = summaryKey;
-      this.funcSummaryText.label.string =
-        g.mode === 'relax'
-          ? `解压 · ${g.level.label ?? this.relaxTierLabel} · 打包 ${g.packs} 次 · 已上架 ${g.placed} 件`
-          : g.mode === 'daily'
-            ? `每日无尽 · 第 ${g.dailyWave} 波 · 打包 ${g.packs} 次 · 已上架 ${g.placed} 件`
-            : `第 ${g.level.id} 关 · 挑战 · 打包 ${g.packs} 次 · 已上架 ${g.placed} 件`;
+    // 单带空隙可容纳一行扣分说明。新急件出现时让出箱顶秒牌的位置。
+    if (this.now < this.urgentUntil && g.belt.some(p => p.kind === 'urgent')) {
+      this.showToast('急件超时  '+this.urgentNotice);
+      this.urgentUntil = 0;
     }
+    this.hud?.sync(g, this.now, this.now < this.urgentUntil ? this.urgentNotice : '');
 
-    const save = this.save;
-    const freeBreath = save ? canClaimFreeBreath(save) : false;
-    const breathStock = save ? save.breathStock : 0;
-
-    for (const card of this.propCards) {
-      const left = g.propLeft(card.key);
-      const info = propBadgeInfo(card.key, left, breathStock, freeBreath);
-      const helping = card.key === 'helper' ? g.helperLeft : 0;
-      const stateKey = `${left}|${info.mode}|${info.text}|${helping}`;
-      if (stateKey === card.lastStateKey) continue;
-      card.lastStateKey = stateKey;
-      const usable = left > 0;
-      const b = propButtons().find((item) => item.key === card.key)!;
-      setNodeAlpha(card.body, usable || helping > 0 ? 1 : 0.62);
-      card.badgeGraphics.clear();
-      badge(card.badgeGraphics, b.w - 38, 34, 26, info.color, {
-        lw: 4,
-        shadow: 3,
-        light: usable ? PAL.white : undefined,
-      });
-      card.badgeText.label.string = info.text;
-      if (helping > 0) {
-        card.descText.label.string = '自动分拣中 · 余' + helping + '件';
-      } else if (info.mode === 'direct_free') {
-        card.descText.label.string = '今日免费 · 点击直放';
-      } else if (info.mode === 'direct_stock') {
-        card.descText.label.string = '有库存 · 点击直放';
-      } else if (info.mode === 'ad') {
-        card.descText.label.string = `${PROP_DESC[card.key]}`;
-      } else {
-        card.descText.label.string = '本局次数已用完';
-      }
-    }
+    this.bench?.sync(this.now,this.save,!!this.pickingClear);
   }
 
   private consumePackEvents(drop?: { zone: number; x: number; y: number }): void {
@@ -1310,7 +1020,7 @@ export class GameView extends Component {
   /** 智能推荐最救命的道具卡（爆单/拥堵/锁列时自动高亮，大幅拉升道具使用率）。 */
   private recommendedProp(tutorialPaused: boolean): PropKind | null {
     const g = this.game;
-    if (!g || g.mode === 'relax' || tutorialPaused || this.pickingClear) return null;
+    if (!g || g.mode === 'relax' || g.noFail || tutorialPaused || this.pickingClear) return null;
     const danger =
       g.overflow >= 1 ||
       g.belt.length >= 4 ||
@@ -1368,39 +1078,15 @@ export class GameView extends Component {
     // 3. 顺手狂热紫金呼吸光边
     if (g.inFlow && !tutorialPaused) {
       const pulse = 0.5 + 0.5 * Math.sin(this.now * 9);
-      strokeRoundRect(gr, 8, 8, DESIGN_W - 16, DESIGN_H - 16, 24, PAL.flow, 14, Math.round(110 + 95 * pulse));
-      strokeRoundRect(gr, 16, 16, DESIGN_W - 32, DESIGN_H - 32, 20, PAL.gold, 5, Math.round(130 + 90 * pulse));
+      strokeRoundRect(gr, 8, 8, DESIGN_W - 16, this.frame.height - 16, 24, PAL.flow, 14, Math.round(110 + 95 * pulse));
+      strokeRoundRect(gr, 16, 16, DESIGN_W - 32, this.frame.height - 32, 20, PAL.gold, 5, Math.round(130 + 90 * pulse));
     }
 
-    // 4. 爆单高峰期 & 顺手狂热横幅（避开爆仓警报条）
-    if (this.rushBannerText) {
-      const showRush = g.rushActive && !g.alert && !tutorialPaused;
-      this.rushBannerText.node.active = showRush;
-      if (showRush) {
-        const pulse = 0.72 + 0.28 * Math.sin(this.now * 10);
-        fillRoundRect(gr, 240, HUD_H + 10, DESIGN_W - 480, 48, 24, PAL.danger, Math.round(220 * pulse));
-        strokeRoundRect(gr, 240, HUD_H + 10, DESIGN_W - 480, 48, 24, PAL.gold, 4);
-      }
-    }
-    if (this.feverBannerText) {
-      const showFever = g.inFlow && !tutorialPaused;
-      this.feverBannerText.node.active = showFever;
-      if (showFever) {
-        this.feverBannerText.label.string = '顺手 ×2 · 加固加速 · ' + Math.ceil(g.flowLeftTime) + '秒';
-        // 双传送带关卡放在传送带下方、货架上方缝隙处，避免遮挡上条传送带
-        const isDual = (this.layout?.beltYs.length ?? 1) === 2;
-        const yOff = isDual ? SHELF_TOP - 46 : HUD_H + 70;
-        setDesignPos(this.feverBannerText.node, DESIGN_W / 2, yOff + 20);
-        fillRoundRect(gr, 250, yOff, DESIGN_W - 500, 40, 20, PAL.flow, 215);
-        strokeRoundRect(gr, 250, yOff, DESIGN_W - 500, 40, 20, PAL.gold, 3.5);
-      }
-    }
-
-    // 5. 危急局势智能高亮推荐道具（「救场！」脉冲金框）
+    // 4. 危急局势智能高亮推荐道具（「救场！」脉冲金框）
     const rec = this.recommendedProp(tutorialPaused);
     if (this.rescueTagText) {
       if (rec) {
-        const b = propButtons().find((item) => item.key === rec);
+        const b = this.frame.props.find((item) => item.key === rec);
         if (b) {
           const pulse = 0.5 + 0.5 * Math.sin(this.now * 10);
           const bob = Math.sin(this.now * 10) * 5;
@@ -1430,6 +1116,7 @@ export class GameView extends Component {
     const g = this.game;
     if (!g || !this.reviveOverlay) return;
     this.pressed = null;
+    this.feedback.clear();
     this.pickingClear = null;
     this.dragging = null;
     this.clearDraggingNode();
@@ -1442,7 +1129,6 @@ export class GameView extends Component {
           this.lastOverflow = 0;
           sfx.playProp();
           this.spawnParticles(DESIGN_W / 2, 520, 18);
-          this.pushFloat('⚡ 紧急复活！继续冲！', DESIGN_W / 2, 520, PAL.gold, 48);
         } else {
           this.callbacks?.onFinish(this.adQuota);
         }
@@ -1457,9 +1143,20 @@ export class GameView extends Component {
   private consumeGameLogs(): void {
     const g = this.game!;
     if (g.log.length > this.seenLogs) {
-      this.seenLogs = g.log.length;
-      const latest = g.log[g.log.length - 1];
-      if (latest) this.showToast(latest.text);
+      let count = 0, loss = 0;
+      for (; this.seenLogs < g.log.length; this.seenLogs++) {
+        const amount = g.log[this.seenLogs].urgentLoss;
+        if (amount !== undefined) {
+          count++;
+          loss += amount;
+        }
+      }
+      if (!count) this.showToast(g.log[g.log.length-1].text);
+      else {
+        this.urgentNotice = `扣 ${loss} 分  ·  连击清零  ·  溢出 +${count}`;
+        if (g.beltCount === 1) this.urgentUntil = this.now+2.2;
+        else this.showToast('急件超时  '+this.urgentNotice);
+      }
     }
   }
 
@@ -1536,7 +1233,7 @@ export class GameView extends Component {
     const tut = g.level.tutorial;
     const draggedPkg = this.dragging ? g.belt.find((p) => p.id === this.dragging!.id) : null;
 
-    const zName = (zi: number) => zoneDisplayName(g.level.sortTheme, zi);
+    const zName = (zi: number) => g.sortTheme.zones[zi].name+(g.sortTheme.id==='region' ? '区' : '货架');
 
     // 1) 第 1 关：基础拖拽教学
     if (tut === 'drag') {
@@ -1546,9 +1243,8 @@ export class GameView extends Component {
         mode: 'drag',
         pkgId: pkg.id,
         targetZone: pkg.zone,
-        badge: '⏸ 新手教学 · 时间已暂停',
-        title: `把亮圈包裹拖到「${zName(pkg.zone)}」区货架`,
-        sub: '松手即可上架，放满整列就能打包发货！',
+        title: `把${zName(pkg.zone)}包裹拖到${zName(pkg.zone)}`,
+        sub: '松手上架，满列自动打包',
       };
     }
 
@@ -1560,9 +1256,8 @@ export class GameView extends Component {
         mode: 'drag',
         pkgId: pkg.id,
         targetZone: pkg.zone,
-        badge: '⏸ 打包教学 · 时间已暂停',
-        title: `拖到「${zName(pkg.zone)}」区，凑满整列立即打包！`,
-        sub: '整列放满会自动打包清空并叠加高额连击倍率',
+        title: `拖到${zName(pkg.zone)}，${g.zones[pkg.zone].slots-occupiedSlots(g.zones[pkg.zone])===1 ? '补满最后一格' : '继续填满这一列'}`,
+        sub: '这列放满就会打包',
       };
     }
 
@@ -1576,9 +1271,8 @@ export class GameView extends Component {
         mode: 'drag',
         pkgId: pkg.id,
         targetZone: pkg.zone,
-        badge: '⏸ 大件教学 · 时间已暂停',
-        title: `把「大件」拖到「${zName(pkg.zone)}」区（1 件顶 2 格！）`,
-        sub: '大件能快速凑满整列打包，哪怕剩 1 格也能直接塞满爆发',
+        title: `把大件拖到${zName(pkg.zone)}`,
+        sub: g.shrinkLargeLeft>0 ? '本次缩格，只占一格' : '占两格，只剩一格也能放',
       };
     }
 
@@ -1589,9 +1283,8 @@ export class GameView extends Component {
         return {
           mode: 'tap_shelf',
           targetZone: lockedZone.index,
-          badge: '⏸ 易碎件教学 2/2 · 时间已暂停',
-          title: `点击亮圈里的「${zName(lockedZone.index)}」货架缠泡泡纸！`,
-          sub: '缠绕 0.4 秒加固解锁，若已满列会立刻整列打包发货',
+          title: `点击${zName(lockedZone.index)}货架加固`,
+          sub: '等待泡泡纸包好再放下一件',
         };
       }
 
@@ -1603,9 +1296,8 @@ export class GameView extends Component {
           mode: 'drag',
           pkgId: fragilePkg.id,
           targetZone: fragilePkg.zone,
-          badge: '⏸ 易碎件教学 1/2 · 时间已暂停',
-          title: `先将「易碎件」拖到「${zName(fragilePkg.zone)}」货架`,
-          sub: '易碎件很脆弱，上架后会暂时锁住该列货架',
+          title: `先把易碎件拖到${zName(fragilePkg.zone)}`,
+          sub: '上架后暂时锁住这一列',
         };
       }
       return null;
@@ -1625,9 +1317,8 @@ export class GameView extends Component {
             mode: 'drag',
             pkgId: tracked.id,
             targetZone: tracked.zone,
-            badge: '⏸ 扫码枪教学 2/2 · 时间已暂停',
-            title: `面单显形！把包裹拖到「${zName(tracked.zone)}」货架`,
-            sub: '扫码显形后和普通件一样，凑满整列即可打包发货',
+            title: `面单已显形，拖到${zName(tracked.zone)}`,
+            sub: '面单和货架上的字相同',
           };
         }
         // 扫码 0.6s 进行中：恢复时间流动，让激光扫完显形
@@ -1642,9 +1333,8 @@ export class GameView extends Component {
         return {
           mode: 'tap_pkg',
           pkgId: obsPkg.id,
-          badge: '⏸ 扫码枪教学 1/2 · 时间已暂停',
-          title: '先点击亮圈里的「遮挡件」扫码显形！',
-          sub: '面单被遮挡看不清分类，点击扫码 0.6 秒（传送带不暂停）即可显形',
+          title: '点击问号包裹扫码',
+          sub: '扫码需要 0.6 秒，传送带会继续移动',
         };
       }
       return null;
@@ -1660,9 +1350,8 @@ export class GameView extends Component {
         mode: 'drag_station',
         pkgId: heavyPkg.id,
         station: 'scale',
-        badge: '⏸ 磅秤教学 · 时间已暂停',
-        title: '把「超重件」拖到左下亮圈「⚖️ 磅秤」称重！',
-        sub: '超重件不能直接放货架，称重 0.8 秒后会自动飞入正确货架',
+        title: '把超重件拖到左下磅秤',
+        sub: '称重 0.8 秒，目标列解锁后自动上架',
       };
     }
 
@@ -1676,9 +1365,8 @@ export class GameView extends Component {
         mode: 'drag',
         pkgId: urgPkg.id,
         targetZone: urgPkg.zone,
-        badge: '⏸ 急件教学 · 时间已暂停',
-        title: `优先把带倒计时的「急件」拖到「${zName(urgPkg.zone)}」货架！`,
-        sub: '倒计时内上架放置分 ×1.5；超时将扣 50 分并计溢出！',
+        title: `先把急件拖到${zName(urgPkg.zone)}`,
+        sub: '看箱顶倒计时，超时计入溢出',
       };
     }
 
@@ -1692,9 +1380,8 @@ export class GameView extends Component {
         mode: 'drag_station',
         pkgId: retPkg.id,
         station: 'return_bin',
-        badge: '⏸ 退货件教学 · 时间已暂停',
-        title: '把「退货件」拖到右下亮圈「📦 异常箱」！',
-        sub: '退货件放货架会算错清连击，投入异常箱可稳拿连击分',
+        title: '把退货件拖到右下异常箱',
+        sub: '松手收件，退货不发货',
       };
     }
 
@@ -1708,9 +1395,8 @@ export class GameView extends Component {
         mode: 'drag',
         pkgId: lowerPkg.id,
         targetZone: lowerPkg.zone,
-        badge: '⏸ 双传送带教学 · 时间已暂停',
-        title: `双传送带开启！先拖走下带包裹到「${zName(lowerPkg.zone)}」货架`,
-        sub: '上下两条带交替来件，两条带末端都会触发溢出，节奏拉满！',
+        title: `把下带的${lowerPkg.itemName || '包裹'}拖到${zName(lowerPkg.zone)}`,
+        sub: '上下两条传送带都会漏件',
       };
     }
 
@@ -1718,148 +1404,73 @@ export class GameView extends Component {
   }
 
   private syncTutorial(step: ActiveTutorialStep | null): void {
-    const g = this.game!;
-    const layout = this.layout!;
-    if (
-      !this.tutorialLayer ||
-      !this.tutorialGraphics ||
-      !this.tutorialCardLayer ||
-      !this.tutorialBadgeText ||
-      !this.tutorialTitleText ||
-      !this.tutorialSubText
-    ) {
-      return;
-    }
+    const game = this.game!, layout = this.layout;
+    const card = this.tutorialCardLayer, layer = this.tutorialLayer, gr = this.tutorialGraphics;
+    const hand = this.guideHand;
+    if (!card || !layer || !gr || !hand || !this.bench) return;
+    const pkg = step && 'pkgId' in step ? game.belt.find(p=>p.id===step.pkgId) : undefined;
+    const visible = !!step && (step.mode==='tap_shelf' || !!pkg);
+    card.active = layer.active = visible;
+    this.bench.tiles.active = !visible;
+    if (!step || !visible) return;
 
-    if (!step) {
-      this.tutorialLayer.active = false;
-      this.tutorialCardLayer.active = false;
-      return;
-    }
-
-    // 拖往磅秤/异常箱时卡片自动下移到台面下方（y=FUNC_TOP+248），与装置零重叠
-    setDesignPos(
-      this.tutorialCardLayer,
-      52,
-      step.mode === 'drag_station' ? FUNC_TOP + 248 : FUNC_TOP + 136,
-    );
-
-    const gr = this.tutorialGraphics;
-    gr.clear();
-
-    if (step.mode === 'drag') {
-      const pkg = g.belt.find((p) => p.id === step.pkgId);
-      if (!pkg) {
-        this.tutorialLayer.active = false;
-        this.tutorialCardLayer.active = false;
-        return;
-      }
-
-      const target = layout.zones[step.targetZone];
-      const shelfHole = {
-        x: target.x - 10,
-        y: target.y - 10,
-        w: target.w + 20,
-        h: target.h + 20,
-      };
-      const isDraggingTarget = this.dragging?.id === pkg.id;
-
-      if (isDraggingTarget) {
-        drawSpotlightMask(gr, [shelfHole], 132);
-        drawGlowRoundRect(gr, target.x - 6, target.y - 6, target.w + 12, target.h + 12, 26, this.now);
-        const drag = this.dragging!;
-        if (hitZone(layout, drag.x, drag.y) !== step.targetZone) {
-          drawFlowArrow(gr, drag.x, drag.y + 44, target.x + target.w / 2, target.y + 230, this.now);
-        }
-      } else {
-        const px = beltX(pkg.progress);
-        const py = layout.beltYs[pkg.belt] ?? layout.beltY;
-        const parcelHole = { x: px - 94, y: py - 94, w: 188, h: 188 };
-        drawSpotlightMask(gr, [parcelHole, shelfHole], 142);
-        drawGlowCircle(gr, px, py, 86, this.now);
-        drawGlowRoundRect(gr, target.x - 6, target.y - 6, target.w + 12, target.h + 12, 26, this.now);
-        drawFlowArrow(gr, px, py + 80, target.x + target.w / 2, target.y + 230, this.now);
-      }
-    } else if (step.mode === 'tap_pkg') {
-      // 点击传送带包裹（扫码枪 1/2）：单聚光窗 + 脉冲亮光圈精准套住待扫码包裹
-      const pkg = g.belt.find((p) => p.id === step.pkgId);
-      if (!pkg) {
-        this.tutorialLayer.active = false;
-        this.tutorialCardLayer.active = false;
-        return;
-      }
-      const px = beltX(pkg.progress);
-      const py = layout.beltYs[pkg.belt] ?? layout.beltY;
-      const parcelHole = { x: px - 98, y: py - 98, w: 196, h: 196 };
-      drawSpotlightMask(gr, [parcelHole], 148);
-      drawGlowCircle(gr, px, py, 88, this.now);
-    } else if (step.mode === 'drag_station') {
-      // 拖到装置台（磅秤 / 异常箱）：双聚光窗（包裹 + 下方装置台）+ 亮光圈 + 流动长箭头
-      const pkg = g.belt.find((p) => p.id === step.pkgId);
-      if (!pkg) {
-        this.tutorialLayer.active = false;
-        this.tutorialCardLayer.active = false;
-        return;
-      }
-      const st = step.station === 'scale' ? SCALE_STATION_RECT : RETURN_BIN_RECT;
-      const stHole = { x: st.x - 12, y: st.y - 12, w: st.w + 24, h: st.h + 24 };
-      const stCx = st.x + st.w / 2;
-      const stCy = st.y + st.h / 2;
-      const isDraggingTarget = this.dragging?.id === pkg.id;
-
-      if (isDraggingTarget) {
-        drawSpotlightMask(gr, [stHole], 132);
-        drawGlowRoundRect(gr, st.x - 6, st.y - 6, st.w + 12, st.h + 12, 28, this.now);
-        const drag = this.dragging!;
-        if (!inRect(drag, st)) drawFlowArrow(gr, drag.x, drag.y + 44, stCx, stCy, this.now);
-      } else {
-        const px = beltX(pkg.progress);
-        const py = layout.beltYs[pkg.belt] ?? layout.beltY;
-        const parcelHole = { x: px - 94, y: py - 94, w: 188, h: 188 };
-        drawSpotlightMask(gr, [parcelHole, stHole], 142);
-        drawGlowCircle(gr, px, py, 86, this.now);
-        drawGlowRoundRect(gr, st.x - 6, st.y - 6, st.w + 12, st.h + 12, 28, this.now);
-        drawFlowArrow(gr, px, py + 84, stCx, st.y + 24, this.now);
-      }
-    } else {
-      // 点击货架缠泡泡纸（易碎 2/2）：单聚光窗 + 整列金色亮框 + 精准覆盖易碎件的脉冲亮光圈
-      const zone = g.zones[step.targetZone];
-      const rect = layout.zones[step.targetZone];
-      const shelfHole = {
-        x: rect.x - 12,
-        y: rect.y - 12,
-        w: rect.w + 24,
-        h: rect.h + 24,
-      };
-      drawSpotlightMask(gr, [shelfHole], 148);
-      drawGlowRoundRect(gr, rect.x - 6, rect.y - 6, rect.w + 12, rect.h + 12, 26, this.now);
-
-      const { rowH, bottom } = shelfStackMetrics(rect, zone.slots);
-      const usedSlots = occupiedSlots(zone);
-      const topPkg = zone.items[zone.items.length - 1];
-      const topSlots = topPkg ? packageSlots(topPkg) : 1;
-      const tapCx = rect.x + rect.w / 2;
-      const tapCy = rect.y + bottom - Math.max(0.5, usedSlots - topSlots / 2) * rowH;
-      drawGlowCircle(gr, tapCx, tapCy, 84, this.now);
-    }
-
-    this.tutorialLayer.active = true;
-    this.tutorialCardLayer.active = true;
-    this.tutorialBadgeText.label.string = step.badge;
+    const {k,station,bin,compact} = this.frame;
     const drag = this.dragging;
-    const aligned = drag && (
-      (step.mode === 'drag' && hitZone(layout, drag.x, drag.y) === step.targetZone) ||
-      (step.mode === 'drag_station' && inRect(drag, step.station === 'scale' ? SCALE_STATION_RECT : RETURN_BIN_RECT))
-    );
-    this.tutorialTitleText.label.string = aligned ? '已对准，松手放下包裹' : step.title;
-    this.tutorialSubText.label.string = step.sub;
+    let aligned = false;
+    gr.clear();
+    const returning = pkg && this.returning.has(pkg.id);
+    hand.active = !drag && !returning;
+    const source = pkg && !drag && !returning ? this.visiblePose(pkg) : undefined;
+    const {x:px=0,y:py=0,size:d=0} = source ?? {};
+    const r = d*.52;
+    const target = step.mode==='tap_pkg' ? undefined : step.mode==='drag_station'
+      ? (step.station==='scale' ? station : bin) : layout.zones[step.targetZone];
+    drawSpotlight(gr,this.frame,source && {x:px-r-2*k,y:py-r,w:2*r+4*k,h:2*r},target);
+    if (source) {
+      for (const [color,line] of [['#704113',4],['#ffe667',2.4]] as const) {
+        strokeRoundRect(gr,px-r-2*k,py-r,2*r+4*k,2*r,9*k,color,line*k);
+      }
+      const offset = px+d*.62+16*k>DESIGN_W ? -.62 : .62;
+      setDesignPos(hand,px+d*offset,py+d*.28);
+    }
+    // 遮挡件尚未揭面时只显示问号和手势，不查询目标列。
+    let targetX = 0, targetY = 0;
+    if (step.mode==='drag_station') {
+      const rect = step.station==='scale' ? station : bin;
+      const {x,y,w,h} = rect;
+      aligned = !!drag && inRect(drag,rect);
+      strokeRoundRect(gr,x-k,y-k,w+2*k,h,14*k,'#89451b',5*k);
+      strokeRoundRect(gr,x-k,y-k,w+2*k,h,14*k,'#ffdf66',3*k);
+      targetX = x+w*.45;
+      targetY = y-4*k;
+    } else if (step.mode!=='tap_pkg') {
+      const index = step.targetZone;
+      const {x,y,w,h,stackTop,rowH} = layout.zones[index];
+      aligned = !!drag && hitZone(layout,drag.x,drag.y)===index;
+      strokeRoundRect(gr,x+k,y+k,w-2*k,h-2*k,8*k,'#0b654e',4*k);
+      strokeRoundRect(gr,x+2*k,y+2*k,w-4*k,h-4*k,7*k,'#fff3af',1.7*k);
+      const {first,count} = guideRows(game.zones[index],pkg,game.shrinkLargeLeft);
+      const top = stackTop+first*rowH;
+      if (count) drawGuideSlot(gr,x+4*k,top+2*k,w-8*k,rowH*count-6*k,k);
+      targetX = x+w/2;
+      targetY = top+rowH*count/2;
+      if (!pkg) setDesignPos(hand,targetX+17*k,targetY+18*k);
+    }
+    if (pkg && !returning && targetY && !aligned) {
+      drawFlowArrow(gr,drag?.x ?? px,layout.zones[0].stackTop+2*k,targetX,targetY,k);
+    }
+    const title = aligned ? '已对准，松手放下包裹' : step.title;
+    const label = this.tutorialTitleText!.label;
+    label.fontSize = Math.floor(Math.min((compact ? 16 : 18)*k,(DESIGN_W-101*k)/title.length));
+    label.string = title;
+    this.tutorialSubText!.label.string = step.sub;
   }
 
   private syncCat(): void {
     const g = this.game!;
     if (!this.cat) return;
     const mood: CatMood =
-      g.alert && g.mode !== 'relax'
+      overflowState(g) === 'critical'
         ? 'panic'
         : this.packFlys.length > 0
           ? 'happy'
@@ -1874,7 +1485,6 @@ export class GameView extends Component {
     this.toastText.label.string = text;
     this.toastBorn = this.now;
     this.toastNode.active = true;
-    if (this.funcSummaryText) this.funcSummaryText.node.active = false;
     setNodeAlpha(this.toastNode, 1);
   }
 
@@ -1888,7 +1498,6 @@ export class GameView extends Component {
     }
     if (age >= 2.2) {
       this.toastNode.active = false;
-      if (this.funcSummaryText) this.funcSummaryText.node.active = true;
       return;
     }
     if (age > 1.7) {
@@ -1900,17 +1509,35 @@ export class GameView extends Component {
 
   private grab(id: number, p: { x: number; y: number }): void {
     const pkg = this.game!.belt.find(item => item.id === id)!;
-    this.returning.delete(id);
+    this.original = this.visiblePose(pkg);
+    this.endReturn(id);
+    this.resultPlate.node.active = false;
     this.down = p;
-    this.original = { x: beltX(pkg.progress), y: this.layout!.beltYs[pkg.belt] };
     this.dragging = { id, x: p.x, y: p.y };
-    const belt = this.beltPkgNodes.get(id);
-    if (belt) belt.node.active = false;
     this.syncDragged();
   }
 
+  private pressKey(rect: Rect2D, tile?: Node): void {
+    const { k } = this.frame;
+    if (tile && !reducedMotion()) {
+      this.feedback.begin(depth => {
+        const dip = 2*k*depth;
+        setDesignPos(tile,rect.x,rect.y+dip);
+        tile.setScale(1,1-dip/rect.h,1);
+      });
+    } else {
+      const edge = makeNode('pressed',this.node,rect.x,rect.y);
+      const gr = addGraphics(edge,rect.w,rect.h);
+      strokeRoundRect(gr,2*k,2*k,rect.w-4*k,rect.h-4*k,12*k,'#ffdd71',2*k);
+      this.feedback.begin(depth => {
+        if (!depth) edge.destroy();
+        else if (!reducedMotion()) setNodeAlpha(edge,.45+.55*depth);
+      });
+    }
+  }
+
   private onTouchStart(e: EventTouch): void {
-    if (this.dragging || this.pressed) return;
+    if (this.finger !== null || this.dragging || this.pressed) return;
     this.finger = e.getID() ?? -1;
     const g = this.game;
     const layout = this.layout;
@@ -1921,7 +1548,9 @@ export class GameView extends Component {
     for (const modal of [this.reviveOverlay, this.pauseOverlay, this.propModal]) {
       if (!modal?.visible) continue;
       const button = modal.buttonAt(p);
-      if (button) this.pressed = {
+      if (!button) return;
+      this.pressKey(button.rect);
+      this.pressed = {
         rect: button.rect,
         action: () => { if (modal.buttonAt(p) === button) button.action(); },
       };
@@ -1930,8 +1559,9 @@ export class GameView extends Component {
     if (g.phase !== 'playing') return;
 
     // 暂停按钮（时停教学期间同样允许打开暂停）
-    if (inRect(p, PAUSE_BUTTON_RECT)) {
-      this.pressed = { rect: PAUSE_BUTTON_RECT, action: () => {
+    if (inRect(p, this.frame.pause)) {
+      this.pressKey(this.frame.pause);
+      this.pressed = { rect: this.frame.pause, action: () => {
         if (g.phase === 'playing' && !this.reviveOverlay?.visible) this.openPause();
       } };
       return;
@@ -1944,14 +1574,12 @@ export class GameView extends Component {
         const shelfHit = hitZone(layout, p.x, p.y);
         if (shelfHit === tutorialStep.targetZone && isLocked(g.zones[shelfHit])) {
           const wr = g.wrap(shelfHit);
-          const rect = layout.zones[shelfHit];
           if (wr.ok) {
             this.completeTutorial();
             sfx.playBubbleWrap();
-            this.pushFloat('🫧 缠泡泡纸…', rect.x + rect.w / 2, rect.y + 200, PAL.secondary, 40);
           }
         } else {
-          this.showToast(`请点击亮圈里的「${zoneDisplayName(g.level.sortTheme, tutorialStep.targetZone)}」货架缠泡泡纸`);
+          this.showToast(`请点击亮框里的「${zoneDisplayName(g.level.sortTheme, tutorialStep.targetZone)}」货架缠泡泡纸`);
         }
         return;
       }
@@ -1959,26 +1587,25 @@ export class GameView extends Component {
       if (tutorialStep.mode === 'tap_pkg') {
         const pkg = g.belt.find((item) => item.id === tutorialStep.pkgId);
         if (pkg) {
-          const by = layout.beltYs[pkg.belt] ?? layout.beltY;
-          const d = Math.hypot(p.x - beltX(pkg.progress), p.y - by);
+          const {x,y} = this.visiblePose(pkg);
+          const d = Math.hypot(p.x-x,p.y-y);
           if (d <= ICON / 2 + 52) {
             const sr = g.scan(pkg.id);
             if (sr.ok) {
               this.tutorialTrackedPkgId = pkg.id;
               sfx.playGrab();
-              this.pushFloat('📡 扫码中…', beltX(pkg.progress), by - 72, PAL.secondary, 36);
             }
             return;
           }
         }
-        this.showToast('请点击亮圈里的「遮挡件」扫码显形');
+        this.showToast('请点击亮框里的「遮挡件」扫码显形');
         return;
       }
 
       const pkg = g.belt.find((item) => item.id === tutorialStep.pkgId);
       if (pkg) {
-        const by = layout.beltYs[pkg.belt] ?? layout.beltY;
-        const d = Math.hypot(p.x - beltX(pkg.progress), p.y - by);
+        const {x,y} = this.visiblePose(pkg);
+        const d = Math.hypot(p.x-x,p.y-y);
         if (d <= ICON / 2 + 48) {
           g.setDragging(pkg.id, true);
           sfx.playGrab();
@@ -1992,7 +1619,7 @@ export class GameView extends Component {
             ? '左下「磅秤」'
             : '右下「异常箱」'
           : `「${zoneDisplayName(g.level.sortTheme, tutorialStep.targetZone)}」货架`;
-      this.showToast(`请按住亮圈里的包裹，拖到${destLabel}`);
+      this.showToast(`请按住亮框里的包裹，拖到${destLabel}`);
       return;
     }
 
@@ -2018,14 +1645,40 @@ export class GameView extends Component {
 
     // 道具栏（仅挑战模式）
     if (g.mode !== 'relax') {
-      for (const b of propButtons()) {
+      for (const b of this.frame.props) {
         if (inRect(p, b)) {
+          if (g.propLeft(b.key)>0) this.pressKey(b,this.bench?.tiles.getChildByName(b.key) ?? undefined);
           this.pressed = { rect: b, action: () => {
             if (g.phase === 'playing' && !this.resolveTutorialStep() && !this.reviveOverlay?.visible) this.onPropClick(b.key);
           } };
           return;
         }
       }
+    }
+
+    // 抓起传送带上的包裹（支持双传送带 + 点击遮挡件直接触发 0.6s 扫码）
+    let best: { id: number; d: number } | null = null;
+    for (const pkg of g.belt) {
+      const {x,y} = this.visiblePose(pkg);
+      const d = Math.hypot(p.x-x,p.y-y);
+      if (d<=ICON/2+24 && (!best || d<best.d)) best = { id: pkg.id, d };
+    }
+    if (best) {
+      const pkg = g.belt.find((item) => item.id === best!.id);
+      if (pkg && pkg.kind === 'obscured' && !pkg.revealed) {
+        const sr = g.scan(pkg.id);
+        if (sr.ok) {
+          if (g.level.tutorial === 'obscured' && !this.tutorialDone && this.tutorialTrackedPkgId < 0) {
+            this.tutorialTrackedPkgId = pkg.id;
+          }
+          sfx.playGrab();
+        }
+        return;
+      }
+      g.setDragging(best.id, true);
+      sfx.playGrab();
+      this.grab(best.id, p);
+      return;
     }
 
     // 点击被易碎件锁住的货架 → 缠泡泡纸（0.4s）主动加固解锁
@@ -2040,31 +1693,6 @@ export class GameView extends Component {
       }
       return;
     }
-
-    // 抓起传送带上的包裹（支持双传送带 + 点击遮挡件直接触发 0.6s 扫码）
-    let best: { id: number; d: number; y: number } | null = null;
-    for (const pkg of g.belt) {
-      const by = layout.beltYs[pkg.belt] ?? layout.beltY;
-      const d = Math.hypot(p.x - beltX(pkg.progress), p.y - by);
-      if (d <= ICON / 2 + 24 && (!best || d < best.d)) best = { id: pkg.id, d, y: by };
-    }
-    if (best) {
-      const pkg = g.belt.find((item) => item.id === best!.id);
-      if (pkg && pkg.kind === 'obscured' && !pkg.revealed) {
-        const sr = g.scan(pkg.id);
-        if (sr.ok) {
-          if (g.level.tutorial === 'obscured' && !this.tutorialDone && this.tutorialTrackedPkgId < 0) {
-            this.tutorialTrackedPkgId = pkg.id;
-          }
-          sfx.playGrab();
-          this.pushFloat('扫码中…', beltX(pkg.progress), best.y - 70, PAL.secondary, 34);
-        }
-        return;
-      }
-      g.setDragging(best.id, true);
-      sfx.playGrab();
-      this.grab(best.id, p);
-    }
   }
 
   private onTouchMove(e: EventTouch): void {
@@ -2072,133 +1700,109 @@ export class GameView extends Component {
     const p = touchToDesign(e, this.appRoot);
     if (this.pressed && !inRect(p, this.pressed.rect)) {
       this.pressed = null;
+      this.feedback.release(false);
       if (this.pickingClear) this.showToast('未执行清仓，请重新选列');
     }
     if (!this.dragging) return;
     this.dragging.x = p.x;
     this.dragging.y = p.y;
-    if (this.dragNode) {
-      const center = heldCenter(p, this.down, this.original);
-      this.dragNode.setPosition(center.x, -center.y);
+    this.syncDragged();
+  }
+
+  /** 退回沿用手上的节点，逻辑是否回退仍由 Game 决定。 */
+  private startReturn(id: number, from: ParcelPose, reason: keyof typeof RETURN_TIME, message: string): void {
+    if (this.dragNode && !reducedMotion()) {
+      this.poseNode(this.dragNode,from);
+      this.returning.set(id,{node:this.dragNode,from,born:this.now,duration:RETURN_TIME[reason]});
+      this.dragNode = null;
+      this.dragPkgId = -1;
     }
+    this.clearDraggingNode();
+    const {k} = this.frame;
+    const w = (message.length*15+28)*k, h = 32*k;
+    const plate = this.resultPlate;
+    plate.node.active = true;
+    setDesignPos(plate.node,from.x>DESIGN_W/2 ? w/2+12*k : DESIGN_W-w/2-12*k,this.layout.zones[0].stackTop+27*k);
+    plate.clear();
+    fillRoundRect(plate,-w/2,-h/2,w,h,h/2,reason==='wrong' ? '#992d22' : '#164e60');
+    this.result.label.string = message;
+    this.resultUntil = this.now+1.1;
   }
 
   private onTouchEnd(e: EventTouch): void {
     const g = this.game;
     const layout = this.layout;
     if (!g || !layout || this.finger !== (e.getID() ?? -1)) return;
+    this.finger = null;
     const p = touchToDesign(e, this.appRoot);
     if (this.pressed) {
       const pressed = this.pressed;
       this.pressed = null;
-      if (inRect(p, pressed.rect)) pressed.action();
+      const valid = inRect(p,pressed.rect);
+      this.feedback.release(valid);
+      if (valid) pressed.action();
       return;
     }
     if (!this.dragging) return;
     const id = this.dragging.id;
-    const released = heldCenter(p, this.down, this.original);
-    this.returning.set(id, { ...released, born: this.now });
+    const released = this.heldAt(p);
     const tutorialStep = this.resolveTutorialStep();
     this.dragging = null;
-    this.clearDraggingNode();
+    const pkg = g.belt.find(item=>item.id===id);
+    if (!pkg) return this.clearDraggingNode();
+    const back = (reason: keyof typeof RETURN_TIME, text: string) => this.startReturn(id,released,reason,text);
+    const teaching = (tutorialStep?.mode==='drag_station' || tutorialStep?.mode==='drag') && id===tutorialStep.pkgId;
+    const zi = hitZone(layout,p.x,p.y);
 
-    // 教学时停拖拽到装置台阶段（L24 磅秤 / L42 异常箱）：未命中亮圈装置台时原位放回保持时停
-    if (tutorialStep?.mode === 'drag_station' && id === tutorialStep.pkgId) {
-      const st = tutorialStep.station === 'scale' ? SCALE_STATION_RECT : RETURN_BIN_RECT;
-      const padded = { x: st.x - 24, y: st.y - 24, w: st.w + 48, h: st.h + 48 };
-      if (!inRect(p, padded)) {
-        g.setDragging(id, false);
-        const name = tutorialStep.station === 'scale' ? '磅秤' : '异常箱';
-        this.pushFloat(`请拖到亮圈「${name}」`, st.x + st.w / 2, st.y - 24, PAL.gold, 38);
-        return;
-      }
-      if (tutorialStep.station === 'scale') {
-        const wr = g.weigh(id);
-        if (wr.ok) {
-          this.completeTutorial();
-          sfx.playPlace(g.combo + 1, false);
-        } else {
-          g.setDragging(id, false);
-        }
-      } else {
-        const rr = g.disposeReturn(id);
-        if (rr.accepted) {
-          this.completeTutorial();
-          sfx.playPlace(g.combo, false);
-          this.pushFloat(`+${rr.gain}`, st.x + st.w - 76, st.y - 4, PAL.flow, 36);
-        } else {
-          g.setDragging(id, false);
-        }
-      }
-      return;
-    }
-
-    // 教学时停拖拽到货架阶段：若未投放到亮圈目标货架，原位放回传送带（不回退、不清连击、保持时停）
-    if (tutorialStep?.mode === 'drag' && id === tutorialStep.pkgId) {
-      if (p.y < BELT_BOTTOM) {
-        g.setDragging(id, false);
-        return;
-      }
-      const zi = hitZone(layout, p.x, p.y);
-      if (zi !== tutorialStep.targetZone) {
-        g.setDragging(id, false);
-        const targetRect = layout.zones[tutorialStep.targetZone];
-        this.pushFloat(
-          `请拖到「${zoneDisplayName(g.level.sortTheme, tutorialStep.targetZone)}」货架`,
-          targetRect.x + targetRect.w / 2,
-          targetRect.y + 180,
-          PAL.gold,
-          38,
-        );
-        return;
+    // 教学放偏保持时停，不消耗一次性缓冲，也不触发其他设备。
+    if (teaching) {
+      const station = tutorialStep.mode==='drag_station' ? tutorialStep.station : null;
+      const missed = tutorialStep.mode==='drag' ? zi!==tutorialStep.targetZone
+        : !inRect(p,station==='scale' ? this.frame.station : this.frame.bin);
+      if (missed) {
+        g.setDragging(id,false);
+        return back('retry',station ? (station==='scale' ? '请拖到磅秤' : '请拖到异常箱') : '请拖到亮框货架');
       }
     }
 
-    // 1. 投放到磅秤（L24+ 超重件）
-    if (g.hasOverweight && inRect(p, SCALE_STATION_RECT)) {
+    if (g.hasOverweight && inRect(p,this.frame.station)) {
       const wr = g.weigh(id);
-      const sx = SCALE_STATION_RECT.x + SCALE_STATION_RECT.w / 2;
-      const sy = SCALE_STATION_RECT.y + 40;
-      if (wr.ok) return;
-      if (wr.reason === 'scale_busy') {
-        g.releaseToBelt(id);
-        this.pushFloat('磅秤使用中', sx, sy, PAL.gold, 38);
-      } else {
-        g.releaseToBelt(id);
-        this.pushFloat('仅限超重件', sx, sy, PAL.inkSoft, 36);
+      if (!wr.ok) {
+        if (teaching) g.setDragging(id,false);
+        else g.releaseToBelt(id);
+        return back('reject',wr.reason==='scale_busy' ? '磅秤使用中' : '仅限超重件');
       }
-      return;
+      if (teaching) {
+        this.completeTutorial();
+        sfx.playPlace(g.combo+1,false);
+      }
+      return this.clearDraggingNode();
     }
-
-    // 2. 投放到异常箱（L42+ 退货件）
-    if (g.hasReturn && inRect(p, RETURN_BIN_RECT)) {
+    if (g.hasReturn && inRect(p,this.frame.bin)) {
       const rr = g.disposeReturn(id);
-      const rx = RETURN_BIN_RECT.x + RETURN_BIN_RECT.w / 2;
-      const ry = RETURN_BIN_RECT.y + 40;
-      if (rr.accepted) {
-        this.pushFloat(`+${rr.gain}`, rx+148, ry-44, PAL.flow, 36);
-      } else {
-        g.releaseToBelt(id);
-        this.pushFloat('不是退货件', rx, ry, PAL.danger, 40);
+      if (!rr.accepted) {
+        if (teaching) g.setDragging(id,false);
+        else g.releaseToBelt(id);
+        return back('reject','不是退货件');
       }
-      return;
+      if (teaching) {
+        this.completeTutorial();
+        sfx.playPlace(g.combo,false);
+      }
+      const {x,y,w} = this.frame.bin;
+      this.pushFloat('+'+rr.gain,x+w-76,y-4,PAL.flow,36);
+      return this.clearDraggingNode();
     }
-
-    // 3. 货架区外松手 = 取消投放（含一次性进度缓冲）
-    if (p.y < BELT_BOTTOM) {
+    if (zi<0) {
       g.releaseToBelt(id);
-      return;
-    }
-    const zi = hitZone(layout, p.x, p.y);
-    if (zi < 0) {
-      g.releaseToBelt(id);
-      return;
+      return back('cancel','已取消');
     }
 
     const r = g.place(id, zi);
     const rect = layout.zones[zi];
     const fx = rect.x + rect.w / 2;
     if (r.accepted) {
+      this.clearDraggingNode();
       this.arrivals.set(id, released);
       // 仅当完成了当前时停教学目标件的上架（且非易碎二阶段等待缠泡泡纸）时才关闭教学，
       // 防止新装置首秀关第 1 件普通包裹提前关掉第 2 件新装置的时停教学！
@@ -2221,17 +1825,13 @@ export class GameView extends Component {
       this.consumePackEvents({ zone: zi, ...released });
     } else if (r.reason === 'wrong_zone') {
       sfx.playWrong();
-      this.triggerShake(6, 0.16);
-      this.pushFloat('放错了', fx, rect.y + 320, PAL.danger, 44);
-    } else if (r.reason === 'locked') {
-      sfx.playWrong();
-      this.pushFloat('点货架缠泡泡纸', fx, rect.y + 320, PAL.danger, 36);
-    } else if (r.reason === 'unrevealed') {
-      this.pushFloat('先点击扫码', fx, rect.y + 320, PAL.gold, 40);
-    } else if (r.reason === 'needs_weigh') {
-      this.pushFloat('先拖到磅秤', fx, rect.y + 320, PAL.gold, 40);
+      if (!reducedMotion()) this.triggerShake(6,.16);
+      const target = pkg.kind==='return' ? '异常箱' : g.sortTheme.zones[pkg.zone].name+'区';
+      back('wrong','放错了 · 应放'+target);
     } else {
-      this.pushFloat('空间不足', fx, rect.y + 320, PAL.inkSoft, 44);
+      if (r.reason==='locked') sfx.playWrong();
+      back('reject',r.reason==='locked' ? '点货架缠泡泡纸' : r.reason==='unrevealed' ? '先点击扫码'
+        : r.reason==='needs_weigh' ? '先拖到磅秤' : '空间不足');
     }
   }
 
@@ -2241,18 +1841,18 @@ export class GameView extends Component {
   }
 
   private interrupt(): void {
+    this.finger = null;
     this.pressed = null;
+    this.feedback.clear();
     if (!this.dragging || !this.game) return;
     const id = this.dragging.id;
-    this.returning.set(id, { ...heldCenter(this.dragging, this.down, this.original), born: this.now });
-    const tutorialStep = this.resolveTutorialStep();
+    const from = this.heldAt(this.dragging);
+    const step = this.resolveTutorialStep();
     this.dragging = null;
-    this.clearDraggingNode();
-    if ((tutorialStep?.mode === 'drag' || tutorialStep?.mode === 'drag_station') && id === tutorialStep.pkgId) {
-      this.game.setDragging(id, false);
-    } else {
-      this.game.releaseToBelt(id);
-    }
+    const teaching = (step?.mode==='drag' || step?.mode==='drag_station') && id===step.pkgId;
+    if (teaching) this.game.setDragging(id,false);
+    else this.game.releaseToBelt(id);
+    this.startReturn(id,from,teaching ? 'retry' : 'cancel','已取消');
   }
 
   // ---------- 4. 暂停与道具流程 ----------
@@ -2273,7 +1873,9 @@ export class GameView extends Component {
       }
       this.dragging = null;
       this.clearDraggingNode();
+      this.syncBelt();
     }
+    this.syncTutorial(null);
     this.pauseOverlay.open(g.mode, this.relaxTierLabel, {
       onResume: () => this.pauseOverlay?.close(),
       onRestart: () => {
@@ -2322,7 +1924,12 @@ export class GameView extends Component {
       return;
     }
 
-    this.propModal.open(kind, left, save, this.adQuota, {
+    this.openPropModal(kind);
+  }
+
+  private openPropModal(kind: PropKind): void {
+    if (!this.game || !this.save || !this.propModal) return;
+    this.propModal.open(kind, this.game.propLeft(kind), this.save, this.adQuota, {
       onCancel: () => this.propModal?.close(),
       onConfirm: (k, method) => {
         this.propModal?.close();

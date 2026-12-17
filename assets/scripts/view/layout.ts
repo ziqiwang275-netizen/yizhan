@@ -1,22 +1,79 @@
 /**
- * 布局计算：把策划案 3.2 的屏幕分区换算成设计稿坐标（1080×2340，左上原点）。
+ * 布局计算：宽 1080，高度随窗口比例变化，原点在左上角。
  *
- * 所有交互热区（暂停按钮、道具栏按钮、货架分区、磅秤/异常箱、双传送带）统一在此定义。
+ * 局内交互热区（暂停按钮、道具栏按钮、货架分区、磅秤/异常箱、双传送带）统一在此定义。
  */
 
-import type { PropKind } from '../core/types';
 import type { Rect2D } from './coord';
 
 export const DESIGN_W = 1080;
 export const DESIGN_H = 2340;
 
-/** 3.2 的纵向分区（像素）。 */
-export const HUD_H = 187; // 0–8%
-export const BELT_TOP = 187; // 8%
-export const BELT_BOTTOM = 702; // 30%
-export const SHELF_TOP = 702; // 30%
-export const SHELF_BOTTOM = 1778; // 76%
-export const FUNC_TOP = 1778; // 76%
+/** B28 按逻辑像素排版，再等比换算为宽 1080 的局部坐标。宿主数据从窗口左上角量起。 */
+export interface Insets {
+  top?: number;
+  bottom?: number;
+  menuBottom?: number;
+  menuLeft?: number;
+}
+
+export function makeFrame(width: number, height: number, insets: Insets = {}) {
+  const k = DESIGN_W / width;
+  const clamp = (a: number) => Math.min(1, Math.max(0, a));
+  // 按可用高度在短屏、基准、宽屏和细长屏之间连续插值。
+  const tall = clamp((height - 640) / 200);
+  const wide = clamp((width - 390) / 40);
+  const narrow = clamp((390 - width) / 30);
+  const mix = (short: number, base: number, large: number, slim: number) =>
+    short + tall * (base + wide * (large - base) + narrow * (slim - base) - short);
+  const top = insets.top ?? mix(28, 48, 54, 37);
+  const bottom = height - (insets.bottom ?? mix(20, 34, 34, 28));
+  const nav = Math.max(top + mix(46,47,47,47), (insets.menuBottom ?? 0) + mix(7,8,8,8));
+  const titleRight = Math.min(240, (insets.menuLeft ?? width - 112) - 8);
+  const rect = (x: number, y: number, w: number, h: number): Rect2D => ({ x:x*k, y:y*k, w:w*k, h:h*k });
+  const hud = mix(56,64,70,64);
+  const tray = bottom - 6 - mix(64,107,115,100);
+  const end = tray - mix(64,73,83,74);
+  const pause = rect(width-57, nav + (hud-50)/2 - 1, 50, 50);
+  const station = rect(10,end+8,(width-28)/2,tray-end-16);
+  const propW = (width - 50)/3;
+  const props = (['breath','clear','helper'] as const).map((key,i) =>
+    ({ key, ...rect(16+i*(propW+9),tray,propW,bottom-6-tray) }));
+  // B31 R02 保留 B28 键帽，首页热区按后确认的四档中心和间距。
+  const modesH = mix(67,90,101,88);
+  const foot = bottom - mix(94,103,118,107);
+  const startH = mix(64,81,90,82);
+  const startX = mix(26,24,24,24);
+  const startY = foot - mix(82,104.5,114,108);
+  const modesY = startY - mix(105,136.5,152,139);
+  const chapter = startY - mix(18,18.5,20,21);
+  const desk = modesY - mix(22,29,36,30);
+  // B31 店招与阿柴从资源栏和柜台两端定位。宿主挤占空间时只缩小场景，不移动八个热区。
+  const resources = mix(30,37,42,37);
+  const signY = nav + resources + mix(14,22,27,26);
+  const signW = mix(249,311,344,297);
+  const actorW = mix(169,247,270,248);
+  const scale = Math.max(0, Math.min(1, (desk-signY)/(.257*signW+.78*actorW), (width-20)/signW));
+  const brand = { resources, signY, signW:signW*scale, actorW:actorW*scale, short:height<740 };
+  return {
+    width, height:height*k, k, rect, top:top*k, bottom:bottom*k, nav:nav*k, titleRight:titleRight*k,
+    compact:height < 760, back:rect(width/2-93,bottom-54,186,48),
+    hud:hud*k, pause, station, bin:{...station,x:(width/2+4)*k}, props,
+    brand, desk:desk*k, chapter:chapter*k, start:rect(startX,startY,width-2*startX,startH),
+    modes:[0,1,2].map(i=>rect(20+i*((width-60)/3+10),modesY,(width-60)/3,modesH)),
+    entries:[0,1,2,3].map(i=>rect(20+i*(width-32)/4,foot,(width-32)/4-8,mix(66,77,84,78))),
+    shelfTop:(nav+hud+mix(99,137,157,142))*k, singleTop:(nav+hud+mix(86,116,131,119))*k,
+    shelfEnd:end*k, rail:mix(38,51,58,52)*k, first:(nav+hud+mix(9,12,15,12))*k,
+    second:(nav+hud+mix(54,76,88,77))*k,
+  };
+}
+export type Frame = ReturnType<typeof makeFrame>;
+
+export function modalBounds(f: Frame, height: number): Rect2D {
+  const w = Math.min(f.width - 32, 362)*f.k;
+  const h = height*f.k;
+  return { x:(DESIGN_W-w)/2, y:f.nav+(f.bottom-f.nav-h)*.47, w, h };
+}
 
 /** 传送带左右端点（设计稿 x）。包裹从右向左移动。 */
 export const BELT_LEFT = 70;
@@ -24,12 +81,6 @@ export const BELT_RIGHT = 1010;
 
 /** 包裹图标边长（3.2：140px）。 */
 export const ICON = 140;
-
-/** 货架区顶部留给「地区标识 + 状态文字」的高度。 */
-const ZONE_HEADER = 96;
-const SIDE_MARGIN = 20;
-const COL_GAP = 12;
-const ROW_MAX = 180;
 
 export interface ZoneRect {
   x: number;
@@ -43,6 +94,10 @@ export interface ZoneRect {
 }
 
 export interface Layout {
+  frame: Frame;
+  shelfTop: number;
+  shelfEnd: number;
+  railHeight: number;
   zones: ZoneRect[];
   /** 主传送带中心 y（兼容单带引用）。 */
   beltY: number;
@@ -50,43 +105,34 @@ export interface Layout {
   beltYs: number[];
 }
 
-export interface PropButtonRect {
-  key: PropKind;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
+/** 双设备之间为常驻店员留位，绘制、教学与投放共用收窄后的矩形。 */
+export function workbenchFrame(frame: Frame, clerk: boolean): Frame {
+  if (!clerk) return frame;
+  const gap = 24*frame.k;
+  return {...frame, station:{...frame.station,w:frame.station.w-gap},
+    bin:{...frame.bin,x:frame.bin.x+gap,w:frame.bin.w-gap}};
 }
 
-/** 最短 360 × 640 画幅按高度适配时保留 48 × 48 的暂停热区，内收绘制按钮。 */
-export const PAUSE_BUTTON_RECT: Readonly<Rect2D> = { x: DESIGN_W - 176, y: 0, w: 176, h: 176 };
-
-/** 磅秤投放区热区（L24+ 超重件关卡显示，位于功能区上半部左侧）。 */
-export const SCALE_STATION_RECT: Readonly<Rect2D> = { x: 60, y: FUNC_TOP + 46, w: 450, h: 148 };
-
-/** 异常箱投放区热区（L42+ 退货件关卡显示，位于功能区上半部右侧）。 */
-export const RETURN_BIN_RECT: Readonly<Rect2D> = { x: 570, y: FUNC_TOP + 46, w: 450, h: 148 };
-
-/** 计算各分区列的矩形与传送带中心 y。 */
-export function computeLayout(zones: number, slots: number, belts: 1 | 2 = 1): Layout {
-  const colW = (DESIGN_W - SIDE_MARGIN * 2 - COL_GAP * (zones - 1)) / zones;
-  const stackTop = SHELF_TOP + ZONE_HEADER;
-  const stackH = SHELF_BOTTOM - stackTop - 16;
-  const rowH = Math.min(ROW_MAX, stackH / slots);
-  const rects: ZoneRect[] = [];
-  for (let i = 0; i < zones; i++) {
-    const x = SIDE_MARGIN + i * (colW + COL_GAP);
-    rects.push({
-      x,
-      y: SHELF_TOP,
-      w: colW,
-      h: SHELF_BOTTOM - SHELF_TOP,
-      rowH,
-      stackTop,
-    });
-  }
-  const beltYs = belts === 2 ? [340, 560] : [(BELT_TOP + BELT_BOTTOM) / 2];
-  return { zones: rects, beltY: beltYs[0], beltYs };
+/** 货架、轨道、设备和触控共用同一画幅。 */
+export function computeLayout(zones: number, slots: number, belts: 1 | 2 = 1, frame = makeFrame(390,845)): Layout {
+  const { k } = frame;
+  const dual = belts === 2;
+  const shelfTop = dual ? frame.shelfTop : frame.singleTop;
+  const shelfEnd = frame.shelfEnd - (dual ? 0 : 8*k);
+  const railHeight = dual ? frame.rail : (frame.compact ? 46 : 62)*k;
+  const beltYs = dual ? [frame.first + railHeight/2, frame.second + railHeight/2] :
+    [shelfTop - railHeight/2 - 7*k];
+  // 两列预留侧板，密集列收窄边框。列缝继续沿用 B28 的非接收区。
+  const margin = (zones === 2 ? 22 : zones === 3 ? 14 : zones === 4 ? 11 : 9)*k;
+  const gap = 6*k;
+  const colW = (DESIGN_W - margin*2 - gap*(zones-1))/zones;
+  const header = zones <= 3 ? (frame.compact ? 49 : 59) : (frame.compact ? 53 : 65);
+  const stackTop = shelfTop + (header+4)*k;
+  const rowH = (shelfEnd-stackTop-(zones <= 3 ? 11 : 8)*k)/slots;
+  const rects = Array.from({length:zones}, (_,i) => ({
+    x:margin+i*(colW+gap), y:shelfTop, w:colW, h:shelfEnd-shelfTop, rowH, stackTop,
+  }));
+  return { frame, shelfTop, shelfEnd, railHeight, zones:rects, beltY:beltYs[0], beltYs };
 }
 
 /**
@@ -94,23 +140,12 @@ export function computeLayout(zones: number, slots: number, belts: 1 | 2 = 1): L
  * **必须同时校验 y**：只在货架区内松手才算投放到该分区。
  */
 export function hitZone(layout: Layout, x: number, y: number): number {
-  if (y < SHELF_TOP || y > SHELF_BOTTOM) return -1;
+  if (y < layout.shelfTop || y >= layout.shelfEnd) return -1;
   for (let i = 0; i < layout.zones.length; i++) {
     const z = layout.zones[i];
-    if (x >= z.x && x <= z.x + z.w) return i;
+    if (x >= z.x && x < z.x + z.w) return i;
   }
   return -1;
-}
-
-/** 道具栏按钮布局（仅挑战模式显示）。 */
-export function propButtons(): PropButtonRect[] {
-  const w = 300;
-  const gap = 30;
-  const totalW = 3 * w + 2 * gap;
-  const startX = (DESIGN_W - totalW) / 2;
-  const y = FUNC_TOP + 220;
-  const keys: PropKind[] = ['breath', 'clear', 'helper'];
-  return keys.map((key, i) => ({ key, x: startX + i * (w + gap), y, w, h: 190 }));
 }
 
 /** 包裹在传送带上的中心 x（设计稿）。 */

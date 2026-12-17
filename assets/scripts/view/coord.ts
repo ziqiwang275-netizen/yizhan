@@ -3,13 +3,13 @@
  *
  * ## 坐标约定
  *
- * - **设计稿坐标系**：1080×2340，原点在**左上角**，+X 向右，+Y 向下（与策划案与布局常量一致）。
+ * - **设计稿坐标系**：基准 1080×2340，高度随画幅变化，原点在**左上角**，+X 向右，+Y 向下（与策划案与布局常量一致）。
  * - **Cocos UI 坐标系**：Canvas 原点在**屏幕中心**，+X 向右，+Y 向上；`Graphics.rect(x, y, w, h)`
  *   的 `(x, y)` 为矩形**左下角**。
  *
  * ## 单一不变式（彻底杜绝嵌套偏移与 Y 轴倒置）
  *
- * 1. `Boot` 将 `AppRoot` 放置在 Canvas 局部坐标 `(-DESIGN_W / 2, +DESIGN_H / 2)`，
+ * 1. `Boot` 将 `AppRoot` 初始化在基准位置，AppFlow 按窗口宽度等比适配，
  *    使 `AppRoot` 的局部原点 `(0, 0)` 恰好对应屏幕左上角。
  * 2. 在 `AppRoot` 及其**任意层级子节点**内部，设计稿偏移 `(dx, dy)` 统一映射为
  *    Cocos 局部坐标 `(dx, -dy)`——满足线性叠加，不再出现嵌套子节点多加 `DESIGN_H` 的错位。
@@ -68,7 +68,7 @@ export function uiLocationToDesign(
 
 /** 点是否在设计稿矩形内。 */
 export function inRect(p: Point2D, r: Rect2D): boolean {
-  return p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+  return p.x >= r.x && p.x < r.x + r.w && p.y >= r.y && p.y < r.y + r.h;
 }
 
 export interface SquashSample {

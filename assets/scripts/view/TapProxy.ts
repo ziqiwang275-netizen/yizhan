@@ -6,8 +6,25 @@
  */
 
 import { _decorator, Component, EventTouch, Game, game, Input, input, Node, view } from 'cc';
+import { ButtonPress } from './clayMotion';
 import type { Point2D } from './coord';
 import { touchToDesign } from './style';
+
+type Signal = {
+  addEventListener?: (type: string, fn: () => void) => void;
+  removeEventListener?: (type: string, fn: () => void) => void;
+};
+const host = globalThis as Signal & { matchMedia?: (q: string) => Signal & { matches: boolean } };
+const motion = host.matchMedia?.('(prefers-reduced-motion: reduce)');
+export const reducedMotion = () => !!motion?.matches;
+export function watchGestureChanges(cancel: () => void) {
+  host.addEventListener?.('blur',cancel);
+  motion?.addEventListener?.('change',cancel);
+  return () => {
+    host.removeEventListener?.('blur',cancel);
+    motion?.removeEventListener?.('change',cancel);
+  };
+}
 
 const { ccclass } = _decorator;
 
@@ -18,8 +35,15 @@ export class TapProxy extends Component {
   inside?: (point: Point2D) => boolean;
   handler?: (point: Point2D | null) => void;
   private pointer: number | null = null;
+  private movedOutside = false;
+
+  readonly feedback = new ButtonPress();
+  private unwatch?: () => void;
+
+  override update(dt: number): void { this.feedback.update(dt); }
 
   override onEnable(): void {
+    this.unwatch = watchGestureChanges(() => this.interrupt());
     input.on(Input.EventType.TOUCH_START, this.startPress, this);
     input.on(Input.EventType.TOUCH_MOVE, this.move, this);
     game.on(Game.EVENT_HIDE, this.interrupt, this);
@@ -29,6 +53,8 @@ export class TapProxy extends Component {
   }
 
   override onDisable(): void {
+    this.unwatch?.();
+    this.feedback.clear();
     input.off(Input.EventType.TOUCH_START, this.startPress, this);
     input.off(Input.EventType.TOUCH_MOVE, this.move, this);
     game.off(Game.EVENT_HIDE, this.interrupt, this);
@@ -41,29 +67,32 @@ export class TapProxy extends Component {
   private startPress(e: EventTouch): void {
     if (this.pointer !== null) return;
     this.pointer = (e.getID() ?? -1);
+    this.movedOutside = false;
     this.press?.(touchToDesign(e, this.appRoot));
   }
 
   private move(e: EventTouch): void {
     if (this.pointer !== (e.getID() ?? -1)) return;
-    if (this.inside && !this.inside(touchToDesign(e, this.appRoot))) this.interrupt();
+    // 滑出即复位视觉，但在首指抬起前不能把同一手势交给第二指。
+    if (!this.movedOutside && this.inside && !this.inside(touchToDesign(e, this.appRoot))) {
+      this.movedOutside = true;
+      this.handler?.(null);
+    }
   }
 
   private interrupt(): void {
-    if (this.pointer === null) return;
+    if (this.pointer !== null && !this.movedOutside) this.handler?.(null);
     this.pointer = null;
-    this.handler?.(null);
+    this.feedback.clear();
   }
 
   private release(e: EventTouch): void {
     if (this.pointer !== (e.getID() ?? -1)) return;
     this.pointer = null;
-    this.handler?.(touchToDesign(e, this.appRoot));
+    if (!this.movedOutside) this.handler?.(touchToDesign(e, this.appRoot));
   }
 
   private cancel(e: EventTouch): void {
-    if (this.pointer !== (e.getID() ?? -1)) return;
-    this.pointer = null;
-    this.handler?.(null);
+    if (this.pointer === (e.getID() ?? -1)) this.interrupt();
   }
 }

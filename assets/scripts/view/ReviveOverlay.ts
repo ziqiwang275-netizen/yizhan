@@ -8,7 +8,7 @@ import { icon } from './clay';
 import { Node } from 'cc';
 import { REVIVE_BREATH_DURATION } from '../core/levels';
 import { inRect, type Point2D, type Rect2D } from './coord';
-import { DESIGN_W } from './layout';
+import { DESIGN_W, modalBounds, type Frame } from './layout';
 import {
   INK,
   OUTLINE,
@@ -36,7 +36,7 @@ export class ReviveOverlay {
   private buttons: OverlayButton[] = [];
   private isOpen = false;
 
-  constructor(parent: Node) {
+  constructor(parent: Node, private readonly frame: Frame) {
     this.root = makeNode('reviveOverlay', parent);
     this.root.active = false;
   }
@@ -53,13 +53,15 @@ export class ReviveOverlay {
 
 
     // 深色半透明遮罩 + 居中醒目卡片
-    const { card, g } = modalCard(this.root, 'reviveBg', 110, 620, 860, 890);
+    const { k } = this.frame;
+    const box = modalBounds(this.frame,354);
+    const { card, g } = modalCard(this.root,'reviveBg',box,this.frame.height);
 
     // 顶部红色急件救场徽章
-    badge(g, DESIGN_W / 2, 620, 68, PAL.danger, { lw: OUTLINE, shadow: 6, light: '#FF9BA6' });
-    icon(card, 'rushBolt', DESIGN_W / 2, 620, 103);
+    badge(g, DESIGN_W / 2, box.y, 68, PAL.danger, { lw: OUTLINE, shadow: 6, light: '#FF9BA6' });
+    icon(card, 'rushBolt', DESIGN_W / 2, box.y, 103);
 
-    makeLabel(card, '爆仓啦！紧急救场？', DESIGN_W / 2, 756, 58, PAL.danger, { lw: 10 });
+    makeLabel(card, '爆仓啦！紧急救场？', DESIGN_W / 2, box.y+54*k, 22*k, PAL.danger, { lw: 10 });
 
     let hookText: string;
     if (isDaily) {
@@ -73,37 +75,37 @@ export class ReviveOverlay {
           ? `分数已达过关线！再坚持 ${remain} 秒就能通关！`
           : `再撑 ${remain} 秒（还差 ${gap} 分过关），现在放弃太可惜！`;
     }
-    makeLabel(card, hookText, DESIGN_W / 2, 846, 30, INK);
+    makeLabel(card, hookText, DESIGN_W / 2, box.y+94*k, Math.floor(Math.min(14*k,(box.w-28*k)/hookText.length)), INK);
 
     // 复活福利白卡
-    panel(g, 176, 906, 728, 198, {
+    panel(g, box.x+21*k, box.y+116*k, box.w-42*k, 82*k, {
       fill: PAL.white,
       shade: '#E6F1FA',
       r: 24,
       lw: 5,
       shadow: 5,
     });
-    makeLabel(card, '复活立刻获得 3 重救命增益：', DESIGN_W / 2, 954, 28, PAL.skyDark);
-    makeLabel(card, '🧹 清空传送带全部积压  ·  ❤️ 溢出归零', DESIGN_W / 2, 1006, 28, INK);
+    makeLabel(card, '复活立刻获得 3 重救命增益：', DESIGN_W / 2, box.y+131*k, 12*k, PAL.skyDark);
+    makeLabel(card, '🧹 清空传送带全部积压  ·  ❤️ 溢出归零', DESIGN_W / 2, box.y+157*k, 12*k, INK);
     makeLabel(card,
       `⏸ 赠送 ${REVIVE_BREATH_DURATION} 秒喘息暂停（保留当前分数与连击）`,
       DESIGN_W / 2,
-      1058,
-      28,
+      box.y+181*k,
+      11*k,
       PAL.secondaryDark,
     );
 
     // 主按钮：看广告复活（高对比高亮）
-    const reviveRect: Rect2D = { x: 190, y: 1158, w: 700, h: 142 };
+    const reviveRect: Rect2D = { x:box.x+19*k, y:box.y+219*k, w:box.w-38*k, h:54*k };
     drawButtonPanel(g, reviveRect.x, reviveRect.y, reviveRect.w, reviveRect.h, 'primary');
-    makeLabel(card, '📺 看广告立即复活', DESIGN_W / 2, reviveRect.y + 52, 42, PAL.white, { lw: 9 });
-    makeLabel(card, '免费继续本局（每局限 1 次）', DESIGN_W / 2, reviveRect.y + 106, 24, '#FFE9DA');
+    makeLabel(card, '📺 看广告立即复活', DESIGN_W / 2, reviveRect.y + 17*k, 16*k, PAL.white, { lw: 9 });
+    makeLabel(card, '免费继续本局（每局限 1 次）', DESIGN_W / 2, reviveRect.y + 37*k, 12*k, '#FFE9DA');
     this.buttons.push({ rect: reviveRect, action: cb.onRevive });
 
     // 次按钮：放弃本局
-    const quitRect: Rect2D = { x: 310, y: 1344, w: 460, h: 102 };
+    const quitRect: Rect2D = { x:reviveRect.x, y:box.y+285*k, w:reviveRect.w, h:48*k };
     drawButtonPanel(g, quitRect.x, quitRect.y, quitRect.w, quitRect.h, 'secondary');
-    makeLabel(card, '放弃，进入结算', DESIGN_W / 2, quitRect.y + 51, 32, PAL.inkSoft);
+    makeLabel(card, '放弃，进入结算', DESIGN_W / 2, quitRect.y + 24*k, 16*k, PAL.inkSoft);
     this.buttons.push({ rect: quitRect, action: cb.onGiveUp });
   }
 

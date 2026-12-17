@@ -15,15 +15,15 @@ import {
   Node,
   UIOpacity,
   UITransform,
+  Vec2,
   Vec3,
   VerticalTextAlignment,
   view,
   tween,
 } from 'cc';
-import { toLocalPoint, toLocalRect, uiLocationToDesign, type Point2D } from './coord';
+import { toLocalPoint, toLocalRect, uiLocationToDesign, type Point2D, type Rect2D } from './coord';
 
-import { DESIGN_H } from './layout';
-import { clayFont, picture } from './clay';
+import { clayFont, icon, picture } from './clay';
 
 export const INK = '#533321';
 export const OUTLINE = 6;
@@ -70,68 +70,21 @@ export const PAL = {
   cream: '#FFF9F0',
   paper: '#FFFDF9',
   inkSoft: '#6C6785',
+  text: '#35251F',
+  buttonText: '#321F19',
 } as const;
 
-/** 分区专属霓虹糖果主题色（发光招牌 + 奶白分拣舱柔和内光 + 能量格 + 包裹徽章联动）。 */
-export interface ZoneTheme {
-  accent: string;
-  accentDark: string;
-  tint: string;
-  bay: string;
-  bayShadow: string;
-  light: string;
-}
+// B27 按列序配色。事件提示另用状态色，不随主题或品类改色。
+export const ZONE_THEMES = [
+  { accent: '#FFD4C5', accentDark: '#C87661', bay: '#FFF5F7', bayShadow: '#F5D6DF' },
+  { accent: '#CBE7FB', accentDark: '#588DB2', bay: '#F1FCFD', bayShadow: '#CBEFF3' },
+  { accent: '#FBE5A8', accentDark: '#BD8533', bay: '#FFF9E8', bayShadow: '#F5E4B8' },
+  { accent: '#E4D6F5', accentDark: '#9671BB', bay: '#F8F4FF', bayShadow: '#DFD0FA' },
+  { accent: '#CDEEDC', accentDark: '#559E75', bay: '#F2FDF7', bayShadow: '#C7F0D9' },
+  { accent: '#F6D6B2', accentDark: '#BB7846', bay: '#FFF8F2', bayShadow: '#F5DBC4' },
+] as const;
 
-export const ZONE_THEMES: readonly ZoneTheme[] = [
-  {
-    accent: '#FF5C7C',
-    accentDark: '#CC2F52',
-    tint: '#FFF1F5',
-    bay: '#FFF5F7',
-    bayShadow: '#F5D6DF',
-    light: '#FFA3B6',
-  }, // 东区 · 霓虹樱桃粉
-  {
-    accent: '#18C9D4',
-    accentDark: '#0C93A1',
-    tint: '#ECFDFF',
-    bay: '#F1FCFD',
-    bayShadow: '#CBEFF3',
-    light: '#7CF0F7',
-  }, // 西区 · 赛博青碧蓝
-  {
-    accent: '#FFBA26',
-    accentDark: '#D18600',
-    tint: '#FFF9E8',
-    bay: '#FFFBF0',
-    bayShadow: '#F5E4B8',
-    light: '#FFE082',
-  }, // 南区 · 灯笼琥珀金
-  {
-    accent: '#A16BFF',
-    accentDark: '#6F3AD6',
-    tint: '#F6F0FF',
-    bay: '#F8F4FF',
-    bayShadow: '#DFD0FA',
-    light: '#CFB2FF',
-  }, // 北区 · 星夜紫罗兰
-  {
-    accent: '#32D483',
-    accentDark: '#179E5C',
-    tint: '#EEFCF4',
-    bay: '#F2FDF7',
-    bayShadow: '#C7F0D9',
-    light: '#86F0BA',
-  }, // 中区 · 荧光抹茶绿
-  {
-    accent: '#FF8A3D',
-    accentDark: '#CC5814',
-    tint: '#FFF5EC',
-    bay: '#FFF8F2',
-    bayShadow: '#F5DBC4',
-    light: '#FFC294',
-  }, // 郊区 · 暖橘落日橙
-];
+export type ZoneTheme = typeof ZONE_THEMES[number];
 
 export function zoneTheme(index: number): ZoneTheme {
   const safe = ((index % ZONE_THEMES.length) + ZONE_THEMES.length) % ZONE_THEMES.length;
@@ -415,15 +368,16 @@ export function popIcon(node: Node, delay = 0): void {
 }
 
 /** 固定遮罩和每次打开新建的卡片分开，关闭后销毁卡片与其动画。 */
-export function modalCard(root: Node, name: string, x: number, y: number, w: number, h: number) {
+export function modalCard(root: Node, name: string, bounds: Rect2D, height: number) {
+  const { x,y,w,h } = bounds;
   const width = x*2+w;
-  const shade = addGraphics(makeNode('shade', root), width, DESIGN_H);
-  fillRect(shade, 0, 0, width, DESIGN_H, '#291C18', 167);
+  const shade = addGraphics(makeNode('shade', root), width, height);
+  fillRect(shade, 0, 0, width, height, '#291C18', 167);
   const card = makeNode(name, root);
   picture(card, 'common', 'biscuit', x-6, y-6, w+12, h+16, 'slice');
   picture(card, 'common', 'paper', x, y, w, h, 'slice');
   for (const left of [x+32, x+w-66]) picture(card, 'common', 'pin', left, y+33, 34, 34);
-  const g = addGraphics(makeNode('controls', card), width, DESIGN_H);
+  const g = addGraphics(makeNode('controls', card), width, height);
   enterPanel(card);
   return { card, g };
 }
@@ -439,6 +393,64 @@ export function drawButtonPanel(
   const material = { primary: 'coral', secondary: 'cream', accent: 'teal', disabled: 'oat' };
   const tile = picture(g.node, 'common', material[variant], x, y, w, h, 'slice');
   if (variant === 'disabled') setNodeAlpha(tile, 0.72);
+}
+
+// B31 R02 沿用 B28 整枚键帽，透明边缘不参与命中判定。
+export function drawStartButton(visual: Node, title: string, width: number, k: number, short: boolean, reducedMotion: () => boolean) {
+  const w = width - (short ? 62 : 51)*k;
+  const h = (short ? 82 : 107)*k;
+  const shadow = makeNode('shadow',visual);
+  const shade = addGraphics(shadow,w,h);
+  fillRoundRect(shade,-w*.467,-h*.32,w*.934,h*.75,h*.375,'#7f3912',22);
+  fillRoundRect(shade,-w*.455,-h*.32,w*.91,h*.725,h*.36,'#7f3912',30);
+  const cap = picture(visual, 'common', 'startCap', -w/2, -h/2, w, h);
+  const x = (short ? 95 : 109)*k;
+  const r = (short ? 16 : 18)*k;
+  const mark = makeNode('playMark', visual, x, 0);
+  fillCircle(addGraphics(mark, 2*r, 2*r), 0, 0, r, '#73351E');
+  const play = icon(visual, 'play', x+k, 0, (short ? 21 : 24)*k);
+  const {node, label} = makeLabel(visual, title, -16*k, -k, Math.round((short ? 29 : 34)*k), PAL.buttonText);
+  label.enableShadow = true;
+  label.shadowColor = col('#FFFFFF', 136);
+  label.shadowOffset = new Vec2(0, -k);
+  const edge = makeNode('pressed', visual);
+  strokeRoundRect(addGraphics(edge,w,h), -w*.444,-h*.283,w*.888,h*.56,h*.28,'#843c21',2.4*k);
+  edge.active = false;
+  return (depth: number) => {
+    edge.active = reducedMotion() && depth>0;
+    const dy = edge.active ? 0 : depth*2*k;
+    shadow.active = dy<k;
+    cap.setPosition(0,-dy);
+    cap.setScale(1,1-2*dy/h,1);
+    mark.setPosition(x,-dy);
+    play.setPosition(x+k,-dy);
+    node.setPosition(-16*k,k-dy);
+  };
+}
+
+/** 翻章与翻页使用同一套箭头，不依赖系统字库的方向字形。 */
+export function drawPager(root: Node, g: Graphics, rect: Rect2D, dir: 'prev' | 'next',
+  unit: '章' | '页', enabled: boolean): void {
+  const { x, y, w, h } = rect;
+  drawButtonPanel(g, x, y, w, h, enabled ? 'secondary' : 'disabled');
+  const prev = dir === 'prev';
+  const cx = x + w / 2, cy = y + h / 2 - 2;
+  const arrow = icon(root, dir, cx + (prev ? -37 : 37), cy, 34);
+  if (!enabled) setNodeAlpha(arrow, 140);
+  makeLabel(root, (prev ? '上' : '下') + unit, cx + (prev ? 14 : -14), cy, 28, enabled ? PAL.text : '#694838');
+}
+
+export function drawHomeBack(root: Node, g: Graphics, rect: Rect2D): void {
+  const { x, y, w, h } = rect;
+  drawButtonPanel(g, x, y, w, h);
+  icon(root, 'back', x + w / 2 - 104, y + h / 2 - 3, 52);
+  makeLabel(root, '返回主界面', x + w / 2 + 30, y + h / 2 - 3, 36, PAL.text);
+}
+
+// B27 数字等宽 589/1000 em，斜线按一位数字预留。余额增长时保留右边界。
+export function drawResourceValue(root: Node, text: string, right: number, y: number, width: number, size: number): void {
+  const fit = Math.floor(width / (Math.max(1, text.length) * 0.589));
+  makeLabel(root, text, right, y, Math.min(size, fit), PAL.text, { align: 'right' });
 }
 
 /** 圆形徽章（设计稿圆心 cx, cy）。 */

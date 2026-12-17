@@ -9,7 +9,7 @@ import { icon } from './clay';
 import { Node } from 'cc';
 import type { Mode } from '../core/types';
 import { inRect, type Point2D, type Rect2D } from './coord';
-import { DESIGN_W } from './layout';
+import { DESIGN_W, modalBounds, type Frame } from './layout';
 import {
   INK,
   PAL,
@@ -37,7 +37,7 @@ export class PauseOverlay {
   private buttons: OverlayButton[] = [];
   private isOpen = false;
 
-  constructor(parent: Node) {
+  constructor(parent: Node, private readonly frame: Frame) {
     this.root = makeNode('pauseOverlay', parent);
     this.root.active = false;
   }
@@ -54,10 +54,11 @@ export class PauseOverlay {
 
 
     // 半透明遮罩 + 居中木牌
-    const { card, g } = modalCard(this.root, 'pauseBg', 190, 680, 700, 790);
-
-    icon(card, 'meterPause', 394, 795, 84);
-    makeLabel(card, '已暂停', DESIGN_W / 2 + 56, 790, 72, PAL.primary, { lw: 12 });
+    const { k } = this.frame;
+    const box = modalBounds(this.frame,306);
+    const { card, g } = modalCard(this.root,'pauseBg',box,this.frame.height);
+    icon(card, 'meterPause', 540-52*k, box.y+53*k, 32*k);
+    makeLabel(card, '已暂停', DESIGN_W/2+15*k, box.y+52*k, 24*k, PAL.primary, { lw: 8 });
 
     const defs: Array<{ label: string; primary?: boolean; accent?: boolean; action: () => void }> = [
       { label: '继续分拣', primary: true, action: cb.onResume },
@@ -75,14 +76,14 @@ export class PauseOverlay {
     }
 
     defs.forEach((item, i) => {
-      const rect: Rect2D = { x: 290, y: 920 + i * 165, w: 500, h: 124 };
+      const rect: Rect2D = { x:box.x+25*k, y:box.y+(93+i*65)*k, w:box.w-50*k, h:54*k };
       const variant = item.primary ? 'primary' : item.accent ? 'accent' : 'secondary';
       drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, variant);
       makeLabel(card,
         item.label,
         rect.x + rect.w / 2,
         rect.y + rect.h / 2,
-        38,
+        Math.round(17*k),
         item.primary || item.accent ? PAL.white : INK,
         { lw: item.primary || item.accent ? 8 : 0 },
       );

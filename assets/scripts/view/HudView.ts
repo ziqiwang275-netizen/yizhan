@@ -1,383 +1,266 @@
-import { icon } from './clay';
-/**
- * 局内动态 HUD 视图（零节点泄漏：所有 Label 与 Graphics 常驻复用，仅状态变化时更新）。
- *
- * 覆盖策划案 9.2 全部局内信息：
- * - 分数与目标分 / 解压模式标签
- * - 连击徽章（10/20 分档变色）
- * - 打包链倍率提示
- * - 顺手充能条（按实际连击步长与剩余时长显示）
- * - 挑战模式 3 格溢出条与倒计时（≤10s 变红）；解压模式隐藏溢出与计时，显示「不会失败」
- * - 右上暂停按钮
- * - 爆仓警报滚动警示条 + 脉冲横幅
- */
-
-import { Graphics, Node, Vec3 } from 'cc';
+import { Graphics, Node, UITransform } from 'cc';
 import type { Game } from '../core/game';
-import { chainMultiplier, FLOW_COMBO_STEP, FLOW_DURATION } from '../core/levels';
+import { FLOW_COMBO_STEP, FLOW_DURATION } from '../core/levels';
+import { icon, picture } from './clay';
 import { comboPulseScale } from './coord';
-import { DESIGN_W, HUD_H, PAUSE_BUTTON_RECT } from './layout';
+import { hudClock, overflowState } from './hudState';
+import type { Frame } from './layout';
 import {
-  INK,
-  PAL,
-  addGraphics,
-  badge,
-  col,
-  fillCircle,
-  fillRect,
-  fillRoundRect,
-  hazard,
-  makeLabel,
-  makeNode,
-  panel,
-  setNodeAlpha,
-  star,
-  strokeCircle,
-  type LabelHandle,
+  addGraphics, col, fillCircle, fillRect, fillRoundRect, makeLabel, makeNode,
+  setDesignPos, strokePoly, type LabelHandle,
 } from './style';
 
+const ink = '#38271f', pine = '#125547', red = '#a11e1b', blue = '#124765', white = '#fffdf3';
+
+function chip(g: Graphics, x: number, y: number, w: number, h: number, face = red, edge = '#791d18') {
+  fillRoundRect(g,x,y+2,w,h-2,12,edge);
+  fillRoundRect(g,x,y,w,h-3,12,face);
+}
+
+function bars(g: Graphics, x: number, y: number, size: number, color: string) {
+  for (const side of [-1,1]) fillRoundRect(g,x+side*size*.29-size*.14,y-size/2,size*.28,size,1.5,color);
+}
+
+/** 以顶栏中线为原点。按逻辑像素排版，字体和九宫格按设计分辨率生成。 */
 export class HudView {
   readonly root: Node;
-  private readonly dynamicGraphics: Graphics;
-  private readonly comboBadgeNode: Node;
-  private readonly comboBadgeGraphics: Graphics;
-  private readonly alertNode: Node;
-  private readonly alertGraphics: Graphics;
-  private readonly alertText: LabelHandle;
+  private readonly nav: Graphics;
+  private readonly panel: Graphics;
+  private readonly notice: Node;
+  private readonly titleCaps: Node[];
+  private readonly captionCap: Node;
+  private readonly meter: Graphics;
+  private readonly combo: Node;
+  private readonly timer: Node;
+  private readonly flame: Node;
+  private readonly clock: Node;
+  private readonly flow: Node;
+  private readonly labels = new Map<string, LabelHandle>();
+  private readonly scoreEnd: number;
+  private readonly comboEnd: number;
+  private readonly timeStart: number;
+  private readonly frame: Frame;
+  private navKey = '';
+  private panelKey = '';
+  private charge = -1;
+  private lastSeconds: boolean;
+  private pulseAt = -Infinity;
+  private comboPopBorn = -Infinity;
+  private big = false;
+  private readonly reduced = (globalThis as { matchMedia?: (q: string) => { matches: boolean } })
+    .matchMedia?.('(prefers-reduced-motion: reduce)');
 
-  private readonly scoreText: LabelHandle;
-  private readonly targetText: LabelHandle;
-  private readonly comboText: LabelHandle;
-  private readonly chainText: LabelHandle;
-  private readonly overflowTitle: LabelHandle;
-  private readonly relaxBadge: LabelHandle;
-  private readonly timerText: LabelHandle;
+  constructor(parent: Node, game: Game, f: Frame) {
+    this.frame = f;
+    const { k, width } = f;
+    const center = f.pause.y + f.pause.h/2;
+    this.root = makeNode('hudRoot', parent, 0, center);
+    this.root.setScale(k,k,1);
+    const left = width-58;
+    this.scoreEnd = Math.round(left*.358);
+    this.comboEnd = Math.round(left*.583);
+    this.timeStart = left-(game.mode === 'daily' ? 68 : 57);
+    this.lastSeconds = hudClock(game).last;
 
-  // 脏检查缓存，减少无意义的 Graphics 重绘
-  private lastScore = -1;
-  private lastCombo = -1;
-  private lastChain = -1;
-  private lastOverflow = -1;
-  private lastTimeSec = -1;
-  private lastAlert = false;
-  private lastFlowRatio = -1;
-  private lastInFlow = false;
-  private lastDailyWave = -1;
-  private comboPopBorn = -999;
-  private comboPopAmp = 1;
-
-  constructor(parent: Node, game: Game) {
-    this.root = makeNode('hudRoot', parent);
-
-    // 1. 静态星夜靛蓝街机控制台横梁（金铜底边 + 四角星灯铆钉 + 发光金星分数牌）
-    const bgNode = makeNode('hudStatic', this.root);
-    const bg = addGraphics(bgNode, DESIGN_W, HUD_H + 40);
-    panel(bg, 0, 0, DESIGN_W, HUD_H, {
-      fill: '#245E54',
-      shade: '#183F36',
-      light: '#498979',
-      r: 0,
-      lw: 0,
-      shadow: 8,
-      hi: 0.14,
-      lo: 0.24,
-    });
-    // 顶部星光细线 + 底部暖金铜装饰边
-    fillRect(bg, 0, 8, DESIGN_W, 3, '#9ADEBA', 120);
-    fillRect(bg, 0, HUD_H - 11, DESIGN_W, 7, PAL.gold);
-    for (const rx of [16, DESIGN_W - 16]) {
-      for (const ry of [18, HUD_H - 24]) {
-        fillCircle(bg, rx, ry, 4.5, PAL.gold);
-        strokeCircle(bg, rx, ry, 4.5, INK, 2);
-      }
+    const face = (key: string, x: number, y: number, w: number, h: number) => {
+      const node = picture(this.root,'common',key,0,0,w*k,h*k,'slice');
+      setDesignPos(node,x+w/2,y+h/2);
+      node.setScale(1/k,1/k,1);
+      return node;
+    };
+    const h = f.hud/k;
+    face('cream',4,1-h/2,width-8,h);
+    const size = f.compact ? 44 : 48;
+    face('teal',width-32-size/2,-size/2,size,size);
+    const bg = addGraphics(makeNode('dividers',this.root),width,h);
+    bars(bg,width-32,-1,18,white);
+    const dividers = [this.scoreEnd,this.comboEnd];
+    if (game.mode !== 'relax') dividers.push(this.timeStart);
+    for (const x of dividers) {
+      fillRect(bg,x,10-h/2,1.2,h-20,'#d1a77c');
+      fillRect(bg,x+1.2,10-h/2,1,h-20,white);
     }
-    fillRect(bg, 0, HUD_H - 4, DESIGN_W, 5, INK);
-
-    // 分数牌底板 + 金星奖章图标
-    panel(bg, 26, 22, 306, 86, {
-      fill: PAL.paper,
-      shade: '#E6DFF2',
-      light: PAL.white,
-      r: 24,
-      lw: 5,
-      shadow: 5,
-      gloss: true,
-    });
-    badge(bg, 68, 65, 24, PAL.gold, { lw: 4, shadow: 3, light: '#FFF2A6' });
-    star(bg, 68, 65, 15, true);
-
-    // 暂停按钮
-    const hit = PAUSE_BUTTON_RECT;
-    const pb = { x: hit.x+24, y: hit.y+22, w: hit.w-48, h: hit.h-48 };
-    panel(bg, pb.x, pb.y, pb.w, pb.h, {
-      fill: PAL.gold,
-      shade: PAL.goldDark,
-      light: '#FFE78A',
-      r: 22,
-      lw: 5,
-      shadow: 5,
-      gloss: true,
-    });
-    icon(this.root, 'meterPause', pb.x+pb.w/2, pb.y+pb.h/2, 68);
-
-    // 2. 动态图形层（顺手充能条、溢出格、时间牌底板）
-    const dynNode = makeNode('hudDynamic', this.root);
-    this.dynamicGraphics = addGraphics(dynNode, DESIGN_W, HUD_H + 20);
-
-    // 2b. 独立常驻连击徽章容器（中心位于 (445, 67)，供里程碑与升档时弹性放大脉冲）
-    this.comboBadgeNode = makeNode('comboBadge', this.root, 445, 67);
-    this.comboBadgeGraphics = addGraphics(this.comboBadgeNode, 240, 120);
-    this.comboText = makeLabel(this.comboBadgeNode, '', 0, 1, 34, PAL.white, { name: 'combo', lw: 7 });
-    this.comboBadgeNode.active = false;
-
-    // 3. 常驻文字层
-    this.scoreText = makeLabel(this.root, '0', 202, 67, 46, INK, { name: 'score' });
-    const tag =
-      game.mode === 'relax'
-        ? '解压 · 不计时不失败'
-        : game.mode === 'daily'
-          ? `🔥 无尽 · 第 ${game.dailyWave} 波`
-          : game.level.type === 'boss'
-            ? `👑 Boss · 目标 ${game.level.targetScore}`
-            : game.level.type === 'rush'
-              ? `⚡ 冲分 · 目标 ${game.level.targetScore}`
-              : `目标 ${game.level.targetScore}`;
-    const tagColor =
-      game.mode === 'daily' || game.level.type === 'boss'
-        ? PAL.gold
-        : game.level.type === 'rush'
-          ? '#6BFFEA'
-          : PAL.white;
-    this.targetText = makeLabel(this.root, tag, 179, 138, 24, tagColor, {
-      name: 'target',
-      lw: 7,
-    });
-
-    this.chainText = makeLabel(this.root, '', 445, 134, 28, PAL.gold, { name: 'chain', lw: 7 });
-    this.chainText.node.active = false;
-
-    const hasRisk = game.mode === 'challenge' || game.mode === 'daily';
-    this.overflowTitle = makeLabel(this.root, '溢出', 581, 68, 25, PAL.white, {
-      name: 'overflowTitle',
-      lw: 6,
-    });
-    this.overflowTitle.node.active = hasRisk;
-
-    this.relaxBadge = makeLabel(this.root, '不会失败', 760, 68, 34, PAL.secondary, {
-      name: 'relaxBadge',
-      lw: 8,
-    });
-    this.relaxBadge.node.active = game.mode === 'relax';
-
-    this.timerText = makeLabel(this.root, '', 839, 68, game.mode === 'daily' ? 28 : 35, INK, { name: 'timer' });
-    this.timerText.node.active = hasRisk;
-
-    // 4. 爆仓警报层（紧贴 HUD 下沿）
-    this.alertNode = makeNode('alertBanner', this.root);
-    this.alertGraphics = addGraphics(this.alertNode, DESIGN_W, 120);
-    this.alertText = makeLabel(
-      this.alertNode,
-      '爆仓警报 · 打包 ×2',
-      DESIGN_W / 2,
-      HUD_H + 36,
-      30,
-      PAL.white,
-      { name: 'alertText', lw: 8 },
-    );
-    this.alertNode.active = false;
-
-    this.sync(game, 0);
+    const top = (f.top-center)/k+5;
+    this.titleCaps = [91,65].map(w => face('mint',9,top,w,34));
+    this.captionCap = face(game.noFail?'sky':'cream',106,top,f.titleRight/k-106,34);
+    this.nav = addGraphics(makeNode('status',this.root,0,top),width,34);
+    this.notice = makeNode('urgentTimeout',this.root,width/2,h/2+15);
+    chip(addGraphics(this.notice,268,26),-134,-13,268,26);
+    this.panel = addGraphics(makeNode('readings',this.root),width,h);
+    this.combo = makeNode('comboBadge',this.root,(this.scoreEnd+this.comboEnd)/2,0);
+    this.meter = addGraphics(makeNode('meter',this.combo),64,48);
+    this.flame = icon(this.combo,'flame',-16,-10,20);
+    this.timer = makeNode('timeChip',this.root,(left+this.timeStart)/2,0);
+    const plate = addGraphics(makeNode('lastTen',this.timer),51,48);
+    chip(plate,-25.5,-23,51,48);
+    this.clock = icon(this.timer,'clock',0,-12,21);
+    this.flow = icon(this.nav.node,'flame',0,15,19);
+    if (game.mode === 'relax') picture(this.root,'home','flowers',this.comboEnd+4,-16,36,32,'fit');
+    this.sync(game,0);
   }
 
-  /** 每帧同步状态（仅在数值变动时重绘动态图形，警报开启时更新动画）。 */
-  sync(game: Game, timeSec: number): void {
-    const score = game.score;
-    const combo = game.combo;
-    const chain = game.chain;
-    const overflow = game.overflow;
-    const hasRisk = game.mode === 'challenge' || game.mode === 'daily';
-    const timeValSec =
-      game.mode === 'challenge'
-        ? Math.max(0, Math.ceil(game.timeLeft))
-        : game.mode === 'daily'
-          ? Math.floor(game.time)
-          : -1;
-    const alertOn = hasRisk && game.alert;
-    const inFlow = game.inFlow;
-    const flowRatio = Math.min(
-      1,
-      Math.max(0, inFlow ? game.flowLeftTime / FLOW_DURATION : (combo % FLOW_COMBO_STEP) / FLOW_COMBO_STEP),
-    );
-    const flowQuantized = Math.round(flowRatio * 40);
-
-    if (game.mode === 'daily' && game.dailyWave !== this.lastDailyWave) {
-      this.lastDailyWave = game.dailyWave;
-      this.targetText.label.string = `🔥 无尽 · 第 ${game.dailyWave} 波`;
+  /** 仅在读数变化时排字。八位分数缩小后仍固定右边界。 */
+  private text(parent: Node, name: string, value: string, x: number, y: number, size: number,
+    color: string, width: number, right = false) {
+    const k = this.frame.k;
+    let handle = this.labels.get(name);
+    if (!handle) {
+      handle = makeLabel(parent,'',x,y,Math.round(size*k),color,{name,align:right?'right':'center'});
+      this.labels.set(name,handle);
     }
-
-    if (score !== this.lastScore) {
-      this.scoreText.label.fontSize = Math.min(46, Math.floor(322 / String(score).length));
-      this.scoreText.label.string = String(score);
-      this.lastScore = score;
-    }
-
-    const needsGraphicsRedraw =
-      combo !== this.lastCombo ||
-      overflow !== this.lastOverflow ||
-      timeValSec !== this.lastTimeSec ||
-      alertOn !== this.lastAlert ||
-      inFlow !== this.lastInFlow ||
-      flowQuantized !== this.lastFlowRatio;
-
-    if (needsGraphicsRedraw) {
-      this.redrawDynamicGraphics(game, timeValSec, alertOn, inFlow, flowRatio);
-      this.lastCombo = combo;
-      this.lastOverflow = overflow;
-      this.lastTimeSec = timeValSec;
-      this.lastAlert = alertOn;
-      this.lastInFlow = inFlow;
-      this.lastFlowRatio = flowQuantized;
-    }
-
-    // 连击徽章文字与弹性放大脉冲
-    if (combo > 0) {
-      this.comboBadgeNode.active = true;
-      this.comboText.label.fontSize = combo < 10 ? 36 : combo < 100 ? 32 : combo < 1000 ? 28 : 24;
-      this.comboText.label.string = `${combo}连击`;
-      const age = timeSec - this.comboPopBorn;
-      const baseScale = comboPulseScale(age, this.comboPopAmp > 0.7 ? 0.32 : 0.2);
-      // 将徽章限制在分数牌与溢出文字之间。
-      const s = 1 + Math.min(0.11, (baseScale - 1)*this.comboPopAmp*0.35);
-      this.comboBadgeNode.setScale(new Vec3(s, s, 1));
-    } else {
-      this.comboBadgeNode.active = false;
-      this.comboBadgeNode.setScale(new Vec3(1, 1, 1));
-    }
-
-    // 打包链文字
-    if (chain !== this.lastChain) {
-      this.lastChain = chain;
-      if (chain >= 2) {
-        const mult = chainMultiplier(chain);
-        this.chainText.node.active = true;
-        this.chainText.label.string = `打包链 ×${mult.toFixed(1)}`;
-      } else {
-        this.chainText.node.active = false;
-      }
-    }
-
-    // 爆仓警报动画
-    this.alertNode.active = alertOn;
-    if (alertOn) {
-      this.alertGraphics.clear();
-      hazard(this.alertGraphics, 0, HUD_H, DESIGN_W, 12, 40, (timeSec * 50) % 80);
-      fillRoundRect(this.alertGraphics, 306, HUD_H+10, 468, 50, 22, PAL.dangerDark);
-      setNodeAlpha(this.alertText.node, 0.92 + 0.08 * Math.sin(timeSec * 9));
-    }
+    const { node, label } = handle;
+    node.active = !!value;
+    if (!value) { label.string = ''; return; }
+    setDesignPos(node,x,y);
+    label.string = value;
+    label.color = col(color);
+    label.fontSize = Math.round(size*k);
+    label.lineHeight = Math.round(size*k*1.2);
+    label.updateRenderData(true);
+    const scale = Math.min(1/k,width/Math.max(1,node.getComponent(UITransform)!.width));
+    node.setScale(scale,scale,1);
   }
 
-  /** 触发连击徽章「砰」地弹性放大（big=true 用于 10/20/30/50 连击里程碑强脉冲）。 */
-  triggerComboPop(timeSec: number, big = false): void {
-    this.comboPopBorn = timeSec;
-    this.comboPopAmp = big ? 1.15 : 0.35;
-  }
-
-  private redrawDynamicGraphics(
-    game: Game,
-    timeLeftCeil: number,
-    alertOn: boolean,
-    inFlow: boolean,
-    flowRatio: number,
-  ): void {
-    const g = this.dynamicGraphics;
+  private syncNav(game: Game, risk: ReturnType<typeof overflowState>, stop: number, flow: number, timeout: boolean) {
+    const urgent = game.belt.some(p => p.kind === 'urgent');
+    const danger = risk === 'critical' || risk === 'failed' || timeout;
+    const rule = game.sortTheme.id === 'region' ? '满列自动打包' : game.sortTheme.subItemMode ? '按大类归档' : '按商品归类';
+    const title = game.mode === 'daily' ? '今日爆单' : game.mode === 'relax' ? '解压分拣' : `第 ${game.level.id} 关`;
+    const caption = risk === 'failed' ? (game.canRevive ? '等待救场' : '已爆仓') :
+      risk === 'critical' ? '再漏 1 件就爆仓' : risk === 'protected' ? '教学保护' :
+      game.mode !== 'challenge' ? (game.level.label ?? title) : timeout ? '急件超时' : urgent ? '急件优先' :
+      game.rushActive ? '爆单高峰' : rule;
+    const key = [title,caption,stop,flow,game.reviveBreath].join('|');
+    if (this.navKey === key) return;
+    this.navKey = key;
+    const g = this.nav, parent = g.node, busy = !!(stop || flow);
+    const end = this.frame.titleRight/this.frame.k;
+    const w = busy ? 65 : 91, x = w+14, unit = (end-x-5)/2;
     g.clear();
-
-    // 连击底板（绘制在独立的 comboBadgeGraphics 上以跟随缩放脉冲）
-    this.comboBadgeGraphics.clear();
-    if (game.combo > 0) {
-      const hot = game.combo >= 20;
-      const warm = game.combo >= 10;
-      panel(this.comboBadgeGraphics, -87, -39, 174, 78, {
-        fill: hot ? PAL.danger : warm ? PAL.primary : PAL.secondary,
-        shade: hot ? PAL.dangerDark : warm ? PAL.primaryDark : PAL.secondaryDark,
-        light: hot ? '#FF98A2' : warm ? '#FFB47B' : '#7AEAD0',
-        r: 24,
-        lw: 5,
-        shadow: 5,
-        gloss: true,
-      });
+    this.titleCaps[0].active = !busy;
+    this.titleCaps[1].active = busy;
+    this.captionCap.active = !busy && !danger;
+    this.text(parent,'level',title,9+w/2,15,busy?16:18,pine,w-5);
+    this.flow.active = flow > 0;
+    if (!busy) {
+      if (danger) chip(g,x,0,end-x,34);
+      this.text(parent,'caption',caption,(x+end)/2,15,16,danger?white:risk==='protected'?blue:ink,end-x-6);
+      const effect = this.labels.get('effect');
+      if (effect) effect.node.active = false;
+      return;
     }
-
-    // 顺手充能条（深空底槽 + 霓虹紫金能量条）
-    const flowW = 192;
-    const fx = 445 - flowW / 2;
-    panel(g, fx, 148, flowW, 22, { fill: '#151836', shade: '#0E1026', r: 11, lw: 4, shadow: 0 });
-    if (flowRatio > 0) {
-      const barW = Math.max(14, (flowW - 8) * flowRatio);
-      fillRoundRect(g, fx + 4, 152, barW, 14, 7, inFlow ? PAL.gold : PAL.flow);
-      fillRoundRect(g, fx + 8, 154, Math.max(6, barW - 8), 4, 2, PAL.white, 175);
+    if (stop) {
+      chip(g,x,0,unit,34,'#b8e7fa','#74adc8');
+      bars(g,x+12,15,11,blue);
     }
-
-    // 挑战 / 每日无尽模式：溢出格（深空霓虹空槽 / 炽热红警满槽）+ 计时牌
-    if (game.mode === 'challenge' || game.mode === 'daily') {
-      this.overflowTitle.label.string = alertOn ? '警报' : '溢出';
-      this.overflowTitle.label.color = col(alertOn ? PAL.danger : '#FFE599');
-
-      const slots = game.overflowLimit;
-      const maxSpan = 148;
-      const gap = slots > 3 ? 6 : 10;
-      const boxW = Math.min(54, Math.floor((maxSpan - gap * (slots - 1)) / slots));
-      for (let i = 0; i < slots; i++) {
-        const on = i < game.overflow;
-        const bx = 619 + i * (boxW + gap);
-        panel(g, bx, 40, boxW, 52, {
-          fill: on ? PAL.danger : '#353C6E',
-          shade: on ? PAL.dangerDark : '#252B54',
-          light: on ? '#FF92A8' : '#535C99',
-          r: 13,
-          lw: 4.5,
-          shadow: 4,
-        });
-        if (on) {
-          fillRoundRect(g, bx + boxW / 2 - 3.5, 51, 7, 17, 3, PAL.white);
-          fillCircle(g, bx + boxW / 2, 77, 4, PAL.white);
-        }
-      }
-
-      if (game.mode === 'daily') {
-        const mins = Math.floor(timeLeftCeil / 60);
-        const secs = timeLeftCeil % 60;
-        panel(g, 784, 26, 110, 78, {
-          fill: '#E8FCFF',
-          shade: '#BCEFF7',
-          light: PAL.white,
-          r: 22,
-          lw: 5,
-          shadow: 5,
-          gloss: true,
-        });
-        this.timerText.label.fontSize = mins < 100 ? 28 : 23;
-        this.timerText.label.string = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-        this.timerText.label.color = col(INK);
-      } else {
-        const urgent = timeLeftCeil <= 10;
-        panel(g, 784, 26, 110, 78, {
-          fill: urgent ? PAL.danger : PAL.paper,
-          shade: urgent ? PAL.dangerDark : '#E2DAF0',
-          light: urgent ? '#FF92A8' : PAL.white,
-          r: 22,
-          lw: 5,
-          shadow: 5,
-          gloss: true,
-        });
-        this.timerText.label.string = `${timeLeftCeil}s`;
-        this.timerText.label.color = col(urgent ? PAL.white : INK);
-      }
-    }
+    this.text(parent,'caption',stop?`停带${stop}s`:'',x+unit/2+7,15,16,blue,unit-22);
+    const ex = stop ? end-unit : x, ew = end-ex;
+    chip(g,ex,0,ew,34,flow?'#ffcf6a':'#fff0ca',flow?'#d7882d':'#d3a87e');
+    setDesignPos(this.flow,ex+ew/2-25,15);
+    const effect = flow ? `×2  ${flow}s` : game.reviveBreath ? '救场成功' : '急件冻结';
+    this.text(parent,'effect',effect,ex+ew/2+(flow?9:0),15,flow?17:15,flow?'#713611':pine,ew-(flow?22:6));
   }
 
-  /** 更新目标文字（解压模式切换档位时可调用）。 */
-  setTargetText(text: string): void {
-    this.targetText.label.string = text;
+  private syncRisk(game: Game, risk: ReturnType<typeof overflowState>, busy: boolean) {
+    const key = [risk,game.overflow,game.overflowLimit,busy,game.mode].join('|');
+    if (this.panelKey === key) return;
+    this.panelKey = key;
+    const g = this.panel, start = this.comboEnd, span = this.timeStart-start;
+    const x = start+span/2, warning = risk === 'critical', compact = warning && busy;
+    g.clear();
+    let title = '溢出', sub = '', color = ink, cx = x, cy = -10, width = span-4;
+    if (risk === 'relax') {
+      title = '不计时';
+      sub = '不会失败';
+      cx = (start+this.frame.width-58)/2+16;
+      color = pine;
+      width = this.frame.width-58-start-38;
+    } else if (risk === 'protected') {
+      title = `已漏 ${game.overflow} 件`;
+      sub = '不会爆仓';
+      color = blue;
+    } else if (risk === 'failed') {
+      chip(g,start+3,-22,span-6,46);
+      title = '已爆仓';
+      color = white;
+      cy = -1;
+    } else {
+      if (warning) {
+        fillRoundRect(g,start+2,-23,span-4,46,10,'#ffd7bf');
+        title = compact ? '再漏 1 件' : '剩 1 格';
+        sub = compact ? '就爆仓' : '';
+        color = '#791d18';
+      }
+      const count = game.overflowLimit, step = Math.min(16,(span-10)/count), r = Math.min(6,step*.433);
+      for (let i=0;i<count;i++) {
+        const px = x+(i-(count-1)/2)*step, py = compact?15:10, used = i<game.overflow;
+        fillCircle(g,px,py,r,used?red:'#8e613f');
+        if (!used) fillCircle(g,px,py,r-1.4,white);
+        else for (const d of [-1.8,1.8]) strokePoly(g,[[px-1.8,py-d],[px+1.8,py+d]],white,1.45,false);
+      }
+    }
+    this.text(this.root,'overflowTitle',title,cx,compact?-14:cy,compact?14:16,color,width);
+    this.text(this.root,'riskNote',sub,cx,compact?1:10,risk==='relax'?16:14,compact?color:risk==='relax'?ink:pine,width);
+  }
+
+  triggerComboPop(timeSec: number, big: boolean): void {
+    this.comboPopBorn = timeSec;
+    this.big = big;
+  }
+
+  sync(game: Game, now: number, notice = ''): void {
+    const risk = overflowState(game), failed = risk === 'failed';
+    const stop = failed ? 0 : Math.ceil(game.stallLeftTime), flow = failed ? 0 : Math.ceil(game.flowLeftTime);
+    this.notice.active = !!notice;
+    if (notice && this.labels.get('penalty')?.label.string !== notice)
+      this.text(this.notice,'penalty',notice,0,-1,15,white,255);
+    this.syncNav(game,risk,stop,flow,!!notice);
+    this.syncRisk(game,risk,!!(stop || flow));
+    const short = this.frame.compact, sx = this.scoreEnd-7;
+    const score = String(game.score);
+    if (this.labels.get('score')?.label.string !== score)
+      this.text(this.root,'score',score,sx,short?-10:-12,short?32:35,pine,sx-6,true);
+    const detail = game.mode === 'daily' ? `第 ${game.dailyWave} 波` :
+      game.mode === 'relax' ? '分拣得分' : '目标 '+game.level.targetScore;
+    if (this.labels.get('target')?.label.string !== detail)
+      this.text(this.root,'target',detail,sx,short?12:14,16,ink,sx-5,true);
+
+    const chain = game.chain >= 2 ? game.chain+' 连包' : '';
+    const combo = String(game.combo);
+    if (this.labels.get('combo')?.label.string !== combo || this.labels.get('chain')?.label.string !== chain) {
+      this.flame.active = !chain;
+      this.text(this.combo,'combo',combo,chain?-13:10,-10,chain?18:21,ink,chain?34:40);
+      this.text(this.combo,'comboUnit','连击',chain?18:0,chain?-10:8,chain?13:14,ink,28);
+      this.text(this.combo,'chain',chain,0,12,15,white,this.comboEnd-this.scoreEnd-11);
+      this.charge = -1;
+    }
+    const charge = chain ? 0 : Math.round(44*(flow ? game.flowLeftTime/FLOW_DURATION :
+      (game.combo%FLOW_COMBO_STEP)/FLOW_COMBO_STEP));
+    if (charge !== this.charge) {
+      this.charge = charge;
+      this.meter.clear();
+      const w = this.comboEnd-this.scoreEnd-8;
+      if (chain) fillRoundRect(this.meter,-w/2,2,w,20,8,'#1b6351');
+      else {
+        fillRoundRect(this.meter,-22,17,44,4,2,'#cbac83');
+        if (charge) fillRoundRect(this.meter,-22,17,charge,4,2,flow?'#ac4a07':'#176e54');
+      }
+    }
+    const reduced = this.reduced?.matches;
+    const scale = reduced ? 1 : 1+(comboPulseScale(now-this.comboPopBorn,this.big ? .32 : .2)-1)*(this.big ? .25 : .12);
+    this.combo.setScale(scale,scale,1);
+    const { text, last } = hudClock(game);
+    this.timer.active = !!text;
+    if (!text) return;
+    if (last && !this.lastSeconds && !reduced) this.pulseAt = now;
+    this.lastSeconds = last;
+    const pulse = reduced ? 1 : 1+(comboPulseScale(now-this.pulseAt,.14)-1)*.13;
+    this.timer.setScale(pulse,pulse,1);
+    if (this.labels.get('timer')?.label.string === text) return;
+    const daily = game.mode === 'daily';
+    this.clock.active = !daily && !last;
+    this.timer.getChildByName('lastTen')!.active = last;
+    this.text(this.timer,'clockTitle',daily?'用时':last?'剩余':'',0,-11,daily?14:13,daily?blue:white,48);
+    this.text(this.timer,'timer',text,0,9,daily?18:last?23:20,last?white:ink,daily?62:51);
   }
 }

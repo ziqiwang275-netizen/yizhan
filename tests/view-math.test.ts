@@ -19,10 +19,7 @@ import {
 import {
   DESIGN_H,
   DESIGN_W,
-  FUNC_TOP,
-  HUD_H,
-  PAUSE_BUTTON_RECT,
-  propButtons,
+  makeFrame,
 } from '../assets/scripts/view/layout';
 
 describe('坐标系换算（coord.ts）', () => {
@@ -68,14 +65,16 @@ describe('坐标系换算（coord.ts）', () => {
   });
 
   it('热区矩形校验：暂停按钮在 HUD 内、道具按钮在功能区内', () => {
-    assert.ok(PAUSE_BUTTON_RECT.y + PAUSE_BUTTON_RECT.h < HUD_H);
-    assert.equal(inRect({ x: 1000, y: 60 }, PAUSE_BUTTON_RECT), true);
-    assert.equal(inRect({ x: 100, y: 60 }, PAUSE_BUTTON_RECT), false);
-
-    const btns = propButtons();
+    const f = makeFrame(390,845);
+    const pause = f.pause;
+    assert.ok(pause.y >= f.nav && pause.y+pause.h < f.nav+f.hud);
+    assert.ok(inRect({x:pause.x,y:pause.y},pause));
+    assert.ok(!inRect({x:pause.x+pause.w,y:pause.y},pause));
+    assert.ok(!inRect({x:pause.x,y:pause.y+pause.h},pause));
+    const btns = f.props;
     assert.equal(btns.length, 3);
     for (const b of btns) {
-      assert.ok(b.y >= FUNC_TOP);
+      assert.ok(b.y >= f.shelfEnd && b.y+b.h <= f.bottom);
       assert.ok(b.x >= 0 && b.x + b.w <= DESIGN_W);
     }
   });

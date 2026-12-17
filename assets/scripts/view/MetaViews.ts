@@ -37,7 +37,7 @@ import {
 } from '../platform/storage';
 import { buildRoom } from './art';
 import type { Rect2D } from './coord';
-import { DESIGN_H, DESIGN_W } from './layout';
+import { DESIGN_H, DESIGN_W, type Frame } from './layout';
 import {
   INK,
   OUTLINE,
@@ -45,6 +45,9 @@ import {
   addGraphics,
   badge,
   drawButtonPanel,
+  drawHomeBack,
+  drawPager,
+  drawResourceValue,
   fillRoundRect,
   makeLabel,
   makeNode,
@@ -71,34 +74,53 @@ export function drawResourceBar(root: Node, g: Graphics, save: SaveData, y = 28)
   for (const p of pills) {
     panel(g, p.x, y, p.w, 68, { fill: p.fill, shade: '#EADCC8', r: 22, lw: 5, shadow: 5 });
     icon(root, p.icon, p.x+51, y+34, 52);
-    makeLabel(root, p.text, p.x + p.w / 2 + 24, y + 34, 32, INK);
+    drawResourceValue(root, p.text, p.x + p.w - 20, y + 34, p.w - 106, 44);
   }
+}
+
+/** B28 菜单左侧标题，资源与读数在菜单下方。 */
+export function pageTitle(root: Node, f: Frame, text: string): void {
+  const x = 12*f.k, w = f.titleRight-x;
+  const cy = f.top+22*f.k;
+  picture(root,'common','cream',x,cy-17*f.k,w,34*f.k,'slice');
+  makeLabel(root,text,x+w/2,cy-2*f.k,Math.floor(Math.min(17*f.k,(w-8*f.k)/text.length)),PAL.secondaryDark);
+}
+
+export function adaptiveResources(root: Node, save: SaveData, f: Frame): void {
+  const { k,nav } = f;
+  const stats = [String(save.cash),String(save.praise),totalStars(save)+'/'+MAX_STARS];
+  const h = (f.compact ? 30 : 36)*k;
+  const w = (DESIGN_W-32*k)/3;
+  ['cash','heart','star'].forEach((key,i) => {
+    const x = 10*k+i*(w+6*k);
+    picture(root,'common','paper',x,nav,w,h,'slice');
+    icon(root,key,x+14*k,nav+h*.46,21*k);
+    drawResourceValue(root,stats[i],x+w-6*k,nav+h*.46,w-31*k,Math.round(19*k));
+  });
 }
 
 // ---------- 1. 驿站设施升级页面 ----------
 
 export function buildUpgradesScreen(
   root: Node,
+  f: Frame,
   save: SaveData,
   toast: string | null,
   onUpgrade: (id: FacilityId) => void,
   onBack: () => void,
 ): MetaButton[] {
-  buildRoom(root, 'menu');
+  const { k,nav,back:backRect } = f;
+  buildRoom(root, 'menu', 'region', f);
   const gNode = makeNode('upgradesUi', root);
-  const g = addGraphics(gNode, DESIGN_W, DESIGN_H);
+  const g = addGraphics(gNode, DESIGN_W, f.height);
   const buttons: MetaButton[] = [];
 
-  drawResourceBar(root, g, save, 28);
-  makeLabel(root, '驿站设施升级', DESIGN_W / 2, 152, 54, PAL.white, { lw: 12 });
-
-  if (toast) {
-    makeLabel(root, toast, DESIGN_W / 2, 206, 28, PAL.gold, { lw: 8 });
-  }
-
-  let y = 242;
-  const cardH = 266;
-  const gap = 22;
+  adaptiveResources(root,save,f);
+  pageTitle(root,f,'驿站设施升级');
+  if (toast) makeLabel(root, toast, DESIGN_W / 2, nav+46*k, 28, PAL.gold, { lw: 8 });
+  let y = nav+62*k;
+  const gap = 8*k;
+  const cardH = (backRect.y-y)/FACILITIES.length-gap;
 
   for (const def of FACILITIES) {
     const lv = save.facilities[def.id] ?? 0;
@@ -119,45 +141,45 @@ export function buildUpgradesScreen(
     icon(root, def.id, 134, y + cardH / 2, 112);
 
     // 名称与等级
-    makeLabel(root, def.name, 220, y + 66, 38, INK, { align: 'left' });
-    panel(g, 470, y + 40, 146, 48, {
+    makeLabel(root, def.name, 220, y + cardH*.21, 43, INK, { align: 'left' });
+    panel(g, 470, y + cardH*.21-24, 146, 48, {
       fill: maxed ? PAL.secondary : PAL.gold,
       shade: maxed ? PAL.secondaryDark : PAL.goldDark,
       r: 14,
       lw: 4,
       shadow: 3,
     });
-    makeLabel(root, `Lv.${lv}/${def.maxLevel}`, 543, y + 64, 24, maxed ? PAL.white : INK, {
+    makeLabel(root, `Lv.${lv}/${def.maxLevel}`, 543, y + cardH*.21, 24, maxed ? PAL.white : INK, {
       lw: maxed ? 5 : 0,
     });
 
     // 当前效果 + 下一级预告
-    makeLabel(root, `当前：${def.effectText(lv)}`, 220, y + 134, 25, PAL.inkSoft, { align: 'left' });
+    makeLabel(root, `当前：${def.effectText(lv)}`, 220, y + cardH*.49, 29, PAL.inkSoft, { align: 'left' });
     if (!maxed) {
-      makeLabel(root, `下级：${def.effectText(lv + 1)}`, 220, y + 184, 25, PAL.secondaryDark, {
+      makeLabel(root, `下级：${def.effectText(lv + 1)}`, 220, y + cardH*.75, 29, PAL.secondaryDark, {
         align: 'left',
       });
     } else {
-      makeLabel(root, '已升至满级，效果全部生效', 220, y + 184, 25, PAL.secondaryDark, {
+      makeLabel(root, '已升至满级，效果全部生效', 220, y + cardH*.75, 29, PAL.secondaryDark, {
         align: 'left',
       });
     }
 
     // 升级按钮
-    const btnRect: Rect2D = { x: DESIGN_W - 320, y: y + 72, w: 236, h: 120 };
+    const btnRect: Rect2D = { x: DESIGN_W-104*k, y: y+cardH/2-25*k, w: 84*k, h: 50*k };
     const variant = maxed ? 'accent' : canAfford ? 'primary' : 'disabled';
     drawButtonPanel(g, btnRect.x, btnRect.y, btnRect.w, btnRect.h, variant);
 
     if (maxed) {
-      makeLabel(root, '已满级', btnRect.x + btnRect.w / 2, btnRect.y + 60, 32, PAL.white, { lw: 7 });
+      makeLabel(root, '已满级', btnRect.x + btnRect.w / 2, btnRect.y + 25*k, 32, PAL.white, { lw: 7 });
     } else if (canAfford) {
-      makeLabel(root, '升级', btnRect.x + btnRect.w / 2, btnRect.y + 42, 34, PAL.white, { lw: 7 });
-      makeLabel(root, `💵 ${cost}`, btnRect.x + btnRect.w / 2, btnRect.y + 84, 26, '#FFF4DE', {
+      makeLabel(root, '升级', btnRect.x + btnRect.w / 2, btnRect.y + 15*k, 34, PAL.white, { lw: 7 });
+      makeLabel(root, `💵 ${cost}`, btnRect.x + btnRect.w / 2, btnRect.y + 32*k, 32, '#FFF4DE', {
         lw: 5,
       });
     } else {
-      makeLabel(root, `💵 ${cost}`, btnRect.x + btnRect.w / 2, btnRect.y + 42, 28, '#8E8276');
-      makeLabel(root, `差 ${cost - save.cash}`, btnRect.x + btnRect.w / 2, btnRect.y + 84, 24, PAL.danger);
+      makeLabel(root, `💵 ${cost}`, btnRect.x + btnRect.w / 2, btnRect.y + 15*k, 36, '#8E8276');
+      makeLabel(root, `差 ${cost - save.cash}`, btnRect.x + btnRect.w / 2, btnRect.y + 32*k, 32, PAL.danger);
     }
 
     buttons.push({
@@ -169,9 +191,7 @@ export function buildUpgradesScreen(
     y += cardH + gap;
   }
 
-  const backRect: Rect2D = { x: 320, y: DESIGN_H - 136, w: 440, h: 102 };
-  drawButtonPanel(g, backRect.x, backRect.y, backRect.w, backRect.h, 'secondary');
-  makeLabel(root, '返回主界面', DESIGN_W / 2, backRect.y + 51, 36, INK);
+  drawHomeBack(root, g, backRect);
   buttons.push({ rect: backRect, action: onBack });
 
   return buttons;
@@ -262,8 +282,7 @@ export function buildTasksScreen(
   buttons.push({ rect: ciRect, action: onGoCheckIn });
 
   const backRect: Rect2D = { x: 320, y: DESIGN_H - 136, w: 440, h: 102 };
-  drawButtonPanel(g, backRect.x, backRect.y, backRect.w, backRect.h, 'secondary');
-  makeLabel(root, '返回主界面', DESIGN_W / 2, backRect.y + 51, 36, INK);
+  drawHomeBack(root, g, backRect);
   buttons.push({ rect: backRect, action: onBack });
 
   return buttons;
@@ -385,8 +404,7 @@ export function buildCheckInScreen(
   buttons.push({ rect: signRect, disabled: !canSign, action: onClaimCheckIn });
 
   const backRect: Rect2D = { x: 320, y: DESIGN_H - 136, w: 440, h: 102 };
-  drawButtonPanel(g, backRect.x, backRect.y, backRect.w, backRect.h, 'secondary');
-  makeLabel(root, '返回主界面', DESIGN_W / 2, backRect.y + 51, 36, INK);
+  drawHomeBack(root, g, backRect);
   buttons.push({ rect: backRect, action: onBack });
 
   return buttons;
@@ -396,6 +414,7 @@ export function buildCheckInScreen(
 
 export function buildCodexScreen(
   root: Node,
+  f: Frame,
   save: SaveData,
   filter: CodexFilter,
   page: number,
@@ -405,23 +424,16 @@ export function buildCodexScreen(
   onSelectEntry: (id: string) => void,
   onBack: () => void,
 ): MetaButton[] {
-  buildRoom(root, 'menu');
+  const { k,nav,back:backRect } = f;
+  buildRoom(root, 'menu', 'region', f);
   const gNode = makeNode('codexUi', root);
-  const g = addGraphics(gNode, DESIGN_W, DESIGN_H);
+  const g = addGraphics(gNode, DESIGN_W, f.height);
   const buttons: MetaButton[] = [];
 
-  drawResourceBar(root, g, save, 28);
+  adaptiveResources(root,save,f);
   const unlockedCount = save.codexUnlocked.length;
-  makeLabel(root, '包裹图鉴', DESIGN_W / 2, 148, 54, PAL.white, { lw: 12 });
-  makeLabel(
-    root,
-    `已收集 ${unlockedCount} / ${CODEX_ENTRIES.length} · 已领 ${unlockedCount * CODEX_REWARD_PRAISE} / 600 好评`,
-    DESIGN_W / 2,
-    208,
-    26,
-    PAL.white,
-    { lw: 7 },
-  );
+  pageTitle(root,f,`包裹图鉴   ${unlockedCount} / ${CODEX_ENTRIES.length}`);
+  makeLabel(root,`已领 ${unlockedCount*CODEX_REWARD_PRAISE} / 600 好评`,540,nav+46*k,Math.floor(12*k),PAL.white);
 
   // 分类标签（4 枚）
   const tabs: Array<{ key: CodexFilter; label: string }> = [
@@ -430,14 +442,14 @@ export function buildCodexScreen(
     { key: 'special', label: '特殊 12' },
     { key: 'weird', label: '奇葩 10' },
   ];
-  const tabW = 228;
-  const tabGap = 20;
+  const tabW = (DESIGN_W-48*k)/4;
+  const tabGap = 8*k;
   const tabStartX = (DESIGN_W - (tabs.length * tabW + (tabs.length - 1) * tabGap)) / 2;
   tabs.forEach((t, i) => {
-    const rect: Rect2D = { x: tabStartX + i * (tabW + tabGap), y: 244, w: tabW, h: 66 };
+    const rect: Rect2D = { x: tabStartX + i * (tabW + tabGap), y: nav+59*k, w: tabW, h: 44*k };
     const active = filter === t.key;
     drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, active ? 'primary' : 'secondary');
-    makeLabel(root, t.label, rect.x + rect.w / 2, rect.y + 33, 26, active ? PAL.white : INK, {
+    makeLabel(root, t.label, rect.x + rect.w / 2, rect.y + rect.h/2, Math.floor(14*k), active ? PAL.white : INK, {
       lw: active ? 6 : 0,
     });
     buttons.push({ rect, action: () => onSelectFilter(t.key) });
@@ -451,12 +463,14 @@ export function buildCodexScreen(
   const safePage = Math.max(0, Math.min(page, totalPages - 1));
   const slice = filtered.slice(safePage * pageSize, (safePage + 1) * pageSize);
 
-  const cardW = 304;
-  const cardH = 264;
-  const gapX = 28;
-  const gapY = 24;
-  const startX = (DESIGN_W - (3 * cardW + 2 * gapX)) / 2;
-  const startY = 340;
+  const gapX = 8*k, gapY = 8*k;
+  const startX = 12*k, startY = nav+111*k;
+  const boxY = backRect.y-(f.compact ? 68 : 94)*k;
+  const boxH = backRect.y-boxY-gapY;
+  const detailY = boxY-56*k;
+  const cardW = (DESIGN_W-40*k)/3;
+  const cardH = (detailY-startY)/4-gapY;
+  const horizontal = cardH < 86*k;
 
   slice.forEach((entry, i) => {
     const col2 = i % 3;
@@ -475,56 +489,32 @@ export function buildCodexScreen(
       shadow: 7,
     });
 
-    picture(root, 'book', (unlocked ? 'card_' : 'lock_') + entry.id, x + cardW/2 - 63, y + 21, 126, 126, 'fit');
-    makeLabel(
-      root,
-      unlocked ? entry.name : '未解锁',
-      x + cardW / 2,
-      y + 168,
-      28,
-      unlocked ? INK : '#7D7164',
-    );
-    makeLabel(
-      root,
-      unlocked ? entry.trait : '+20 好评',
-      x + cardW / 2,
-      y + 216,
-      21,
-      unlocked ? PAL.secondaryDark : PAL.inkSoft,
-    );
+    const size = horizontal ? Math.min(cardH-8*k,34*k) : Math.min(cardH-39*k,52*k);
+    const cx = x+(horizontal ? 20*k : cardW/2);
+    const cy = y+(horizontal ? cardH*.47 : (cardH-34*k)/2);
+    picture(root,'book',(unlocked ? 'card_' : 'lock_')+entry.id,cx-size/2,cy-size/2,size,size,'fit');
+    const tx = x+cardW*(horizontal ? .66 : .5);
+    makeLabel(root,unlocked ? entry.name : '未解锁',tx,y+(horizontal ? cardH*.3 : cardH-29*k),
+      Math.floor((horizontal ? 12 : 14)*k),unlocked ? INK : '#665040');
+    const trait = unlocked ? (horizontal ? entry.trait.split('·').pop()!.trim() : entry.trait) : '+20 好评';
+    makeLabel(root,trait,tx,y+(horizontal ? cardH*.65 : cardH-13*k),
+      Math.floor(Math.min(12*k,(cardW-(horizontal ? 42 : 6)*k)/trait.length)),PAL.secondaryDark);
 
     buttons.push({ rect: { x, y, w: cardW, h: cardH }, action: () => onSelectEntry(entry.id) });
   });
 
   // 翻页栏（多页时显示）
-  const detailY = startY + 4 * (cardH + gapY) + 16;
   if (totalPages > 1) {
-    const prevRect: Rect2D = { x: 160, y: detailY - 12, w: 180, h: 62 };
-    const nextRect: Rect2D = { x: DESIGN_W - 340, y: detailY - 12, w: 180, h: 62 };
-    drawButtonPanel(g, prevRect.x, prevRect.y, prevRect.w, prevRect.h, safePage > 0 ? 'secondary' : 'disabled');
-    makeLabel(root, '‹ 上页', prevRect.x + 90, prevRect.y + 31, 26, safePage > 0 ? INK : '#A79C90');
+    const prevRect: Rect2D = { x:12*k, y:detailY, w:95*k, h:48*k };
+    const nextRect: Rect2D = { x:DESIGN_W-107*k, y:detailY, w:95*k, h:48*k };
+    drawPager(root, g, prevRect, 'prev', '页', safePage > 0);
     buttons.push({ rect: prevRect, disabled: safePage <= 0, action: () => onPageChange(safePage - 1) });
 
-    makeLabel(root, `${safePage + 1} / ${totalPages}`, DESIGN_W / 2, detailY + 19, 28, PAL.white, {
+    makeLabel(root, `${safePage + 1} / ${totalPages}`, DESIGN_W / 2, detailY + 24*k, 42, PAL.white, {
       lw: 7,
     });
 
-    drawButtonPanel(
-      g,
-      nextRect.x,
-      nextRect.y,
-      nextRect.w,
-      nextRect.h,
-      safePage < totalPages - 1 ? 'secondary' : 'disabled',
-    );
-    makeLabel(
-      root,
-      '下页 ›',
-      nextRect.x + 90,
-      nextRect.y + 31,
-      26,
-      safePage < totalPages - 1 ? INK : '#A79C90',
-    );
+    drawPager(root, g, nextRect, 'next', '页', safePage < totalPages - 1);
     buttons.push({
       rect: nextRect,
       disabled: safePage >= totalPages - 1,
@@ -533,9 +523,8 @@ export function buildCodexScreen(
   }
 
   // 底部详情框
-  const boxY = totalPages > 1 ? detailY + 70 : detailY;
   const activeEntry = CODEX_ENTRIES.find((e) => e.id === selectedId) ?? slice[0];
-  panel(g, 56, boxY, DESIGN_W - 112, 210, {
+  panel(g, 12*k, boxY, DESIGN_W-24*k, boxH, {
     fill: PAL.cream,
     shade: '#EEDCC6',
     r: 24,
@@ -545,24 +534,22 @@ export function buildCodexScreen(
   if (activeEntry) {
     const unlocked = save.codexUnlocked.includes(activeEntry.id);
     if (unlocked) {
-      makeLabel(root, `${activeEntry.icon}  ${activeEntry.name}（${activeEntry.trait}）`, DESIGN_W / 2, boxY + 62, 32, INK);
-      makeLabel(root, `「${activeEntry.quip}」`, DESIGN_W / 2, boxY + 136, 26, PAL.primaryDark);
+      makeLabel(root, `${activeEntry.icon}  ${activeEntry.name}（${activeEntry.trait}）`, DESIGN_W / 2, boxY + boxH*.29, 38, INK);
+      makeLabel(root, `「${activeEntry.quip}」`, DESIGN_W / 2, boxY + boxH*.68, 30, PAL.primaryDark);
     } else {
-      makeLabel(root, `❓ 尚未收集：${activeEntry.name}`, DESIGN_W / 2, boxY + 66, 32, '#7D7164');
+      makeLabel(root, `❓ 尚未收集：${activeEntry.name}`, DESIGN_W / 2, boxY + boxH*.29, 38, '#7D7164');
       makeLabel(
         root,
         '在关卡中遇到对应类型包裹并完成对局即可解锁（+20 好评）',
         DESIGN_W / 2,
-        boxY + 136,
-        24,
+        boxY + boxH*.68,
+        30,
         PAL.inkSoft,
       );
     }
   }
 
-  const backRect: Rect2D = { x: 320, y: DESIGN_H - 136, w: 440, h: 102 };
-  drawButtonPanel(g, backRect.x, backRect.y, backRect.w, backRect.h, 'secondary');
-  makeLabel(root, '返回主界面', DESIGN_W / 2, backRect.y + 51, 36, INK);
+  drawHomeBack(root, g, backRect);
   buttons.push({ rect: backRect, action: onBack });
 
   return buttons;
@@ -719,8 +706,7 @@ export function buildDailyBoardScreen(
   buttons.push({ rect: playRect, action: onStartDaily });
 
   const backRect: Rect2D = { x: 320, y: 2060, w: 440, h: 102 };
-  drawButtonPanel(g, backRect.x, backRect.y, backRect.w, backRect.h, 'secondary');
-  makeLabel(root, '返回主界面', DESIGN_W / 2, backRect.y + 51, 36, INK);
+  drawHomeBack(root, g, backRect);
   buttons.push({ rect: backRect, action: onBack });
 
   return buttons;

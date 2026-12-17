@@ -19,9 +19,6 @@ import {
 } from '../assets/scripts/core/daily';
 import { Game } from '../assets/scripts/core/game';
 import {
-  BELT_TOP,
-  SHELF_BOTTOM,
-  SHELF_TOP,
   computeLayout,
   hitZone,
 } from '../assets/scripts/view/layout';
@@ -650,14 +647,14 @@ test('放回缓冲不会把进度压到负数', () => {
 test('命中测试必须校验 y：货架区外松手不算投放', () => {
   const layout = computeLayout(3, 4);
   // 货架区内：命中
-  assert.equal(hitZone(layout, 300, (SHELF_TOP + SHELF_BOTTOM) / 2), 0);
+  assert.equal(hitZone(layout, 300, (layout.shelfTop + layout.shelfEnd) / 2), 0);
   // 功能区（货架下方）：不命中
-  assert.equal(hitZone(layout, 300, SHELF_BOTTOM + 200), -1);
+  assert.equal(hitZone(layout, 300, layout.shelfEnd + 200), -1);
   // 传送带区域（货架上方）：不命中
-  assert.equal(hitZone(layout, 300, BELT_TOP + 100), -1);
+  assert.equal(hitZone(layout, 300, layout.beltY), -1);
   // x 在分区之间的缝隙：不命中
   const gapX = (layout.zones[0].x + layout.zones[0].w + layout.zones[1].x) / 2;
-  assert.equal(hitZone(layout, gapX, (SHELF_TOP + SHELF_BOTTOM) / 2), -1);
+  assert.equal(hitZone(layout, gapX, (layout.shelfTop + layout.shelfEnd) / 2), -1);
 });
 
 // ---------- 局内道具 ----------

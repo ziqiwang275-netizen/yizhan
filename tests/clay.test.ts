@@ -1,16 +1,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { getSortTheme } from '../assets/scripts/core/categories';
-import { DAILY_THEMES } from '../assets/scripts/core/daily';
+import { DAILY_THEMES, buildDailyLevel } from '../assets/scripts/core/daily';
 import { LEVELS, RELAX_TIERS, relaxLevel } from '../assets/scripts/core/levels';
-import { FACILITIES, CODEX_ENTRIES } from '../assets/scripts/core/meta';
-import { arrivalTime, binPose, heldCenter, PACK_TIME, packPose, remaining, shelfHint } from '../assets/scripts/view/clayMotion';
-import { DESIGN_W, DESIGN_H, PAUSE_BUTTON_RECT } from '../assets/scripts/view/layout';
+import { FACILITIES, CODEX_ENTRIES, NO_BUFFS } from '../assets/scripts/core/meta';
+import { arrivalTime, binPose, guideRows, heldPose, landingSquash, returnPose, RETURN_TIME, ButtonPress, homeIdle, parcelFace, PACK_TIME, packPose, remaining, shelfHint, shelfState } from '../assets/scripts/view/clayMotion';
+import { DESIGN_W, makeFrame, computeLayout, hitZone, modalBounds, workbenchFrame } from '../assets/scripts/view/layout';
+import { hudClock, overflowState, urgentClock } from '../assets/scripts/view/hudState';
 import { Game } from '../assets/scripts/core/game';
 
 const dir = 'assets/resources/clay/';
 const frames: Record<string, Record<string, number[]>> = JSON.parse(readFileSync(dir+'frames.json','utf8'));
+
+test('基础资源沿用 B27 字库和许可，主键与导航分件可用', () => {
+  const source = 'docs/美术预览/v0.0.2/分批制作预览/B27/r01/';
+  const spec = JSON.parse(readFileSync(source + 'typeface.json', 'utf8'));
+  const font = readFileSync(dir + 'round.ttf');
+  assert.equal(createHash('sha256').update(font).digest('hex'), spec.sha256);
+  for (const c of '闯资源符域≤0123456789') assert.ok(spec.chars.includes(c), c);
+  assert.equal(readFileSync(dir + 'OFL.txt', 'utf8'), readFileSync(source + 'OFL.txt', 'utf8'));
+  for (const key of ['startCap', 'play', 'prev', 'next', 'back']) assert.ok(frames.common[key], key);
+});
 
 test('合盖、贴带、落章、回弹与飞离按同一时间轴采样，跳帧不会丢印', () => {
   const start = packPose(0), impact = packPose(0.215);
@@ -82,11 +94,55 @@ test('原生图集尺寸、边距及帧间隔离', () => {
 });
 
 test('四种竖屏的暂停触控区域至少为 48 × 48，避开计时牌', () => {
-  for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
-    const scale = Math.min(w/DESIGN_W, h/DESIGN_H);
-    const p = PAUSE_BUTTON_RECT;
-    assert.ok(p.w*scale >= 48 && p.h*scale >= 48);
-    assert.ok(p.x >= 894 && p.x+p.w <= DESIGN_W);
+  for (const [w,h,top,bottom,nav,shelf,end,tray] of [
+    [360,640,28,20,74,229,486,550], [390,845,48,34,95,296,625,698],
+    [430,932,54,34,101,328,694,777], [360,840,37,28,84,290,632,706],
+  ]) {
+    for (const host of [undefined, {top,bottom,menuBottom:top+38,menuLeft:w-99},
+      {top,bottom,menuBottom:top+39,menuLeft:w-112}]) {
+      const f = makeFrame(w,h,host);
+      const {k,pause:p} = f;
+      const near = (a:number,b:number) => assert.ok(Math.abs(a/k-b)<.01, `${w}×${h}: ${a/k} vs ${b}`);
+      near(f.nav,nav);
+      assert.ok(p.w/k>=48 && p.h/k>=48 && p.x+p.w<=DESIGN_W);
+      assert.ok(p.y>=f.nav && p.y+p.h<=f.nav+f.hud);
+      assert.ok(f.titleRight<=(host?.menuLeft??w)*k);
+      const level = computeLayout(6,6,2,f);
+      if (!host) near(level.shelfTop,shelf);
+      near(level.shelfEnd,end);
+      near(f.props[0].y,tray);
+      for (const z of level.zones) {
+        assert.ok(z.w>=44*k && z.h>0);
+        assert.equal(hitZone(level,z.x+z.w,z.y),-1);
+        assert.equal(hitZone(level,z.x,z.y+z.h),-1);
+      }
+      for (const group of [[...f.modes,f.start,...f.entries],[f.station,f.bin,...f.props,p]]) {
+        for (const [i,r] of group.entries()) {
+          assert.ok(r.w>=44*k && r.h>=44*k && r.y>=f.nav && r.y+r.h<=f.bottom);
+          for (const t of group.slice(i+1)) {
+            assert.ok(Math.max(r.x-t.x-t.w,t.x-r.x-r.w,r.y-t.y-t.h,t.y-r.y-r.h)>=8*k-.001);
+          }
+        }
+      }
+      for (const height of [286,306,354,418]) {
+        const box = modalBounds(f,height);
+        assert.ok(box.y>=f.nav && box.y+box.h<=f.bottom);
+      }
+    }
+  }
+});
+
+test('首页沿用 B31 R02 触点，胶囊下移不挤走底部操作', () => {
+  for (const [w,h,x,y,bw,bh] of [
+    [360,640,26,444,308,64], [390,845,24,603.5,342,81],
+    [430,932,24,666,382,90], [360,840,24,597,312,82],
+  ]) {
+    const f = makeFrame(w,h);
+    assert.deepEqual(f.start,f.rect(x,y,bw,bh));
+    const menu = makeFrame(w,h,{menuBottom:104,menuLeft:234});
+    assert.ok(menu.nav/menu.k >= 111 && menu.titleRight/menu.k <= 226);
+    assert.deepEqual(menu.entries,f.entries);
+    assert.deepEqual(menu.props,f.props);
   }
 });
 
@@ -107,18 +163,287 @@ test('悬停反馈区分分类错误、特殊装置、锁列与可上架状态',
   assert.equal(shelfHint({ kind: 'normal', zone: 0 }, zone), '松手入架');
 });
 
-test('快速抬起不跳帧，落位余程单调，高峰时长封顶', () => {
-  const down = { x: 302, y: 435 }, origin = { x: 270, y: 445 };
-  assert.deepEqual(heldCenter(down,down,origin),origin);
-  const pointer = { x: 150, y: 1240 };
-  assert.deepEqual(heldCenter(pointer,down,origin), { x: 150, y: 1158 });
-  assert.equal(pointer.y, 1240);
-  assert.equal(arrivalTime(1600,true),0.086);
+test('B33 按键短按立即反馈，滑出和再次按下独立回位', () => {
+  const feedback = new ButtonPress();
+  let depth = 0;
+  const paint = (value:number) => { depth = value; };
+  feedback.begin(paint);
+  assert.equal(depth,.23);
+  feedback.release(true);
+  assert.equal(depth,.72);
+  feedback.update(.055);
+  assert.ok(depth>0 && depth<.72);
+  feedback.begin(paint);
+  feedback.update(.07);
+  assert.equal(depth,1);
+  feedback.release(false);
+  feedback.update(.11);
+  assert.equal(depth,0);
+});
+
+test('B33 静按抬起、回带中重抓、减动与落稳', () => {
+  for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
+    const layout = computeLayout(6,6,2,makeFrame(w,h));
+    const { k } = layout.frame;
+    const origin = { x:270, y:layout.beltYs[1], size:120, angle:0, sy:1 };
+    const down = { x:302, y:origin.y-10 };
+    assert.deepEqual(heldPose(down,down,origin,0,layout,false),origin);
+    assert.ok(heldPose(down,down,origin,.05,layout,false).sy<1);
+    assert.ok(heldPose(down,down,origin,.16,layout,false).y<down.y);
+    const p = { x:150, y:layout.shelfEnd-30 };
+    const pose = heldPose(p,down,origin,0,layout,false);
+    assert.equal(pose.x,p.x);
+    assert.ok(Math.abs((p.y-pose.y-140*.09)/k-42)<.001);
+    assert.equal(heldPose(p,down,origin,.05,layout,true).angle,0);
+    for (const duration of Object.values(RETURN_TIME)) {
+      assert.deepEqual(returnPose(pose,origin,0,duration,k),pose);
+      assert.deepEqual(returnPose(pose,origin,duration,duration,k),origin);
+      for (const fps of [20,30,60]) {
+        for (let i=1;i/fps<duration;i++) {
+          const mid = returnPose(pose,origin,i/fps,duration,k);
+          assert.deepEqual(heldPose(mid,mid,mid,0,layout,false),mid);
+        }
+      }
+    }
+  }
+  assert.ok(landingSquash(.03)>0 && landingSquash(.1)<0);
+  assert.equal(landingSquash(.178),0);
+  assert.equal(arrivalTime(1600,true),.086);
+  assert.equal(arrivalTime(1600,false),.102);
   for (const rush of [true,false]) {
     const t = arrivalTime(780,rush);
     assert.equal(remaining(0,t),1);
     assert.ok(remaining(t/3,t)>remaining(2*t/3,t));
     assert.equal(remaining(t,t),0);
     assert.equal(remaining(2*t,t),0);
+  }
+});
+
+test('B29 教学保护、溢出预警、爆仓与复活分别读取真实状态', () => {
+  const lesson = new Game(LEVELS[0]);
+  lesson.overflow = 4;
+  lesson.update(.01);
+  assert.equal(lesson.alert,true);
+  assert.equal(overflowState(lesson),'protected');
+  for (const overflowLimit of [3,4,5]) {
+    const game = new Game(LEVELS[1],19,'challenge',{...NO_BUFFS,overflowLimit});
+    game.overflow = overflowLimit-2;
+    assert.equal(overflowState(game),'normal');
+    game.overflow++;
+    assert.equal(overflowState(game),'critical');
+    game.overflow++;
+    game.update(.01);
+    assert.equal(overflowState(game),'failed');
+    assert.ok(game.revive());
+    assert.equal(overflowState(game),'normal');
+    assert.ok(game.reviveBreath);
+    assert.equal(game.stallLeftTime,6);
+    game.update(6);
+    assert.equal(game.reviveBreath,false);
+    game.useProp('breath');
+    assert.equal(game.stallLeftTime,10);
+    assert.equal(game.reviveBreath,false);
+  }
+});
+
+test('B29 挑战向上读秒，每日向下读用时，解压无警报和时限', () => {
+  const game = new Game(LEVELS[1]);
+  game.time = game.level.duration-10.07;
+  assert.deepEqual(hudClock(game),{text:'11s',last:false});
+  game.update(.08);
+  assert.deepEqual(hudClock(game),{text:'10s',last:true});
+  const daily = new Game(buildDailyLevel('2026-12-16').level,19,'daily');
+  daily.time = 89.95;
+  assert.deepEqual([daily.dailyWave,hudClock(daily)],[3,{text:'01:29',last:false}]);
+  daily.update(.1);
+  assert.deepEqual([daily.dailyWave,hudClock(daily)],[4,{text:'01:30',last:false}]);
+  const relax = new Game(relaxLevel('easy'),19,'relax');
+  relax.overflow = 4;
+  assert.equal(overflowState(relax),'relax');
+  assert.deepEqual(hudClock(relax),{text:'',last:false});
+});
+
+test('B29 急件按原始时长判末段，停带与加倍先后结束，拖起超时按实扣分', () => {
+  const total = 4.552;
+  for (const ratio of [.36,.35,.349]) {
+    const clock = urgentClock(total*ratio,total);
+    assert.equal(clock.seconds,2);
+    assert.equal(clock.late,ratio<.35);
+  }
+  for (const score of [0,30,820]) {
+    const game = new Game(LEVELS[32],19);
+    game.belt.push({id:1000,kind:'urgent',zone:1,progress:.5,belt:0,dragging:true,
+      graced:false,revealed:true,scanningLeft:0,urgentTotal:total,urgentLeft:1.26});
+    game.combo = 3;
+    game.score = score;
+    assert.ok(game.useProp('breath').ok);
+    game.update(6.02);
+    assert.equal(game.flowLeftTime,0);
+    assert.equal(Math.ceil(game.stallLeftTime),4);
+    assert.equal(game.belt[0].urgentLeft,1.26);
+    game.update(4.4);
+    assert.equal(Math.ceil(game.belt[0].urgentLeft!),1);
+    game.update(.85);
+    assert.equal(game.belt.some(p => p.id === 1000),false);
+    assert.deepEqual([game.combo,game.overflow,game.score],[0,1,Math.max(0,score-50)]);
+    assert.equal(game.log.find(l => l.urgentLoss !== undefined)?.urgentLoss,Math.min(score,50));
+  }
+});
+
+test('B30 四档两至六列共用柜体与热区边界，左右列缝不接收', () => {
+  for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
+    for (const n of [2,3,4,5,6]) {
+      for (const belts of [1,2] as const) {
+        const layout = computeLayout(n,6,belts,makeFrame(w,h));
+        for (const [i,z] of layout.zones.entries()) {
+          const mid = z.x+z.w/2;
+          assert.ok(z.stackTop>z.y && z.stackTop+6*z.rowH<layout.shelfEnd);
+          assert.ok(z.w>=44*layout.frame.k);
+          for (const y of [z.y,z.stackTop,layout.shelfEnd-1]) {
+            assert.equal(hitZone(layout,z.x,y),i);
+            assert.equal(hitZone(layout,z.x+z.w-1,y),i);
+            assert.equal(hitZone(layout,z.x-1,y),-1);
+            assert.equal(hitZone(layout,z.x+z.w,y),-1);
+          }
+          assert.equal(hitZone(layout,mid,z.y-1),-1);
+          assert.equal(hitZone(layout,mid,layout.shelfEnd),-1);
+        }
+      }
+    }
+  }
+});
+
+test('B30 普通悬停不预判分类，大件按剩余格和缩格额度预览，锁列不亮皇冠', () => {
+  const game = new Game(LEVELS[2],19);
+  const zone = game.zones[0];
+  const item = { id:700,kind:'normal' as const,zone:0,progress:.5,belt:0,dragging:false,
+    graced:false,revealed:true,scanningLeft:0 };
+  zone.items = [item];
+  const aim = (pkg: typeof game.belt[number], shrink = 0) =>
+    shelfState(zone,pkg,true,shrink,false,false,false,false);
+  assert.deepEqual(aim(item),aim({...item,zone:1}));
+  assert.equal(aim(item).tone,'aim');
+  for (const kind of ['large','urgent','fragile','obscured'] as const) {
+    assert.deepEqual(aim({...item,kind}),aim({...item,kind,zone:1}));
+  }
+  assert.equal(aim({...item,kind:'return'}).status,'投异常箱');
+  assert.equal(aim({...item,kind:'large'}).landing,2);
+  assert.equal(aim({...item,kind:'large'},1).landing,1);
+  zone.items = Array.from({length:zone.slots-1},(_,id)=>({...item,id}));
+  assert.equal(aim({...item,kind:'large'}).landing,1);
+  const idle = (critical:boolean) => shelfState(zone,null,false,0,critical,false,false,false);
+  assert.equal(idle(false).last,true);
+  assert.equal(idle(true).last,false);
+  const vip = {...item,kind:'vip' as const,zone:-1};
+  const crown = () => shelfState(zone,vip,false,0,false,false,false,false).crown;
+  assert.equal(crown(),true);
+  const top = zone.items[zone.items.length-1];
+  top.kind = 'fragile';
+  assert.equal(crown(),false);
+  assert.equal(aim(vip).landing,0);
+  assert.equal(idle(false).last,false);
+  assert.equal(idle(false).status,'点此加固');
+  assert.ok(game.wrap(0).ok);
+  assert.equal(idle(false).status,'加固中');
+  game.update(.41);
+  assert.equal(crown(),true);
+});
+
+test('B30 轨道与包裹共用行程，跨停带末帧与提速波次同步', () => {
+  const game = new Game(LEVELS[50],19);
+  const item = { id:701,kind:'normal' as const,zone:0,progress:.1,belt:1,dragging:false,
+    graced:false,revealed:true,scanningLeft:0 };
+  game.belt.push(item);
+  game.update(.04);
+  const before = game.beltTravel;
+  assert.ok(before>0);
+  assert.ok(game.useProp('breath').ok);
+  game.update(9.99);
+  assert.equal(game.beltTravel,before);
+  game.update(.03);
+  assert.ok(Math.abs(game.beltTravel-before-.02/game.beltTime)<1e-8);
+  for (let t=1;t<game.level.duration && !game.rushActive;t++) game.time=t;
+  assert.ok(game.rushActive);
+  const pos = game.beltTravel;
+  game.update(.03);
+  assert.ok(Math.abs(game.beltTravel-pos-.03/game.beltTime)<1e-8);
+  assert.ok(Math.abs(item.progress-.1-game.beltTravel)<1e-8);
+});
+
+test('B31 分层店面随四档画幅定位，资源栏和柜台留在原触控区域外', () => {
+  for (const key of ['street','van','stockroom','canopy','sign','vine','parcel_wings','coat','tail','head','ear',
+    'counter','counter_top','counter_lip','dot','pill','mode_gold','mode_sky','mode_mint']) assert.ok(frames.home[key],key);
+  for (const [w,h,desk,sy,sw,aw] of [[360,640,317,118,249,169],[390,845,438,154,311,247],
+    [430,932,478,170,344,270],[360,840,428,147,297,248]]) {
+    const f = makeFrame(w,h);
+    const {brand:b,k} = f;
+    assert.equal(Math.round(f.desk/k),desk);
+    assert.deepEqual([b.signY,b.signW,b.actorW],[sy,sw,aw]);
+    assert.ok(f.nav/k+b.resources<sy && sy+sw*.257+.78*aw<=desk);
+    assert.ok(f.desk+18*k<f.modes[0].y);
+    assert.ok(f.chapter>f.modes[0].y+f.modes[0].h && f.chapter<f.start.y);
+    const host = makeFrame(w,h,{menuBottom:f.nav/k+10});
+    assert.deepEqual([...f.modes,f.start,...f.entries],[...host.modes,host.start,...host.entries]);
+    assert.ok(host.brand.signY+host.brand.signW*.257+.78*host.brand.actorW<=desk+.01);
+  }
+});
+
+test('B31 阿柴眨眼、动耳、看箱、握持和回稳分段播放，减动静止', () => {
+  assert.equal(homeIdle(1.91).blink,1);
+  assert.equal(homeIdle(3.19).flick,1);
+  assert.ok(homeIdle(6.12).look>0 && !homeIdle(6.12).headDip);
+  assert.equal(homeIdle(7).grip*homeIdle(7).tilt,1);
+  assert.ok(homeIdle(7.47).settle>0 && !homeIdle(7.47).tilt);
+  assert.ok(homeIdle(7.62).tail>.99);
+  for (const t of [1.91,3.19,7,7.62,10.8]) assert.deepEqual(homeIdle(t,true),homeIdle(0));
+  assert.deepEqual(homeIdle(10.8),homeIdle(0));
+});
+
+test('B32 五主题面单按当前商品取帧，扫码前与目标分类无关', () => {
+  const path = 'docs/美术预览/v0.0.2/分批制作预览/B32/r01/mapping.csv';
+  const rows = readFileSync(path,'utf8').trim().split(/\r?\n/).slice(1);
+  assert.equal(rows.length,81);
+  const products = new Set<string>();
+  for (const row of rows) {
+    const [,column,category,itemName,file,key,...bounds] = row.split(',');
+    const theme = getSortTheme(file.slice(dir.length,-4) as Parameters<typeof getSortTheme>[0]);
+    const zone = Number(column)-1;
+    assert.equal(theme.zones[zone].name,category);
+    if (theme.subItemMode) products.add(itemName);
+    const pkg = {zone,itemName,revealed:true};
+    for (const kind of ['normal','large','obscured','overweight','fragile','urgent'] as const) {
+      assert.equal(parcelFace(theme,{...pkg,kind}),key);
+    }
+    assert.equal(parcelFace(theme,{...pkg,kind:'obscured',revealed:false}),'pkg_covered');
+    assert.deepEqual(frames[theme.id][key].slice(0,4),bounds.map(Number));
+  }
+  assert.equal(products.size,66);
+  for (const key of ['straps','cup','sleeve','guard','covered','tag','hand','video','desk']) {
+    assert.ok(frames.common['pkg_'+key],key);
+  }
+});
+
+test('B32 教学框贴合大件双格、缩格、末格及易碎加固的真实位置', () => {
+  const zone = new Game(LEVELS[2],1,'challenge').zones[0];
+  const item = {...zone.items[0],kind:'large' as const};
+  zone.items = [];
+  assert.deepEqual(guideRows(zone,item,0),{first:zone.slots-2,count:2});
+  assert.deepEqual(guideRows(zone,item,1),{first:zone.slots-1,count:1});
+  zone.slots = 2;
+  zone.items.push({...item,kind:'fragile'});
+  assert.deepEqual(guideRows(zone,undefined,0),{first:1,count:1});
+  zone.items[0].wrapped = true;
+  assert.deepEqual(guideRows(zone,item,0),{first:0,count:1});
+});
+
+test('B32 店员工牌不接收投放，设备下沿和教学卡不侵入彼此', () => {
+  for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
+    const f = makeFrame(w,h);
+    const {station,bin,k,props} = workbenchFrame(f,true);
+    assert.equal(workbenchFrame(f,false),f);
+    assert.ok(Math.abs((bin.x-station.x-station.w)/k-56)<.01);
+    assert.ok(station.h>=48*k && bin.h>=48*k);
+    assert.ok(bin.y+bin.h<props[0].y && props[0].y+props[0].h<f.bottom);
+    assert.deepEqual(props,f.props);
   }
 });

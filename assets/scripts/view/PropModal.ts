@@ -14,7 +14,7 @@ import type { PropKind } from '../core/types';
 import { getAdBackend, type RunAdQuota } from '../platform/ad';
 import { canClaimFreeBreath, type SaveData } from '../platform/storage';
 import { inRect, type Point2D, type Rect2D } from './coord';
-import { DESIGN_H, DESIGN_W } from './layout';
+import { modalBounds, type Frame } from './layout';
 import {
   INK,
   PAL,
@@ -47,8 +47,9 @@ export class PropModal {
   readonly root: Node;
   private buttons: ModalButton[] = [];
   private isOpen = false;
+  kind?: PropKind;
 
-  constructor(parent: Node) {
+  constructor(parent: Node, private readonly frame: Frame) {
     this.root = makeNode('propModal', parent);
     this.root.active = false;
   }
@@ -67,6 +68,7 @@ export class PropModal {
     this.root.destroyAllChildren();
     this.buttons = [];
     this.isOpen = true;
+    this.kind = kind;
     this.root.active = true;
 
     const meta = PROP_META[kind];
@@ -123,37 +125,27 @@ export class PropModal {
     });
 
     // 暗色遮罩 + 自适应高度居中卡片（弱化底部色带避免截断感）
-    const cardH = 310 + options.length * 148;
-    const cardY = Math.round((DESIGN_H - cardH) / 2);
-    const { card, g } = modalCard(this.root, 'propModalBg', 130, cardY, 820, cardH);
-
-    icon(card, kind, DESIGN_W/2-meta.name.length*29-18, cardY+88, 96);
-    makeLabel(card, meta.name, DESIGN_W / 2+58, cardY + 92, 58, PAL.primary, {
-      lw: 12,
-    });
-    makeLabel(card, meta.desc, DESIGN_W / 2, cardY + 172, 27, INK);
-    makeLabel(card,
-      `本局剩余可用 ${remainingInRun} 次 · 当前好评 ${save.praise}`,
-      DESIGN_W / 2,
-      cardY + 226,
-      25,
-      PAL.inkSoft,
-    );
-
-    let by = cardY + 286;
+    const { k } = this.frame;
+    const box = modalBounds(this.frame,286+(options.length-2)*66);
+    const { card, g } = modalCard(this.root,'propModalBg',box,this.frame.height);
+    icon(card,kind,540-(meta.name.length*11+8)*k,box.y+55*k,40*k);
+    makeLabel(card,meta.name,540+18*k,box.y+55*k,22*k,PAL.primary,{lw:9});
+    makeLabel(card,meta.desc,540,box.y+96*k,Math.floor(Math.min(14*k,(box.w-28*k)/meta.desc.length)),INK);
+    makeLabel(card,`本局剩余可用 ${remainingInRun} 次 · 当前好评 ${save.praise}`,540,box.y+123*k,13*k,PAL.inkSoft);
+    let by = box.y+151*k;
     for (const opt of options) {
-      const rect: Rect2D = { x: 210, y: by, w: 660, h: 118 };
+      const rect: Rect2D = { x:box.x+19*k, y:by, w:box.w-38*k, h:(opt === options[options.length-1] ? 48 : 54)*k };
       drawButtonPanel(g, rect.x, rect.y, rect.w, rect.h, opt.variant);
       const textFill = opt.disabled
         ? '#A79C90'
         : opt.variant === 'primary' || opt.variant === 'accent'
           ? PAL.white
           : INK;
-      makeLabel(card, opt.label, rect.x + rect.w / 2, rect.y + rect.h / 2, 34, textFill, {
+      makeLabel(card, opt.label, rect.x + rect.w / 2, rect.y + rect.h / 2, Math.floor(Math.min(16*k,(rect.w-20*k)/opt.label.length)), textFill, {
         lw: opt.variant === 'primary' || opt.variant === 'accent' ? 7 : 0,
       });
       this.buttons.push({ rect, disabled: opt.disabled, action: opt.action });
-      by += 148;
+      by += 66*k;
     }
   }
 
