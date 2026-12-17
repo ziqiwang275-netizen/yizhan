@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · B32 包裹、设备与引导</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f0e2;color:#382820;font:15px/1.55 system-ui;margin:0}
+main{display:flex;align-items:start;justify-content:center;gap:22px;padding:20px}aside{max-width:300px}
+small,a,h1{color:#155846}small{font-weight:750;letter-spacing:.08em}h1{font-size:23px;margin:5px 0 15px}
+nav,section{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}button,select{font:inherit;font-weight:600;border:1px solid #cfbb9e;border-radius:11px;min-height:44px;cursor:pointer;padding:6px 9px;background:#fffcf3;color:inherit;flex:1;white-space:nowrap}
+select{display:block;width:100%;font-size:14px}button[aria-pressed=true]{background:#155846;color:white}#sizes button{flex:1 1 46%}
+article{display:flex;gap:16px}figure{margin:0}figcaption{margin-bottom:9px;font-weight:650}figure:last-child{color:#155846}
+img{display:block;border-radius:12px;max-width:100%;height:auto;box-shadow:0 6px 12px #73502122}
+.gray img{filter:grayscale(1)}p{margin:12px 0}#info{min-height:48px}footer{color:#69533f;font-size:13px;margin-top:14px}
+section a{padding:5px 0;margin-right:10px;text-underline-offset:4px}details{border-block:1px solid #d6c6ab;padding:10px 0}summary{cursor:pointer;font-weight:650}
+@media(max-width:1240px){main{display:block;padding:12px}aside{max-width:880px;margin:0 auto 20px}article{justify-content:center}#sizes button{flex:1}#info{min-height:0}}
+@media(max-width:900px){article{flex-direction:column-reverse;align-items:center}figure{max-width:100%}}
+@media(max-width:540px){#sizes button{flex-basis:46%}h1{margin-bottom:6px}}
+</style>
+<main><aside><small>驿站不慌　/　B32 · R01</small><h1>包裹、设备与引导</h1>
+<nav id="sizes"></nav>
+<select id="scene" aria-label="选择状态"></select>
+<nav><button id="prev">← 上一帧</button><button id="next">下一帧 →</button><button id="gray" aria-pressed="false">灰度</button></nav>
+<p id="info" aria-live="polite"></p>
+<details open><summary>按操作顺序看分镜</summary><nav id="steps"></nav><nav><button id="step">下一步 →</button><button id="reset">退出分镜</button></nav><small id="status"></small></details>
+<section><a href="packages.png">八类包裹</a><a href="gray.png">灰度小图</a><a href="mapping.png">箱面映射</a><a href="weigh.png">称前两案</a><a href="devices.png">设备</a><a href="props.png">道具</a><a href="guide-a.png">教学 1–5</a><a href="guide-b.png">教学 6–11</a></section>
+<footer>左侧按 B30 与原视图规则复排，右侧为 B32。窄屏新版在上。这里仅切换独立静帧，未载入游戏或存档。分镜包含人为选取的状态，按键间隔不代表游戏时长。</footer></aside>
+<article><figure><figcaption>改前　/　同状态复排</figcaption><img id="before" alt="原样式复排"></figure><figure><figcaption>改后　/　B32 R01</figcaption><img id="after" alt="本次精修"></figure></article></main>
+<script src="data.js"></script>
+<script>
+const $=x=>document.getElementById(x),{scenes,ids}=B32
+const sequences={'扫码':['t6','pause','t6','beam','t7','retry','hit'],'加固':['t4','t5','wrap','wrapped'],'称重':['dense','busy','wait','placed'],'退货':['t10','hover','cancel','hover','received'],'清仓':['clear','clearCancel'],'帮手':['stock','help','finish'],'称前两案':['dense','mask']}
+let size=ids[1],idx=scenes.findIndex(s=>s.key==='dense'),seq='',pos=0,serial=0
+function button(id,name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=fn;$(id).append(b)}
+for(const id of ids)button('sizes',id.replace('x',' × '),()=>{size=id;show()})
+for(const a of scenes)$('scene').add(new Option(a.title,a.key))
+for(const name of Object.keys(sequences))button('steps',name,()=>{seq=name;pos=0;show()})
+async function show(){
+ const n=++serial
+ if(seq)idx=scenes.findIndex(a=>a.key===sequences[seq][pos])
+ const a=scenes[idx];document.body.dataset.ready=''
+ $('scene').value=a.key;$('info').textContent=a.desc
+ $('status').textContent=seq?seq+'　'+(pos+1)+' / '+sequences[seq].length:'全部状态　'+(idx+1)+' / '+scenes.length
+ $('step').disabled=$('reset').disabled=!seq
+ for(const b of $('sizes').children)b.setAttribute('aria-pressed',b.textContent===size.replace('x',' × '))
+ for(const b of $('steps').children)b.setAttribute('aria-pressed',b.textContent===seq)
+ const [w,h]=size.split('x').map(Number)
+ await Promise.all(['before','after'].map((key,j)=>{let im=$(key);im.width=w;im.height=h;im.src='screens/'+size+'-'+a.key+'-'+j+'.webp';return im.decode()})).catch(e=>{if(n===serial)throw e})
+ if(n===serial)document.body.dataset.ready=size+'-'+a.key
+}
+$('scene').onchange=e=>{seq='';idx=scenes.findIndex(a=>a.key===e.target.value);show()}
+function move(d){seq='';idx=(idx+d+scenes.length)%scenes.length;show()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+$('gray').onclick=()=> $('gray').setAttribute('aria-pressed',document.body.classList.toggle('gray'))
+$('step').onclick=()=>{pos=(pos+1)%sequences[seq].length;show()}
+$('reset').onclick=()=>{seq='';show()}
+document.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}
+show()
+</script></html>

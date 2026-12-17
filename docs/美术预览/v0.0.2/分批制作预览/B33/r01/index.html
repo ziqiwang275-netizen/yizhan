@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · B33 点按、投放与回带</title>
+<style>
+@font-face{font-family:Round;src:url(../../B27/r01/yizhan-round-b27.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#f6f0e4;color:#3d281f;font:15px/1.6 system-ui,sans-serif}main{display:flex;gap:22px;justify-content:center;padding:20px;align-items:start}
+aside{width:302px}small,a,b,h1{color:#125642}small{font-weight:700;letter-spacing:.08em}h1{font-size:23px;margin:3px 0 14px}
+nav,section{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}button,select{font:600 14px system-ui;color:inherit;background:#fffaf0;border:1px solid #d5bea3;border-radius:11px;min-height:44px;cursor:pointer;padding:6px 9px;flex:auto}
+button:hover,select:hover{border-color:#186750}button[aria-pressed=true],#play{color:white;background:#135b46}#sizes button{flex:1 1 45%}
+select{display:block;width:100%}#controls{background:#fff9ed;border-radius:16px;padding:12px 14px;margin:12px 0;border:1px solid #e2d2b8}
+input{accent-color:#165845}input[type=range]{width:100%;margin:5px 0;cursor:ew-resize}label{display:inline-flex;align-items:center;gap:4px;min-height:40px;cursor:pointer}
+small,output{font-variant-numeric:tabular-nums}output{float:right;font-weight:650}section{border-top:1px solid #d9c6a6;padding:10px 0}section a{padding-right:10px;text-underline-offset:3px}
+p{margin:8px 0}footer{font-size:13px;color:#6e5746}article{display:flex;gap:16px;max-width:100%}figure{margin:0;min-width:0}figcaption{font-weight:650;margin-bottom:10px}figure:last-child figcaption{color:#145741}
+canvas{display:block;max-width:100%;border-radius:12px;box-shadow:0 5px 18px #6c351927}#next{touch-action:none;cursor:grab}#next:active{cursor:grabbing}
+@media(max-width:1250px){main{display:block;padding:12px}aside{width:min(100%,880px);margin:0 auto 14px}article{justify-content:center}#sizes button{flex:1}#controls{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0 14px}section{margin-bottom:0;padding-bottom:0}h1{margin-bottom:5px}}
+@media(max-width:900px){article{flex-direction:column-reverse;align-items:center}figure{max-width:100%}}
+@media(max-width:600px){#sizes button{flex:1 1 46%}#controls{display:block}h1{font-size:20px}}
+</style>
+<main><aside><small>驿站不慌　 /　 B33 · R01</small><h1>点按、投放与回带</h1>
+<select id="scene" aria-label="选择样本"></select>
+<nav id="sizes"></nav>
+<nav><button id="compare">改前与精修</button><button id="ab">悬停 A / B</button></nav>
+<div id="controls">
+<div><b id="state">回放</b><output id="time"></output><input aria-label="回放毫秒" type="range" id="seek" min="0" max="1500" step="1" value="555"></div>
+<nav><button id="play">播放</button><button id="slow" aria-pressed="false">¼ 速</button><button id="manual">自由试拖</button></nav>
+<div><label><input type="checkbox" id="low">低动效</label>　<label><input type="checkbox" id="mark" checked>指尖</label></div>
+<p id="readout"></p></div>
+<p id="hint"></p>
+<p>右侧可操作，窄屏时在上方。拖动时间轴停在回带中途，可直接按住可见包裹重新抓取。</p>
+<section><a href="hover.png">悬停两案</a><a href="overview.png">双带</a><a href="paths.png">左右手轨迹</a><a href="press.png">按键五态</a><a href="return.png">重抓</a><a href="landing.png">补件</a><a href="reject.png">拒收</a></section>
+<footer>离线模拟 · 只试主键、喘息与包裹。读数取固定样本，双带暂停供件，不读写玩家存档。白圈为指尖，左侧改前按原参数复排。</footer>
+</aside>
+<article><figure><figcaption id="cap1"></figcaption><canvas id="before"></canvas></figure>
+<figure><figcaption id="cap2"></figcaption><canvas id="next"></canvas></figure></article></main>
+<script src="data.js"></script><script src="motion.js"></script><script src="paint.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),M=Motion,cv=$('next'),states=M.cases
+let size='390x845',key='left',compare=false,slow=false,live=false,playing=false,stamp=0,frame=0,serial=0,art={},s=null
+const memo=new Map()
+function load(file){
+ if(!memo.has(file)){const im=new Image();im.src='art/'+file;memo.set(file,im.decode().then(()=>im))}
+ return memo.get(file)
+}
+for(const [k,[title]] of Object.entries(states))$('scene').add(new Option(title,k))
+for(const id of Object.keys(B33.sizes)){
+ const b=document.createElement('button');b.dataset.size=id;b.textContent=id.replace('x',' × ');b.onclick=()=>{size=id;setup()};$('sizes').append(b)
+}
+function draw(){
+ if(!s)return
+ const home=!!s.buttonRect
+ paint33($('before').getContext('2d'),s,art,compare?'A':'old',$('mark').checked)
+ paint33(cv.getContext('2d'),s,art,compare?'B':'A',$('mark').checked)
+ $('time').textContent=live?'':Math.round(s.now)+' ms'
+ $('state').textContent=live?'自由试按':playing?'播放中':'定帧'
+ $('play').textContent=playing?'暂停':live||s.now>=1500?'重播':'播放'
+ $('readout').textContent=home?('模拟执行 '+s.count+' 次'):(s.score+' 分　'+s.combo+' 连击　上架 '+s.count+' 件')
+ $('manual').textContent=live?'复位':home?'自由试按':'自由试拖'
+}
+function stop(){cancelAnimationFrame(frame);playing=false}
+function position(t){
+ stop();live=false;$('seek').value=t
+ s=M.replay(size,key,t,$('low').checked);draw()
+}
+function step(now){
+ if(live){
+  M.advance(s,s.now+(now-stamp)*(slow?.25:1));stamp=now;draw()
+  if(s.owner!==null||s.msg||s.items.some(a=>a.state==='return'||(a.state==='placed'&&s.now-a.start<280)))frame=requestAnimationFrame(step)
+ }else if(playing){
+  const t=Math.min(1500,s.now+(now-stamp)*(slow?.25:1));stamp=now
+  $('seek').value=Math.round(t);s=M.replay(size,key,t,$('low').checked)
+  if(t>=1500)playing=false
+  draw();if(playing)frame=requestAnimationFrame(step)
+ }
+}
+function start(){stop();stamp=performance.now();frame=requestAnimationFrame(step)}
+function reset(){
+ stop();live=true;s=M.create(size,key,$('low').checked);draw()
+}
+function interrupt(){
+ if(!s)return
+ if(live&&s.owner!==null){M.release(s,s.active?.at||{x:0,y:0},s.owner,true);start()}
+ else if(playing)stop()
+ draw()
+}
+async function setup(){
+ interrupt();stop();s=null;document.body.dataset.ready=''
+ const ticket=++serial,bg=states[key][1],home=bg==='home'
+ $('scene').value=key
+ const files=home?['mid','down','reduced']:Object.keys(B33.kinds)
+ const imgs=await Promise.all([load(size+'-'+bg+'.webp'),...files.map(k=>load((home?size+'-':'')+k+'.png')),document.fonts.load('16px Round','关')])
+ if(ticket!==serial)return
+ art={[bg]:imgs[0]};files.forEach((k,i)=>art[k]=imgs[i+1])
+ const [w,h]=size.split('x').map(Number)
+ for(const c of [cv,$('before')]){c.width=w*2;c.height=h*2;c.style.width=w+'px'}
+ for(const b of $('sizes').children)b.setAttribute('aria-pressed',b.textContent===size.replace('x',' × '))
+ $('ab').disabled=home||key==='prop'
+ if(home||key==='prop')compare=false
+ captions()
+ position(key==='left'?0:key==='prop'?185:home?key==='slide'?300:130:key==='again'?690:key==='hold'?245:key==='repeat'?1020:555)
+ document.body.dataset.ready=size+'-'+key
+}
+function captions(){
+ $('compare').setAttribute('aria-pressed',!compare);$('ab').setAttribute('aria-pressed',compare)
+ $('cap1').textContent=compare?'A　/　保留正误预告':'改前　/　原参数复排'
+ $('cap2').textContent=compare?'B　/　只标落点':'改后　/　B33 精修'
+ $('hint').textContent=key==='prop'?'试按喘息按钮，只回显松手结果，不扣库存。':states[key][1]==='home'?'只模拟首页主键。滑出即取消，移回不执行。禁用与处理中的主键不响应。':compare?'A 提前显示分类正误，B 松手后再判断。教学、锁列和设备仍单独提示。':'把草莓放到生鲜，拉面放到热食。落点取指尖位置，列缝不吸附。'
+}
+$('scene').onchange=e=>{key=e.target.value;setup()}
+$('compare').onclick=()=>{compare=false;captions();draw()}
+$('ab').onclick=()=>{compare=true;captions();draw()}
+$('seek').oninput=e=>{if(s)position(+e.target.value)}
+$('manual').onclick=()=>{if(s)reset()}
+$('play').onclick=()=>{
+ if(!s)return
+ if(playing){stop();draw();return}
+ if(live||s.now>=1500)position(0)
+ stop();playing=true;stamp=performance.now();frame=requestAnimationFrame(step)
+}
+$('low').onchange=()=>{if(!s)return;interrupt();if(live){s.low=$('low').checked;draw()}else position(s.now)}
+$('mark').onchange=draw
+$('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow)}
+function xy(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*s.g.w/r.width,y:(e.clientY-r.top)*s.g.h/r.height}}
+cv.onpointerdown=e=>{
+ if(!s||e.button!==0||live&&s.owner!==null)return
+ const p=xy(e)
+ if(!live){
+  if(s.items.some(i=>i.state==='return')){stop();live=true}
+  else reset()
+ }
+ if(M.down(s,p,e.pointerId)){
+  if(cv.hasPointerCapture(e.pointerId)===false&&e.isTrusted)cv.setPointerCapture(e.pointerId)
+  start();draw()
+ }else if(live)start()
+}
+cv.onpointermove=e=>{if(live&&s?.owner===e.pointerId){M.move(s,xy(e),e.pointerId);draw()}}
+cv.onpointerup=e=>{if(live&&s?.owner===e.pointerId){M.release(s,xy(e),e.pointerId);start();draw()}}
+cv.onlostpointercapture=cv.onpointercancel=e=>{if(live&&s?.owner===e.pointerId)interrupt()}
+for(const name of ['blur','resize','pagehide'])window.addEventListener(name,interrupt)
+document.onvisibilitychange=()=>{if(document.hidden)interrupt()}
+setup()
+</script></html>

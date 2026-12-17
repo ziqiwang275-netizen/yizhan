@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>驿站不慌 · 发货、连包与特效</title>
+<style>
+@font-face{font-family:Round;src:url(../../B27/r01/yizhan-round-b27.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#f7ead1;color:#402a1e;font:16px/1.6 system-ui,sans-serif}
+main{margin:auto;display:grid;max-width:940px;grid-template-columns: minmax(300px,420px) 1fr;align-items:center;gap:38px;padding:20px}
+canvas{display:block;max-width:100%;max-height:94vh;width:auto;height:auto;border-radius:22px;box-shadow:0 6px 24px #77441729;margin:auto}
+h1{font:bold 29px Round,sans-serif;margin:7px 0 17px}small,a{color:#12604e;font-weight:bold}select,button{font:inherit;font-size:15px;padding:7px 10px;background:#fff9e9;color:#44291c;border:1px solid #ccab79;border-radius:11px;cursor:pointer;box-shadow:0 2px #b1804b45}
+select#sample{width:100%;font-size:18px}button#play{background:#145744;color:white;min-width:105px;border-color:#145744}button:hover{filter:brightness(.96)}
+#actions,header,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}header{justify-content:space-between}
+input{accent-color:#155945}input[type=range]{display:block;width:100%;margin:12px 0}
+article{background:#fffaec;border-radius:16px;padding:14px 18px;margin:16px 0;font-variant-numeric:tabular-nums}
+p{font-size:14px;margin:8px 0}#result{font:21px Round,sans-serif;color:#145744}
+footer{font-size:14px}#time{font-variant-numeric:tabular-nums}nav button{font-size:14px}
+@media(max-width:740px){main{display:flex;flex-direction:column;padding:12px;gap:15px}canvas{max-height:54vh}section{width:100%;max-width:450px}h1{font-size:22px;margin:2px 0 9px}header{margin:4px 0}#actions{margin:8px 0}}
+</style>
+<main>
+<canvas aria-label="游戏画幅内的独立发货动画"></canvas>
+<section>
+<small>驿站不慌　/　B34　·　R01</small>
+<h1>发货、连包与特效</h1>
+<select id="sample" aria-label="回放场景"></select>
+<header><select id="size" aria-label="画幅"></select><label><input type="checkbox" id="low">低动效</label><label><input type="checkbox" id="lesson">叠加教学</label></header>
+<div id="actions"><button id="play" disabled>正在载入</button><select id="speed" aria-label="速度"><option value="1">原速</option><option value=".25">¼ 速</option></select><label><input type="checkbox" id="sound" checked>有声</label><select id="hz" aria-label="采样帧率"><option>60</option><option>30</option><option>20</option></select> fps</div>
+<header><span id="time"></span><button id="reset">回到开头</button></header>
+<input type="range" id="seek" aria-label="时间轴" min="0" step="1">
+<nav id="marks"></nav>
+<article><div id="result"></div><p id="count"></p><p id="note"></p></article>
+<footer><a href="play.mp4">有声原速</a><a href="contact.png">接触帧</a><a href="overview.png">前后对照</a><a href="rush.png">三笔合签</a><a href="README.md">校样说明</a></footer>
+</section></main>
+<script src="data.js"></script><script src="motion.js"></script><script src="paint.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),im={}
+for(const k of ['rush','plain','vip','alert','pair','peak','edge'])$('sample').add(new Option(B34.cases[k].title,k))
+for(const id in B34.geometry)$('size').add(new Option(id.replace('x',' × '),id))
+$('size').value='390x845'
+const notes={
+ rush:'三笔净增合计 8160。皇冠表示已含赏金。715 ms 再抓，原列让出落格，合签保留至原定时间。',
+ plain:'200 ms 听木击，看爪印和实得分。拖动时间轴时静音。',
+ vip:'赏金已计入净增。皇冠和金边提示 VIP，主音只响一次。',
+ alert:'危急加成跟随分签，警报始终保留在上方。',
+ pair:'开局两列各有五件。补齐后，213 与 313 合成一签。第二包基础倍率为 ×1.5。',
+ peak:'前 16 件交替入两列，快速补入会撤掉旧飞箱。停 720 ms 后，补五件单看最后一章。',
+ edge:'相对首笔 +250 ms 合入，+251 ms 另起。首组混合危急与普通状态，不挂整组危急倍率。'
+}
+let ms=600,a,ac,voices=[],playing=false,anchor,from,rate,frame,last=-1,ready=false
+function draw(){
+ if(!ready)return
+ const id=$('size').value,L=B34.geometry[id],hz=+$('hz').value
+ if(cv.width!==L.w*2||cv.height!==L.h*2){cv.width=L.w*2;cv.height=L.h*2}
+ const s=Seal.state(a.id,ms,$('low').checked,$('lesson').checked,hz)
+ const g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0)
+ Paint.render(g,im,id,s)
+ $('time').textContent=ms+' / '+a.duration+' ms'
+ $('seek').value=ms
+ $('result').textContent=s.score+' 分　'+s.combo+' 连击　'+s.packs+' 次发货'
+ $('count').textContent='粒子 '+s.particles.length+' / 36　飘分 '+s.tickets.length+' / 2　主重拍 '+Seal.cues(a.id).filter(c=>c.t<=ms).length
+ $('note').textContent=notes[a.id]
+}
+function stop(){
+ playing=false;cancelAnimationFrame(frame)
+ for(const v of voices)v.stop();voices=[]
+ $('play').textContent='从头播放'
+}
+function jump(t){stop();ms=t;draw()}
+function choose(){
+ a=B34.cases[$('sample').value];$('seek').max=a.duration
+ $('marks').replaceChildren()
+ const marks=[[400,'收拢'],[495,'合盖'],[545,'贴带'],[600,'落章'],[665,'起飞'],[880,'退场']]
+ if(a.id==='peak')marks.push([1900,'第 16 件'],[3080,'单笔前'],[3360,'单独落章'])
+ if(a.id==='edge')marks.push([650,'+250'],[651,'+251'],[851,'两签'])
+ if(a.id==='rush')marks.push([740,'再抓'])
+ for(const [t,name] of marks){
+  const b=document.createElement('button');b.textContent=name;b.onclick=()=>jump(t);$('marks').append(b)
+ }
+ jump(a.id==='peak'?3360:600)
+}
+function tick(){
+ if(!playing)return
+ const elapsed=(ac.currentTime-anchor)*1000*rate,hz=+$('hz').value
+ const t=Math.max(0,Math.floor(elapsed*hz/1000)*1000/hz)
+ ms=Math.min(a.duration,from+Math.round(t))
+ if(ms!==last){draw();last=ms}
+ if(ms>=a.duration)stop();else frame=requestAnimationFrame(tick)
+}
+async function start(){
+ if(playing){stop();$('play').textContent='继续播放';return}
+ from=$('play').textContent==='继续播放'?ms:0
+ rate=+$('speed').value
+ if(!ac)ac=new AudioContext()
+ await ac.resume()
+ anchor=ac.currentTime+.05
+ if($('sound').checked)for(const cue of Seal.cues(a.id)){
+  if(cue.t<=from)continue
+  const data=Seal.pcm(cue),buf=ac.createBuffer(1,data.length,Seal.rate)
+  buf.copyToChannel(data,0)
+  const v=ac.createBufferSource();v.buffer=buf;v.connect(ac.destination)
+  v.start(anchor+(cue.t-from)/1000/rate);voices.push(v)
+ }
+ playing=true;$('play').textContent='暂停';last=-1;tick()
+}
+$('play').onclick=start;$('reset').onclick=()=>jump(0);$('sample').onchange=choose
+$('seek').oninput=e=>jump(+e.target.value)
+for(const id of ['low','lesson','size','hz','sound','speed'])$(id).onchange=()=>jump(ms)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+Promise.all([document.fonts.load('18px Round'),...Object.entries(B34.files).map(async([key,file])=>{
+ const pic=im[key]=new Image();pic.src=file;await pic.decode()
+})]).then(()=>{ready=true;choose();$('play').disabled=false}).catch(e=>{$('note').textContent=String(e)})
+</script></html>

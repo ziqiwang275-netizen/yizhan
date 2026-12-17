@@ -1,0 +1,64 @@
+{
+  "scope": "B37 离线校样",
+  "pages": 151,
+  "rectangles": 424,
+  "minSide": 44,
+  "minGap": 8,
+  "minFont": 13,
+  "samples": [
+    "pause",
+    "dailyPause",
+    "relax",
+    "free",
+    "stock",
+    "buy",
+    "short",
+    "none",
+    "empty",
+    "helper",
+    "clear",
+    "revive",
+    "rescue",
+    "dailyFail",
+    "win",
+    "repeat",
+    "time",
+    "overflow",
+    "limit",
+    "gate",
+    "end",
+    "spent",
+    "daily",
+    "today",
+    "behind",
+    "top",
+    "rest",
+    "finish",
+    "mild",
+    "brisk"
+  ],
+  "tests": {
+    "video": "8 samples × 3 outcomes, duplicate and stale callbacks",
+    "inputs": "disabled, cancel, blur, cross-button, stock, free, quota",
+    "states": "gate, final, overflow, timeout, S line, records and replay"
+  },
+  "browser": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "errors": [],
+  "contrast": {
+    "tested": 2468,
+    "min": 4.91,
+    "where": [
+      "360x640",
+      "helper",
+      "video",
+      "看视频获取 · 余 2/2 · 模拟"
+    ],
+    "under": []
+  },
+  "browserVersion": "159.0.8154.108"
+}

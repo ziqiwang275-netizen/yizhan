@@ -1,0 +1,286 @@
+{
+  "scope": "B36 离线校样",
+  "pages": 672,
+  "rectangles": 8288,
+  "minSide": 44,
+  "minGap": 8,
+  "minFont": 13,
+  "dates": [
+    {
+      "date": "2026-12-17",
+      "title": "超级云仓年货潮",
+      "seed": 3585490112,
+      "tag": "#3CC0",
+      "belts": 1,
+      "cols": 4,
+      "slots": 5,
+      "scale": true,
+      "bin": false,
+      "scan": false,
+      "theme": "mega"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "盲盒潮玩夜市",
+      "seed": 3602267731,
+      "tag": "#3E53",
+      "belts": 1,
+      "cols": 4,
+      "slots": 4,
+      "scale": false,
+      "bin": false,
+      "scan": true,
+      "theme": "night"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "星夜双十一潮",
+      "seed": 3619045350,
+      "tag": "#3FE6",
+      "belts": 1,
+      "cols": 4,
+      "slots": 4,
+      "scale": false,
+      "bin": false,
+      "scan": false,
+      "theme": "promo"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "双带鲜活狂飙夜",
+      "seed": 3635822969,
+      "tag": "#4179",
+      "belts": 2,
+      "cols": 4,
+      "slots": 5,
+      "scale": false,
+      "bin": false,
+      "scan": false,
+      "theme": "fresh"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "电商售后退货潮",
+      "seed": 3652600588,
+      "tag": "#430C",
+      "belts": 1,
+      "cols": 4,
+      "slots": 4,
+      "scale": false,
+      "bin": true,
+      "scan": true,
+      "theme": "promo"
+    }
+  ],
+  "tests": {
+    "chapters": 10,
+    "levels": 99,
+    "facilities": 6,
+    "upgrades": 21,
+    "taskCash": 600,
+    "signDays": 14,
+    "bookPairs": 30,
+    "filters": 4,
+    "days": 5
+  },
+  "browser": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "errors": [],
+  "atlas": [
+    {
+      "id": "n_box",
+      "name": "标准纸箱",
+      "card": 1.854,
+      "lock": 0.906
+    },
+    {
+      "id": "n_doc",
+      "name": "文件袋",
+      "card": 1.373,
+      "lock": 1.748
+    },
+    {
+      "id": "n_soft",
+      "name": "快递软包",
+      "card": 1.478,
+      "lock": 1.84
+    },
+    {
+      "id": "n_shoe",
+      "name": "限量鞋盒",
+      "card": 1.921,
+      "lock": 2.156
+    },
+    {
+      "id": "n_gift",
+      "name": "精美礼盒",
+      "card": 2.021,
+      "lock": 2.47
+    },
+    {
+      "id": "n_book",
+      "name": "一箱书",
+      "card": 1.941,
+      "lock": 1.693
+    },
+    {
+      "id": "n_cloth",
+      "name": "换季衣物袋",
+      "card": 2.729,
+      "lock": 2.759
+    },
+    {
+      "id": "n_misc",
+      "name": "日用杂物箱",
+      "card": 2.02,
+      "lock": 1.51
+    },
+    {
+      "id": "s_furniture",
+      "name": "大件家具",
+      "card": 1.246,
+      "lock": 2.132
+    },
+    {
+      "id": "s_fresh",
+      "name": "生鲜冷链",
+      "card": 1.888,
+      "lock": 1.966
+    },
+    {
+      "id": "s_china",
+      "name": "易碎瓷器",
+      "card": 1.947,
+      "lock": 1.612
+    },
+    {
+      "id": "s_pet",
+      "name": "会动的盲盒箱",
+      "card": 1.708,
+      "lock": 1.981
+    },
+    {
+      "id": "s_cod",
+      "name": "污损面单件",
+      "card": 1.43,
+      "lock": 1.74
+    },
+    {
+      "id": "s_express",
+      "name": "同城急件",
+      "card": 1.468,
+      "lock": 1.565
+    },
+    {
+      "id": "s_return",
+      "name": "七天退货件",
+      "card": 2.038,
+      "lock": 1.937
+    },
+    {
+      "id": "s_heavy",
+      "name": "超重工业件",
+      "card": 1.5,
+      "lock": 1.6
+    },
+    {
+      "id": "s_blind",
+      "name": "潮玩盲盒",
+      "card": 1.889,
+      "lock": 1.951
+    },
+    {
+      "id": "s_med",
+      "name": "同城急药",
+      "card": 2.124,
+      "lock": 2.306
+    },
+    {
+      "id": "s_cake",
+      "name": "生日蛋糕",
+      "card": 2.808,
+      "lock": 2.907
+    },
+    {
+      "id": "s_luggage",
+      "name": "大号行李箱",
+      "card": 1.181,
+      "lock": 1.59
+    },
+    {
+      "id": "w_litter",
+      "name": "巨重猫砂",
+      "card": 2.363,
+      "lock": 2.411
+    },
+    {
+      "id": "w_bacon",
+      "name": "渗油腊肉",
+      "card": 1.684,
+      "lock": 1.89
+    },
+    {
+      "id": "w_fish",
+      "name": "活蹦乱跳鱼",
+      "card": 2.777,
+      "lock": 2.227
+    },
+    {
+      "id": "w_dumbbell",
+      "name": "一对哑铃",
+      "card": 2.89,
+      "lock": 2.671
+    },
+    {
+      "id": "w_keyboard",
+      "name": "客制化键盘",
+      "card": 1.503,
+      "lock": 1.769
+    },
+    {
+      "id": "w_durian",
+      "name": "开口金枕榴莲",
+      "card": 1.398,
+      "lock": 2.371
+    },
+    {
+      "id": "w_icecream",
+      "name": "一箱雪糕",
+      "card": 2.551,
+      "lock": 2.012
+    },
+    {
+      "id": "w_letter",
+      "name": "手写情书",
+      "card": 3.068,
+      "lock": 2.489
+    },
+    {
+      "id": "w_boss",
+      "name": "老板的快递",
+      "card": 1.436,
+      "lock": 2.24
+    },
+    {
+      "id": "w_mystery",
+      "name": "神秘退回古董",
+      "card": 2.216,
+      "lock": 2.199
+    }
+  ],
+  "contrast": {
+    "tested": 2182,
+    "min": 4.66,
+    "where": [
+      "360x640",
+      "sign",
+      "",
+      "+50 好评"
+    ],
+    "under": []
+  }
+}

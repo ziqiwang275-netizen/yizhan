@@ -2,7 +2,25 @@
 
 [总览](../../../美术迭代总览.md) · [批次计划](../../../美术迭代分批制作计划_v0.0.2.md) · [历史校样](../历史校样索引.md) · [改版前画面](../改版前基线/README.md)
 
-**B31 · 首页和品牌待评审。** [首页整屏](B31/r01/overview.png) · [模式返回](B31/r01/modes.png) · [提醒](B31/r01/notifications.png) · [分层与试按](B31/r01/index.html) · [说明与检查](B31/r01/README.md)
+**B40 · 离线回归已确认，全流程、平台与首玩待验。** [B40 回归报告](B40/r01/README.md) · [三屏前后](B40/r01/compare.png) · [短屏结算与失败样例](B40/r01/results.png) · [本轮数据](B40/r01/checks.json) · [正式运行验收表](../正式运行验收/README.md)
+
+**B39 · 模式、营业事件与减动精修方向已确认。** [B39 同步短片](B39/r01/play.mp4) · [提示层前后](B39/r01/compare.png) · [三类事件](B39/r01/events.png) · [每日五题](B39/r01/daily.png) · [解压三档](B39/r01/relax.png) · [离线试按](B39/r01/index.html) · [校样与检查](B39/r01/README.md)
+
+**B38 · 主题光影与陈设精修方向已确认。** [B38 原速短片](B38/r01/five.mp4) · [五景光色](B38/r01/windows.png) · [上窗前后](B38/r01/compare.png) · [同件同格](B38/r01/light.png) · [短屏高压](B38/r01/pressure.png) · [离线切景](B38/r01/index.html) · [校样与检查](B38/r01/README.md)
+
+**B37 · 弹窗与结算精修方向已确认。** [B37 离线试按](B37/r01/index.html) · [三种弹窗](B37/r01/dialogs.png) · [三模式结算](B37/r01/results.png) · [短屏](B37/r01/short.png) · [视频回调](B37/r01/video.png) · [六组前后与检查](B37/r01/README.md)
+
+**B36 · 选关、经营与收藏精修方向已确认。** [B36 离线试按](B36/r01/index.html) · [选关](B36/r01/levels.png) · [升级、任务与签到](B36/r01/station.png) · [今日榜](B36/r01/rank.png) · [图鉴](B36/r01/book.png) · [六页前后与检查](B36/r01/README.md)
+
+**B35 · 角色表演精修方向已确认。** [B35 原速短片](B35/r01/play.mp4) · [前后对照](B35/r01/overview.png) · [九格姿态](B35/r01/poses.png) · [离线逐帧](B35/r01/index.html) · [校样与检查](B35/r01/README.md)
+
+**B34 · 发货、连包与特效精修方向已确认。** [B34 有声回放](B34/r01/play.mp4) · [前后对照](B34/r01/overview.png) · [接触帧](B34/r01/contact.png) · [三笔合签](B34/r01/rush.png) · [离线逐帧](B34/r01/index.html) · [校样与检查](B34/r01/README.md)
+
+**B33 · 点按、投放与回带精修方向已确认，普通悬停采用 B。** [双带](B33/r01/overview.png) · [悬停两案](B33/r01/hover.png) · [回带重抓](B33/r01/return.png) · [离线试拖](B33/r01/index.html) · [说明与检查](B33/r01/README.md)
+
+**B32 · 包裹、设备与引导精修方向已确认，称前采用 A。** [八类包裹](B32/r01/packages.png) · [称前两案](B32/r01/weigh.png) · [设备](B32/r01/devices.png) · [道具](B32/r01/props.png) · [离线分镜](B32/r01/index.html) · [说明与检查](B32/r01/README.md)
+
+**B31 · 首页和品牌精修方向已确认。** [主键修订](B31/r02/button.png) · [首页整屏](B31/r02/overview.png) · [模式返回](B31/r02/modes.png) · [提醒](B31/r02/notifications.png) · [分层与试按](B31/r02/index.html) · [说明与检查](B31/r02/README.md)
 
 **B30 · 货架与传送带精修方向已确认。** [关卡对比](B30/r01/overview.png) · [状态对比](B30/r01/states.png) · [双带演示与热区](B30/r01/index.html) · [说明与检查](B30/r01/README.md)
 

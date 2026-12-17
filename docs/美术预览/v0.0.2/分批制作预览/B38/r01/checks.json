@@ -1,0 +1,152 @@
+{
+  "scope": "B38 独立校样，实际关卡配置与受控读数",
+  "samples": 22,
+  "layouts": {
+    "360x640": {
+      "samples": 22,
+      "faces": 70,
+      "peakDelta": {
+        "region": 3270,
+        "promo": 287,
+        "fresh": 548,
+        "night": 2204,
+        "mega": 390
+      },
+      "fps": [
+        {
+          "hz": 20,
+          "sampled": 1080
+        },
+        {
+          "hz": 30,
+          "sampled": 1620
+        },
+        {
+          "hz": 60,
+          "sampled": 3240
+        }
+      ]
+    },
+    "390x845": {
+      "samples": 22,
+      "faces": 70,
+      "peakDelta": {
+        "region": 6324,
+        "promo": 859,
+        "fresh": 1473,
+        "night": 5251,
+        "mega": 1009
+      },
+      "fps": [
+        {
+          "hz": 20,
+          "sampled": 1080
+        },
+        {
+          "hz": 30,
+          "sampled": 1620
+        },
+        {
+          "hz": 60,
+          "sampled": 3240
+        }
+      ]
+    },
+    "430x932": {
+      "samples": 22,
+      "faces": 70,
+      "peakDelta": {
+        "region": 7756,
+        "promo": 1087,
+        "fresh": 1890,
+        "night": 6446,
+        "mega": 1247
+      },
+      "fps": [
+        {
+          "hz": 20,
+          "sampled": 1080
+        },
+        {
+          "hz": 30,
+          "sampled": 1620
+        },
+        {
+          "hz": 60,
+          "sampled": 3240
+        }
+      ]
+    },
+    "360x840": {
+      "samples": 22,
+      "faces": 70,
+      "peakDelta": {
+        "region": 4629,
+        "promo": 526,
+        "fresh": 937,
+        "night": 3502,
+        "mega": 640
+      },
+      "fps": [
+        {
+          "hz": 20,
+          "sampled": 1080
+        },
+        {
+          "hz": 30,
+          "sampled": 1620
+        },
+        {
+          "hz": 60,
+          "sampled": 3240
+        }
+      ]
+    }
+  },
+  "browser": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "errors": [],
+  "labels": {
+    "positions": 72,
+    "names": 66,
+    "modeReferences": [
+      [
+        "超级云仓年货潮",
+        "mega"
+      ],
+      [
+        "盲盒潮玩夜市",
+        "night"
+      ],
+      [
+        "星夜双十一潮",
+        "promo"
+      ],
+      [
+        "双带鲜活狂飙夜",
+        "fresh"
+      ],
+      [
+        "电商售后退货潮",
+        "promo"
+      ],
+      [
+        "悠闲",
+        "region"
+      ],
+      [
+        "舒缓",
+        "promo"
+      ],
+      [
+        "轻快",
+        "mega"
+      ]
+    ]
+  },
+  "chrome": "159.0.8154.108"
+}

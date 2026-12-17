@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · 阿柴的一天</title>
+<style>
+@font-face{font-family:Round;src:url(../../B27/r01/yizhan-round-b27.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#422b1d;background:#f7ecd6;font:16px/1.5 system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(300px,420px) minmax(375px,462px);gap:42px;align-items:center;justify-content:center;max-width:1000px;padding:20px;margin:auto}
+canvas{display:block;max-width:100%;border-radius:20px;box-shadow:0 6px 19px #64351823;margin:auto}
+#phone{width:auto;height:auto;max-height:93vh}#detail{width:100%;margin:12px 0}h1{font:31px Round,sans-serif;margin:0}
+small,a{color:#125745;font-weight:bold}p{font-size:14px;margin:8px 0;min-height:42px}button,select{font:inherit;font-size:15px;color:inherit;background:#fff9ec;border:1px solid #c9a475;border-radius:10px;padding:7px 11px;cursor:pointer}
+button:hover{background:#ffeac2}button:disabled{opacity:.5}#play{background:#155844;color:white;border-color:#155844;min-width:88px}
+nav,header,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}header{justify-content:space-between}
+footer{font-size:14px;gap:13px}#sample{width:100%;font-size:17px}input{accent-color:#145847}input[type=range]{width:100%;margin:4px 0}
+output{font-variant-numeric:tabular-nums;font-size:14px}#marks button{font-size:14px;padding:5px 9px}
+@media(max-width:790px){main{display:flex;flex-direction:column;gap:18px;padding:14px}section{max-width:480px;width:100%}#phone{max-height:47vh}h1{font-size:23px}#detail{width:auto;max-height:31vh}body{font-size:14px}select,button{font-size:14px;padding:6px 9px}}
+</style>
+<main><canvas id="phone" aria-label="手机画幅"></canvas><section>
+<small>驿站不慌　/　B35　·　角色表演</small>
+<header><h1>阿柴的一天</h1><select id="size" aria-label="手机画幅"></select></header>
+<select id="sample" aria-label="动作片段"></select>
+<canvas id="detail" width="720" height="600" aria-label="同一时刻的角色特写"></canvas>
+<header><label><input id="old" type="checkbox">原版姿态</label><label><input id="low" type="checkbox">低动效</label><output id="time"></output></header>
+<input id="seek" type="range" min="0" step="1" aria-label="动作时间">
+<nav><button id="play" disabled>加载中</button><button id="restart">重播</button><select id="speed" aria-label="速度"><option value="1">原速</option><option value=".25">¼ 速</option></select><button id="prev">前一帧</button><button id="next">后一帧</button></nav>
+<nav id="marks"></nav><p id="note"></p>
+<footer><a href="play.mp4">有声短片</a><a href="overview.png">前后对照</a><a href="poses.png">九格姿态</a><a href="contact.png">中断对照</a><a href="screens.png">柜台</a><a href="results.png">结算</a><a href="README.md">说明</a></footer>
+</section></main>
+<script src="../../../../../../art-review/B02/v0.0.1/actor/idle.js"></script>
+<script src="../../../../../../art-review/B07/v0.0.1/results/actor/pose.js"></script>
+<script src="../../../../../../art-review/review/v0.0.1/specials/b24/actor.js"></script>
+<script src="../../B34/r01/data.js"></script><script src="../../B34/r01/motion.js"></script><script src="../../B34/r01/paint.js"></script>
+<script src="data.js"></script><script src="rig.js"></script><script src="motion.js"></script><script src="paint.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const tips={
+ idle:'每 3.6 秒一次呼吸，完整循环 10.8 秒。眼、耳、箱角和卷尾错开动作。',
+ hug:'先看箱，再收拢两爪。纸箱绕左下角轻抬，落稳后尾巴再摆。',
+ look:'视线先跟着来件，头和耳朵稍后转动。模拟拖动时缩小身体动作。',
+ send:'400 ms 收到发货信号。600 ms 与爪印同拍，压实后再抬头。',
+ chain:'400、500、600 ms 连续发货。只压爪一次，后两笔只补耳朵和卷尾的小反应。',
+ alarm:'发货时仍留意警报。1280 ms 解除，随后用 200 ms 松肩，保持睁眼。',
+ cut:'警报打断抬头，教学时退出。回场不补播上一单。1440 ms 收到新单，1640 ms 再次压爪。',
+ dual:'双设备与新落点优先。切换原版姿态可看保留角色时的占位风险。',
+ win:'爪子握住回执左下角，不挡红印。星数与按钮取自固定结算底稿。',
+ loss:'先用左爪扶住纸箱，再让右爪触帽。压正帽檐后才收回右爪。',
+ rest:'两爪先后伸展，闭眼停一拍。低动效保留伸展姿态。'
+}
+for(const [k,[name]] of Object.entries(Act.clips))$('sample').add(new Option(name,k))
+for(const id in B35.windows)$('size').add(new Option(id.replace('x',' × '),id))
+$('size').value='390x845';$('sample').value='chain'
+let im,key,ms=0,limit,playing=false,raf,anchor,from
+function paint(){
+ if(!im)return
+ const id=$('size').value,{w,h}=B35.windows[id],cv=$('phone'),old=$('old').checked,low=$('low').checked
+ if(cv.width!==2*w||cv.height!==2*h){cv.width=w*2;cv.height=h*2}
+ const s=Act.sample(key,ms,low),g=cv.getContext('2d'),d=$('detail').getContext('2d')
+ for(const ctx of [d,g]){ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingQuality='high'}
+ Stage.phone(g,im,id,s,low,old);Stage.closeup(d,im,s,old)
+ $('seek').value=ms;$('time').textContent=ms+' / '+limit+' ms'
+ $('note').textContent=old?'以原工程七分件和动作公式复现同一时刻，位置按本批接触线对齐。回放静音，声音见短片。':tips[key]
+}
+function pause(){
+ cancelAnimationFrame(raf);playing=false;$('play').textContent=ms===limit?'从头播放':'播放'
+}
+function jump(t){ms=Math.min(limit,Math.max(0,t));pause();paint()}
+function choose(){
+ key=$('sample').value;const [,total,still,marks]=Act.clips[key]
+ limit=total;$('seek').max=total;$('marks').replaceChildren()
+ for(const [t,label] of marks){const b=document.createElement('button');b.textContent=label;b.onclick=()=>jump(t);$('marks').append(b)}
+ jump(still)
+}
+function tick(now){
+ if(!playing)return
+ ms=Math.min(limit,from+Math.max(0,Math.round((now-anchor)*+$('speed').value)))
+ paint();if(ms>=limit)pause();else raf=requestAnimationFrame(tick)
+}
+function start(){
+ if(playing){pause();return}
+ anchor=performance.now();from=ms===limit?0:ms;playing=true;$('play').textContent='暂停';raf=requestAnimationFrame(tick)
+}
+$('play').onclick=start;$('restart').onclick=()=>{jump(0);start()}
+$('sample').onchange=choose;$('seek').oninput=e=>jump(+e.target.value)
+$('prev').onclick=()=>jump(ms-17);$('next').onclick=()=>jump(ms+17)
+for(const id of ['old','low','size','speed'])$(id).onchange=()=>{
+ if(id==='old'&&$('old').checked)$('low').checked=false
+ if(id==='low'&&$('low').checked)$('old').checked=false
+ jump(ms)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+choose()
+Promise.all([document.fonts.load('18px Round'),Stage.load(async f=>{
+ const pic=new Image();pic.src=f;await pic.decode();return pic
+})]).then(([,images])=>{im=images;choose();$('play').disabled=false}).catch(e=>$('note').textContent=String(e))
+</script></html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · 弹窗与结算</title>
+<style>
+@font-face{font-family:Round;src:url(../../B27/r01/yizhan-round-b27.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#432817;background:#faf0db;font:16px/1.55 system-ui,sans-serif}
+main{margin:auto;display:grid;grid-template-columns:minmax(300px,380px) minmax(360px,440px);align-items:center;justify-content:center;gap:48px;padding:24px;min-height:100dvh}
+small,h1,a{color:#155446}small{font-weight:700;letter-spacing:.08em}h1{font:30px Round,sans-serif;margin:.4em 0 .7em}
+select,button{font:inherit;border:1px solid #ae875e;border-radius:10px;color:inherit;background:#fffaf0;padding:8px;min-height:44px;cursor:pointer}
+select{display:block;width:100%;margin:5px 0 12px}button{background:#145444;color:white;border-color:transparent;padding:8px 18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{accent-color:#155446}.opts{display:flex;gap:12px;align-items:center;margin:8px 0 18px;flex-wrap:wrap}
+aside{padding:13px 14px;border-left:4px solid #df7546;background:#fff9ec;min-height:112px}p{font-size:14px}
+canvas{display:block;max-width:100%;margin:auto;touch-action:none;border-radius:18px;box-shadow:0 8px 23px #53352532}
+@media(max-width:780px){main{display:flex;flex-direction:column-reverse;padding:14px;gap:20px}section{width:min(100%,430px)}}
+</style>
+<main><section><small>驿站不慌　/　B37　 R01</small><h1>弹窗与结算</h1>
+<label>试按样本<select id="sample"></select></label>
+<div class="pair"><label>画幅<select id="size"></select></label>
+<label>模拟视频回调<select id="outcome"><option value="ok">播放完成</option><option value="cancel">中途取消</option><option value="fail">播放失败</option></select></label></div>
+<div class="opts"><button id="reset">重置样本</button><label><input type="checkbox" id="low">低动效</label><label><input type="checkbox" id="heat">热区</label></div>
+<aside aria-live="polite" id="readout">正在读取本地分件…</aside>
+<p>直接点画面试按。蓝框可点，灰框已禁用。模拟视频等待约 1.2 秒。切换画幅保留读数，重置或换样本会清空本轮模拟。切到其他页面只展示去向。</p>
+<p><a href="dialogs.png">弹窗</a>　<a href="results.png">结算</a>　<a href="short.png">短屏</a>　<a href="video.png">视频回调</a>　<a href="README.md">说明</a></p>
+<small>离线校样 · 无真实广告、发奖或存档读写</small>
+</section><section><canvas aria-label="驿站不慌离线试按画面" width="780" height="1690"></canvas></section></main>
+<script src="../../../../../../art-review/B07/v0.0.1/results/actor/pose.js"></script>
+<script src="../../../../../../art-review/review/v0.0.1/specials/b24/actor.js"></script>
+<script src="../../B35/r01/data.js"></script><script src="../../B35/r01/rig.js"></script><script src="../../B35/r01/motion.js"></script>
+<script src="data.js"></script><script src="model.js"></script><script src="paint.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),g=cv.getContext('2d')
+const sample=$('sample'),size=$('size'),outcome=$('outcome'),heat=$('heat'),low=$('low')
+for(const [title,list] of Object.entries(Flow37.cases)){
+ const group=document.createElement('optgroup');group.label=title;sample.append(group)
+ for(const [k,label] of Object.entries(list))group.append(new Option(title+' · '+label,k))
+}
+for(const id of Object.keys(B37.windows))size.add(new Option(id.replace('x',' × '),id))
+size.value='390x845';sample.value='win';low.checked=matchMedia('(prefers-reduced-motion: reduce)').matches
+let im,state,hits=[],down=null,start=0,raf,timer
+function draw(){
+ if(!im)return
+ cancelAnimationFrame(raf)
+ const t=performance.now()-start
+ g.setTransform(2,0,0,2,0,0)
+ hits=Art37.render(g,im,size.value,state,down?.key,null,t,low.checked)
+ if(heat.checked)for(const h of hits){
+  g.fillStyle=h.off?'#493b373e':'#1587ee30';g.strokeStyle=h.off?'#493b37':'#0064ad';g.lineWidth=2
+  g.fillRect(h.x,h.y,h.w,h.h);g.strokeRect(h.x,h.y,h.w,h.h)
+ }
+ if(!low.checked&&t<(state.view==='result'?2400:180)&&!state.busy&&!state.exit)raf=requestAnimationFrame(draw)
+}
+function refresh(){
+ const s=state
+ const hint=s.exit||s.note||(s.busy?'模拟视频播放中，已锁定操作。':s.view==='pick'?'点左侧第一列确认，点货架外取消。':s.view==='direct'?'点左下角喘息，核对直接使用或用尽提示。':s.view==='result'?s.r.mode==='relax'?'收工保留节奏档位。':'结算已记入本轮模拟。':s.view==='prop'?'确认前不扣好评和视频次数。':'局内画面已冻结。')
+ $('readout').innerText=hint+'\n'+(s.mode==='relax'?'解压 · '+B37.tiers[s.tier]:s.r?'本局钞票 +'+s.r.cash+'　追加 +'+s.bonus+'　好评 +'+(s.r.praise+(s.r.chapter||0)):'好评 '+s.praise+'　库存 '+s.stock+'　今日免费 '+Number(s.free))+(s.mode==='relax'?'':'\n本局视频已用 '+s.used+'/3　道具视频已用 '+s.props+'/2')
+ draw()
+}
+function resize(){
+ down=null
+ const {W,H}=B37.windows[size.value]
+ cv.width=W*2;cv.height=H*2;cv.style.width='min('+W+'px, '+(W/H*94)+'dvh, 100%)'
+ g.imageSmoothingQuality='high'
+ draw()
+}
+function reset(){
+ clearTimeout(timer);state=Flow37.create(sample.value);start=performance.now();resize();refresh()
+}
+function run(key){
+ const s=state,old=s.view,token=Flow37.act(s,key)
+ if(token){
+  const result=outcome.value
+  timer=setTimeout(()=>{
+   if(s!==state||!Flow37.finish(s,token,result))return
+   down=null
+   if(s.view!==old)start=performance.now()
+   refresh()
+  },1200)
+ }
+ if(s.view!==old)start=performance.now()
+ refresh()
+}
+function locate(e){
+ const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/2/r.width,y=(e.clientY-r.top)*cv.height/2/r.height
+ const h=hits.find(a=>x>=a.x&&y>=a.y&&x<a.x+a.w&&y<a.y+a.h)
+ if(h)return h.off?'':h.key
+ if(state.view==='pick'){
+  const cfg=B37.windows[size.value],[,top,,h]=cfg.first
+  if(y>=top&&y<top+h)return ''
+  if(y>=cfg.nav&&y<cfg.H-cfg.bottom&&x>=0&&x<cfg.W)return 'cancel'
+ }
+ return ''
+}
+cv.onpointerdown=e=>{
+ if(!im||down||!e.isPrimary||e.button!==0||state.busy||state.exit)return
+ start=-1e5
+ const key=locate(e)
+ if(key){cv.setPointerCapture(e.pointerId);down={key,id:e.pointerId,rev:state.rev}}
+ draw()
+}
+cv.onpointerup=e=>{
+ if(!down||down.id!==e.pointerId)return
+ const a=down;down=null
+ if(a.key===locate(e)&&a.rev===state.rev)run(a.key);else draw()
+}
+cv.onpointercancel=cv.onlostpointercapture=e=>{if(down?.id===e.pointerId){down=null;draw()}}
+window.onblur=()=>{down=null;start=-1e5;draw()}
+document.onvisibilitychange=()=>{if(document.hidden)window.onblur()}
+sample.onchange=$('reset').onclick=reset;size.onchange=resize;heat.onchange=low.onchange=draw
+Promise.all([Art37.load(path=>new Promise((ok,no)=>{const a=new Image;a.onload=()=>ok(a);a.onerror=()=>no(Error(path));a.src=path})),document.fonts.load('18px Round')]).then(([files])=>{im=files;reset()}).catch(e=>{$('readout').innerText='本地资源读取失败 '+e;throw e})
+</script></html>

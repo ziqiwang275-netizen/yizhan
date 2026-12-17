@@ -1,0 +1,71 @@
+{
+  "scope": "B33 离线校样",
+  "replays": 432,
+  "grabs": 84,
+  "borders": 144,
+  "offsets": [
+    {
+      "id": "360x640",
+      "key": "left",
+      "face": 41.8,
+      "previousCenter": 22.43
+    },
+    {
+      "id": "360x640",
+      "key": "right",
+      "face": 41.8,
+      "previousCenter": 22.43
+    },
+    {
+      "id": "390x845",
+      "key": "left",
+      "face": 41.7,
+      "previousCenter": 29.61
+    },
+    {
+      "id": "390x845",
+      "key": "right",
+      "face": 41.7,
+      "previousCenter": 29.61
+    },
+    {
+      "id": "430x932",
+      "key": "left",
+      "face": 41.7,
+      "previousCenter": 32.65
+    },
+    {
+      "id": "430x932",
+      "key": "right",
+      "face": 41.7,
+      "previousCenter": 32.65
+    },
+    {
+      "id": "360x840",
+      "key": "left",
+      "face": 41.7,
+      "previousCenter": 27.33
+    },
+    {
+      "id": "360x840",
+      "key": "right",
+      "face": 41.7,
+      "previousCenter": 27.33
+    }
+  ],
+  "pairs": 72,
+  "interruptions": 21,
+  "widths": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    901,
+    1100,
+    1251,
+    1366
+  ],
+  "errors": [],
+  "chrome": "159.0.8154.108"
+}

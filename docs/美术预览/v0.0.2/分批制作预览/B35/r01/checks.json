@@ -1,0 +1,116 @@
+{
+  "scope": "B35 独立离线动画",
+  "clips": 11,
+  "contacts": {
+    "send": [
+      600
+    ],
+    "chain": [
+      600
+    ],
+    "alarm": [
+      600
+    ],
+    "cut": [
+      600,
+      1640
+    ],
+    "dual": []
+  },
+  "samples": 2301,
+  "protectedFrames": 64,
+  "layouts": {
+    "360x640": {
+      "deskWidth": 54,
+      "homeWidth": 169,
+      "results": {
+        "win": {
+          "stars": 3,
+          "buttons": 3
+        },
+        "loss": {
+          "stars": 0,
+          "buttons": 2
+        },
+        "rest": {
+          "stars": 0,
+          "buttons": 2
+        }
+      }
+    },
+    "390x845": {
+      "deskWidth": 68,
+      "homeWidth": 247,
+      "results": {
+        "win": {
+          "stars": 3,
+          "buttons": 3
+        },
+        "loss": {
+          "stars": 0,
+          "buttons": 2
+        },
+        "rest": {
+          "stars": 0,
+          "buttons": 2
+        }
+      }
+    },
+    "430x932": {
+      "deskWidth": 68,
+      "homeWidth": 270,
+      "results": {
+        "win": {
+          "stars": 3,
+          "buttons": 3
+        },
+        "loss": {
+          "stars": 0,
+          "buttons": 2
+        },
+        "rest": {
+          "stars": 0,
+          "buttons": 2
+        }
+      }
+    },
+    "360x840": {
+      "deskWidth": 68,
+      "homeWidth": 248,
+      "results": {
+        "win": {
+          "stars": 3,
+          "buttons": 3
+        },
+        "loss": {
+          "stars": 0,
+          "buttons": 2
+        },
+        "rest": {
+          "stars": 0,
+          "buttons": 2
+        }
+      }
+    }
+  },
+  "browser": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "errors": [],
+  "video": {
+    "width": 1080,
+    "height": 960,
+    "duration": 23.7,
+    "peaks": [
+      8467,
+      9900,
+      11567,
+      13633,
+      14673,
+      15967
+    ]
+  }
+}

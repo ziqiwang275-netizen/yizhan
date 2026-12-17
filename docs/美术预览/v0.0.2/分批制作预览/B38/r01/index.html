@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>驿站不慌 · 五景试光台</title>
+<style>
+@font-face{font-family:Round;src:url(../../B27/r01/yizhan-round-b27.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#442819;background:#fbefda;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;display:grid;grid-template-columns:minmax(290px,540px) minmax(325px,430px);gap:5%;align-items:center;justify-content:center;padding:24px;margin:auto;min-height:100dvh}
+h1{color:#114e40;font:32px Round,sans-serif;margin:7px 0 18px}small,a,b{color:#155446}small{font-weight:bold;letter-spacing:.09em}button,select{font:inherit;min-height:44px;border:1px solid #b1966b;border-radius:10px;background:#fffbef;color:inherit;cursor:pointer}
+select{width:100%;padding:5px 7px;margin-top:4px}button[aria-pressed=true],#play{background:#155446;border-color:#155446;color:white}
+#keys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:15px}
+#keys button{padding:6px 0 5px;font:16px Round,sans-serif}#keys img{width:40px;display:block;margin:auto auto 4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}article{display:flex;align-items:center;gap:12px;margin:12px 0 0}
+#play{padding:6px 14px}input{accent-color:#155446;min-width:50px}#time{flex:1}output{font-variant-numeric:tabular-nums;min-width:64px}
+canvas{display:block;width:100%;border-radius:10px}#phone{margin:auto;box-shadow:0 10px 28px #66390a23;border-radius:17px}
+p{font-size:14px;margin:11px 0}#note{min-height:48px;color:#654431}#crop{background:#c09a76;margin:15px 0 8px}#strip{display:flex;justify-content:space-between}
+@media(max-width:800px){main{display:flex;flex-direction:column;gap:16px;padding:14px}section{width:min(100%,520px)}#keys button{font-size:14px}h1{font-size:25px}#keys img{width:31px}}
+</style>
+<main><section>
+<small>驿站不慌　/　B38　 R01</small><h1>同一家驿站，五种光色</h1>
+<div id="keys"></div>
+<div class="pair">
+<label>对照场景<select id="scene"><option value="normal">关卡常态</option><option value="light">同件同格试光</option><option value="risk">临界警报</option><option value="old">警报 · B32 基线</option></select></label>
+<label>逻辑画幅<select id="size"></select></label>
+<label>关卡<select id="level"></select></label>
+<label>窗外动作<select id="motion"><option value="idle">日常循环</option><option value="lift">拿起时减弱至静止</option><option value="urgent">急件 · 强度 45%</option><option value="still">低动效 · 静景</option></select></label>
+</div>
+<div id="strip"><b id="label">正在准备上窗…</b><span id="strength"></span></div>
+<canvas id="crop" width="1080" height="170"></canvas>
+<article><button id="play">暂停</button><input type="range" id="time" min="0" max="10800" step="1" value="0" aria-label="循环毫秒"><output id="clock"></output></article>
+<p id="note"></p>
+<p>只回放环境光影与陈设。固定包裹、柜台及读数，方便逐帧比较。切换主题保留当前时刻。低动效与警报固定为静景。</p>
+<p><a href="five.mp4">原速短片</a>　<a href="compare.png">前后对照</a>　<a href="light.png">试光图</a>　<a href="pressure.png">短屏</a>　<a href="README.md">说明</a></p>
+</section><section><canvas id="phone" width="780" height="1690" aria-label="局内画面"></canvas></section></main>
+<script src="../../../../../../art-review/review/v0.0.1/specials/b12/rhythm.js"></script>
+<script src="../../../../../../art-review/review/v0.0.1/specials/b12/phase1/play/transom.js"></script>
+<script src="../../../../../../art-review/review/v0.0.1/specials/b12/phase2/motion.js"></script>
+<script>globalThis.MarketWind=ShopWind</script>
+<script src="../../../../../../art-review/review/v0.0.1/specials/b12/phase3/motion.js"></script>
+<script>globalThis.DepotWind=ShopWind</script>
+<script src="data.js"></script><script src="window.js"></script><script src="paint.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),scene=$('scene'),level=$('level'),size=$('size'),motion=$('motion'),play=$('play'),slider=$('time'),phone=$('phone'),crop=$('crop')
+const {keys,themes,period}=Room38,im={},cache=new Map
+let key='night',t=0,running=true,last=0,raf,revision=0,active=null
+for(const k of keys){
+ const button=document.createElement('button'),icon=new Image()
+ icon.src='../../../../../../art-review/B06/v0.0.1/modes/badges/mobile/'+k+'.png';icon.alt=''
+ button.append(icon,Room38.short[k]);button.dataset.k=k
+ button.onclick=()=>{key=k;update(true)}
+ $('keys').append(button)
+}
+for(const id in B38.screens)size.add(new Option(id.replace('x',' × '),id))
+size.value='390x845'
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)motion.value='still'
+function get(file){
+ if(!cache.has(file))cache.set(file,new Promise((ok,no)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=()=>no(Error(file));img.src=file}))
+ return cache.get(file)
+}
+const base=Promise.all(Object.entries(B38.files).filter(([k])=>!/^\d/.test(k)).map(async([k,file])=>im[k]=await get(file)))
+function paint(now){
+ cancelAnimationFrame(raf)
+ if(!active)return
+ const {id,sample,old,k,frozen}=active,{W,H,inset}=B38.screens[id]
+ if(running&&!frozen&&last&&now)t=(t+Math.min(120,Math.max(0,now-last)))%period
+ last=now||0
+ const g=phone.getContext('2d');g.setTransform(2,0,0,2,0,0)
+ Frame38.frame(g,im,id,sample,t,motion.value,old)
+ const u=crop.getContext('2d')
+ u.drawImage(phone,0,0,2*W,2*(inset+6),0,0,crop.width,crop.height)
+ $('clock').value=(t*.001).toFixed(2)+' 秒';slider.value=Math.round(t)
+ const amount=Room38.amount(frozen?'risk':motion.value,t)
+ $('strength').textContent=frozen?'静景':'强度 '+Math.round(100*amount)+'%'
+ play.textContent=frozen?'停动':running?'暂停':'播放';play.disabled=frozen
+ if(running&&!frozen)raf=requestAnimationFrame(paint)
+}
+async function update(reset=false){
+ const seq=++revision,k=key,id=size.value,old=scene.value==='old',alarm=old||scene.value==='risk',light=scene.value==='light'
+ cancelAnimationFrame(raf);last=0;active=null
+ const {W,H,inset}=B38.screens[id]
+ for(const b of $('keys').children)b.setAttribute('aria-pressed',b.dataset.k===key)
+ if(reset){
+  level.replaceChildren()
+  for(const n of B38.levels)if(B38.cases['lv'+n].theme===key)level.add(new Option('第 '+n+' 关',n))
+  level.value=themes[k][2]
+ }
+ level.disabled=scene.value!=='normal'
+ if(light){level.replaceChildren(new Option('固定六列试件','fixture'))}
+ else if(level.value==='fixture')return update(true)
+ if(alarm)level.value=themes[k][2]
+ motion.disabled=alarm
+ const sample=alarm?k+'Busy':light?k+'Light':'lv'+level.value
+ const name=old?'old'+sample:id+sample,file=old?B38.before[sample]:B38.files[name]
+ const [pic]=await Promise.all([get(file),base])
+ if(seq!==revision){if(im.file!==file)cache.delete(file);return}
+ // 保留分件，切场只持有当前画幅的一张前景。
+ if(im.current&&im.current!==name){delete im[im.current];cache.delete(im.file)}
+ im[name]=pic;im.current=name;im.file=file
+ phone.width=2*W;phone.height=2*H;phone.style.width='min('+W+'px, '+W/H*94+'dvh, 100%)'
+ crop.height=Math.round(crop.width*(inset+6)/W)
+ const a=B38.cases[sample]
+ $('label').textContent=themes[k][0]+'  /  '+(old?'B32 基线':themes[k][1])
+ $('note').textContent=(light?'统一用鲜活六列和同一批试件，主题章指示受光环境。':'第 '+a.level+' 关 · '+a.cols+' 列 '+a.rows+' 格 · '+a.belts+' 条传送带'+(a.scale?' · 磅秤':'')+(a.bin?' · 异常箱':''))+(alarm?'　剩 8 秒和 1 格容错。':motion.value==='lift'?'　1.40 秒模拟拿起，3.90 秒开始恢复。':'')
+ active={id,sample,old,k,frozen:alarm||motion.value==='still'}
+ paint()
+}
+scene.onchange=size.onchange=level.onchange=motion.onchange=()=>update()
+slider.oninput=()=>{running=false;t=+slider.value;paint()}
+play.onclick=()=>{running=!running;paint()}
+window.onblur=()=>{running=false;paint()}
+document.onvisibilitychange=()=>{if(document.hidden)window.onblur()}
+update(true)
+</script></html>

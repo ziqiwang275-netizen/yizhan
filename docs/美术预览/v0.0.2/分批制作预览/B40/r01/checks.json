@@ -1,0 +1,5333 @@
+{
+  "date": "2026-12-17",
+  "branch": "codex/art-animation-vfx-rework",
+  "head": "636a23f924d32c2860ffc6e71b0473a22a065463",
+  "assets": "f7e1aae8bf9235e6b385c88bca28807006905dfb",
+  "os": "darwin arm64 27.2.0",
+  "node": "v24.19.0",
+  "tsc": "Version 5.8.2",
+  "typesNode": "25.9.5",
+  "playwright": "1.62.1",
+  "tests": {
+    "tests": 130,
+    "pass": 130,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "resources": {
+    "sheets": [
+      {
+        "key": "home",
+        "width": 1152,
+        "height": 1867,
+        "parts": 13,
+        "bytes": 1928737,
+        "rgba8": 8603136
+      },
+      {
+        "key": "common",
+        "width": 1024,
+        "height": 1676,
+        "parts": 79,
+        "bytes": 2460435,
+        "rgba8": 6864896
+      },
+      {
+        "key": "book",
+        "width": 1024,
+        "height": 1015,
+        "parts": 60,
+        "bytes": 1054016,
+        "rgba8": 4157440
+      },
+      {
+        "key": "region",
+        "width": 1024,
+        "height": 890,
+        "parts": 9,
+        "bytes": 1193326,
+        "rgba8": 3645440
+      },
+      {
+        "key": "promo",
+        "width": 1024,
+        "height": 989,
+        "parts": 10,
+        "bytes": 1223815,
+        "rgba8": 4050944
+      },
+      {
+        "key": "fresh",
+        "width": 1024,
+        "height": 1408,
+        "parts": 29,
+        "bytes": 1646594,
+        "rgba8": 5767168
+      },
+      {
+        "key": "night",
+        "width": 1024,
+        "height": 1816,
+        "parts": 31,
+        "bytes": 1411191,
+        "rgba8": 7438336
+      },
+      {
+        "key": "mega",
+        "width": 1024,
+        "height": 1446,
+        "parts": 29,
+        "bytes": 1404790,
+        "rgba8": 5922816
+      }
+    ],
+    "parts": 260,
+    "bytes": 12322904,
+    "rgba": 46450176,
+    "maxSide": 1867,
+    "font": 447104,
+    "candidate": 450120,
+    "reviewSha256": "4618de87769d0118aa31b44fa13cbded1e2ae0fa400bdafc229e3267a51fd07d",
+    "B27Decoded": 19,
+    "archivedContrast": {
+      "B27": {
+        "rows": 50,
+        "min": 5.027
+      },
+      "B31": {
+        "rows": 1176,
+        "min": 4.759049382149681
+      }
+    },
+    "archivedTargets": {
+      "tap": 44,
+      "pause": 50
+    }
+  },
+  "simulation": {
+    "profile": {
+      "name": "高手",
+      "delay": 0.35,
+      "dragTime": 0.45,
+      "errorRate": 0,
+      "retry": true
+    },
+    "hz": 60,
+    "themes": {
+      "region": 20,
+      "promo": 20,
+      "fresh": 20,
+      "night": 20,
+      "mega": 19
+    },
+    "challenge": {
+      "repeatMatches": 99,
+      "cleared": 96,
+      "overflow": [
+        97,
+        98,
+        99
+      ],
+      "below": []
+    },
+    "games": [
+      {
+        "mode": "challenge",
+        "key": 1,
+        "seed": 19,
+        "theme": "region",
+        "cols": 2,
+        "belts": 1,
+        "stock": [
+          2,
+          0
+        ],
+        "score": 2422,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 19,
+        "overflow": 0,
+        "placed": 19,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 7,
+        "maxChain": 2,
+        "placeScore": 547,
+        "packScore": 1875,
+        "duration": 30.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 1,
+        "target": 200
+      },
+      {
+        "mode": "challenge",
+        "key": 2,
+        "seed": 19,
+        "theme": "region",
+        "cols": 3,
+        "belts": 1,
+        "stock": [
+          2,
+          0,
+          0
+        ],
+        "score": 11738,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 37,
+        "overflow": 0,
+        "placed": 37,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 12,
+        "maxChain": 7,
+        "placeScore": 1663,
+        "packScore": 10075,
+        "duration": 45.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 3,
+        "target": 8700
+      },
+      {
+        "mode": "challenge",
+        "key": 3,
+        "seed": 19,
+        "theme": "region",
+        "cols": 3,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0
+        ],
+        "score": 22662,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 50,
+        "overflow": 0,
+        "placed": 50,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 15,
+        "maxChain": 9,
+        "placeScore": 2628,
+        "packScore": 20034,
+        "duration": 55.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 4,
+        "target": 15600
+      },
+      {
+        "mode": "challenge",
+        "key": 4,
+        "seed": 19,
+        "theme": "region",
+        "cols": 3,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0
+        ],
+        "score": 36795,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 58,
+        "overflow": 0,
+        "placed": 58,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 16,
+        "maxChain": 15,
+        "placeScore": 3560,
+        "packScore": 33235,
+        "duration": 60.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 9,
+        "target": 20600
+      },
+      {
+        "mode": "challenge",
+        "key": 5,
+        "seed": 19,
+        "theme": "region",
+        "cols": 3,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0
+        ],
+        "score": 33254,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 68,
+        "overflow": 0,
+        "placed": 68,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 19,
+        "maxChain": 8,
+        "placeScore": 4054,
+        "packScore": 29200,
+        "duration": 65.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 6,
+        "target": 22900
+      },
+      {
+        "mode": "challenge",
+        "key": 6,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 26917,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 76,
+        "overflow": 0,
+        "placed": 76,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 20,
+        "maxChain": 7,
+        "placeScore": 4617,
+        "packScore": 22300,
+        "duration": 70.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 7,
+        "target": 26500
+      },
+      {
+        "mode": "challenge",
+        "key": 7,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 39918,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 84,
+        "overflow": 0,
+        "placed": 84,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 22,
+        "maxChain": 9,
+        "placeScore": 5218,
+        "packScore": 34700,
+        "duration": 75.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 8,
+        "target": 30500
+      },
+      {
+        "mode": "challenge",
+        "key": 8,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 54288,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 92,
+        "overflow": 0,
+        "placed": 92,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 19,
+        "maxChain": 9,
+        "placeScore": 6412,
+        "packScore": 47876,
+        "duration": 80.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 15,
+        "target": 36200
+      },
+      {
+        "mode": "challenge",
+        "key": 9,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 51250,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 102,
+        "overflow": 0,
+        "placed": 102,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 22,
+        "maxChain": 9,
+        "placeScore": 6792,
+        "packScore": 44458,
+        "duration": 85.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 10,
+        "target": 37900
+      },
+      {
+        "mode": "challenge",
+        "key": 10,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 49564,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 107,
+        "overflow": 0,
+        "placed": 107,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 21,
+        "maxChain": 6,
+        "placeScore": 6981,
+        "packScore": 42583,
+        "duration": 90.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 10,
+        "target": 36600
+      },
+      {
+        "mode": "challenge",
+        "key": 11,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 56063,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 107,
+        "overflow": 0,
+        "placed": 107,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 28,
+        "maxChain": 14,
+        "placeScore": 6796,
+        "packScore": 49267,
+        "duration": 95.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 10,
+        "target": 40000
+      },
+      {
+        "mode": "challenge",
+        "key": 12,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 56100,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 107,
+        "overflow": 0,
+        "placed": 107,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 28,
+        "maxChain": 14,
+        "placeScore": 6833,
+        "packScore": 49267,
+        "duration": 95.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 10,
+        "target": 40800
+      },
+      {
+        "mode": "challenge",
+        "key": 13,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 58649,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 108,
+        "overflow": 0,
+        "placed": 108,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 28,
+        "maxChain": 14,
+        "placeScore": 6982,
+        "packScore": 51667,
+        "duration": 95.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 10,
+        "target": 41800
+      },
+      {
+        "mode": "challenge",
+        "key": 14,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 52554,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 109,
+        "overflow": 0,
+        "placed": 109,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 27,
+        "maxChain": 11,
+        "placeScore": 7020,
+        "packScore": 45534,
+        "duration": 95.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 10,
+        "target": 42300
+      },
+      {
+        "mode": "challenge",
+        "key": 15,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 69817,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 115,
+        "overflow": 0,
+        "placed": 115,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 30,
+        "maxChain": 19,
+        "placeScore": 8215,
+        "packScore": 61602,
+        "duration": 100.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 19,
+        "target": 53200
+      },
+      {
+        "mode": "challenge",
+        "key": 16,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 53008,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 112,
+        "overflow": 0,
+        "placed": 112,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 29,
+        "maxChain": 7,
+        "placeScore": 7208,
+        "packScore": 45800,
+        "duration": 100.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 11,
+        "target": 41100
+      },
+      {
+        "mode": "challenge",
+        "key": 17,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 66665,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 117,
+        "overflow": 0,
+        "placed": 117,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 31,
+        "maxChain": 16,
+        "placeScore": 7732,
+        "packScore": 58933,
+        "duration": 100.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 11,
+        "target": 46500
+      },
+      {
+        "mode": "challenge",
+        "key": 18,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 74065,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 117,
+        "overflow": 0,
+        "placed": 117,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 31,
+        "maxChain": 28,
+        "placeScore": 7732,
+        "packScore": 66333,
+        "duration": 100.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 11,
+        "target": 46700
+      },
+      {
+        "mode": "challenge",
+        "key": 19,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 64853,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 113,
+        "overflow": 0,
+        "placed": 113,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 29,
+        "maxChain": 22,
+        "placeScore": 7320,
+        "packScore": 57533,
+        "duration": 100.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 11,
+        "target": 44000
+      },
+      {
+        "mode": "challenge",
+        "key": 20,
+        "seed": 19,
+        "theme": "region",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 67578,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 119,
+        "overflow": 0,
+        "placed": 119,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 31,
+        "maxChain": 10,
+        "placeScore": 7845,
+        "packScore": 59733,
+        "duration": 100.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 11,
+        "target": 49200
+      },
+      {
+        "mode": "challenge",
+        "key": 21,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 74252,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 119,
+        "overflow": 0,
+        "placed": 119,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 31,
+        "maxChain": 28,
+        "placeScore": 7919,
+        "packScore": 66333,
+        "duration": 100.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 11,
+        "target": 49100
+      },
+      {
+        "mode": "challenge",
+        "key": 22,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 65115,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 116,
+        "overflow": 0,
+        "placed": 116,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 29,
+        "maxChain": 22,
+        "placeScore": 7582,
+        "packScore": 57533,
+        "duration": 100.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 11,
+        "target": 46300
+      },
+      {
+        "mode": "challenge",
+        "key": 23,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 74252,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 126,
+        "overflow": 0,
+        "placed": 126,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 33,
+        "maxChain": 22,
+        "placeScore": 8519,
+        "packScore": 65733,
+        "duration": 105.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 12,
+        "target": 54300
+      },
+      {
+        "mode": "challenge",
+        "key": 24,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 65699,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 128,
+        "overflow": 0,
+        "placed": 128,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 33,
+        "maxChain": 9,
+        "placeScore": 8465,
+        "packScore": 57234,
+        "duration": 105.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 12,
+        "target": 54500
+      },
+      {
+        "mode": "challenge",
+        "key": 25,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 86540,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 124,
+        "overflow": 0,
+        "placed": 124,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 34,
+        "maxChain": 26,
+        "placeScore": 8807,
+        "packScore": 77733,
+        "duration": 105.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 20,
+        "target": 58900
+      },
+      {
+        "mode": "challenge",
+        "key": 26,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 69243,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 129,
+        "overflow": 0,
+        "placed": 129,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 28,
+        "maxChain": 7,
+        "placeScore": 8535,
+        "packScore": 60708,
+        "duration": 105.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 12,
+        "target": 48500
+      },
+      {
+        "mode": "challenge",
+        "key": 27,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 69355,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 130,
+        "overflow": 0,
+        "placed": 130,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 28,
+        "maxChain": 7,
+        "placeScore": 8647,
+        "packScore": 60708,
+        "duration": 105.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 12,
+        "target": 48600
+      },
+      {
+        "mode": "challenge",
+        "key": 28,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 64409,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 126,
+        "overflow": 0,
+        "placed": 126,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 28,
+        "maxChain": 7,
+        "placeScore": 8451,
+        "packScore": 55958,
+        "duration": 105.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 12,
+        "target": 46300
+      },
+      {
+        "mode": "challenge",
+        "key": 29,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 68329,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 132,
+        "overflow": 0,
+        "placed": 132,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 29,
+        "maxChain": 9,
+        "placeScore": 8871,
+        "packScore": 59458,
+        "duration": 105.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 13,
+        "target": 50500
+      },
+      {
+        "mode": "challenge",
+        "key": 30,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 77862,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 134,
+        "overflow": 0,
+        "placed": 134,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 29,
+        "maxChain": 12,
+        "placeScore": 9029,
+        "packScore": 68833,
+        "duration": 105.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 13,
+        "target": 51200
+      },
+      {
+        "mode": "challenge",
+        "key": 31,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 70281,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 136,
+        "overflow": 0,
+        "placed": 136,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 29,
+        "maxChain": 13,
+        "placeScore": 8948,
+        "packScore": 61333,
+        "duration": 110.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 13,
+        "target": 51300
+      },
+      {
+        "mode": "challenge",
+        "key": 32,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 70012,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 138,
+        "overflow": 0,
+        "placed": 138,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 29,
+        "maxChain": 12,
+        "placeScore": 9179,
+        "packScore": 60833,
+        "duration": 110.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 13,
+        "target": 53600
+      },
+      {
+        "mode": "challenge",
+        "key": 33,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 71022,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 142,
+        "overflow": 0,
+        "placed": 142,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 29,
+        "maxChain": 11,
+        "placeScore": 10021,
+        "packScore": 61001,
+        "duration": 110.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 14,
+        "target": 56400
+      },
+      {
+        "mode": "challenge",
+        "key": 34,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 79759,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 138,
+        "overflow": 0,
+        "placed": 138,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 31,
+        "maxChain": 13,
+        "placeScore": 9508,
+        "packScore": 70251,
+        "duration": 110.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 13,
+        "target": 53700
+      },
+      {
+        "mode": "challenge",
+        "key": 35,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 94057,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 139,
+        "overflow": 0,
+        "placed": 139,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 32,
+        "maxChain": 12,
+        "placeScore": 10806,
+        "packScore": 83251,
+        "duration": 110.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 23,
+        "target": 65600
+      },
+      {
+        "mode": "challenge",
+        "key": 36,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 95215,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 145,
+        "overflow": 0,
+        "placed": 145,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 32,
+        "maxChain": 18,
+        "placeScore": 10507,
+        "packScore": 84708,
+        "duration": 110.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 14,
+        "target": 59100
+      },
+      {
+        "mode": "challenge",
+        "key": 37,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 88353,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 141,
+        "overflow": 0,
+        "placed": 141,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 31,
+        "maxChain": 17,
+        "placeScore": 10020,
+        "packScore": 78333,
+        "duration": 110.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 13,
+        "target": 56200
+      },
+      {
+        "mode": "challenge",
+        "key": 38,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 87976,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 142,
+        "overflow": 0,
+        "placed": 142,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 32,
+        "maxChain": 14,
+        "placeScore": 10393,
+        "packScore": 77583,
+        "duration": 110.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 14,
+        "target": 58900
+      },
+      {
+        "mode": "challenge",
+        "key": 39,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 101082,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 155,
+        "overflow": 0,
+        "placed": 155,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 35,
+        "maxChain": 14,
+        "placeScore": 11374,
+        "packScore": 89708,
+        "duration": 115.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 15,
+        "target": 63500
+      },
+      {
+        "mode": "challenge",
+        "key": 40,
+        "seed": 19,
+        "theme": "promo",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 94143,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 152,
+        "overflow": 0,
+        "placed": 152,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 35,
+        "maxChain": 11,
+        "placeScore": 10935,
+        "packScore": 83208,
+        "duration": 115.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 15,
+        "target": 61700
+      },
+      {
+        "mode": "challenge",
+        "key": 41,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 92255,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 154,
+        "overflow": 0,
+        "placed": 154,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 34,
+        "maxChain": 14,
+        "placeScore": 11172,
+        "packScore": 81083,
+        "duration": 115.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 15,
+        "target": 62300
+      },
+      {
+        "mode": "challenge",
+        "key": 42,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 93296,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 158,
+        "overflow": 0,
+        "placed": 158,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 33,
+        "maxChain": 12,
+        "placeScore": 11671,
+        "packScore": 81625,
+        "duration": 115.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 15,
+        "target": 60800
+      },
+      {
+        "mode": "challenge",
+        "key": 43,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 88531,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 155,
+        "overflow": 0,
+        "placed": 155,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 32,
+        "maxChain": 12,
+        "placeScore": 11238,
+        "packScore": 77293,
+        "duration": 115.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 15,
+        "target": 56800
+      },
+      {
+        "mode": "challenge",
+        "key": 44,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 93893,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 156,
+        "overflow": 0,
+        "placed": 156,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 32,
+        "maxChain": 12,
+        "placeScore": 11350,
+        "packScore": 82543,
+        "duration": 115.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 15,
+        "target": 58700
+      },
+      {
+        "mode": "challenge",
+        "key": 45,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 107516,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 160,
+        "overflow": 0,
+        "placed": 160,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 33,
+        "maxChain": 14,
+        "placeScore": 12535,
+        "packScore": 94981,
+        "duration": 115.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 26,
+        "target": 71200
+      },
+      {
+        "mode": "challenge",
+        "key": 46,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 81476,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 157,
+        "overflow": 0,
+        "placed": 157,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 33,
+        "maxChain": 7,
+        "placeScore": 11433,
+        "packScore": 70043,
+        "duration": 115.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 15,
+        "target": 58900
+      },
+      {
+        "mode": "challenge",
+        "key": 47,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 95478,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 166,
+        "overflow": 0,
+        "placed": 166,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 35,
+        "maxChain": 12,
+        "placeScore": 12435,
+        "packScore": 83043,
+        "duration": 120.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 16,
+        "target": 64100
+      },
+      {
+        "mode": "challenge",
+        "key": 48,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 85614,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 169,
+        "overflow": 0,
+        "placed": 169,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 34,
+        "maxChain": 6,
+        "placeScore": 12571,
+        "packScore": 73043,
+        "duration": 120.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 16,
+        "target": 66200
+      },
+      {
+        "mode": "challenge",
+        "key": 49,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 88887,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 167,
+        "overflow": 0,
+        "placed": 167,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 34,
+        "maxChain": 11,
+        "placeScore": 12344,
+        "packScore": 76543,
+        "duration": 120.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 16,
+        "target": 64900
+      },
+      {
+        "mode": "challenge",
+        "key": 50,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 100888,
+        "grade": "S",
+        "stars": 3,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 168,
+        "overflow": 0,
+        "placed": 168,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 34,
+        "maxChain": 9,
+        "placeScore": 12345,
+        "packScore": 88543,
+        "duration": 120.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 16,
+        "target": 65700
+      },
+      {
+        "mode": "challenge",
+        "key": 51,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 2,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 113613,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 175,
+        "overflow": 0,
+        "placed": 175,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 35,
+        "maxChain": 18,
+        "placeScore": 13071,
+        "packScore": 100542,
+        "duration": 120.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 17,
+        "target": 88700
+      },
+      {
+        "mode": "challenge",
+        "key": 52,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 2,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 88407,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 170,
+        "overflow": 0,
+        "placed": 170,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 34,
+        "maxChain": 10,
+        "placeScore": 12614,
+        "packScore": 75793,
+        "duration": 120.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 16,
+        "target": 83500
+      },
+      {
+        "mode": "challenge",
+        "key": 53,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 2,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 96171,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 173,
+        "overflow": 0,
+        "placed": 173,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 35,
+        "maxChain": 10,
+        "placeScore": 12878,
+        "packScore": 83293,
+        "duration": 120.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 17,
+        "target": 87300
+      },
+      {
+        "mode": "challenge",
+        "key": 54,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 2,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 94493,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 176,
+        "overflow": 0,
+        "placed": 176,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 34,
+        "maxChain": 10,
+        "placeScore": 13200,
+        "packScore": 81293,
+        "duration": 120.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 17,
+        "target": 88900
+      },
+      {
+        "mode": "challenge",
+        "key": 55,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 5,
+        "belts": 2,
+        "stock": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 124557,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 181,
+        "overflow": 0,
+        "placed": 181,
+        "wrong": 0,
+        "rejected": 3,
+        "packs": 36,
+        "maxChain": 27,
+        "placeScore": 14576,
+        "packScore": 109981,
+        "duration": 125.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 30,
+        "target": 103100
+      },
+      {
+        "mode": "challenge",
+        "key": 56,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 93912,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 182,
+        "overflow": 0,
+        "placed": 182,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 30,
+        "maxChain": 13,
+        "placeScore": 13662,
+        "packScore": 80250,
+        "duration": 125.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 17,
+        "target": 85300
+      },
+      {
+        "mode": "challenge",
+        "key": 57,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 102073,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 188,
+        "overflow": 0,
+        "placed": 188,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 30,
+        "maxChain": 10,
+        "placeScore": 14173,
+        "packScore": 87900,
+        "duration": 125.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 18,
+        "target": 86600
+      },
+      {
+        "mode": "challenge",
+        "key": 58,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 99016,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 184,
+        "overflow": 0,
+        "placed": 184,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 29,
+        "maxChain": 10,
+        "placeScore": 13666,
+        "packScore": 85350,
+        "duration": 125.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 18,
+        "target": 84900
+      },
+      {
+        "mode": "challenge",
+        "key": 59,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 89369,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 186,
+        "overflow": 0,
+        "placed": 186,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 29,
+        "maxChain": 7,
+        "placeScore": 14219,
+        "packScore": 75150,
+        "duration": 125.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 18,
+        "target": 87200
+      },
+      {
+        "mode": "challenge",
+        "key": 60,
+        "seed": 19,
+        "theme": "fresh",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 98943,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 191,
+        "overflow": 0,
+        "placed": 191,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 30,
+        "maxChain": 8,
+        "placeScore": 14793,
+        "packScore": 84150,
+        "duration": 125.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 19,
+        "target": 91400
+      },
+      {
+        "mode": "challenge",
+        "key": 61,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 93293,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 189,
+        "overflow": 0,
+        "placed": 189,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 30,
+        "maxChain": 8,
+        "placeScore": 14243,
+        "packScore": 79050,
+        "duration": 125.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 18,
+        "target": 89000
+      },
+      {
+        "mode": "challenge",
+        "key": 62,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 91249,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 190,
+        "overflow": 0,
+        "placed": 190,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 30,
+        "maxChain": 8,
+        "placeScore": 14449,
+        "packScore": 76800,
+        "duration": 125.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 18,
+        "target": 89000
+      },
+      {
+        "mode": "challenge",
+        "key": 63,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 123414,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 203,
+        "overflow": 0,
+        "placed": 203,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 32,
+        "maxChain": 12,
+        "placeScore": 15864,
+        "packScore": 107550,
+        "duration": 130.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 20,
+        "target": 98600
+      },
+      {
+        "mode": "challenge",
+        "key": 64,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 121086,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 199,
+        "overflow": 0,
+        "placed": 199,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 32,
+        "maxChain": 12,
+        "placeScore": 15336,
+        "packScore": 105750,
+        "duration": 130.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 19,
+        "target": 94500
+      },
+      {
+        "mode": "challenge",
+        "key": 65,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 122506,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 201,
+        "overflow": 0,
+        "placed": 201,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 31,
+        "maxChain": 11,
+        "placeScore": 16531,
+        "packScore": 105975,
+        "duration": 130.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 33,
+        "target": 109200
+      },
+      {
+        "mode": "challenge",
+        "key": 66,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 113409,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 205,
+        "overflow": 0,
+        "placed": 205,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 32,
+        "maxChain": 11,
+        "placeScore": 16059,
+        "packScore": 97350,
+        "duration": 130.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 20,
+        "target": 100900
+      },
+      {
+        "mode": "challenge",
+        "key": 67,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 121506,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 202,
+        "overflow": 0,
+        "placed": 202,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 32,
+        "maxChain": 12,
+        "placeScore": 15606,
+        "packScore": 105900,
+        "duration": 130.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 20,
+        "target": 96700
+      },
+      {
+        "mode": "challenge",
+        "key": 68,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 117339,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 204,
+        "overflow": 0,
+        "placed": 204,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 32,
+        "maxChain": 10,
+        "placeScore": 15939,
+        "packScore": 101400,
+        "duration": 130.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 20,
+        "target": 99600
+      },
+      {
+        "mode": "challenge",
+        "key": 69,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 115877,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 208,
+        "overflow": 0,
+        "placed": 208,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 31,
+        "maxChain": 10,
+        "placeScore": 16277,
+        "packScore": 99600,
+        "duration": 130.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 20,
+        "target": 101900
+      },
+      {
+        "mode": "challenge",
+        "key": 70,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 121165,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 204,
+        "overflow": 0,
+        "placed": 204,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 32,
+        "maxChain": 9,
+        "placeScore": 15865,
+        "packScore": 105300,
+        "duration": 130.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 20,
+        "target": 101600
+      },
+      {
+        "mode": "challenge",
+        "key": 71,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 131382,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 217,
+        "overflow": 0,
+        "placed": 217,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 36,
+        "maxChain": 11,
+        "placeScore": 17082,
+        "packScore": 114300,
+        "duration": 135.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 21,
+        "target": 110300
+      },
+      {
+        "mode": "challenge",
+        "key": 72,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 113062,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 217,
+        "overflow": 0,
+        "placed": 217,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 34,
+        "maxChain": 8,
+        "placeScore": 17062,
+        "packScore": 96000,
+        "duration": 135.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 21,
+        "target": 105800
+      },
+      {
+        "mode": "challenge",
+        "key": 73,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 125621,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 219,
+        "overflow": 0,
+        "placed": 219,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 35,
+        "maxChain": 14,
+        "placeScore": 17321,
+        "packScore": 108300,
+        "duration": 135.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 21,
+        "target": 113400
+      },
+      {
+        "mode": "challenge",
+        "key": 74,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 125099,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 219,
+        "overflow": 0,
+        "placed": 219,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 35,
+        "maxChain": 12,
+        "placeScore": 17249,
+        "packScore": 107850,
+        "duration": 135.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 21,
+        "target": 111800
+      },
+      {
+        "mode": "challenge",
+        "key": 75,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 137576,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 218,
+        "overflow": 0,
+        "placed": 218,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 35,
+        "maxChain": 9,
+        "placeScore": 17801,
+        "packScore": 119775,
+        "duration": 135.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 36,
+        "target": 121000
+      },
+      {
+        "mode": "challenge",
+        "key": 76,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 114452,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 220,
+        "overflow": 0,
+        "placed": 220,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 36,
+        "maxChain": 8,
+        "placeScore": 17102,
+        "packScore": 97350,
+        "duration": 135.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 21,
+        "target": 113800
+      },
+      {
+        "mode": "challenge",
+        "key": 77,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 131087,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 221,
+        "overflow": 0,
+        "placed": 221,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 38,
+        "maxChain": 9,
+        "placeScore": 17237,
+        "packScore": 113850,
+        "duration": 135.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 22,
+        "target": 113300
+      },
+      {
+        "mode": "challenge",
+        "key": 78,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 123143,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 220,
+        "overflow": 0,
+        "placed": 220,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 37,
+        "maxChain": 9,
+        "placeScore": 17093,
+        "packScore": 106050,
+        "duration": 135.017,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 21,
+        "target": 109400
+      },
+      {
+        "mode": "challenge",
+        "key": 79,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 131760,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 231,
+        "overflow": 0,
+        "placed": 231,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 39,
+        "maxChain": 8,
+        "placeScore": 17910,
+        "packScore": 113850,
+        "duration": 140,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 23,
+        "target": 119700
+      },
+      {
+        "mode": "challenge",
+        "key": 80,
+        "seed": 19,
+        "theme": "night",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 135493,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 231,
+        "overflow": 0,
+        "placed": 231,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 38,
+        "maxChain": 10,
+        "placeScore": 18043,
+        "packScore": 117450,
+        "duration": 140,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 23,
+        "target": 118700
+      },
+      {
+        "mode": "challenge",
+        "key": 81,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 151727,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 233,
+        "overflow": 0,
+        "placed": 233,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 38,
+        "maxChain": 17,
+        "placeScore": 18377,
+        "packScore": 133350,
+        "duration": 140,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 23,
+        "target": 119400
+      },
+      {
+        "mode": "challenge",
+        "key": 82,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 146522,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 235,
+        "overflow": 0,
+        "placed": 235,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 39,
+        "maxChain": 12,
+        "placeScore": 18272,
+        "packScore": 128250,
+        "duration": 140,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 23,
+        "target": 124400
+      },
+      {
+        "mode": "challenge",
+        "key": 83,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 146194,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 236,
+        "overflow": 0,
+        "placed": 236,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 38,
+        "maxChain": 16,
+        "placeScore": 18544,
+        "packScore": 127650,
+        "duration": 140,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 23,
+        "target": 123400
+      },
+      {
+        "mode": "challenge",
+        "key": 84,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 149201,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 236,
+        "overflow": 0,
+        "placed": 236,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 38,
+        "maxChain": 16,
+        "placeScore": 18551,
+        "packScore": 130650,
+        "duration": 140,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 23,
+        "target": 121500
+      },
+      {
+        "mode": "challenge",
+        "key": 85,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 160109,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 238,
+        "overflow": 0,
+        "placed": 238,
+        "wrong": 0,
+        "rejected": 1,
+        "packs": 40,
+        "maxChain": 14,
+        "placeScore": 19634,
+        "packScore": 140475,
+        "duration": 140,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 39,
+        "target": 139400
+      },
+      {
+        "mode": "challenge",
+        "key": 86,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 163230,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 239,
+        "overflow": 0,
+        "placed": 239,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 40,
+        "maxChain": 17,
+        "placeScore": 18780,
+        "packScore": 144450,
+        "duration": 140,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 23,
+        "target": 124500
+      },
+      {
+        "mode": "challenge",
+        "key": 87,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 160081,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 245,
+        "overflow": 0,
+        "placed": 245,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 41,
+        "maxChain": 15,
+        "placeScore": 19231,
+        "packScore": 140850,
+        "duration": 145,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 127800
+      },
+      {
+        "mode": "challenge",
+        "key": 88,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 145259,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 248,
+        "overflow": 0,
+        "placed": 248,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 41,
+        "maxChain": 13,
+        "placeScore": 19109,
+        "packScore": 126150,
+        "duration": 145,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 131800
+      },
+      {
+        "mode": "challenge",
+        "key": 89,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 164423,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 249,
+        "overflow": 0,
+        "placed": 249,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 43,
+        "maxChain": 15,
+        "placeScore": 19073,
+        "packScore": 145350,
+        "duration": 145,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 130500
+      },
+      {
+        "mode": "challenge",
+        "key": 90,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 143634,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 249,
+        "overflow": 0,
+        "placed": 249,
+        "wrong": 0,
+        "rejected": 3,
+        "packs": 41,
+        "maxChain": 9,
+        "placeScore": 19584,
+        "packScore": 124050,
+        "duration": 145,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 130800
+      },
+      {
+        "mode": "challenge",
+        "key": 91,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 160986,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 249,
+        "overflow": 0,
+        "placed": 249,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 42,
+        "maxChain": 24,
+        "placeScore": 18936,
+        "packScore": 142050,
+        "duration": 145,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 133100
+      },
+      {
+        "mode": "challenge",
+        "key": 92,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 157478,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 249,
+        "overflow": 0,
+        "placed": 249,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 41,
+        "maxChain": 20,
+        "placeScore": 19028,
+        "packScore": 138450,
+        "duration": 145,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 130100
+      },
+      {
+        "mode": "challenge",
+        "key": 93,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 142455,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 248,
+        "overflow": 0,
+        "placed": 248,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 40,
+        "maxChain": 10,
+        "placeScore": 19305,
+        "packScore": 123150,
+        "duration": 145,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 130100
+      },
+      {
+        "mode": "challenge",
+        "key": 94,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 142349,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 249,
+        "overflow": 1,
+        "placed": 249,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 42,
+        "maxChain": 8,
+        "placeScore": 18899,
+        "packScore": 123450,
+        "duration": 145,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 131800
+      },
+      {
+        "mode": "challenge",
+        "key": 95,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 191852,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 260,
+        "overflow": 0,
+        "placed": 260,
+        "wrong": 0,
+        "rejected": 3,
+        "packs": 43,
+        "maxChain": 17,
+        "placeScore": 21002,
+        "packScore": 170850,
+        "duration": 150,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 42,
+        "target": 158600
+      },
+      {
+        "mode": "challenge",
+        "key": 96,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 174576,
+        "grade": "A",
+        "stars": 2,
+        "cleared": true,
+        "failed": false,
+        "maxCombo": 257,
+        "overflow": 2,
+        "placed": 257,
+        "wrong": 0,
+        "rejected": 5,
+        "packs": 43,
+        "maxChain": 15,
+        "placeScore": 19476,
+        "packScore": 155100,
+        "duration": 150,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 25,
+        "target": 140900
+      },
+      {
+        "mode": "challenge",
+        "key": 97,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 173621,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": true,
+        "maxCombo": 249,
+        "overflow": 3,
+        "placed": 249,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 42,
+        "maxChain": 18,
+        "placeScore": 18821,
+        "packScore": 154800,
+        "duration": 145.383,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 135600
+      },
+      {
+        "mode": "challenge",
+        "key": 98,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 169806,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": true,
+        "maxCombo": 248,
+        "overflow": 3,
+        "placed": 248,
+        "wrong": 0,
+        "rejected": 4,
+        "packs": 41,
+        "maxChain": 12,
+        "placeScore": 18906,
+        "packScore": 150900,
+        "duration": 145.117,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 24,
+        "target": 133000
+      },
+      {
+        "mode": "challenge",
+        "key": 99,
+        "seed": 19,
+        "theme": "mega",
+        "cols": 6,
+        "belts": 2,
+        "stock": [
+          5,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        "score": 170285,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": true,
+        "maxCombo": 257,
+        "overflow": 3,
+        "placed": 257,
+        "wrong": 0,
+        "rejected": 3,
+        "packs": 43,
+        "maxChain": 10,
+        "placeScore": 19935,
+        "packScore": 150350,
+        "duration": 148.967,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 25,
+        "target": 141800
+      },
+      {
+        "mode": "daily",
+        "key": "2026-12-13",
+        "seed": 3652600588,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 315887,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": true,
+        "maxCombo": 447,
+        "overflow": 3,
+        "placed": 447,
+        "wrong": 0,
+        "rejected": 2,
+        "packs": 109,
+        "maxChain": 39,
+        "placeScore": 32686,
+        "packScore": 283201,
+        "duration": 283.067,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 44,
+        "target": 3000
+      },
+      {
+        "mode": "daily",
+        "key": "2026-12-14",
+        "seed": 3635822969,
+        "theme": "fresh",
+        "cols": 4,
+        "belts": 2,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 321960,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": true,
+        "maxCombo": 404,
+        "overflow": 3,
+        "placed": 404,
+        "wrong": 0,
+        "rejected": 9,
+        "packs": 88,
+        "maxChain": 74,
+        "placeScore": 31292,
+        "packScore": 290668,
+        "duration": 244.65,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 38,
+        "target": 3000
+      },
+      {
+        "mode": "daily",
+        "key": "2026-12-15",
+        "seed": 3619045350,
+        "theme": "promo",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 418133,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": true,
+        "maxCombo": 478,
+        "overflow": 3,
+        "placed": 478,
+        "wrong": 0,
+        "rejected": 8,
+        "packs": 132,
+        "maxChain": 109,
+        "placeScore": 37100,
+        "packScore": 381033,
+        "duration": 295.6,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 47,
+        "target": 3000
+      },
+      {
+        "mode": "daily",
+        "key": "2026-12-16",
+        "seed": 3602267731,
+        "theme": "night",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "score": 335789,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": true,
+        "maxCombo": 448,
+        "overflow": 3,
+        "placed": 448,
+        "wrong": 0,
+        "rejected": 5,
+        "packs": 120,
+        "maxChain": 79,
+        "placeScore": 33323,
+        "packScore": 302466,
+        "duration": 288.283,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 44,
+        "target": 3000
+      },
+      {
+        "mode": "daily",
+        "key": "2026-12-17",
+        "seed": 3585490112,
+        "theme": "mega",
+        "cols": 4,
+        "belts": 1,
+        "stock": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "score": 380633,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": false,
+        "maxCombo": 497,
+        "overflow": 0,
+        "placed": 497,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 108,
+        "maxChain": 61,
+        "placeScore": 39508,
+        "packScore": 341125,
+        "duration": 300,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 49,
+        "target": 3000
+      },
+      {
+        "mode": "relax",
+        "key": "easy",
+        "seed": 19,
+        "theme": "region",
+        "cols": 2,
+        "belts": 1,
+        "stock": [
+          2,
+          0
+        ],
+        "score": 374720,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": false,
+        "maxCombo": 1599,
+        "overflow": 0,
+        "placed": 1599,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 533,
+        "maxChain": 3,
+        "placeScore": 87920,
+        "packScore": 286800,
+        "duration": 3600,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 159,
+        "target": 0
+      },
+      {
+        "mode": "relax",
+        "key": "mild",
+        "seed": 19,
+        "theme": "promo",
+        "cols": 3,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0
+        ],
+        "score": 692434,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": false,
+        "maxCombo": 2181,
+        "overflow": 0,
+        "placed": 2181,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 619,
+        "maxChain": 6,
+        "placeScore": 126768,
+        "packScore": 565666,
+        "duration": 3600,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 218,
+        "target": 0
+      },
+      {
+        "mode": "relax",
+        "key": "brisk",
+        "seed": 19,
+        "theme": "mega",
+        "cols": 3,
+        "belts": 1,
+        "stock": [
+          3,
+          0,
+          0
+        ],
+        "score": 1022720,
+        "grade": "C",
+        "stars": 0,
+        "cleared": false,
+        "failed": false,
+        "maxCombo": 2823,
+        "overflow": 0,
+        "placed": 2823,
+        "wrong": 0,
+        "rejected": 0,
+        "packs": 749,
+        "maxChain": 9,
+        "placeScore": 174753,
+        "packScore": 847967,
+        "duration": 3600,
+        "propsUsed": {
+          "breath": 0,
+          "clear": 0,
+          "helper": 0
+        },
+        "shortfall": 0,
+        "packsNeeded": 0,
+        "vipPlaced": 282,
+        "target": 0
+      }
+    ]
+  },
+  "browsers": {
+    "B28": {
+      "revision": "r01",
+      "source": "7b2f33a79dd48f86421b41fcb9632779d91b48e9243defe86f0e4a0710055eb5",
+      "result": {
+        "views": 108,
+        "rects": 296,
+        "inside": 1480,
+        "outside": 1184,
+        "cancel": 740,
+        "second": 148,
+        "drag": 12,
+        "touchScenarios": [
+          "南区件拖放",
+          "滑出移回",
+          "第二指",
+          "三弹窗各两处背景点按"
+        ],
+        "chrome": "159.0.8154.108",
+        "touchViewports": 6
+      }
+    },
+    "B29": {
+      "revision": "r01",
+      "source": "de08c7f7d910c938caabc95d1b1827c81a1b3d906334b54904400b4fa83830ee",
+      "result": {
+        "node": "v24.19.0",
+        "chrome": "159.0.8154.108",
+        "states": 24,
+        "files": 192,
+        "widthChecks": 6,
+        "normalAndReducedPulses": [
+          0.14
+        ],
+        "readings": 864,
+        "errors": []
+      }
+    },
+    "B30": {
+      "revision": "r01",
+      "source": "45d9fc257b00e8969bfa9c9413b8c6c5f4e162a30a9bc4a0388de083e6b64716",
+      "result": {
+        "node": "v24.19.0",
+        "chrome": "159.0.8154.108",
+        "files": 224,
+        "centers": 500,
+        "gaps": 388,
+        "viewports": 6,
+        "rules": 15,
+        "animationFrameHashes": [
+          "705d096437fcf9",
+          "610f5aaa328334",
+          "70b555824bae87",
+          "55fbf40f82a72a",
+          "c39d810b02e183",
+          "c39d810b02e183",
+          "96432a730a2bcf",
+          "452c06d2dc3011"
+        ],
+        "errors": []
+      }
+    },
+    "B31": {
+      "revision": "r02",
+      "source": "b48b0e727ed20d58a2a753e635462e3566a08df02d97d49cc336fde7cc012303",
+      "result": {
+        "chrome": "159.0.8154.108",
+        "scope": "离线校样",
+        "pairs": 84,
+        "probes": 672,
+        "cancel": 336,
+        "second": 84,
+        "miss": 84,
+        "layouts": [
+          320,
+          360,
+          390,
+          430,
+          768,
+          1081,
+          1366
+        ],
+        "touchAndMouse": true,
+        "liveChanged": true,
+        "reducedStill": true,
+        "strips": 263,
+        "errors": []
+      }
+    },
+    "B32": {
+      "revision": "r01",
+      "source": "ed7b01bfa703bbeffbd247285bba85d5124670be23951e2e749ef59de539b1f6",
+      "result": {
+        "chrome": "159.0.8154.108",
+        "pairs": 140,
+        "steps": 27,
+        "widths": [
+          320,
+          360,
+          390,
+          430,
+          768,
+          901,
+          1080,
+          1241,
+          1366
+        ],
+        "errors": []
+      }
+    },
+    "B33": {
+      "revision": "r01",
+      "source": "d48197310cc0c4c44898574f99272d87d2e56f2c83910629f8c7840065b5cf84",
+      "result": {
+        "scope": "B33 离线校样",
+        "replays": 432,
+        "grabs": 84,
+        "borders": 144,
+        "offsets": [
+          {
+            "id": "360x640",
+            "key": "left",
+            "face": 41.8,
+            "previousCenter": 22.43
+          },
+          {
+            "id": "360x640",
+            "key": "right",
+            "face": 41.8,
+            "previousCenter": 22.43
+          },
+          {
+            "id": "390x845",
+            "key": "left",
+            "face": 41.7,
+            "previousCenter": 29.61
+          },
+          {
+            "id": "390x845",
+            "key": "right",
+            "face": 41.7,
+            "previousCenter": 29.61
+          },
+          {
+            "id": "430x932",
+            "key": "left",
+            "face": 41.7,
+            "previousCenter": 32.65
+          },
+          {
+            "id": "430x932",
+            "key": "right",
+            "face": 41.7,
+            "previousCenter": 32.65
+          },
+          {
+            "id": "360x840",
+            "key": "left",
+            "face": 41.7,
+            "previousCenter": 27.33
+          },
+          {
+            "id": "360x840",
+            "key": "right",
+            "face": 41.7,
+            "previousCenter": 27.33
+          }
+        ],
+        "pairs": 72,
+        "interruptions": 21,
+        "widths": [
+          320,
+          360,
+          390,
+          430,
+          768,
+          901,
+          1100,
+          1251,
+          1366
+        ],
+        "errors": [],
+        "chrome": "159.0.8154.108"
+      }
+    },
+    "B34": {
+      "revision": "r01",
+      "source": "f556512bdcb5aa78533c20b11e722fd3427051b2f4604f7af91f4aadc1c20422",
+      "result": {
+        "scope": "B34 R01 离线回放",
+        "cases": {
+          "plain": {
+            "peakParticles": 8,
+            "peakScores": 1,
+            "cues": [
+              600
+            ],
+            "peakParticleAt": 600,
+            "peakScoreAt": 600,
+            "score": 1833,
+            "packs": 1
+          },
+          "vip": {
+            "peakParticles": 14,
+            "peakScores": 1,
+            "cues": [
+              600
+            ],
+            "peakParticleAt": 600,
+            "peakScoreAt": 600,
+            "score": 1945,
+            "packs": 1
+          },
+          "alert": {
+            "peakParticles": 8,
+            "peakScores": 1,
+            "cues": [
+              600
+            ],
+            "peakParticleAt": 600,
+            "peakScoreAt": 600,
+            "score": 2033,
+            "packs": 1
+          },
+          "rush": {
+            "peakParticles": 14,
+            "peakScores": 1,
+            "cues": [
+              600
+            ],
+            "peakParticleAt": 600,
+            "peakScoreAt": 600,
+            "score": 56790,
+            "packs": 3
+          },
+          "peak": {
+            "peakParticles": 14,
+            "peakScores": 1,
+            "cues": [
+              600,
+              1800,
+              3360
+            ],
+            "peakParticleAt": 600,
+            "peakScoreAt": 600,
+            "score": 8447,
+            "packs": 5
+          },
+          "pair": {
+            "peakParticles": 14,
+            "peakScores": 1,
+            "cues": [
+              600
+            ],
+            "peakParticleAt": 600,
+            "peakScoreAt": 600,
+            "score": 526,
+            "packs": 2
+          },
+          "edge": {
+            "peakParticles": 28,
+            "peakScores": 2,
+            "cues": [
+              600,
+              851
+            ],
+            "peakParticleAt": 851,
+            "peakScoreAt": 851,
+            "score": 1301,
+            "packs": 3
+          }
+        },
+        "hz": [
+          20,
+          30,
+          60
+        ],
+        "sizes": [
+          "360x640",
+          "390x845",
+          "430x932",
+          "360x840"
+        ],
+        "sound": {
+          "video": [
+            780,
+            1690,
+            11
+          ],
+          "peaks": [
+            600,
+            2200,
+            3800,
+            5400,
+            7200,
+            8400,
+            9960
+          ]
+        },
+        "errors": []
+      }
+    },
+    "B35": {
+      "revision": "r01",
+      "source": "ac8f3f99cd7ded0c2dbe145e2f91a234ccb6bcd41777ff33c3ae5a9920471bc7",
+      "result": {
+        "scope": "B35 独立离线动画",
+        "clips": 11,
+        "contacts": {
+          "send": [
+            600
+          ],
+          "chain": [
+            600
+          ],
+          "alarm": [
+            600
+          ],
+          "cut": [
+            600,
+            1640
+          ],
+          "dual": []
+        },
+        "samples": 2301,
+        "protectedFrames": 64,
+        "layouts": {
+          "360x640": {
+            "deskWidth": 54,
+            "homeWidth": 169,
+            "results": {
+              "win": {
+                "stars": 3,
+                "buttons": 3
+              },
+              "loss": {
+                "stars": 0,
+                "buttons": 2
+              },
+              "rest": {
+                "stars": 0,
+                "buttons": 2
+              }
+            }
+          },
+          "390x845": {
+            "deskWidth": 68,
+            "homeWidth": 247,
+            "results": {
+              "win": {
+                "stars": 3,
+                "buttons": 3
+              },
+              "loss": {
+                "stars": 0,
+                "buttons": 2
+              },
+              "rest": {
+                "stars": 0,
+                "buttons": 2
+              }
+            }
+          },
+          "430x932": {
+            "deskWidth": 68,
+            "homeWidth": 270,
+            "results": {
+              "win": {
+                "stars": 3,
+                "buttons": 3
+              },
+              "loss": {
+                "stars": 0,
+                "buttons": 2
+              },
+              "rest": {
+                "stars": 0,
+                "buttons": 2
+              }
+            }
+          },
+          "360x840": {
+            "deskWidth": 68,
+            "homeWidth": 248,
+            "results": {
+              "win": {
+                "stars": 3,
+                "buttons": 3
+              },
+              "loss": {
+                "stars": 0,
+                "buttons": 2
+              },
+              "rest": {
+                "stars": 0,
+                "buttons": 2
+              }
+            }
+          }
+        },
+        "browser": [
+          "360x640",
+          "390x845",
+          "430x932",
+          "360x840"
+        ],
+        "errors": [],
+        "video": {
+          "width": 1080,
+          "height": 960,
+          "duration": 23.7,
+          "peaks": [
+            8467,
+            9900,
+            11567,
+            13633,
+            14673,
+            15967
+          ]
+        }
+      }
+    },
+    "B36": {
+      "revision": "r01",
+      "source": "9ed81e850fc6141f737949f4724bdfea7a4b2e145c4bc07883dfc7f87f9a101e",
+      "result": {
+        "scope": "B36 离线校样",
+        "pages": 672,
+        "rectangles": 8288,
+        "minSide": 44,
+        "minGap": 8,
+        "minFont": 13,
+        "dates": [
+          {
+            "date": "2026-12-17",
+            "title": "超级云仓年货潮",
+            "seed": 3585490112,
+            "tag": "#3CC0",
+            "belts": 1,
+            "cols": 4,
+            "slots": 5,
+            "scale": true,
+            "bin": false,
+            "scan": false,
+            "theme": "mega"
+          },
+          {
+            "date": "2026-12-16",
+            "title": "盲盒潮玩夜市",
+            "seed": 3602267731,
+            "tag": "#3E53",
+            "belts": 1,
+            "cols": 4,
+            "slots": 4,
+            "scale": false,
+            "bin": false,
+            "scan": true,
+            "theme": "night"
+          },
+          {
+            "date": "2026-12-15",
+            "title": "星夜双十一潮",
+            "seed": 3619045350,
+            "tag": "#3FE6",
+            "belts": 1,
+            "cols": 4,
+            "slots": 4,
+            "scale": false,
+            "bin": false,
+            "scan": false,
+            "theme": "promo"
+          },
+          {
+            "date": "2026-12-14",
+            "title": "双带鲜活狂飙夜",
+            "seed": 3635822969,
+            "tag": "#4179",
+            "belts": 2,
+            "cols": 4,
+            "slots": 5,
+            "scale": false,
+            "bin": false,
+            "scan": false,
+            "theme": "fresh"
+          },
+          {
+            "date": "2026-12-13",
+            "title": "电商售后退货潮",
+            "seed": 3652600588,
+            "tag": "#430C",
+            "belts": 1,
+            "cols": 4,
+            "slots": 4,
+            "scale": false,
+            "bin": true,
+            "scan": true,
+            "theme": "promo"
+          }
+        ],
+        "tests": {
+          "chapters": 10,
+          "levels": 99,
+          "facilities": 6,
+          "upgrades": 21,
+          "taskCash": 600,
+          "signDays": 14,
+          "bookPairs": 30,
+          "filters": 4,
+          "days": 5
+        },
+        "browser": [
+          "360x640",
+          "390x845",
+          "430x932",
+          "360x840"
+        ],
+        "errors": [],
+        "atlas": [
+          {
+            "id": "n_box",
+            "name": "标准纸箱",
+            "card": 1.854,
+            "lock": 0.906
+          },
+          {
+            "id": "n_doc",
+            "name": "文件袋",
+            "card": 1.373,
+            "lock": 1.748
+          },
+          {
+            "id": "n_soft",
+            "name": "快递软包",
+            "card": 1.478,
+            "lock": 1.84
+          },
+          {
+            "id": "n_shoe",
+            "name": "限量鞋盒",
+            "card": 1.921,
+            "lock": 2.156
+          },
+          {
+            "id": "n_gift",
+            "name": "精美礼盒",
+            "card": 2.021,
+            "lock": 2.47
+          },
+          {
+            "id": "n_book",
+            "name": "一箱书",
+            "card": 1.941,
+            "lock": 1.693
+          },
+          {
+            "id": "n_cloth",
+            "name": "换季衣物袋",
+            "card": 2.729,
+            "lock": 2.759
+          },
+          {
+            "id": "n_misc",
+            "name": "日用杂物箱",
+            "card": 2.02,
+            "lock": 1.51
+          },
+          {
+            "id": "s_furniture",
+            "name": "大件家具",
+            "card": 1.246,
+            "lock": 2.132
+          },
+          {
+            "id": "s_fresh",
+            "name": "生鲜冷链",
+            "card": 1.888,
+            "lock": 1.966
+          },
+          {
+            "id": "s_china",
+            "name": "易碎瓷器",
+            "card": 1.947,
+            "lock": 1.612
+          },
+          {
+            "id": "s_pet",
+            "name": "会动的盲盒箱",
+            "card": 1.708,
+            "lock": 1.981
+          },
+          {
+            "id": "s_cod",
+            "name": "污损面单件",
+            "card": 1.43,
+            "lock": 1.74
+          },
+          {
+            "id": "s_express",
+            "name": "同城急件",
+            "card": 1.468,
+            "lock": 1.565
+          },
+          {
+            "id": "s_return",
+            "name": "七天退货件",
+            "card": 2.038,
+            "lock": 1.937
+          },
+          {
+            "id": "s_heavy",
+            "name": "超重工业件",
+            "card": 1.5,
+            "lock": 1.6
+          },
+          {
+            "id": "s_blind",
+            "name": "潮玩盲盒",
+            "card": 1.889,
+            "lock": 1.951
+          },
+          {
+            "id": "s_med",
+            "name": "同城急药",
+            "card": 2.124,
+            "lock": 2.306
+          },
+          {
+            "id": "s_cake",
+            "name": "生日蛋糕",
+            "card": 2.808,
+            "lock": 2.907
+          },
+          {
+            "id": "s_luggage",
+            "name": "大号行李箱",
+            "card": 1.181,
+            "lock": 1.59
+          },
+          {
+            "id": "w_litter",
+            "name": "巨重猫砂",
+            "card": 2.363,
+            "lock": 2.411
+          },
+          {
+            "id": "w_bacon",
+            "name": "渗油腊肉",
+            "card": 1.684,
+            "lock": 1.89
+          },
+          {
+            "id": "w_fish",
+            "name": "活蹦乱跳鱼",
+            "card": 2.777,
+            "lock": 2.227
+          },
+          {
+            "id": "w_dumbbell",
+            "name": "一对哑铃",
+            "card": 2.89,
+            "lock": 2.671
+          },
+          {
+            "id": "w_keyboard",
+            "name": "客制化键盘",
+            "card": 1.503,
+            "lock": 1.769
+          },
+          {
+            "id": "w_durian",
+            "name": "开口金枕榴莲",
+            "card": 1.398,
+            "lock": 2.371
+          },
+          {
+            "id": "w_icecream",
+            "name": "一箱雪糕",
+            "card": 2.551,
+            "lock": 2.012
+          },
+          {
+            "id": "w_letter",
+            "name": "手写情书",
+            "card": 3.068,
+            "lock": 2.489
+          },
+          {
+            "id": "w_boss",
+            "name": "老板的快递",
+            "card": 1.436,
+            "lock": 2.24
+          },
+          {
+            "id": "w_mystery",
+            "name": "神秘退回古董",
+            "card": 2.216,
+            "lock": 2.199
+          }
+        ],
+        "contrast": {
+          "tested": 2182,
+          "min": 4.66,
+          "where": [
+            "360x640",
+            "sign",
+            "",
+            "+50 好评"
+          ],
+          "under": []
+        }
+      }
+    },
+    "B37": {
+      "revision": "r01",
+      "source": "d7827715b4af6dbae619a584063e7ab22a696994ef86045c96ec58b4f563bf30",
+      "result": {
+        "scope": "B37 离线校样",
+        "pages": 151,
+        "rectangles": 424,
+        "minSide": 44,
+        "minGap": 8,
+        "minFont": 13,
+        "samples": [
+          "pause",
+          "dailyPause",
+          "relax",
+          "free",
+          "stock",
+          "buy",
+          "short",
+          "none",
+          "empty",
+          "helper",
+          "clear",
+          "revive",
+          "rescue",
+          "dailyFail",
+          "win",
+          "repeat",
+          "time",
+          "overflow",
+          "limit",
+          "gate",
+          "end",
+          "spent",
+          "daily",
+          "today",
+          "behind",
+          "top",
+          "rest",
+          "finish",
+          "mild",
+          "brisk"
+        ],
+        "tests": {
+          "video": "8 samples × 3 outcomes, duplicate and stale callbacks",
+          "inputs": "disabled, cancel, blur, cross-button, stock, free, quota",
+          "states": "gate, final, overflow, timeout, S line, records and replay"
+        },
+        "browser": [
+          "360x640",
+          "390x845",
+          "430x932",
+          "360x840"
+        ],
+        "errors": [],
+        "contrast": {
+          "tested": 2468,
+          "min": 4.91,
+          "where": [
+            "360x640",
+            "helper",
+            "video",
+            "看视频获取 · 余 2/2 · 模拟"
+          ],
+          "under": []
+        },
+        "browserVersion": "159.0.8154.108"
+      }
+    },
+    "B38": {
+      "revision": "r01",
+      "source": "6bd2ed3103b3f6ed36a0cc47a1919ae9e3f9c71bb03e4af9bd9ddf11f2c2ad61",
+      "result": {
+        "scope": "B38 独立校样，实际关卡配置与受控读数",
+        "samples": 22,
+        "layouts": {
+          "360x640": {
+            "samples": 22,
+            "faces": 70,
+            "peakDelta": {
+              "region": 3270,
+              "promo": 287,
+              "fresh": 548,
+              "night": 2204,
+              "mega": 390
+            },
+            "fps": [
+              {
+                "hz": 20,
+                "sampled": 1080
+              },
+              {
+                "hz": 30,
+                "sampled": 1620
+              },
+              {
+                "hz": 60,
+                "sampled": 3240
+              }
+            ]
+          },
+          "390x845": {
+            "samples": 22,
+            "faces": 70,
+            "peakDelta": {
+              "region": 6324,
+              "promo": 859,
+              "fresh": 1473,
+              "night": 5251,
+              "mega": 1009
+            },
+            "fps": [
+              {
+                "hz": 20,
+                "sampled": 1080
+              },
+              {
+                "hz": 30,
+                "sampled": 1620
+              },
+              {
+                "hz": 60,
+                "sampled": 3240
+              }
+            ]
+          },
+          "430x932": {
+            "samples": 22,
+            "faces": 70,
+            "peakDelta": {
+              "region": 7756,
+              "promo": 1087,
+              "fresh": 1890,
+              "night": 6446,
+              "mega": 1247
+            },
+            "fps": [
+              {
+                "hz": 20,
+                "sampled": 1080
+              },
+              {
+                "hz": 30,
+                "sampled": 1620
+              },
+              {
+                "hz": 60,
+                "sampled": 3240
+              }
+            ]
+          },
+          "360x840": {
+            "samples": 22,
+            "faces": 70,
+            "peakDelta": {
+              "region": 4629,
+              "promo": 526,
+              "fresh": 937,
+              "night": 3502,
+              "mega": 640
+            },
+            "fps": [
+              {
+                "hz": 20,
+                "sampled": 1080
+              },
+              {
+                "hz": 30,
+                "sampled": 1620
+              },
+              {
+                "hz": 60,
+                "sampled": 3240
+              }
+            ]
+          }
+        },
+        "browser": [
+          "360x640",
+          "390x845",
+          "430x932",
+          "360x840"
+        ],
+        "errors": [],
+        "labels": {
+          "positions": 72,
+          "names": 66,
+          "modeReferences": [
+            [
+              "超级云仓年货潮",
+              "mega"
+            ],
+            [
+              "盲盒潮玩夜市",
+              "night"
+            ],
+            [
+              "星夜双十一潮",
+              "promo"
+            ],
+            [
+              "双带鲜活狂飙夜",
+              "fresh"
+            ],
+            [
+              "电商售后退货潮",
+              "promo"
+            ],
+            [
+              "悠闲",
+              "region"
+            ],
+            [
+              "舒缓",
+              "promo"
+            ],
+            [
+              "轻快",
+              "mega"
+            ]
+          ]
+        },
+        "chrome": "159.0.8154.108"
+      }
+    },
+    "B39": {
+      "revision": "r01",
+      "source": "765597511c18ba128c77c773dfe526ec477b28e15aefe9b621aff141c6be317d",
+      "result": {
+        "scope": "B39 离线校样，受控片段与内存模拟",
+        "config": {
+          "urge": 67,
+          "group": 63,
+          "stall": 63,
+          "challenge": 99,
+          "daily": 5,
+          "relax": 3
+        },
+        "samples": 17,
+        "layouts": {
+          "360x640": {
+            "pairs": 85,
+            "minPt": 13
+          },
+          "390x845": {
+            "pairs": 85,
+            "minPt": 13
+          },
+          "430x932": {
+            "pairs": 85,
+            "minPt": 13
+          },
+          "360x840": {
+            "pairs": 85,
+            "minPt": 13
+          }
+        },
+        "rates": {
+          "20": 1479,
+          "30": 2211,
+          "60": 4409
+        },
+        "browser": [
+          "360x640",
+          "390x845",
+          "430x932",
+          "360x840"
+        ],
+        "errors": [],
+        "B34": {
+          "peak": 28,
+          "tickets": 2,
+          "rush": 56790
+        },
+        "chrome": "159.0.8154.108"
+      }
+    }
+  },
+  "platform": {
+    "integratedBuild": null,
+    "wechat": null,
+    "douyin": null,
+    "players": 0
+  },
+  "receipts": {
+    "pairs": 396,
+    "overflow": [
+      {
+        "level": 97,
+        "buttons": [
+          "video",
+          "up",
+          "again",
+          "levels"
+        ],
+        "hint": "溢出满格 · 还剩 5 秒"
+      },
+      {
+        "level": 98,
+        "buttons": [
+          "video",
+          "up",
+          "again",
+          "levels"
+        ],
+        "hint": "溢出满格 · 还剩 5 秒"
+      },
+      {
+        "level": 99,
+        "buttons": [
+          "video",
+          "up",
+          "again",
+          "levels"
+        ],
+        "hint": "溢出满格 · 还剩 2 秒"
+      }
+    ],
+    "issues": []
+  }
+}

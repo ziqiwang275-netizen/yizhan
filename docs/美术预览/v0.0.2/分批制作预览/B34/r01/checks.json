@@ -1,0 +1,113 @@
+{
+  "scope": "B34 R01 离线回放",
+  "cases": {
+    "plain": {
+      "peakParticles": 8,
+      "peakScores": 1,
+      "cues": [
+        600
+      ],
+      "peakParticleAt": 600,
+      "peakScoreAt": 600,
+      "score": 1833,
+      "packs": 1
+    },
+    "vip": {
+      "peakParticles": 14,
+      "peakScores": 1,
+      "cues": [
+        600
+      ],
+      "peakParticleAt": 600,
+      "peakScoreAt": 600,
+      "score": 1945,
+      "packs": 1
+    },
+    "alert": {
+      "peakParticles": 8,
+      "peakScores": 1,
+      "cues": [
+        600
+      ],
+      "peakParticleAt": 600,
+      "peakScoreAt": 600,
+      "score": 2033,
+      "packs": 1
+    },
+    "rush": {
+      "peakParticles": 14,
+      "peakScores": 1,
+      "cues": [
+        600
+      ],
+      "peakParticleAt": 600,
+      "peakScoreAt": 600,
+      "score": 56790,
+      "packs": 3
+    },
+    "peak": {
+      "peakParticles": 14,
+      "peakScores": 1,
+      "cues": [
+        600,
+        1800,
+        3360
+      ],
+      "peakParticleAt": 600,
+      "peakScoreAt": 600,
+      "score": 8447,
+      "packs": 5
+    },
+    "pair": {
+      "peakParticles": 14,
+      "peakScores": 1,
+      "cues": [
+        600
+      ],
+      "peakParticleAt": 600,
+      "peakScoreAt": 600,
+      "score": 526,
+      "packs": 2
+    },
+    "edge": {
+      "peakParticles": 28,
+      "peakScores": 2,
+      "cues": [
+        600,
+        851
+      ],
+      "peakParticleAt": 851,
+      "peakScoreAt": 851,
+      "score": 1301,
+      "packs": 3
+    }
+  },
+  "hz": [
+    20,
+    30,
+    60
+  ],
+  "sizes": [
+    "360x640",
+    "390x845",
+    "430x932",
+    "360x840"
+  ],
+  "sound": {
+    "video": [
+      780,
+      1690,
+      11
+    ],
+    "peaks": [
+      600,
+      2200,
+      3800,
+      5400,
+      7200,
+      8400,
+      9960
+    ]
+  },
+  "errors": []
+}
