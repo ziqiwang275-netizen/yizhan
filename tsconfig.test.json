@@ -24,6 +24,7 @@
   "include": [
     "assets/scripts/**/*.ts",
     "tests/**/*.ts",
+    "/Applications/Cocos/Creator/3.8.8/CocosCreator.app/Contents/Resources/resources/3d/engine/bin/.declarations/cc.d.ts",
     "C:/ProgramData/cocos/editors/Creator/3.8.8/resources/resources/3d/engine/bin/.declarations/cc.d.ts"
   ],
   "exclude": []
