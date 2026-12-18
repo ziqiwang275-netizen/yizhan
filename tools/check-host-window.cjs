@@ -3,7 +3,22 @@
 // 仅 Web 模拟，使用隔离存档。切到第 56 / 99 关是构造测试条件，不代表通关。
 const {launch}=require('./check-modes.cjs')
 const path=require('node:path')
-const root=path.resolve(process.argv[2])
+const root=path.resolve(process.argv[2]||'build/web-mobile')
+const windows=[
+ {api:'wx',width:393,height:852,top:59,inset:34,left:287,bottom:101,legacy:false},
+ {api:'wx',width:360,height:640,top:24,inset:16,left:230,bottom:66,legacy:true},
+ {api:'tt',width:430,height:932,top:59,inset:34,left:304,bottom:106,legacy:false},
+ {api:'tt',width:360,height:840,top:31,inset:24,left:232,bottom:76,legacy:true},
+]
+async function applyWindow(p,record){
+ await p.waitForFunction(()=>window.cc?.director?.getScene()&&cc.find('Canvas/Boot/AppRoot/home'))
+ await p.evaluate(o=>{
+ window.flow=cc.find('Canvas/Boot/AppRoot').getComponent('AppFlow')
+ const info=()=>({windowWidth:o.width,windowHeight:o.height,safeArea:{top:o.top,bottom:o.height-o.inset}})
+ window[o.api]={[o.legacy?'getSystemInfoSync':'getWindowInfo']:info,getMenuButtonBoundingClientRect:()=>({left:o.left,bottom:o.bottom})}
+ flow.reflow()
+ },record)
+}
 async function route(p){
  await p.route('**/*',r=>{
   const u=new URL(r.request().url())
@@ -14,24 +29,19 @@ async function route(p){
 }
 const fs=require('fs'),assert=require('assert/strict')
 const output=[]
-async function test(b,[api,width,height,top,inset,left,bottom,legacy]){
+async function test(b,fixture){
+ const {api,width,height,top,inset,left,bottom}=fixture
  const p=await b.newPage({viewport:{width,height},deviceScaleFactor:2,hasTouch:true,isMobile:true,serviceWorkers:'block'})
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message.slice(0,120)))
  p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))errors.push(r.status())})
  p.setDefaultTimeout(12000)
  await route(p)
- const record={api,width,height,top,inset,left,bottom,legacy}
+ const record={...fixture}
  try{
  await p.goto('http://127.0.0.1:8126/')
  const ready=async()=>{
- await p.waitForFunction(()=>window.cc?.director?.getScene()&&cc.find('Canvas/Boot/AppRoot/home'))
- await p.evaluate(o=>{
- window.flow=cc.find('Canvas/Boot/AppRoot').getComponent('AppFlow')
- const info=()=>({windowWidth:o.width,windowHeight:o.height,safeArea:{top:o.top,bottom:o.height-o.inset}})
- window[o.api]={[o.legacy?'getSystemInfoSync':'getWindowInfo']:info,getMenuButtonBoundingClientRect:()=>({left:o.left,bottom:o.bottom})}
- flow.reflow()
- },record)
+ await applyWindow(p,fixture)
  await p.waitForTimeout(200)
  }
  await ready()
@@ -89,12 +99,10 @@ async function test(b,[api,width,height,top,inset,left,bottom,legacy]){
  }catch(e){record.passed=false;console.log(String(e).slice(0,180),errors.slice(0,2))}finally{
  record.errors=errors.length;output.push(record);console.log(api,width,height,record.passed);await p.close()}
 }
-;(async()=>{const b=await launch();try{
+module.exports={windows,applyWindow}
+if(require.main===module)(async()=>{const b=await launch();try{
  console.log(b.version())
- for(const args of [['wx',393,852,59,34,287,101,false],['wx',360,640,24,16,230,66,true],['tt',430,932,59,34,304,106,false],['tt',360,840,31,24,232,76,true]]){
- await test(b,args)
-
- }
+ for(const fixture of windows)await test(b,fixture)
  if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify({browser:b.version(),type:'Web Mobile local synthetic window and lifecycle',output},null,2)+'\n')
  if(output.some(x=>!x.passed))process.exitCode=1
  }finally{await b.close()}})()
