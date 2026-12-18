@@ -1,0 +1,30 @@
+{
+  "source": "309cb7b",
+  "scope": "项目离线画布与独立预置，非真机或正式包验证",
+  "pairs": {
+    "zh-360x640": 59,
+    "en-360x640": 59,
+    "zh-390x845": 59,
+    "en-390x845": 59,
+    "zh-430x932": 59,
+    "en-430x932": 59,
+    "zh-360x840": 59,
+    "en-360x840": 59
+  },
+  "counts": {
+    "play": 56,
+    "events": 104,
+    "menus": 72,
+    "resultsAndDialogs": 240
+  },
+  "timers": 96,
+  "guide": 24,
+  "buttons": 1592,
+  "effectsFrames": 16,
+  "actorFrames": [
+    "home 48",
+    "win 18",
+    "loss 34",
+    "rest 26"
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "batch": "B50",
+  "status": "本地回归有未达标项，平台真机待验",
+  "baseline": "309cb7b (B40)",
+  "candidate": "codex/art-animation-vfx-rework 本地 B41–B49 未提交工作区",
+  "environment": "Creator 3.8.8 Web Mobile，Chrome 159.0.8154.113，DPR 2，独立测试存档和固定场景。对照图均取自工程渲染。",
+  "samples": {
+    "sizes": [
+      "360x640",
+      "390x845",
+      "430x932",
+      "360x840"
+    ],
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "pairs": 472,
+    "play": 56,
+    "events": 104,
+    "menus": 72,
+    "resultsAndDialogs": 240,
+    "timers": 96,
+    "tutorials": 24,
+    "sixColumnSigns": 144
+  },
+  "tests": {
+    "menuButtons": 624,
+    "menuPeak": 44,
+    "eventsPeak": 49,
+    "pass": 195,
+    "fail": 0,
+    "openings": {
+      "zh": 99,
+      "en": 99,
+      "zhPeak": 33,
+      "enLabels": 2770
+    },
+    "locale": {
+      "360x640": {
+        "states": 130,
+        "peak": 49,
+        "miss": [],
+        "persisted": true,
+        "empty": 0
+      },
+      "390x845": {
+        "states": 130,
+        "peak": 49,
+        "miss": [],
+        "persisted": true,
+        "empty": 0
+      },
+      "430x932": {
+        "states": 130,
+        "peak": 49,
+        "miss": [],
+        "persisted": true,
+        "empty": 0
+      },
+      "360x840": {
+        "states": 130,
+        "peak": 49,
+        "miss": [],
+        "persisted": true,
+        "empty": 0
+      }
+    },
+    "touch": {
+      "zh": "9 lessons, 11 steps, alignment, wrong drop, combined risk and reduced press passed",
+      "en": "9 lessons, 11 steps, alignment, wrong drop, combined risk and reduced press passed"
+    }
+  },
+  "draws": {
+    "budget": 50,
+    "over": [
+      {
+        "sample": "zh99-360x640",
+        "draws": 51
+      },
+      {
+        "sample": "en99-360x640",
+        "draws": 51
+      },
+      {
+        "sample": "zh99-390x845",
+        "draws": 51
+      },
+      {
+        "sample": "en99-390x845",
+        "draws": 51
+      },
+      {
+        "sample": "zh99-430x932",
+        "draws": 51
+      },
+      {
+        "sample": "en99-430x932",
+        "draws": 51
+      },
+      {
+        "sample": "zh99-360x840",
+        "draws": 51
+      },
+      {
+        "sample": "en99-360x840",
+        "draws": 51
+      }
+    ],
+    "scenes": {
+      "zh8-360x640": 39,
+      "zh14-360x640": 35,
+      "zh33-360x640": 42,
+      "zh51-360x640": 35,
+      "zh56-360x640": 50,
+      "zh78-360x640": 45,
+      "zh99-360x640": 51,
+      "en8-360x640": 39,
+      "en14-360x640": 35,
+      "en33-360x640": 42,
+      "en51-360x640": 35,
+      "en56-360x640": 50,
+      "en78-360x640": 45,
+      "en99-360x640": 51,
+      "zh8-390x845": 39,
+      "zh14-390x845": 35,
+      "zh33-390x845": 42,
+      "zh51-390x845": 35,
+      "zh56-390x845": 50,
+      "zh78-390x845": 45,
+      "zh99-390x845": 51,
+      "en8-390x845": 39,
+      "en14-390x845": 35,
+      "en33-390x845": 42,
+      "en51-390x845": 35,
+      "en56-390x845": 50,
+      "en78-390x845": 45,
+      "en99-390x845": 51,
+      "zh8-430x932": 39,
+      "zh14-430x932": 35,
+      "zh33-430x932": 42,
+      "zh51-430x932": 35,
+      "zh56-430x932": 50,
+      "zh78-430x932": 45,
+      "zh99-430x932": 51,
+      "en8-430x932": 39,
+      "en14-430x932": 35,
+      "en33-430x932": 42,
+      "en51-430x932": 35,
+      "en56-430x932": 50,
+      "en78-430x932": 45,
+      "en99-430x932": 51,
+      "zh8-360x840": 39,
+      "zh14-360x840": 35,
+      "zh33-360x840": 42,
+      "zh51-360x840": 35,
+      "zh56-360x840": 50,
+      "zh78-360x840": 45,
+      "zh99-360x840": 51,
+      "en8-360x840": 39,
+      "en14-360x840": 35,
+      "en33-360x840": 42,
+      "en51-360x840": 35,
+      "en56-360x840": 50,
+      "en78-360x840": 45,
+      "en99-360x840": 51
+    },
+    "condition": "第 99 关，差 1 格爆仓，双带、四急件、超重件与易碎件。左列存件距满架 1 格。",
+    "repeat": [
+      {
+        "id": "99",
+        "viewport": "360x640 en",
+        "B40": [
+          59,
+          59,
+          59,
+          59,
+          59
+        ],
+        "B49": [
+          51,
+          51,
+          51,
+          51,
+          51
+        ]
+      },
+      {
+        "id": "56",
+        "viewport": "360x640 en",
+        "B40": [
+          58,
+          58,
+          58,
+          58,
+          58
+        ],
+        "B49": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      }
+    ],
+    "animation30Hz": {
+      "rush": {
+        "frames": 63,
+        "B40": 50,
+        "B49": 42
+      },
+      "peak": {
+        "frames": 126,
+        "B40": 46,
+        "B49": 39
+      },
+      "stall": {
+        "frames": 126,
+        "B40": 41,
+        "B49": 37
+      },
+      "group": {
+        "frames": 60,
+        "B40": 40,
+        "B49": 37
+      }
+    },
+    "matched": [
+      "score",
+      "packs",
+      "placed",
+      "packFlys.length"
+    ]
+  },
+  "textureBytesWeb360x640": [
+    {
+      "8": 51432668,
+      "33": 51566992,
+      "56": 53395388,
+      "78": 55066556,
+      "99": 53729060,
+      "showCodex": 46609516,
+      "showLevels": 44282392,
+      "showHome": 25556620
+    },
+    {
+      "8": 51432668,
+      "33": 51566992,
+      "56": 53395388,
+      "78": 55066556,
+      "99": 53729060,
+      "showCodex": 46609516,
+      "showLevels": 44282392,
+      "showHome": 25556620
+    },
+    {
+      "8": 51432668,
+      "33": 51566992,
+      "56": 53395388,
+      "78": 55066556,
+      "99": 53729060,
+      "showCodex": 46609516,
+      "showLevels": 44282392,
+      "showHome": 25556620
+    },
+    {
+      "8": 51432668,
+      "33": 51566992,
+      "56": 53395388,
+      "78": 55066556,
+      "99": 53729060,
+      "showCodex": 46609516,
+      "showLevels": 44282392,
+      "showHome": 25556620
+    },
+    {
+      "8": 51432668,
+      "33": 51566992,
+      "56": 53395388,
+      "78": 55066556,
+      "99": 53729060,
+      "showCodex": 46609516,
+      "showLevels": 44282392,
+      "showHome": 25556620
+    }
+  ],
+  "startup": [
+    "showTasks [ 'lobby', 'shared' ]",
+    "showCodex [ 'collection', 'lobby', 'shared' ]",
+    "start [ 'lobby', 'region', 'shared', 'workshop' ]",
+    "startLevel [ 'fresh', 'lobby', 'shared', 'workshop' ]",
+    "lobby retry home 4",
+    "shared retry levels 4",
+    "collection retry codex 4",
+    "fresh retry game 4"
+  ],
+  "localBuild": {
+    "debug": false,
+    "mainBudgetBytes": 3200000,
+    "packages": {
+      "wechatgame": {
+        "mainBytes": 2791495,
+        "total": 16780195,
+        "margin": 408505,
+        "firstScreen": 6097860,
+        "preload": [
+          "resources",
+          "main"
+        ],
+        "sizes": {
+          "collection": 1055238,
+          "fresh": 1322453,
+          "lobby": 3306365,
+          "mega": 1234030,
+          "night": 1247416,
+          "promo": 815756,
+          "region": 893296,
+          "shared": 2981170,
+          "workshop": 1132976
+        }
+      },
+      "bytedance-mini-game": {
+        "mainBytes": 2691256,
+        "total": 16679956,
+        "margin": 508744,
+        "firstScreen": 5997621,
+        "preload": [
+          "resources",
+          "main"
+        ],
+        "sizes": {
+          "collection": 1055238,
+          "fresh": 1322453,
+          "lobby": 3306365,
+          "mega": 1234030,
+          "night": 1247416,
+          "promo": 815756,
+          "region": 893296,
+          "shared": 2981170,
+          "workshop": 1132976
+        }
+      }
+    }
+  },
+  "mock": {
+    "windows": [
+      {
+        "api": "wx",
+        "width": 393,
+        "height": 852,
+        "passed": true
+      },
+      {
+        "api": "wx",
+        "width": 360,
+        "height": 640,
+        "passed": true
+      },
+      {
+        "api": "tt",
+        "width": 430,
+        "height": 932,
+        "passed": true
+      },
+      {
+        "api": "tt",
+        "width": 360,
+        "height": 840,
+        "passed": true
+      }
+    ],
+    "adaptersPassed": true
+  },
+  "pending": [
+    "第 99 关压力预置超过目标 1 次",
+    "官方开发工具计量、真机冷启、持续帧率与内存、真实广告和玩家首玩未验"
+  ]
+}
