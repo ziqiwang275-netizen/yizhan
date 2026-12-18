@@ -119,7 +119,7 @@ export function shelfHint(pkg: Pick<Package, 'kind' | 'zone'>, zone: Zone): stri
 }
 
 /** 普通悬停按 B33 B 方案只预示空间，分类留到松手判定。 */
-export function shelfState(zone: Zone, held: Package | null, active: boolean, shrinkLeft: number,
+export function shelfState(zone: Zone, held: Package | null, active: boolean,
   critical: boolean, clearing: boolean, teaching: boolean, packed: boolean) {
   const free = availableSlots(zone);
   const locked = isLocked(zone);
@@ -139,7 +139,7 @@ export function shelfState(zone: Zone, held: Package | null, active: boolean, sh
       status = hint;
       tone = 'blocked';
     } else if (free > 0) {
-      const size = held.kind === 'large' && shrinkLeft > 0 ? 1 : packageSlots(held);
+      const size = packageSlots(held);
       landing = Math.min(free,size);
       tone = vip || teaching ? 'accept' : 'aim';
       if (tone === 'accept') status = landing === free && held.kind !== 'fragile' ? '松手打包' : '松手入架';
@@ -270,10 +270,10 @@ export function homeIdle(seconds: number, reduced = false) {
 }
 
 /** 拖入时只标记能填入的格数。点击加固时指向已占用的顶格。 */
-export function guideRows(zone: Zone, item: Package | undefined, shrinkLeft: number) {
+export function guideRows(zone: Zone, item: Package | undefined) {
   const free = zone.slots-occupiedSlots(zone);
   if (!item) return {first:free, count:1};
-  const size = item.kind==='large' && shrinkLeft>0 ? 1 : packageSlots(item);
+  const size = packageSlots(item);
   const count = Math.min(free,size);
   return {first:free-count,count};
 }

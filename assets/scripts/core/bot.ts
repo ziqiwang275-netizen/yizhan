@@ -6,6 +6,7 @@
  */
 
 import { Game } from './game';
+import type { StationBuffs } from './meta';
 import { isLocked, isWrapping } from './shelf';
 import type { LevelConfig, Mode, Settlement } from './types';
 
@@ -60,8 +61,9 @@ export function simulate(
   mode: Mode = 'challenge',
   dt = 1 / 60,
   propPolicy: PropPolicy = NO_PROPS,
+  buffs?: StationBuffs,
 ): Settlement {
-  const game = new Game(level, seed, mode);
+  const game = new Game(level, seed, mode, buffs);
   const firstSeen = new Map<number, number>();
   const done = new Set<number>();
   /** 放错过一次的包裹：此后只投正确分区（玩家会纠正）。 */

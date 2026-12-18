@@ -116,24 +116,23 @@ function catalog(){return `选择关卡|Levels
 首页|Home
 返回首页|Home
 设施升级 · 每次提升 1 级|Choose an upgrade
-货架扩容|Shelves
+货架强化|Shelves
 传送带改造|Belt
 扫码枪升级|Scanner
 打包台|Packing
 雇佣店员|Staff
 容错篮|Safety net
 下级 @|Next  @
-未扩容，上限 6 格|Base (max 6)
-每区 +1，上限 6 格|+1 slot (max 6)
-每区 +#，上限 6 格|+# slots (max 6)
+标准打包分|Base pack score
+打包分 +#%|Pack pts +#%
 标准流速|Base speed
-到达间隔 +#%|Interval +#%
-手动扫码|Tap to scan
-自动显形 #%|Auto-scan #%
+高峰额外速度 -#%|Rush boost -#%
+14关起手动扫码|L14+ tap to scan
+14关起自动扫码 #%|L14+ auto #%
 大件占 # 格|Large: # slots
-大件占 1 格，每局 # 次|# large as 1 slot
+大件打包分 +#%|Large pack +#%
 暂无店员|No staff
-每 #s 上架 1 件普通件|1 box / #s
+每 #s 普通件+连击|Box + combo / #s
 溢出 # 次，S 级 ≤1|# misses (S ≤1)
 已升至满级|At capacity
 已满级|Max
@@ -287,7 +286,6 @@ function catalog(){return `选择关卡|Levels
 拖到@，继续放满这一列|Fill the @ shelf
 这列放满就会打包|Full shelves ship automatically
 把大件拖到@|Drag the big box to @
-本次缩格，只占一格|This one takes just 1 slot
 占两格，只剩一格也能放|Uses 2 slots. Fits the last slot too.
 点击@货架加固|Tap @ to wrap
 等待泡泡纸包好再放下一件|Wait for the wrap to finish

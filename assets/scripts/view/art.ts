@@ -142,12 +142,10 @@ export function createBoxNode(parent: Node, name: string, pkg: Package, theme: S
       picture(n,'common','scanBeam',-size*.49,-size*.10,size*.98,size*.20).active = false;
     }
   } else if (stored && pkg.kind === 'large') {
-    // 双格与压缩单格保留 B41 箱壳、扣件与面单位置。
     picture(n,'common','rack_shell',-size/2,-h/2,size,h,'slice');
-    const side = size * (pkg.shrunk ? .60 : .92);
-    const centerY = size * (pkg.shrunk ? .13 : .026);
+    const side = size * .92;
+    const centerY = size * .026;
     picture(n,theme.id,key+'_label',-side/2,centerY-side/2,side,side);
-    if (pkg.shrunk) picture(n,'common','bigClasp',-size*.4,-h/2,size*.8,size*.26);
   } else if (pkg.kind==='large' || pkg.kind==='fragile' || pkg.kind==='overweight') {
     const heavy = pkg.kind==='overweight';
     const shell = heavy ? 'pkg_guard' : pkg.kind==='large' ? 'pkg_straps' :

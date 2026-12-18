@@ -16,12 +16,12 @@
 
 import { PACKAGE_SIZE, type Package, type Zone } from './types';
 
-/** 单个包裹实际占格数（大件若被打包台缩格则按 1 格计）。 */
+/** 单个包裹实际占格数（大件始终占 2 格）。 */
 export function packageSlots(pkg: Package): number {
-  return pkg.shrunk ? 1 : PACKAGE_SIZE[pkg.kind];
+  return PACKAGE_SIZE[pkg.kind];
 }
 
-/** 该列已占用的格数（大件按 2 格计，缩格后按 1 格计）。 */
+/** 该列已占用的格数（大件按 2 格计）。 */
 export function occupiedSlots(zone: Zone): number {
   let sum = 0;
   for (const item of zone.items) sum += packageSlots(item);

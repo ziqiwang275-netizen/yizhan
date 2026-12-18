@@ -35,7 +35,7 @@ test('B36 四个筛选范围与末页六格，旧选择不覆盖新页首件',()
   assert.equal(shelf('all',-1,null).page,0);
 });
 
-test('B36 设施短文案保留容量、每局次数和店员实际间隔',()=>{
+test('B36 设施短文案保留加成、生效关卡和店员实际间隔',()=>{
   for(const def of FACILITIES) {
     for(let i=0;i<=def.maxLevel;i++) {
       const text=briefEffect(def.id,i);

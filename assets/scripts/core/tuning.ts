@@ -2,7 +2,7 @@
  * 关卡目标分与通关率（由 tools/calibrate.mjs 自动生成，请勿手改）。
  *
  * 校准口径：
- * - targetScore = 熟练 bot 均分 ÷ 1.2，取整到 100
+ * - 第一章保留新手闯关目标分，后续章节按可维持对局的基准档均分 ÷ 1.2 取整到 100
  * - clearRate   = 按混合人群（新手 40% / 普通 35% / 熟练 20% / 高手 5%）估算
  */
 
@@ -17,40 +17,40 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 1
   },
   "2": {
-    "targetScore": 8700,
-    "clearRate": 0.73
+    "targetScore": 2600,
+    "clearRate": 0.98
   },
   "3": {
-    "targetScore": 15600,
-    "clearRate": 0.59
+    "targetScore": 3500,
+    "clearRate": 0.96
   },
   "4": {
-    "targetScore": 20600,
-    "clearRate": 0.52
+    "targetScore": 5100,
+    "clearRate": 0.9
   },
   "5": {
-    "targetScore": 22900,
-    "clearRate": 0.53
+    "targetScore": 3900,
+    "clearRate": 0.95
   },
   "6": {
-    "targetScore": 26500,
-    "clearRate": 0.46
+    "targetScore": 4900,
+    "clearRate": 0.92
   },
   "7": {
-    "targetScore": 30500,
-    "clearRate": 0.31
+    "targetScore": 5500,
+    "clearRate": 0.9
   },
   "8": {
-    "targetScore": 36200,
-    "clearRate": 0.26
+    "targetScore": 7300,
+    "clearRate": 0.86
   },
   "9": {
-    "targetScore": 37900,
-    "clearRate": 0.25
+    "targetScore": 6000,
+    "clearRate": 0.88
   },
   "10": {
-    "targetScore": 36600,
-    "clearRate": 0.25
+    "targetScore": 7700,
+    "clearRate": 0.81
   },
   "11": {
     "targetScore": 40000,

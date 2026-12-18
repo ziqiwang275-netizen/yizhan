@@ -19,12 +19,11 @@ export function shelf(filter: CodexFilter, requested: number, selected: string|n
   return {page,total,items,active};
 }
 
-// 从正式设施说明缩写，保留真实上限和每局次数。
+// 从正式设施说明缩写，保留生效关卡与数值。
 export function briefEffect(id: FacilityId,level: number): string {
   return FACILITIES.find(f=>f.id===id)!.effectText(level)
-    .replace('（更从容）','').replace('（硬上限','，上限').replace('（上限','，上限')
-    .replace('每区格数','每区').replace('需手动点击扫码','手动扫码').replace('遮挡件自动','自动')
-    .replace('大件缩为','大件占').replace('自动上架','上架').replace('溢出失败','溢出')
+    .replace('第 14 关起','14关起').replace('上架普通件，计连击','普通件+连击')
+    .replace('溢出失败','溢出')
     .replace('（S 级仍需','，S 级 ').replace('）','');
 }
 

@@ -20,6 +20,7 @@ import { icon, picture } from './clay';
 
 import { _decorator, Component, EventTouch, Graphics, Input, input, Node, Vec3, game as engine, Game as EngineGame, view } from 'cc';
 import { Game } from '../core/game';
+import { tutorialStep, tutorialTarget, type ActiveTutorialStep } from './tutorial';
 import { BREATH_PRICE, PROP_LIMIT } from '../core/levels';
 import { isLocked, isWrapping, occupiedSlots, packageSlots } from '../core/shelf';
 import type { Mode, Package, PropKind, Zone } from '../core/types';
@@ -147,13 +148,6 @@ interface ConfettiParticle {
   born: number;
   life: number;
 }
-
-type ActiveTutorialStep = { title: string; sub: string } & (
-  | { mode:'drag'; pkgId:number; targetZone:number }
-  | { mode:'tap_shelf'; targetZone:number }
-  | { mode:'tap_pkg'; pkgId:number }
-  | { mode:'drag_station'; pkgId:number; station:'scale' | 'return_bin' }
-);
 
 const CONFETTI_PALETTE = [PAL.gold, PAL.primary, PAL.secondary, PAL.sky, PAL.flow, '#FF8FB1'];
 
@@ -382,7 +376,7 @@ export class GameView extends Component {
       }
 
       const weighed = g.scaleSlot?.pkg;
-      g.update(clampedDt);
+      g.update(clampedDt, this.tutorialDone ? undefined : this.findTutorialTarget);
       if (weighed && !g.scaleSlot) {
         this.arrivals.set(weighed.id, scaleOrigin(this.frame.station,this.frame.k));
       }
@@ -787,7 +781,7 @@ export class GameView extends Component {
       if (flashStart !== undefined && flashT >= 1) this.packFlash.delete(zone.index);
 
       const urged = g.isUrged(zone.index);
-      const state = shelfState(zone,dragPkg ?? null,hoverZone === zone.index,g.shrinkLargeLeft,
+      const state = shelfState(zone,dragPkg ?? null,hoverZone === zone.index,
         critical,!!this.pickingClear,teaching,flashVal>0);
       const wrap = isWrapping(zone) ? zone.items[zone.items.length-1].wrappingLeft ?? 0 : 0;
       const rescue=urged && state.locked && !wrap ? g.rescueProgress(zone) : 0;
@@ -1316,181 +1310,12 @@ export class GameView extends Component {
     }
   }
 
-  /** 解析当前应触发的时停教学步骤（覆盖全部 9 个教学与新装置首秀关）；返回 null 表示正常游玩不时停。 */
+  private readonly findTutorialTarget = () =>
+    tutorialTarget(this.game!, this.tutorialTrackedPkgId, this.dragging?.id);
+
   private resolveTutorialStep(): ActiveTutorialStep | null {
-    const g = this.game;
-    if (!g || g.phase !== 'playing' || this.tutorialDone || !g.level.tutorial) return null;
-    const tut = g.level.tutorial;
-    const draggedPkg = this.dragging ? g.belt.find((p) => p.id === this.dragging!.id) : null;
-
-    const zName = (zi: number) => g.sortTheme.zones[zi].name+(g.sortTheme.id==='region' ? '区' : '货架');
-
-    // 1) 第 1 关：基础拖拽教学
-    if (tut === 'drag') {
-      const pkg = draggedPkg ?? g.belt.find((p) => p.progress >= 0.16);
-      if (!pkg) return null;
-      return {
-        mode: 'drag',
-        pkgId: pkg.id,
-        targetZone: pkg.zone,
-        title: `按住包裹，拖到${zName(pkg.zone)}`,
-        sub: '松手上架，满列自动打包',
-      };
-    }
-
-    // 2) 第 2 关：满列打包教学
-    if (tut === 'pack') {
-      const pkg = draggedPkg ?? g.belt.find((p) => p.progress >= 0.16);
-      if (!pkg) return null;
-      return {
-        mode: 'drag',
-        pkgId: pkg.id,
-        targetZone: pkg.zone,
-        title: `拖到${zName(pkg.zone)}，${g.zones[pkg.zone].slots-occupiedSlots(g.zones[pkg.zone])===1 ? '补满最后一格' : '继续放满这一列'}`,
-        sub: '这列放满就会打包',
-      };
-    }
-
-    // 3) 第 3 关：大件首秀（占 2 格，加速填充）
-    if (tut === 'large') {
-      const pkg =
-        (draggedPkg?.kind === 'large' ? draggedPkg : null) ??
-        g.belt.find((p) => p.kind === 'large' && p.progress >= 0.16);
-      if (!pkg) return null;
-      return {
-        mode: 'drag',
-        pkgId: pkg.id,
-        targetZone: pkg.zone,
-        title: `把大件拖到${zName(pkg.zone)}`,
-        sub: g.shrinkLargeLeft>0 ? '本次缩格，只占一格' : '占两格，只剩一格也能放',
-      };
-    }
-
-    // 4) 第 4 关：易碎件两阶段教学（拖拽上架 → 点击货架缠泡泡纸）
-    if (tut === 'fragile') {
-      const lockedZone = g.zones.find((z) => isLocked(z) && !isWrapping(z));
-      if (lockedZone) {
-        return {
-          mode: 'tap_shelf',
-          targetZone: lockedZone.index,
-          title: `点击${zName(lockedZone.index)}货架加固`,
-          sub: '等待泡泡纸包好再放下一件',
-        };
-      }
-
-      const fragilePkg =
-        (draggedPkg?.kind === 'fragile' ? draggedPkg : null) ??
-        g.belt.find((p) => p.kind === 'fragile' && p.progress >= 0.16);
-      if (fragilePkg) {
-        return {
-          mode: 'drag',
-          pkgId: fragilePkg.id,
-          targetZone: fragilePkg.zone,
-          title: `先把易碎件拖到${zName(fragilePkg.zone)}`,
-          sub: '上架后暂时锁住这一列',
-        };
-      }
-      return null;
-    }
-
-    // 5) 第 14 关：面单遮挡 + 扫码枪两阶段教学（点击包裹扫码 0.6s → 显形后拖上货架）
-    if (tut === 'obscured') {
-      // 阶段二：已扫码追踪件显形完成 → 再次时停引导拖上货架
-      if (this.tutorialTrackedPkgId > 0) {
-        const tracked = g.belt.find((p) => p.id === this.tutorialTrackedPkgId);
-        if (!tracked) {
-          this.completeTutorial();
-          return null;
-        }
-        if (tracked.revealed) {
-          return {
-            mode: 'drag',
-            pkgId: tracked.id,
-            targetZone: tracked.zone,
-            title: `面单已显形，拖到${zName(tracked.zone)}`,
-            sub: '按面单上的字选择货架',
-          };
-        }
-        // 扫码 0.6s 进行中：恢复时间流动，让激光扫完显形
-        return null;
-      }
-
-      // 阶段一：未扫码遮挡件滚入传送带 → 时停引导点击扫码
-      const obsPkg = g.belt.find(
-        (p) => p.kind === 'obscured' && !p.revealed && p.scanningLeft <= 0 && p.progress >= 0.16,
-      );
-      if (obsPkg) {
-        return {
-          mode: 'tap_pkg',
-          pkgId: obsPkg.id,
-          title: '点击问号包裹扫码',
-          sub: '扫码需要 0.6 秒，传送带会继续移动',
-        };
-      }
-      return null;
-    }
-
-    // 6) 第 24 关：超重件 + 磅秤教学（拖入左下磅秤称重 0.8s 自动上架）
-    if (tut === 'overweight') {
-      const heavyPkg =
-        (draggedPkg?.kind === 'overweight' ? draggedPkg : null) ??
-        g.belt.find((p) => p.kind === 'overweight' && p.progress >= 0.16);
-      if (!heavyPkg) return null;
-      return {
-        mode: 'drag_station',
-        pkgId: heavyPkg.id,
-        station: 'scale',
-        title: '把超重件拖到左下磅秤',
-        sub: '称重 0.8 秒，目标列解锁后自动上架',
-      };
-    }
-
-    // 7) 第 33 关：急件教学（优先上架 ×1.5 放置分，超时扣 50 分算溢出）
-    if (tut === 'urgent') {
-      const urgPkg =
-        (draggedPkg?.kind === 'urgent' ? draggedPkg : null) ??
-        g.belt.find((p) => p.kind === 'urgent' && p.progress >= 0.16);
-      if (!urgPkg) return null;
-      return {
-        mode: 'drag',
-        pkgId: urgPkg.id,
-        targetZone: urgPkg.zone,
-        title: `先把急件拖到${zName(urgPkg.zone)}`,
-        sub: '看箱顶倒计时，超时计入溢出',
-      };
-    }
-
-    // 8) 第 42 关：退货件 + 异常箱教学（不可放货架，必须拖入右下异常箱）
-    if (tut === 'return') {
-      const retPkg =
-        (draggedPkg?.kind === 'return' ? draggedPkg : null) ??
-        g.belt.find((p) => p.kind === 'return' && p.progress >= 0.16);
-      if (!retPkg) return null;
-      return {
-        mode: 'drag_station',
-        pkgId: retPkg.id,
-        station: 'return_bin',
-        title: '把退货件拖到右下异常箱',
-        sub: '松手收件，退货不发货',
-      };
-    }
-
-    // 9) 第 51 关：双传送带首秀教学（上下双带交替出件）
-    if (tut === 'dual_belt') {
-      const lowerPkg =
-        (draggedPkg && draggedPkg.belt === 1 ? draggedPkg : null) ??
-        g.belt.find((p) => p.belt === 1 && p.kind === 'normal' && p.progress >= 0.16);
-      if (!lowerPkg) return null;
-      return {
-        mode: 'drag',
-        pkgId: lowerPkg.id,
-        targetZone: lowerPkg.zone,
-        title: `将下带包裹拖到${zName(lowerPkg.zone)}`,
-        sub: '上下两条传送带都会漏件',
-      };
-    }
-
-    return null;
+    if (!this.game || this.tutorialDone) return null;
+    return tutorialStep(this.game, this.findTutorialTarget());
   }
 
   private syncTutorial(step: ActiveTutorialStep | null, timer?: Rect2D): void {
@@ -1501,7 +1326,8 @@ export class GameView extends Component {
     const pkg = step && 'pkgId' in step ? game.belt.find(p=>p.id===step.pkgId) : undefined;
     const visible = !!step && (step.mode==='tap_shelf' || !!pkg);
     card.active = layer.active = visible;
-    this.bench.tiles.active = !visible;
+    // 首件进场至首次拖放结束都保留预置列，避免聚光出现前误用清仓。
+    this.bench.tiles.active = !visible && (game.level.tutorial !== 'drag' || this.tutorialDone);
     if (!step || !visible) return;
 
     const {k,station,bin,compact} = this.frame;
@@ -1542,7 +1368,7 @@ export class GameView extends Component {
       aligned = !!drag && hitZone(layout,drag.x,drag.y)===index;
       strokeRoundRect(gr,x+1.3*k,y+1.2*k,w-2.6*k,h-2.4*k,9*k,'#105847',4.2*k);
       strokeRoundRect(gr,x+1.3*k,y+1.2*k,w-2.6*k,h-2.4*k,9*k,'#fff4b2',1.65*k);
-      const {first,count} = guideRows(game.zones[index],pkg,game.shrinkLargeLeft);
+      const {first,count} = guideRows(game.zones[index],pkg);
       const top = stackTop+first*rowH;
       if (count) drawGuideSlot(gr,x+5*k,top+2*k,w-10*k,rowH*count-6*k,k);
       targetX = x+w/2;
@@ -1713,7 +1539,8 @@ export class GameView extends Component {
         if (shelfHit === tutorialStep.targetZone && isLocked(g.zones[shelfHit])) {
           const wr = g.wrap(shelfHit);
           if (wr.ok) {
-            this.completeTutorial();
+            // 只有易碎教学在点击加固时完成。其它教学还需放好原来的目标件。
+            if (g.level.tutorial === 'fragile') this.completeTutorial();
             sfx.playBubbleWrap();
           }
         } else {
@@ -1783,7 +1610,7 @@ export class GameView extends Component {
     }
 
     // 道具栏（仅挑战模式）
-    if (g.mode !== 'relax') {
+    if (g.mode !== 'relax' && this.bench?.tiles.active) {
       for (const b of this.frame.props) {
         if (inRect(p, b)) {
           if (g.propLeft(b.key)>0) {
@@ -1810,7 +1637,7 @@ export class GameView extends Component {
       if (pkg && pkg.kind === 'obscured' && !pkg.revealed) {
         const sr = g.scan(pkg.id);
         if (sr.ok) {
-          if (g.level.tutorial === 'obscured' && !this.tutorialDone && this.tutorialTrackedPkgId < 0) {
+          if (g.level.tutorial === 'obscured' && !this.tutorialDone && !g.belt.some(p => p.id === this.tutorialTrackedPkgId)) {
             this.tutorialTrackedPkgId = pkg.id;
           }
           sfx.playGrab();

@@ -117,38 +117,76 @@ describe('局外经济与设施公式（core/meta.ts）', () => {
 });
 
 describe('局外设施增益接入局内（core/game.ts）', () => {
-  it('货架扩容叠加受 6 格硬上限约束，且扩容后打包链窗口放宽并获得满仓加成（正收益）', () => {
-    const buffs = computeStationBuffs({ ...emptyFacilities(), shelf: 3 });
-    const g1 = new Game(getLevel(1)!, 7, 'challenge', buffs);
-    assert.equal(g1.slotsPerZone, 6, 'L1(3格) + 3 = 6');
-    const g60 = new Game(getLevel(60)!, 7, 'challenge', buffs);
-    assert.equal(g60.slotsPerZone, 6, 'L60(6格) + 3 仍被硬上限截断为 6');
+  function addParcel(g: Game, kind: 'normal' | 'large', zone = 0) {
+    const id = 7000 + g.placed + g.belt.length;
+    g.belt.push({ id, kind, zone, progress: .2, belt: 0, dragging: false, graced: false,
+      revealed: true, scanningLeft: 0 });
+    return id;
+  }
 
-    // 验证扩容后打包链窗口按比例放宽（3 格→6 格：窗口 6s→12s），间隔 8s 依然续链成功且打包分高于裸装同格
-    const lv3 = fakeLevel({ zones: 2, slotsPerZone: 3, spawnInterval: 99, duration: 100 });
-    const gExp = new Game(lv3, 7, 'challenge', buffs);
-    const fillZone0 = () => {
-      for (let i = 0; i < 6; i++) {
-        const id = 7000 + gExp.placed + i;
-        gExp.belt.push({
-          id, kind: 'normal', zone: 0, progress: 0.5, belt: 0,
-          dragging: false, graced: false, revealed: true, scanningLeft: 0,
-        });
-        gExp.place(id, 0);
+  it('P04 货架逐级增加打包分，格数、预填、打包频率和 6 秒打包链不变', () => {
+    for (const shelf of [0, 1, 2, 3]) {
+      const buffs = computeStationBuffs({ ...emptyFacilities(), shelf });
+      for (const id of [1, 3, 8, 60]) {
+        const level = getLevel(id)!;
+        const g = new Game(level, 7, 'challenge', buffs);
+        assert.equal(g.slotsPerZone, level.slotsPerZone);
+        assert.equal(g.zones[0].items.length, level.prefill![0].kinds.length);
       }
-    };
-    fillZone0();
-    assert.equal(gExp.packs, 1);
-    gExp.update(8); // 超过基础 6s，但在扩容后的 12s 窗口内
-    fillZone0();
-    assert.equal(gExp.packs, 2);
-    assert.equal(gExp.chain, 2, '扩容后 8s 内二次打包应成功续链');
+      const g = new Game(fakeLevel({ spawnInterval: 99 }), 7, 'challenge', buffs);
+      for (let i = 0; i < 3; i++) g.place(addParcel(g, 'normal'), 0);
+      assert.equal(g.packScore, 100 + 5 * shelf);
+      g.update(6.1);
+      for (let i = 0; i < 3; i++) g.place(addParcel(g, 'normal'), 0);
+      assert.equal(g.packs, 2);
+      assert.equal(g.chain, 1);
+    }
   });
 
-  it('传送带改造减慢到达间隔（+5% / 级）', () => {
-    const buffs = computeStationBuffs({ ...emptyFacilities(), conveyor: 4 });
-    const g = new Game(fakeLevel({ spawnInterval: 1.0 }), 7, 'challenge', buffs);
-    assert.ok(Math.abs(g.spawnInterval - 1.2) < 1e-6);
+  it('P04 传送带只削减额外速度，原波次提示保留，双带积压解除后恢复', () => {
+    const level = fakeLevel({ chapter: 6, belts: 2, waves: [{ at: 0, rate: 1 }, { at: .5, rate: 1.4 }] });
+    for (let conveyor = 0; conveyor <= 5; conveyor++) {
+      const buffs = computeStationBuffs({ ...emptyFacilities(), conveyor });
+      const g = new Game(level, 7, 'challenge', buffs);
+      assert.equal(g.spawnInterval, 1);
+      g.time = 31;
+      assert.ok(Math.abs(g.waveRate - (1.4 - conveyor * .04)) < 1e-8);
+      assert.ok(g.rushActive);
+      const peak = g.spawnInterval;
+      for (let i = 0; i < 3; i++) addParcel(g, 'normal');
+      assert.ok(Math.abs(g.spawnInterval - (1 + .065 * conveyor) / 1.4) < 1e-8);
+      g.belt.shift();
+      assert.equal(g.spawnInterval, peak);
+    }
+  });
+
+  it('P04 扫码概率逐级提升，同种子出件和分区不随升级改变', () => {
+    const level = fakeLevel({ packageMix: { obscured: .8, normal: .2 }, spawnInterval: 1 });
+    const sets = Array.from({ length: 6 }, (_, scanner) => {
+      const buffs = computeStationBuffs({ ...emptyFacilities(), scanner });
+      assert.ok(Math.abs(buffs.autoRevealChance - scanner * .15) < 1e-8);
+      const g = new Game(level, 37, 'challenge', buffs);
+      for (let i = 0; i < 6; i++) g.update(1);
+      return g.belt;
+    });
+    for (const belt of sets) {
+      assert.deepEqual(belt.map(p => [p.kind, p.zone]), sets[0].map(p => [p.kind, p.zone]));
+    }
+    for (let i = 1; i < sets.length; i++) {
+      assert.ok(sets[i-1].every((p, j) => !p.revealed || sets[i][j].revealed));
+    }
+  });
+
+  it('P04 有高峰的关卡保留传送带打包与续链补偿，平速关不改变打包分', () => {
+    const buffs = computeStationBuffs({ ...emptyFacilities(), conveyor: 5 });
+    for (const waves of [[], [{ at: 0, rate: 1 }, { at: .5, rate: 1.4 }]]) {
+      const g = new Game(fakeLevel({ spawnInterval: 99, waves }), 7, 'challenge', buffs);
+      for (let i = 0; i < 3; i++) g.place(addParcel(g, 'normal'), 0);
+      assert.equal(g.packScore, waves.length ? 125 : 100);
+      g.update(7);
+      for (let i = 0; i < 3; i++) g.place(addParcel(g, 'normal'), 0);
+      assert.equal(g.chain, waves.length ? 2 : 1);
+    }
   });
 
   it('扫码枪升级使遮挡件出场自动显形', () => {
@@ -160,30 +198,72 @@ describe('局外设施增益接入局内（core/game.ts）', () => {
     assert.equal(g.belt[0].revealed, true);
   });
 
-  it('打包台将大件占格由 2 降为 1（每局 2×lv 次）', () => {
-    const buffs = computeStationBuffs({ ...emptyFacilities(), packTable: 1 });
-    const g = new Game(fakeLevel({ slotsPerZone: 4, spawnInterval: 99 }), 7, 'challenge', buffs);
-    assert.equal(g.shrinkLargeLeft, 2);
-    g.belt.push({
-      id: 901, kind: 'large', zone: 0, progress: 0.2, belt: 0,
-      dragging: false, graced: false, revealed: true, scanningLeft: 0,
-    });
-    assert.equal(g.place(901, 0).accepted, true);
-    assert.equal(occupiedSlots(g.zones[0]), 1, '缩格后大件仅占 1 格');
-    assert.equal(g.shrinkLargeLeft, 1);
+  it('P04 大件始终占两格，两件大件同包只加成一次，货架加成相加', () => {
+    for (const packTable of [0, 1, 2, 3]) {
+      const buffs = computeStationBuffs({ ...emptyFacilities(), packTable, shelf: 3 });
+      const g = new Game(fakeLevel({ slotsPerZone: 4, spawnInterval: 99 }), 7, 'challenge', buffs);
+      g.place(addParcel(g, 'large'), 0);
+      assert.equal(occupiedSlots(g.zones[0]), 2);
+      const r = g.place(addParcel(g, 'large'), 0);
+      assert.equal(r.packGain, Math.round(100 * 4 / 3 * (1.15 + .1 * packTable)));
+      const normal = new Game(fakeLevel(), 7, 'challenge', buffs);
+      for (let i = 0; i < 3; i++) normal.place(addParcel(normal, 'normal'), 0);
+      assert.equal(normal.packScore, 115);
+      const last = new Game(fakeLevel({ spawnInterval: 99 }), 7, 'challenge', buffs);
+      for (let i = 0; i < 2; i++) last.place(addParcel(last, 'normal'), 0);
+      addParcel(last, 'large');
+      assert.ok(last.useProp('helper').ok);
+      last.update(.01);
+      assert.equal(last.packScore, 115 + 10 * packTable);
+    }
   });
 
-  it('店员按间隔自动分拣普通件，不处理特殊件且不计连击', () => {
+  it('P04 店员按间隔自动分拣普通件，贡献连击，不处理特殊件和手中件，不享受极速', () => {
     const buffs = computeStationBuffs({ ...emptyFacilities(), clerk: 3 }); // 1.8s
     const g = new Game(fakeLevel({ slotsPerZone: 5, spawnInterval: 99 }), 7, 'challenge', buffs);
     g.belt.push(
       { id: 801, kind: 'fragile', zone: 0, progress: 0.2, belt: 0, dragging: false, graced: false, revealed: true, scanningLeft: 0 },
       { id: 802, kind: 'normal', zone: 1, progress: 0.2, belt: 0, dragging: false, graced: false, revealed: true, scanningLeft: 0 },
     );
+    g.setDragging(802, true);
     g.update(1.9);
+    assert.equal(g.placed, 0);
+    g.setDragging(802, false);
+    g.update(.01);
     assert.equal(g.zones[0].items.length, 0, '店员不处理易碎件');
     assert.equal(g.zones[1].items.length, 1, '店员应自动上架普通件');
-    assert.equal(g.combo, 0, '店员自动分拣不计连击');
+    assert.equal(g.combo, 1);
+    assert.equal(g.fastPlacements, 0);
+    assert.equal(g.placeScore, 10);
+    addParcel(g, 'normal');
+    g.update(1.79);
+    assert.equal(g.placed, 1);
+    g.update(.02);
+    assert.equal(g.combo, 2);
+  });
+
+  it('P04 店员和手动分拣共用连击里程碑，店员不领取极速奖励', () => {
+    for (const [clerk, interval] of [[1, 4], [2, 2.5], [3, 1.8]]) {
+      const buffs = computeStationBuffs({ ...emptyFacilities(), clerk });
+      const g = new Game(fakeLevel({ spawnInterval: 99 }), 7, 'challenge', buffs);
+      for (let i = 0; i < 11; i++) g.place(addParcel(g, 'normal'), 0);
+      addParcel(g, 'normal');
+      g.update(interval);
+      assert.equal(g.maxCombo, 12);
+      assert.ok(g.inFlow);
+      assert.equal(g.fastPlacements, 11);
+      assert.equal(g.packs, 4);
+    }
+  });
+
+  it('P04 店员就绪时不在出件帧拿走唯一普通件，未拖动则稍后接手', () => {
+    const buffs = computeStationBuffs({ ...emptyFacilities(), clerk: 3 });
+    const g = new Game(fakeLevel({ spawnInterval: 2 }), 7, 'challenge', buffs);
+    for (let i = 0; i < 42; i++) g.update(.05);
+    assert.equal(g.belt.length, 1);
+    assert.equal(g.placed, 0);
+    for (let i = 0; i < 8; i++) g.update(.05);
+    assert.equal(g.placed, 1);
   });
 
   it('容错篮把溢出失败上限扩至 5，但 S 级仍严格要求溢出 ≤1', () => {
@@ -191,6 +271,9 @@ describe('局外设施增益接入局内（core/game.ts）', () => {
     const g = new Game(fakeLevel({ duration: 10, targetScore: 100, spawnInterval: 99 }), 7, 'challenge', buffs);
     assert.equal(g.overflowLimit, 5);
     g.overflow = 2;
+    assert.equal(g.alert, false);
+    for (let i = 0; i < 3; i++) g.place(addParcel(g, 'normal'), 0);
+    assert.equal(g.packScore, 200, '不能因容错篮推迟溢出加倍');
     g.score = 9999;
     g.update(10.1);
     assert.equal(g.phase, 'settled');

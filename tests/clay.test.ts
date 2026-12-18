@@ -452,14 +452,14 @@ test('B30 四档两至六列共用柜体与热区边界，左右列缝不接收'
   }
 });
 
-test('B30 普通悬停不预判分类，大件按剩余格和缩格额度预览，锁列不亮皇冠', () => {
+test('B30 普通悬停不预判分类，大件按剩余格预览，锁列不亮皇冠', () => {
   const game = new Game(LEVELS[2],19);
   const zone = game.zones[0];
   const item = { id:700,kind:'normal' as const,zone:0,progress:.5,belt:0,dragging:false,
     graced:false,revealed:true,scanningLeft:0 };
   zone.items = [item];
-  const aim = (pkg: typeof game.belt[number], shrink = 0) =>
-    shelfState(zone,pkg,true,shrink,false,false,false,false);
+  const aim = (pkg: typeof game.belt[number]) =>
+    shelfState(zone,pkg,true,false,false,false,false);
   assert.deepEqual(aim(item),aim({...item,zone:1}));
   assert.equal(aim(item).tone,'aim');
   for (const kind of ['large','urgent','fragile','obscured'] as const) {
@@ -467,14 +467,13 @@ test('B30 普通悬停不预判分类，大件按剩余格和缩格额度预览�
   }
   assert.equal(aim({...item,kind:'return'}).status,'投异常箱');
   assert.equal(aim({...item,kind:'large'}).landing,2);
-  assert.equal(aim({...item,kind:'large'},1).landing,1);
   zone.items = Array.from({length:zone.slots-1},(_,id)=>({...item,id}));
   assert.equal(aim({...item,kind:'large'}).landing,1);
-  const idle = (critical:boolean) => shelfState(zone,null,false,0,critical,false,false,false);
+  const idle = (critical:boolean) => shelfState(zone,null,false,critical,false,false,false);
   assert.equal(idle(false).last,true);
   assert.equal(idle(true).last,false);
   const vip = {...item,kind:'vip' as const,zone:-1};
-  const crown = () => shelfState(zone,vip,false,0,false,false,false,false).crown;
+  const crown = () => shelfState(zone,vip,false,false,false,false,false).crown;
   assert.equal(crown(),true);
   const top = zone.items[zone.items.length-1];
   top.kind = 'fragile';
@@ -581,17 +580,16 @@ test('B32 / B44 五主题中英文面单按当前商品取帧，扫码前与目�
   }
 });
 
-test('B32 教学框贴合大件双格、缩格、末格及易碎加固的真实位置', () => {
+test('B32 教学框贴合大件双格、末格及易碎加固的真实位置', () => {
   const zone = new Game(LEVELS[2],1,'challenge').zones[0];
   const item = {...zone.items[0],kind:'large' as const};
   zone.items = [];
-  assert.deepEqual(guideRows(zone,item,0),{first:zone.slots-2,count:2});
-  assert.deepEqual(guideRows(zone,item,1),{first:zone.slots-1,count:1});
+  assert.deepEqual(guideRows(zone,item),{first:zone.slots-2,count:2});
   zone.slots = 2;
   zone.items.push({...item,kind:'fragile'});
-  assert.deepEqual(guideRows(zone,undefined,0),{first:1,count:1});
+  assert.deepEqual(guideRows(zone,undefined),{first:1,count:1});
   zone.items[0].wrapped = true;
-  assert.deepEqual(guideRows(zone,item,0),{first:0,count:1});
+  assert.deepEqual(guideRows(zone,item),{first:0,count:1});
 });
 
 test('B32 店员工牌不接收投放，设备下沿和教学卡不侵入彼此', () => {

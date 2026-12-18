@@ -64,8 +64,6 @@ export interface Package {
   urgentLeft?: number;
   /** 急件初始总时长（秒，供 UI 渲染倒计时进度）。 */
   urgentTotal?: number;
-  /** 是否已被「打包台」设施将大件占格由 2 降为 1。 */
-  shrunk?: boolean;
   /** 易碎件是否已缠好泡泡纸加固（加固后不再锁列，满列立即触发打包）。 */
   wrapped?: boolean;
   /** 缠泡泡纸剩余耗时（秒，0 表示未在缠绕）。 */

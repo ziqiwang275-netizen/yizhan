@@ -1,10 +1,7 @@
 /**
  * 关卡配置表与数值常量（v3.0 · 打包发货）。
  *
- * packageMix / waves / events 三张表在策划案中尚未落表（审计 P1-6 / P1-7），
- * 此处数值为**占位值**，仅用于让 MVP 可运行，须在 M1 阶段按实测校准后替换。
- *
- * targetScore 由 tools/simulate.mjs 的模拟结果校准（见 README）。
+ * 首章按新手连续闯关表现设定目标分，后续章节由 tools/calibrate.mjs 校准。
  */
 
 import { sortThemeForChapter } from './categories';
@@ -104,7 +101,8 @@ export const FAST_PLACE_PROGRESS = 0.38;
 /** 极速手速放置分倍率（+25% 爽感加分）。 */
 export const FAST_PLACE_MULT = 1.25;
 
-/** 爆单高峰期判定阈值：波次到达率 ≥ 1.35× 时进入爆单高潮。 */
+/** 首章冲分关与 Boss 降速后，仍在各自的高峰波次提示加速。 */
+export const CH1_RUSH_WAVE_THRESHOLD = 1.2;
 export const RUSH_WAVE_THRESHOLD = 1.35;
 
 /** 爆仓复活赠送的紧急喘息时长（秒）。 */
@@ -208,60 +206,71 @@ export function waveRateAt(waves: Wave[], t: number, duration: number): number {
 const ALL_NORMAL: Partial<Record<PackageKind, number>> = { normal: 1 };
 /** 第 3 关引入大件。 */
 const WITH_LARGE: Partial<Record<PackageKind, number>> = { normal: 0.82, large: 0.18 };
-/** 第 1 章：易碎件首秀档（占比提升，制造明显的锁列节奏与缠泡泡纸博弈）。 */
-const CH1_EASY: Partial<Record<PackageKind, number>> = { normal: 0.78, large: 0.1, fragile: 0.12 };
-/** 第 1 章：中后段混合档（高密度易碎件 + 大件冲刺）。 */
-const CH1_MIX: Partial<Record<PackageKind, number>> = { normal: 0.73, large: 0.12, fragile: 0.15 };
+/** 首章第 4–5 关共用易碎件入门配比，第 7–9 关共用综合练习配比。 */
+const CH1_EASY: Partial<Record<PackageKind, number>> = { normal: 0.84, large: 0.1, fragile: 0.06 };
+const CH1_MIX: Partial<Record<PackageKind, number>> = { normal: 0.8, large: 0.12, fragile: 0.08 };
 /** 解压轻快档混合包。 */
 const WITH_FRAGILE: Partial<Record<PackageKind, number>> = { normal: 0.86, large: 0.09, fragile: 0.05 };
 
 /** 第 2 关尾段轻度加速：首次建立时间压迫感。 */
 const WAVES_WARMUP: Wave[] = [
   { at: 0, rate: 1.0 },
-  { at: 0.55, rate: 1.22 },
+  { at: 0.55, rate: 1.15 },
 ];
 /** 第 3 关中段小高峰。 */
 const WAVES_L3: Wave[] = [
   { at: 0, rate: 1.0 },
-  { at: 0.35, rate: 1.28 },
+  { at: 0.35, rate: 1.16 },
   { at: 0.75, rate: 1.05 },
 ];
-/** 第 4 关「爆仓挑战」双高峰爆单波次：正好卡在普通玩家极限边缘，显著拉高道具救场需求。 */
+/** 第 4 关首次加固教学，中段和尾段各一次小高峰。 */
 const WAVES_SPIKE: Wave[] = [
   { at: 0, rate: 1.0 },
-  { at: 0.3, rate: 1.36 },
+  { at: 0.3, rate: 1.22 },
   { at: 0.56, rate: 1.0 },
-  { at: 0.74, rate: 1.42 },
+  { at: 0.74, rate: 1.26 },
 ];
 const WAVES_STANDARD: Wave[] = [
   { at: 0, rate: 1.0 },
-  { at: 0.3, rate: 1.36 },
+  { at: 0.3, rate: 1.16 },
   { at: 0.58, rate: 1.02 },
-  { at: 0.74, rate: 1.4 },
+  { at: 0.74, rate: 1.18 },
 ];
-const WAVES_130: Wave[] = [
+const WAVES_L6: Wave[] = [
   { at: 0, rate: 1.0 },
-  { at: 0.28, rate: 1.38 },
+  { at: 0.28, rate: 1.16 },
   { at: 0.55, rate: 1.04 },
-  { at: 0.72, rate: 1.44 },
+  { at: 0.72, rate: 1.18 },
 ];
-const WAVES_145: Wave[] = [
+const WAVES_L7: Wave[] = [
   { at: 0, rate: 1.0 },
-  { at: 0.28, rate: 1.42 },
+  { at: 0.28, rate: 1.17 },
+  { at: 0.55, rate: 1.04 },
+  { at: 0.72, rate: 1.20 },
+];
+const WAVES_L8: Wave[] = [
+  { at: 0, rate: 1.0 },
+  { at: 0.28, rate: 1.20 },
+  { at: 0.55, rate: 1.04 },
+  { at: 0.72, rate: 1.23 },
+];
+const WAVES_L9: Wave[] = [
+  { at: 0, rate: 1.0 },
+  { at: 0.28, rate: 1.17 },
   { at: 0.54, rate: 1.05 },
-  { at: 0.72, rate: 1.48 },
+  { at: 0.72, rate: 1.20 },
 ];
 /** 第 1 章 Boss 关专属三波压轴高峰。 */
 const WAVES_BOSS_CH1: Wave[] = [
   { at: 0, rate: 1.0 },
-  { at: 0.22, rate: 1.35 },
+  { at: 0.22, rate: 1.20 },
   { at: 0.44, rate: 1.02 },
-  { at: 0.56, rate: 1.40 },
+  { at: 0.56, rate: 1.23 },
   { at: 0.72, rate: 1.04 },
-  { at: 0.80, rate: 1.46 },
+  { at: 0.80, rate: 1.26 },
 ];
 
-/** 占位事件：第 8 关起启用，每局 0–2 次。审计 P1-7 待校准。 */
+/** 营业事件按关卡进度触发，缩短时长后保留原波次内的位置。 */
 const EVENTS_L8: LevelEvent[] = [{ at: 0.4, kind: 'urge', zone: 1 }];
 const EVENTS_L9: LevelEvent[] = [
   { at: 0.3, kind: 'group', zone: 0 },
@@ -288,15 +297,8 @@ function prefillOne(slots: number): Array<{ zone: number; kinds: PackageKind[] }
 }
 
 /**
- * 第 1 章 10 关（v3.1 · 前摇压缩 + 难度陡升）。
- *
- * 设计目标（参考《羊了个羊》的前摇控制）：
- * - 第 1 关 30 秒，**开局 2–3 秒内必须出现第一次打包**（靠 prefill 预置货架）
- * - 第 1 关不允许失败；第 2 关起引入溢出压力
- * - 装置前置：大件第 3 关、易碎件第 5 关（v2.1 分别是第 5、9 关）
- * - 第 4 关「爆仓挑战」难度明显跳升，配合通关率展示制造话题
- *
- * targetScore 由 tools/simulate.mjs 校准（熟练 bot 均分 ÷ 1.2）。
+ * 第一章：第 3 关引入大件，第 4 关引入易碎件。
+ * 第 4、8 关形成双峰，第 5、9 关放缓，第 10 关以三波高峰收尾。
  */
 const CH1_RAW: Omit<LevelConfig, 'rescueInterval'>[] = [
   {
@@ -308,59 +310,58 @@ const CH1_RAW: Omit<LevelConfig, 'rescueInterval'>[] = [
   },
   {
     // 引入三分区与尾段提速：首次感受节奏压力。
-    id: 2, chapter: 1, type: 'normal', duration: 45,
-    zones: 3, slotsPerZone: 3, spawnInterval: 1.3,
-    targetScore: 0, packageMix: ALL_NORMAL, waves: WAVES_WARMUP, events: NO_EVENTS,
+    id: 2, chapter: 1, type: 'normal', duration: 40,
+    zones: 3, slotsPerZone: 3, spawnInterval: 1.45,
+    targetScore: 2600, packageMix: ALL_NORMAL, waves: WAVES_WARMUP, events: NO_EVENTS,
     tutorial: 'pack', prefill: prefillOne(3),
   },
   {
     // 引入大件 + 首次中段小高峰（大件首秀时停教学）
-    id: 3, chapter: 1, type: 'normal', duration: 55,
-    zones: 3, slotsPerZone: 4, spawnInterval: 1.22,
-    targetScore: 0, packageMix: WITH_LARGE, waves: WAVES_L3, events: NO_EVENTS,
+    id: 3, chapter: 1, type: 'normal', duration: 45,
+    zones: 3, slotsPerZone: 4, spawnInterval: 1.4,
+    targetScore: 3500, packageMix: WITH_LARGE, waves: WAVES_L3, events: NO_EVENTS,
     tutorial: 'large', prefill: prefillOne(4),
   },
   {
-    // 第 4 关「爆仓挑战」：首道高潮卡点（易碎件 12% + 双爆单高峰 1.36×/1.42×），道具价值显著拉开。
-    id: 4, chapter: 1, type: 'rush', duration: 60,
-    zones: 3, slotsPerZone: 4, spawnInterval: 1.18,
-    targetScore: 0, packageMix: CH1_EASY, waves: WAVES_SPIKE, events: EVENTS_L4,
+    id: 4, chapter: 1, type: 'rush', duration: 50,
+    zones: 3, slotsPerZone: 4, spawnInterval: 1.4,
+    targetScore: 5100, packageMix: CH1_EASY, waves: WAVES_SPIKE, events: EVENTS_L4,
     tutorial: 'fragile', prefill: prefillOne(4),
   },
   {
-    id: 5, chapter: 1, type: 'normal', duration: 65,
-    zones: 3, slotsPerZone: 4, spawnInterval: 1.15,
-    targetScore: 0, packageMix: CH1_EASY, waves: WAVES_STANDARD, events: NO_EVENTS,
+    id: 5, chapter: 1, type: 'normal', duration: 50,
+    zones: 3, slotsPerZone: 4, spawnInterval: 1.41,
+    targetScore: 3900, packageMix: CH1_EASY, waves: WAVES_STANDARD, events: NO_EVENTS,
     prefill: prefillOne(4),
   },
   {
-    id: 6, chapter: 1, type: 'normal', duration: 70,
-    zones: 4, slotsPerZone: 4, spawnInterval: 1.12,
-    targetScore: 0, packageMix: CH1_EASY, waves: WAVES_130, events: NO_EVENTS,
+    id: 6, chapter: 1, type: 'normal', duration: 55,
+    zones: 4, slotsPerZone: 4, spawnInterval: 1.39,
+    targetScore: 4900, packageMix: { normal: 0.83, large: 0.1, fragile: 0.07 }, waves: WAVES_L6, events: NO_EVENTS,
     prefill: prefillOne(4),
   },
   {
-    id: 7, chapter: 1, type: 'normal', duration: 75,
-    zones: 4, slotsPerZone: 4, spawnInterval: 1.09,
-    targetScore: 0, packageMix: CH1_MIX, waves: WAVES_130, events: EVENTS_L8,
+    id: 7, chapter: 1, type: 'normal', duration: 55,
+    zones: 4, slotsPerZone: 4, spawnInterval: 1.39,
+    targetScore: 5500, packageMix: CH1_MIX, waves: WAVES_L7, events: EVENTS_L8,
     prefill: prefillOne(4),
   },
   {
-    id: 8, chapter: 1, type: 'rush', duration: 80,
-    zones: 4, slotsPerZone: 5, spawnInterval: 1.06,
-    targetScore: 0, packageMix: CH1_MIX, waves: WAVES_130, events: EVENTS_L9,
+    id: 8, chapter: 1, type: 'rush', duration: 60,
+    zones: 4, slotsPerZone: 5, spawnInterval: 1.39,
+    targetScore: 7300, packageMix: CH1_MIX, waves: WAVES_L8, events: EVENTS_L9,
     prefill: prefillOne(5),
   },
   {
-    id: 9, chapter: 1, type: 'normal', duration: 85,
-    zones: 4, slotsPerZone: 5, spawnInterval: 1.03,
-    targetScore: 0, packageMix: CH1_MIX, waves: WAVES_145, events: EVENTS_L9,
+    id: 9, chapter: 1, type: 'normal', duration: 60,
+    zones: 4, slotsPerZone: 5, spawnInterval: 1.4,
+    targetScore: 6000, packageMix: CH1_MIX, waves: WAVES_L9, events: EVENTS_L9,
     prefill: prefillOne(5),
   },
   {
-    id: 10, chapter: 1, type: 'boss', duration: 90,
-    zones: 4, slotsPerZone: 5, spawnInterval: 1.0,
-    targetScore: 0, packageMix: CH1_MIX, waves: WAVES_BOSS_CH1, events: EVENTS_L10,
+    id: 10, chapter: 1, type: 'boss', duration: 65,
+    zones: 4, slotsPerZone: 5, spawnInterval: 1.38,
+    targetScore: 7700, packageMix: { normal: 0.79, large: 0.12, fragile: 0.09 }, waves: WAVES_BOSS_CH1, events: EVENTS_L10,
     prefill: prefillOne(5),
   },
 ];
@@ -574,14 +575,11 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
  */
 function assemble(lv: Omit<LevelConfig, 'rescueInterval'>): LevelConfig {
   const t = TUNING[lv.id];
-  // 教学关的目标分保持手工值：自动校准会把它抬到上千分，
-  // 破坏「认真玩过必然达标」的设计意图。
-  const useTuning = lv.type !== 'tutorial';
   return {
     ...lv,
     sortTheme: lv.sortTheme ?? sortThemeForChapter(lv.chapter),
     rescueInterval: rescueIntervalFor(lv),
-    targetScore: useTuning && t ? t.targetScore : lv.targetScore,
+    targetScore: lv.chapter === 1 ? lv.targetScore : t?.targetScore ?? lv.targetScore,
     clearRate: t ? t.clearRate : lv.clearRate,
   };
 }

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Game } from '../assets/scripts/core/game';
-import { LEVELS, getLevel, RELAX_TIERS, relaxLevel } from '../assets/scripts/core/levels';
+import { CHAPTER_1, LEVELS, getLevel, RELAX_TIERS, relaxLevel } from '../assets/scripts/core/levels';
+import { TUNING } from '../assets/scripts/core/tuning';
 import { buildDailyLevel } from '../assets/scripts/core/daily';
 import { isLocked } from '../assets/scripts/core/shelf';
 import type { Package } from '../assets/scripts/core/types';
@@ -18,6 +19,32 @@ function eventGame(id:number,at:number) {
   g.time=at-.01;
   return g;
 }
+
+test('P03 首章总时长 510 秒，校准表保留闯关目标分，两次高峰后均有缓冲',()=>{
+  assert.equal(CHAPTER_1.reduce((sum,l)=>sum+l.duration,0),510);
+  for(const level of CHAPTER_1) {
+    assert.equal(TUNING[level.id].targetScore,level.targetScore);
+    assert.ok(Math.abs(Object.values(level.packageMix).reduce((sum,w)=>sum+w,0)-1)<1e-9);
+  }
+  for(const id of [4,8]) {
+    const peak=getLevel(id)!,rest=getLevel(id+1)!;
+    assert.ok(rest.targetScore<peak.targetScore);
+    assert.ok(rest.spawnInterval>=peak.spawnInterval);
+    assert.ok(Math.max(...rest.waves.map(w=>w.rate))<Math.max(...peak.waves.map(w=>w.rate)));
+  }
+});
+
+test('P03 只有第 4、8、10 关提示首章高峰，各波之间恢复正常',()=>{
+  for(const level of CHAPTER_1) {
+    const g=new Game(level);
+    const active=level.waves.filter(w=>{
+      g.time=level.duration*w.at+.001;
+      return g.rushActive;
+    });
+    const expected=level.id===10?[.22,.56,.8]:level.id===8?[.28,.72]:level.id===4?[.3,.74]:[];
+    assert.deepEqual(active.map(w=>w.at),expected,`第 ${level.id} 关`);
+  }
+});
 
 test('B39 挑战营业事件总数不变，每日五题同种子重开，解压三档无事件',()=>{
   const events=LEVELS.flatMap(l=>l.events);
@@ -40,7 +67,7 @@ test('B39 挑战营业事件总数不变，每日五题同种子重开，解压�
 });
 
 test('B39 催件剩余时长独立于锁定，手动加固后仍可见',()=>{
-  const g=eventGame(7,30),west=g.zones[1],south=g.zones[2];
+  const g=eventGame(7,getLevel(7)!.duration*.4),west=g.zones[1],south=g.zones[2];
   for(const z of [west,south])z.items=[item(z.index,'fragile')];
   g.update(.01);
   assert.equal(g.urgeRemaining(1),9.99);

@@ -4,7 +4,7 @@
  * 用法：npm run build && node tools/calibrate.mjs
  *
  * 校准口径：
- * - targetScore = 熟练 bot 均分 ÷ 1.2，取整到 100
+ * - 第一章保留新手闯关目标分，后续章节按可维持对局的基准档均分 ÷ 1.2 取整到 100
  *   （使熟练 bot 稳定拿 A、高手拿 S、新手落在 B 附近）
  * - clearRate   = 混合人群通关率（新手 40% / 普通 35% / 熟练 20% / 高手 5%）
  *
@@ -45,9 +45,9 @@ for (const lv of LEVELS) {
       ? BOT_PROFILES.find((p) => p.name === '熟练')
       : (BOT_PROFILES.find((p) => sustain(p.name)) ?? BOT_PROFILES[BOT_PROFILES.length - 1]);
   const skilled = stats[ref.name];
-  // 教学关保持手工目标分，不参与自动校准（保证「认真玩过必然达标」）
+  // 首章沿用关卡表目标分，仍按本次模拟更新通关率。
   const target =
-    lv.type === 'tutorial'
+    lv.chapter === 1
       ? lv.targetScore
       : Math.max(100, Math.round(skilled.avgScore / 1.2 / 100) * 100);
 
@@ -105,7 +105,7 @@ const body = `/**
  * 关卡目标分与通关率（由 tools/calibrate.mjs 自动生成，请勿手改）。
  *
  * 校准口径：
- * - targetScore = 熟练 bot 均分 ÷ 1.2，取整到 100
+ * - 第一章保留新手闯关目标分，后续章节按可维持对局的基准档均分 ÷ 1.2 取整到 100
  * - clearRate   = 按混合人群（新手 40% / 普通 35% / 熟练 20% / 高手 5%）估算
  */
 

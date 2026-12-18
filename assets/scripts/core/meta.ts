@@ -37,11 +37,11 @@ export const FACILITIES: readonly FacilityDef[] = [
   {
     id: 'shelf',
     icon: '🪵',
-    name: '货架扩容',
+    name: '货架强化',
     maxLevel: 3,
     baseCost: 500,
     costFactor: 1.6,
-    effectText: (lv) => (lv === 0 ? '未扩容（上限 6 格）' : `每区格数 +${lv}（硬上限 6 格）`),
+    effectText: (lv) => (lv === 0 ? '标准打包分' : `打包分 +${lv * 5}%`),
   },
   {
     id: 'conveyor',
@@ -50,7 +50,7 @@ export const FACILITIES: readonly FacilityDef[] = [
     maxLevel: 5,
     baseCost: 400,
     costFactor: 1.6,
-    effectText: (lv) => (lv === 0 ? '标准流速' : `到达间隔 +${lv * 5}%（更从容）`),
+    effectText: (lv) => (lv === 0 ? '标准流速' : `高峰额外速度 -${lv * 10}%`),
   },
   {
     id: 'scanner',
@@ -59,7 +59,7 @@ export const FACILITIES: readonly FacilityDef[] = [
     maxLevel: 5,
     baseCost: 600,
     costFactor: 1.6,
-    effectText: (lv) => (lv === 0 ? '需手动点击扫码' : `遮挡件自动显形 ${lv * 15}%`),
+    effectText: (lv) => (lv === 0 ? '第 14 关起手动扫码' : `第 14 关起自动扫码 ${lv * 15}%`),
   },
   {
     id: 'packTable',
@@ -68,7 +68,7 @@ export const FACILITIES: readonly FacilityDef[] = [
     maxLevel: 3,
     baseCost: 800,
     costFactor: 1.6,
-    effectText: (lv) => (lv === 0 ? '大件占 2 格' : `大件缩为 1 格，每局 ${lv * 2} 次`),
+    effectText: (lv) => (lv === 0 ? '大件占 2 格' : `大件打包分 +${lv * 10}%`),
   },
   {
     id: 'clerk',
@@ -78,7 +78,7 @@ export const FACILITIES: readonly FacilityDef[] = [
     baseCost: 2000,
     costFactor: 1.6,
     effectText: (lv) =>
-      lv === 0 ? '暂无店员' : `每 ${CLERK_INTERVALS[lv].toFixed(1)}s 自动上架 1 件普通件`,
+      lv === 0 ? '暂无店员' : `每 ${CLERK_INTERVALS[lv].toFixed(1)}s 上架普通件，计连击`,
   },
   {
     id: 'basket',
@@ -119,14 +119,14 @@ export function totalMaxUpgradeCost(): number {
 
 /** 传入 `Game` 构造函数的局内设施增益快照。 */
 export interface StationBuffs {
-  /** 每区额外格数（受 6 格硬上限约束）。 */
-  extraSlots: number;
-  /** 到达间隔倍率（≥1，越大越慢）。 */
-  spawnSlowRate: number;
+  /** 每次打包的额外得分比例。 */
+  packBonus: number;
+  /** 削减超出基础速度的部分，最多削减一半。 */
+  peakReduction: number;
   /** 遮挡件出场即自动显形概率（0..0.75）。 */
   autoRevealChance: number;
-  /** 大件缩格（2→1）每局可用次数。 */
-  shrinkLargeCharges: number;
+  /** 含大件的打包额外得分比例，每包只加一次。 */
+  largePackBonus: number;
   /** 店员自动分拣普通件的间隔（秒；0 表示未雇佣）。 */
   clerkInterval: number;
   /** 溢出失败阈值（3..5；不影响 S 级溢出 ≤1 判定）。 */
@@ -134,10 +134,10 @@ export interface StationBuffs {
 }
 
 export const NO_BUFFS: Readonly<StationBuffs> = {
-  extraSlots: 0,
-  spawnSlowRate: 1,
+  packBonus: 0,
+  peakReduction: 0,
   autoRevealChance: 0,
-  shrinkLargeCharges: 0,
+  largePackBonus: 0,
   clerkInterval: 0,
   overflowLimit: OVERFLOW_LIMIT,
 };
@@ -145,10 +145,10 @@ export const NO_BUFFS: Readonly<StationBuffs> = {
 export function computeStationBuffs(levels: FacilityLevels): StationBuffs {
   const clerkLv = Math.max(0, Math.min(3, levels.clerk));
   return {
-    extraSlots: Math.max(0, Math.min(3, levels.shelf)),
-    spawnSlowRate: 1 + 0.05 * Math.max(0, Math.min(5, levels.conveyor)),
+    packBonus: 0.05 * Math.max(0, Math.min(3, levels.shelf)),
+    peakReduction: 0.10 * Math.max(0, Math.min(5, levels.conveyor)),
     autoRevealChance: 0.15 * Math.max(0, Math.min(5, levels.scanner)),
-    shrinkLargeCharges: 2 * Math.max(0, Math.min(3, levels.packTable)),
+    largePackBonus: 0.10 * Math.max(0, Math.min(3, levels.packTable)),
     clerkInterval: CLERK_INTERVALS[clerkLv] ?? 0,
     overflowLimit: Math.min(MAX_OVERFLOW_CAP, OVERFLOW_LIMIT + Math.max(0, Math.min(2, levels.basket))),
   };
