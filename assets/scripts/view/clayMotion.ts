@@ -19,12 +19,23 @@ export function heldPose(at: Point2D, down: Point2D, origin: ParcelPose, age: nu
   if (y>top && y<bottom) y = top+(y-top)*easeSpan(y,shelfTop+8*k,bottom);
   const rest = 1-lift;
   const squash = age>0 && age<.105 ? .064*Math.sin(Math.PI*age/.105) : 0;
+  y = (origin.y+dy)*rest+y*lift;
+  let size = origin.size*rest+ICON*(reduced ? 1 : 1.07)*lift;
+  const sy = reduced ? 1 : 1+(origin.sy-1-squash)*rest;
+  // 经过列头时让出图标、列名和数量行。重抓回带件的首帧仍沿用原姿态。
+  if (lift>0 && y<zones[0].stackTop+size*.52) {
+    size *= 1-.225*lift*headerLift(at.y,layout);
+    y = Math.min(y,shelfTop-size*.451*sy-9*k);
+  }
   return {
-    x: (origin.x+dx)*rest+x*lift, y: (origin.y+dy)*rest+y*lift,
-    size: origin.size*rest+ICON*(reduced ? 1 : 1.07)*lift,
+    x: (origin.x+dx)*rest+x*lift, y, size, sy,
     angle: reduced ? 0 : origin.angle*rest-3.72*Math.tanh(dx/(58*k))*lift,
-    sy: reduced ? 1 : 1+(origin.sy-1-squash)*rest,
   };
+}
+
+export function headerLift(y: number, layout: Layout): number {
+  const {shelfTop,frame:{k}} = layout;
+  return easeSpan(y,shelfTop-65*k,shelfTop+18*k);
 }
 
 /** 终点跟随带面，重新抓取时沿用上一帧实际姿态。 */
@@ -144,6 +155,7 @@ export const STAMP_AT = .2;
 export const RECEIPT_LIFE = .58;
 export interface Dispatch {
   orderZone?: number;
+  receiptZone?: number;
   born: number;
   zone: number;
   points: number;
@@ -159,6 +171,9 @@ export function collectDispatch(groups: Dispatch[], ev: PackEvent, now: number):
   if (!group || now-group.born > .25+1e-9) {
     group = {born:now,zone:ev.zone,points:0,vip:false,alert:true,chain:1,struck:false};
     groups.push(group);
+  } else if (!group.struck) {
+    // 优先第二笔腾空的列，落章后即使合入新分数也不再挪签。
+    group.receiptZone ??= ev.zone;
   }
   if (ev.groupOrder) group.orderZone = ev.zone;
   group.points += ev.gain + (ev.placeGain ?? 0);
@@ -170,6 +185,7 @@ export function collectDispatch(groups: Dispatch[], ev: PackEvent, now: number):
 
 export function strikeOnce(group: Dispatch, now: number): boolean {
   if (group.struck || now-group.born < STAMP_AT-1e-9) return false;
+  group.receiptZone ??= group.zone;
   group.struck = true;
   return true;
 }
@@ -193,22 +209,29 @@ export function easeSpan(time: number, start: number, end: number): number {
 }
 
 export function packPose(age: number) {
-  const close = easeSpan(age, 0, 0.095);
-  const tape = easeSpan(age, 0.055, 0.145);
-  const press = easeSpan(age, 0.105, 0.2);
-  const lift = easeSpan(age, 0.215, 0.31);
-  const impact = easeSpan(age, 0.18, 0.215) - easeSpan(age, 0.215, 0.29);
-  const rebound = easeSpan(age, 0.215, 0.29) - easeSpan(age, 0.29, 0.36);
-  const depart = easeSpan(age, 0.265, PACK_TIME);
+  const close = easeSpan(age,.015,.095);
+  const tape = easeSpan(age,.09,.145);
+  const press = easeSpan(age,.118,STAMP_AT);
+  const release = easeSpan(age,.217,.32);
+  const impact = easeSpan(age,.16,.209)-easeSpan(age,.21,.251);
+  const rebound = easeSpan(age,.21,.26)-easeSpan(age,.26,.305);
+  const depart = Math.max(0,Math.min(1,(age-.265)/(PACK_TIME-.265)));
   return {
-    close, tape, depart,
-    seal: press*(1-lift),
-    stampAlpha: easeSpan(age, 0.09, 0.135)*(1-lift),
-    marked: age >= 0.2,
-    sx: 1 + impact*.135 - rebound*.045,
-    sy: 1 - impact*.165 + rebound*.074,
-    alpha: 1-easeSpan(age, 0.31, PACK_TIME),
+    close, tape, depart, release,
+    seal: press*(1-release),
+    stampAlpha: easeSpan(age,.055,.118)*(1-easeSpan(age,.25,.322)),
+    marked: age>=STAMP_AT,
+    ink: 1+.22*(1-easeSpan(age,STAMP_AT,.264)),
+    size: (.42+.52*easeSpan(age,-.012,.066))*(1-.31*depart),
+    sx: 1+.062*impact-.03*rebound,
+    sy: 1-.165*impact+.072*rebound,
+    alpha: 1-easeSpan(age,.372,PACK_TIME),
   };
+}
+
+/** 在单列空区内起飞。短列给上方回执留空，压章时箱底不移动。 */
+export function flightLift(depart: number, row: number, room: number): number {
+  return (.19*depart+.81*depart*depart)*Math.min(2.42*row,Math.max(0,room));
 }
 
 /** 异常箱仅在真实收件后吞件。悬停最多开启箱盖。 */
@@ -256,10 +279,10 @@ export function guideRows(zone: Zone, item: Package | undefined, shrinkLeft: num
 }
 
 /** 先分流无分类面单的特殊件。遮挡或扫描中不读取目标列、商品和类别颜色。 */
-export function parcelFace(theme: SortTheme, pkg: Pick<Package,'kind'|'zone'|'itemName'|'revealed'>) {
+export function parcelFace(theme: SortTheme, pkg: Pick<Package,'kind'|'zone'|'itemName'|'revealed'>, english = false) {
   if (pkg.kind==='obscured' && !pkg.revealed) return 'pkg_covered';
   if (pkg.kind==='return') return 'rtnMail';
   if (pkg.kind==='vip') return 'crVIP';
   const variant = theme.subItemMode ? theme.zones[pkg.zone].items.findIndex(i=>i.name===pkg.itemName) : 0;
-  return 'box_'+pkg.zone+'_'+Math.max(0,variant);
+  return 'box_'+pkg.zone+'_'+Math.max(0,variant)+(theme.id==='region' && english ? '_en' : '');
 }

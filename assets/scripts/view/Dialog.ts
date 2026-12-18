@@ -3,7 +3,7 @@ import { getAdBackend } from '../platform/ad';
 import { inRect, type Point2D } from './coord';
 import type { Frame } from './layout';
 import { makeNode, setNodeAlpha, setDesignPos } from './style';
-import { releaseMenuText, stationery, muted, pine, wine, type MetaButton } from './MetaSurface';
+import { releaseMenuText, stationery, pine, white, type MetaButton } from './MetaSurface';
 import { reducedMotion } from './TapProxy';
 import { arrive, dialogLayout } from './resultLayout';
 
@@ -26,7 +26,7 @@ export class Dialog {
     this.close();
     this.root.active=true;
     const f=this.frame, layout=dialogLayout(f,kind,rows);
-    const {w,h,tiny,bh,info,height,y,base,by,ax,aw}=layout,c=w/2;
+    const {w,h,tiny,bh,height,y,base,by,ax,aw}=layout,c=w/2;
     this.shade=makeNode('shade',this.root);
     stationery(this.shade,f).box(0,0,w,h,0,'#10202bb0');
     this.card=makeNode('card',this.root);
@@ -34,26 +34,25 @@ export class Dialog {
     const body=makeNode('sheet',this.card,-w*f.k/2,-this.pivotY);
     const ui=stationery(body,f,true);
     this.buttons=ui.buttons;
-    const {box,icon,txt,slab,btn}=ui;
-    slab('cream',22,y,w-44,height,30);
-    for(const x of [43,w-43])icon('rivet',x,y+20,11);
-    const sy=y+(tiny?-2:2);
-    box(c-32,sy-31,64,64,32,'#7a481453');
-    box(c-33,sy-35,66,66,33,kind==='revive'?'#9b342a':'#246c57');
-    box(c-30,sy-32,60,60,30,'#fff5de');
-    icon(mark,c,sy-4,mark==='pause'?42:58);
-    txt(title,c,y+(tiny?46:50),tiny?24:27,kind==='revive'?wine:pine,w-82);
-    txt(caption,c,base-18,16,muted,w-66);
-    box(ax,base,aw,info,14,'#fffaf0');
+    const {box,disk,icon,txt,slab,ticketBtn}=ui;
+    const [brand,stripe]={
+      revive:['#9f3825','#f07840'],pause:[pine,'#2a9276'],prop:['#185b71','#549fbd'],
+    }[kind];
+    const hh=base-y-12,bx=ax+(tiny?28:34),sy=y+hh/2+4,r=tiny?32:38;
+    const left=bx+r+8,room=w-ax-left;
+    slab('cream',22,y,w-44,height,23);
+    box(27,y+4,w-54,hh,15,stripe);
+    box(27,y+7,w-54,hh-3,15,brand);
+    disk(bx,sy+1,r,'#d7ac6a');
+    disk(bx,sy-1,r,'#fff3d4');
+    icon(mark,bx,sy-1,r*1.71).angle=kind==='revive'?7:kind==='pause'?4.5:0;
+    txt(title,left+room/2,sy-hh*.153,tiny?22:24,white,room);
+    txt(caption,left+room/2,sy+hh*.185,tiny?14:16,'#fff0be',room);
 
     let index=0;
-    function action(key:string,text:string,handler:()=>void,material='cream',sym='',off=false) {
+    function action(key:string,text:string,handler:()=>void,material:'quiet'|'coral'|'mint'='quiet',sym='',off=false) {
       const pos=by+index*(bh+10);
-      if(material==='cream'&&!off) {
-        ui.control(key,ax,pos,aw,bh,false,handler,()=>{
-          txt(text,c,pos+bh*.47,17,muted,aw-8);
-        });
-      } else btn(key,text,ax,pos,aw,bh,handler,material,sym,off,material==='coral'?20:17);
+      ticketBtn(key,text,ax,pos,aw,bh,handler,material,sym,off);
       index++;
     }
     this.elapsed=0;

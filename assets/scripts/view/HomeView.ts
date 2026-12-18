@@ -1,17 +1,18 @@
 import { english, uiText } from './localization';
-import type { Node } from 'cc';
+import { type Node, UITransform } from 'cc';
 import { MAX_STARS } from '../core/levels';
 import type { Mode } from '../core/types';
 import { totalStars, type SaveData } from '../platform/storage';
 import { drawSparkle, type CatWidget } from './art';
 import { dimensions, picture } from './clay';
 import { reducedMotion } from './TapProxy';
+import { makeEye } from './ActorView';
 import { lobbyPose } from './actorMotion';
 import type { Rect2D } from './coord';
 import { DESIGN_W, type Frame } from './layout';
 import {
-  PAL, addGraphics, drawResourceValue, drawStartButton, fillCircle, fillRoundRect,
-  makeLabel, makeNode, strokePoly, strokeRoundRect,
+  PAL, addGraphics, drawResourceValue, drawStartButton, fillRoundRect, patch,
+  makeLabel, makeNode, setNodeAlpha, strokeRoundRect,
 } from './style';
 
 function entryIcon(parent: Node, key: string, x: number, y: number, size: number) {
@@ -22,6 +23,9 @@ function entryIcon(parent: Node, key: string, x: number, y: number, size: number
 function mascot(parent: Node, f: Frame): CatWidget {
   const {actorW, short} = f.brand;
   const w = actorW*f.k;
+  const light=picture(parent,'home','glint',0,0,250*f.k,250*f.k);
+  const leaf=picture(parent,'home','blade',0,0,18*f.k,10*f.k);
+  light.active=leaf.active=false;
   const node = makeNode('mascotAChai', parent, DESIGN_W*.505-w/2, f.desk+(short ? 4 : 6)*f.k-w*.85);
   node.setScale(w/440,w/440,1);
   const u = 440/1254;
@@ -34,47 +38,54 @@ function mascot(parent: Node, f: Frame): CatWidget {
   const body = makeNode('breathing',node);
   const tail = makeNode('curl',body,120,320);
   layer(tail,'tail',120,320);
-  layer(body,'coat');
+  picture(body,'home','torso',121,215,180,146);
+  const shadow = picture(node,'home','rack_shadow',128,363,183,19);
+  // 箱角为支点。袖口与爪子都在箱子局部坐标中，右腕另外绕关节旋转。
+  const hold = makeNode('hold',node,158.4,374);
+  layer(hold,'dog_parcel',158.4,374);
+  const left = makeNode('leftPaw',hold);
+  const right = makeNode('rightPaw',hold,285-158.4,309-374);
+  const wrist = makeNode('wrist',right);
+  layer(left,'dog_left',158.4,374);
+  layer(wrist,'dog_right',285,309);
+  layer(hold,'dog_cuffs',158.4,374);
   const head = makeNode('nod',node,X(630),607*u);
   const ear = makeNode('flick',head,(818-630)*u,(190-607)*u);
   picture(ear,'home','ear',(702-818)*u,(21-190)*u,235*u,285*u);
   picture(head,'home','head',(294-630)*u,(22-607)*u,699*u,629*u);
-  const eyes = makeNode('gaze',head);
-  const pupils = layer(eyes,'dog_eyes',X(630),607*u);
-  const closed = makeNode('blink',eyes);
-  const lids = addGraphics(closed,120,44);
-  for (const [x,y] of [[540,381],[786,345]]) {
-    const cx = (x-630)*u, cy = (y-607)*u;
-    strokePoly(lids,[[cx-10,cy+2],[cx-5,cy-1],[cx+3,cy-2],[cx+10,cy-1]],'#4b2d1c',3,false);
-  }
-  closed.active = false;
-  const shadow = picture(node,'home','rack_shadow',128,363,183,19);
-  const hold = makeNode('hold',node,158.4,374);
-  layer(hold,'dog_parcel',158.4,374);
-  const left = makeNode('leftPaw',hold);
-  const right = makeNode('rightPaw',hold);
-  layer(left,'dog_left',158.4,374);
-  layer(right,'dog_right',158.4,374);
-  const cuffs = makeNode('sleeves',node);
-  layer(cuffs,'dog_cuffs');
+  const eyeL=makeEye(head,25,false,0),eyeR=makeEye(head,25,false,1);
+  const deg=-180/Math.PI;
   return {node, redraw(_mood, time) {
-    const a = lobbyPose(time,reducedMotion());
-    const dy = (-6*a.breath+2*a.headDip+3*a.settle)*u;
-    body.setPosition(0,-dy);
-    cuffs.setPosition(0,-dy);
-    tail.angle = -6*a.tail;
-    head.setPosition(X(630),-(607-14*a.breath+9*a.headDip)*u);
-    head.angle = .6*a.breath-2.5*a.headDip;
-    ear.angle = -6*a.flick;
-    eyes.setPosition(0,-6*u*a.look);
-    closed.active = a.blink>.72;
-    pupils.active = !closed.active;
-    pupils.setScale(1,1-a.blink,1);
-    hold.angle = 3.4*a.tilt;
-    left.setPosition((5*a.grip+9*a.tilt)*.44,-dy);
-    right.setPosition((-8*a.grip+9*a.tilt)*.44,-dy);
-    shadow.setScale(1-.3*a.tilt,1-.09*a.settle,1);
-    shadow.setPosition(219.5-30*a.tilt,-372.5);
+    const a=lobbyPose(time,reducedMotion());
+    body.setPosition(0,-a.bob);
+    tail.angle=deg*a.wag;
+    head.setPosition(X(630)+a.shift,-607*u-a.dip);
+    head.angle=deg*a.turn;
+    ear.angle=deg*a.ear;
+    eyeL(182.6-X(630)+a.gx,133.9-607*u+a.gy,a.blink);
+    eyeR(268.7-X(630)+a.gx,121-607*u+a.gy,a.blink);
+    hold.setPosition(158.4-4*a.tilt,-374+15*a.lift-2*a.land);
+    hold.angle=deg*(-.108*a.tilt+.028*a.land);
+    left.setPosition(4*a.grip,-2*a.prep);
+    right.angle=deg*.16*a.lift;
+    wrist.setPosition(-4*a.grip,-9*a.lift);
+    shadow.setScale(1-20*a.lift/183,1-8*a.lift/19,1);
+    shadow.setPosition(219.5,-372.5+4*a.lift);
+    setNodeAlpha(shadow,1-.49*a.lift);
+    // 落叶始终止于柜台上沿，短屏也不穿过模式按钮。
+    light.active=a.light>0;
+    if(light.active){
+      light.setPosition((53+37*a.light)*f.k,-f.desk+w*.19);
+      setNodeAlpha(light,.25*a.light);
+    }
+    leaf.active=a.leaf>0;
+    if(leaf.active){
+      const wave=Math.sin(a.leafTime*.004);
+      leaf.setPosition(DESIGN_W-(40-18*wave)*f.k,-f.desk+w*(.47-.43*a.fall));
+      leaf.angle=deg*(.64+.95*wave);
+      leaf.setScale(1,.2+.8*Math.abs(Math.cos(a.leafTime*.005)),1);
+      setNodeAlpha(leaf,a.leaf);
+    }
   }};
 }
 
@@ -190,42 +201,44 @@ function languageSwitch(root:Node,f:Frame) {
 }
 
 const modes = [
-  ['clock','选择关卡','mode_gold'], ['flame','今日爆单','mode_sky'], ['cup','解压分拣','mode_mint'],
+  ['clock','选择关卡','mode_gold','mode_map'], ['flame','今日爆单','mode_sky','mode_rush'], ['cup','解压分拣','mode_mint','mode_tea'],
 ];
 const entries = [['upgrade','驿站升级'], ['book','包裹图鉴'], ['task','每日任务'], ['calendar','每日签到']];
 
 function menuEntry(root: Node, f: Frame, rect: Rect2D, dot: boolean) {
-  const {k,width,brand:{short}} = f;
+  const {k,brand:{short}} = f;
   const {x,y,w,h} = rect;
   const index = f.modes.indexOf(rect);
   const card = index>=0;
-  const inset = card ? (short?3:5)*k : 0;
-  const plateH = h-2*inset;
-  const [key,title,tile] = card ? modes[index] : entries[f.entries.indexOf(rect)];
+  const inset = 4*k, plateH = h-7*k;
+  const slot = card ? index : f.entries.indexOf(rect);
+  const [key,title,tile,art] = card ? modes[slot] : entries[slot];
   const visual = makeNode(key,root,x,y);
   const r = (card ? short ? 14 : 18 : 12)*k;
-  if (card) {
-    const rim = addGraphics(makeNode('rim',visual,0,inset),w,h);
-    fillRoundRect(rim,k,2*k,w-2*k,plateH+k,r,'#703517',38);
-  }
-  const d = Math.min(w*.88,h*.79);
-  const sy = (short ? 44 : width>=420 ? 59 : 54)*k;
-  if (!card) picture(visual,'entry','rack_shadow',0,sy*.855-5*k,w,10*k);
+  if (card) patch(visual,k,inset+2*k,w-2*k,plateH+k,'#703517',r,38,'home','menu_rim');
+  const d = h*(card ? .65 : .674);
+  if (!card) picture(visual,'entry','rack_shadow',(w-d)/2,h*.63-5*k,d,10*k);
   const face = makeNode('face',visual);
   const plate = card ? picture(face,'home',tile,0,inset,w,plateH) : null;
-  const size = card ? short ? 16 : width>=420 ? 19 : 18 : short ? 15 : 16;
+  const size = card ? short ? 16 : 18.5 : short ? 14.5 : 16;
+  const ty = card ? h*.756 : h*.823-k;
   if (card) {
-    entryIcon(face,key,w/2,inset+plateH*.289,plateH*.61);
+    picture(face,'home',art,(w-d)/2,h*.32-d/2,d,d).angle=[5,-3,0][slot];
     // 三个入口点击即跳转。右箭头明确去向，当前主键的模式由章签说明。
-    const arrow=addGraphics(makeNode('go',face,w-14*k,inset+14*k),20*k,20*k);
-    fillCircle(arrow,0,0,8.5*k,'#fffaf0',206);
-    strokePoly(arrow,[[-1.5*k,-3.3*k],[2*k,0],[-1.5*k,3.3*k]],'#28513f',1.9*k,false);
-  } else picture(face,'entry',key,(w-d)/2,d*.37-sy/2,d,sy,'fit');
-  makeLabel(face,title,w/2,card ? inset+plateH*.739 : h-13*k,Math.round(Math.min(size*k,(w-4*k)/4)),PAL.text);
+    picture(face,'home','menu_go',w-21.5*k,inset+4.5*k,17*k,17*k);
+  } else {
+    entryIcon(face,key,w/2,h*.33,d).angle=slot%2?-3.4:3.4;
+    picture(face,'home','menu_tag',0,ty-11*k,w,26*k);
+  }
+  const caption = makeLabel(face,title,w/2,ty,Math.round(size*k),PAL.text);
+  caption.label.updateRenderData(true);
+  const fit = Math.min(1,(w-(card?10:7)*k)/caption.node.getComponent(UITransform)!.width);
+  caption.node.setScale(fit,fit,1);
   if (dot) {
-    const notice = makeNode('notice',visual,w/2+d*.401,3*k);
+    const notice = makeNode('notice',visual,w/2+d*.45,7*k);
     const radius = (short ? 7 : 8)*k;
-    fillCircle(addGraphics(notice,20*k,20*k),0,0,radius+1.5*k,'#fff5d6');
+    const rim=radius+1.5*k;
+    patch(notice,-rim,-rim,rim*2,rim*2,'#fff5d6',0,255,'home','menu_disk');
     picture(notice,'home','dot',-radius,-radius,2*radius,2*radius);
   }
   const edge = makeNode('pressed',visual);
@@ -236,7 +249,7 @@ function menuEntry(root: Node, f: Frame, rect: Rect2D, dot: boolean) {
     const dip = edge.active ? 0 : depth*2*k;
     face.setPosition(0,-dip);
     plate?.setScale(1,1-dip/plateH,1);
-    plate?.setPosition(w/2,-(h-dip)/2);
+    plate?.setPosition(w/2,-inset-(plateH-dip)/2);
   };
 }
 

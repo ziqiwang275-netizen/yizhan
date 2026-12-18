@@ -590,7 +590,7 @@ export function makeLabel(
   tf.setAnchorPoint(align === 'left' ? 0 : align === 'right' ? 1 : 0.5, 0.5);
 
   const l = n.addComponent(Label);
-  const digits=['score','combo','timer','urgentSeconds','netGain','balance'].includes(o.name??'') ||
+  const digits=['score','combo','timer','urgentSeconds','netGain','balance','stats','packs'].includes(o.name??'') ||
     (o.name==='metaLabel' && size>=44 && /^[+]?\d+[\d /.:]*s?$/.test(text));
   const font = digits?scoreFont():clayFont();
   if (font) l.font = font;

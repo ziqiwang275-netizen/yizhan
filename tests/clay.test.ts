@@ -6,9 +6,9 @@ import { getSortTheme } from '../assets/scripts/core/categories';
 import { DAILY_THEMES, buildDailyLevel } from '../assets/scripts/core/daily';
 import { LEVELS, RELAX_TIERS, relaxLevel } from '../assets/scripts/core/levels';
 import { FACILITIES, CODEX_ENTRIES, NO_BUFFS } from '../assets/scripts/core/meta';
-import { arrivalTime, binPose, guideRows, heldPose, landingSquash, returnPose, RETURN_TIME, ButtonPress, homeIdle, parcelFace, PACK_TIME, packPose, remaining, shelfHint, shelfState } from '../assets/scripts/view/clayMotion';
-import { DESIGN_W, makeFrame, computeLayout, hitZone, modalBounds, workbenchFrame } from '../assets/scripts/view/layout';
-import { hudClock, overflowState, urgentClock } from '../assets/scripts/view/hudState';
+import { arrivalTime, binPose, flightLift, guideRows, heldPose, landingSquash, returnPose, RETURN_TIME, ButtonPress, homeIdle, parcelFace, PACK_TIME, packPose, remaining, shelfHint, shelfState } from '../assets/scripts/view/clayMotion';
+import { DESIGN_W, makeFrame, computeLayout, hitZone, modalBounds, workbenchFrame, guideSource, urgentBadges } from '../assets/scripts/view/layout';
+import { hudClock, modeGuide, overflowState, urgentClock } from '../assets/scripts/view/hudState';
 import { Game } from '../assets/scripts/core/game';
 
 import { collectDispatch, reserveReceipt, strikeOnce, type Dispatch } from '../assets/scripts/view/clayMotion';
@@ -79,6 +79,69 @@ test('挑战、解压及每日主题都具备实际可生成的分区和单品�
     const [, , w, h, x, y] = frames.home['dog_'+name];
     assert.ok(x>=0 && y>=0 && x+w<=440 && y+h<=396);
   }
+});
+
+test('B41 大件面单与箱面逐一配对，四个片区另有英文方向', () => {
+  const index = JSON.parse(readFileSync('docs/美术预览/v0.0.2/分批制作预览/B41/r01/parts/faces.json','utf8'));
+  const labels: string[] = [];
+  for (const theme of ['region','promo','fresh','night','mega']) {
+    const atlas = frames[theme];
+    for (const key of Object.keys(atlas).filter(k=>/^box_\d+_\d+$/.test(k))) {
+      for (const suffix of theme==='region' ? ['', '_en'] : ['']) {
+        const id = key+suffix;
+        const frame = atlas[id+'_label'];
+        assert.ok(frame && frame[2]===frame[3], theme+'/'+id);
+        labels.push(theme+'/'+id);
+      }
+    }
+  }
+  assert.equal(labels.length,85);
+  assert.deepEqual(labels.sort(),Object.keys(index).sort());
+  assert.ok(frames.common.pkg_tag && frames.common.rtnMail);
+});
+
+test('B42 单双带、两种出口和三种入口均使用常驻机械分件', () => {
+  const keys = ['beltRail','beltTread','beltArrow','beltWheel','axle',
+    'beltOutlet','beltAlarm','beltInlet','beltBoost','beltStop',
+    'weighDeck','weighDial','weighPan','weighHand','rtnFace','rtnBed','rtnLid'];
+  for (const key of keys) assert.ok(frames.common[key],key);
+  for (const group of [['beltOutlet','beltAlarm'],['beltInlet','beltBoost','beltStop']]) {
+    for (const key of group.slice(1)) {
+      assert.deepEqual(frames.common[key].slice(2,4),frames.common[group[0]].slice(2,4));
+    }
+  }
+});
+
+test('B44 特殊件分件齐全，遮挡、退货和万能件不透露分类', () => {
+  for (const themeId of ['region','promo','fresh','night','mega'] as const) {
+    const theme = getSortTheme(themeId);
+    for (const [kind,key] of [['obscured','pkg_covered'],['vip','crVIP'],['return','rtnMail']] as const) {
+      assert.equal(parcelFace(theme,{kind,zone:-1,revealed:false},true),key);
+      assert.ok(frames.common[key]);
+    }
+  }
+  for (const key of ['pkg_straps','fragGuard','pkg_cup','pkg_sleeve','pkg_ready','pkg_guard','weighHeavy']) {
+    assert.ok(frames.common[key],key);
+  }
+});
+
+test('B46 每日五题和解压三档匹配模式标记与操作示意件', () => {
+  const badges = new Set<string>();
+  for (const theme of DAILY_THEMES) {
+    const guide = modeGuide('daily',theme.title)!;
+    assert.equal(guide.badge,theme.id==='return_storm' ? 'rtnMail' : theme.id);
+    assert.ok(guide.hint && (frames.common[guide.icon] || frames.tickets[guide.icon]));
+    assert.ok(frames.common[guide.badge] || frames.tickets[guide.badge]);
+    badges.add(guide.badge);
+  }
+  for (const tier of RELAX_TIERS) {
+    const guide = modeGuide('relax',tier.label)!;
+    assert.ok(guide.hint && frames.common[guide.icon] && frames.common[guide.badge]);
+    badges.add(guide.badge);
+  }
+  assert.equal(badges.size,8);
+  assert.equal(modeGuide('challenge',DAILY_THEMES[0].title),null);
+  assert.ok(frames.common.eventOrder && frames.common.eventVan && frames.daylight.event_bell);
 });
 
 test('B40 合批分件与使用它们的图集一起加载，不依赖其他主题常驻', () => {
@@ -329,6 +392,43 @@ test('B29 急件按原始时长判末段，停带与加倍先后结束，拖起�
   }
 });
 
+test('B43 急件教学完整照亮秒牌和箱体，双带引导不压住货架', () => {
+  for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
+    const f=makeFrame(w,h);
+    for (const belts of [1,2] as const) {
+      const layout=computeLayout(4,6,belts,f);
+      const item={x:690,y:layout.beltYs[belts-1],lane:belts-1,size:belts===1?140:120,lesson:true};
+      const timer=belts===1?urgentBadges(f,[item],false)[0].rect:undefined;
+      const box=guideSource(f,item,timer);
+      assert.ok(box.y>=f.nav+f.hud && box.y+box.h<layout.shelfTop);
+      assert.ok(box.y+box.h>item.y+item.size/2);
+      if (timer) {
+        assert.equal(timer.w,58*f.k);
+        assert.ok(box.y<timer.y && box.x<timer.x && box.x+box.w>timer.x+timer.w);
+      }
+    }
+  }
+});
+
+test('B43 同带秒牌在边缘和回带重合时错开，停带标识与上下两带独立', () => {
+  const f=makeFrame(360,640), {beltYs}=computeLayout(6,6,2,f);
+  const items=[70,70,190,1010,1010].map(x=>({x,lane:0,y:beltYs[0],size:120,lesson:false}));
+  for (const stopped of [false,true]) {
+    const badges=urgentBadges(f,[...items,{...items[0],lane:1,y:beltYs[1]}],stopped);
+    for (const [i,{rect}] of badges.entries()) {
+      assert.ok(rect.x>=2*f.k && rect.x+rect.w<=DESIGN_W-2*f.k);
+      assert.ok(rect.y>=f.nav+f.hud && rect.h===20*f.k);
+      if (i>0 && i<items.length) {
+        const a=badges[i-1].rect;
+        assert.ok(a.x+a.w+3*f.k<=rect.x);
+      }
+    }
+    const lower=badges[items.length].rect;
+    assert.equal(lower.w,(stopped?54:48)*f.k);
+    assert.ok(lower.y>badges[0].rect.y+badges[0].rect.h);
+  }
+});
+
 test('B30 四档两至六列共用柜体与热区边界，左右列缝不接收', () => {
   for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
     for (const n of [2,3,4,5,6]) {
@@ -409,6 +509,20 @@ test('B30 轨道与包裹共用行程，跨停带末帧与提速波次同步', (
   assert.ok(Math.abs(item.progress-.1-game.beltTravel)<1e-8);
 });
 
+test('B48 结算与弹窗分件随票券加载，保留局内暂停和重试图标', () => {
+  for(const key of ['medal','buoy','overflow','pause','cap','retry']) {
+    assert.ok(frames.tickets['receipt_'+key],key);
+  }
+  assert.ok(frames.tickets.pause && frames.tickets.retry);
+});
+
+test('B47 三种模式插图和入口底牌可在首屏独立加载，锁定票在共享包', () => {
+  for (const key of ['mode_map','mode_rush','mode_tea','menu_tag','menu_rim','menu_go','menu_disk']) {
+    assert.ok(frames.home[key],key);
+  }
+  assert.ok(frames.common.locked_ticket && frames.common.menu_disk);
+});
+
 test('B31 分层店面随四档画幅定位，资源栏和柜台留在原触控区域外', () => {
   for (const key of ['street','van','stockroom','canopy','sign','vine','parcel_wings','coat','tail','head','ear',
     'counter','counter_top','counter_lip','dot','pill','mode_gold','mode_sky','mode_mint']) assert.ok(frames.home[key],key);
@@ -438,7 +552,7 @@ test('B31 阿柴眨眼、动耳、看箱、握持和回稳分段播放，减动�
   assert.deepEqual(homeIdle(10.8),homeIdle(0));
 });
 
-test('B32 五主题面单按当前商品取帧，扫码前与目标分类无关', () => {
+test('B32 / B44 五主题中英文面单按当前商品取帧，扫码前与目标分类无关', () => {
   const path = 'docs/美术预览/v0.0.2/分批制作预览/B32/r01/mapping.csv';
   const rows = readFileSync(path,'utf8').trim().split(/\r?\n/).slice(1);
   assert.equal(rows.length,81);
@@ -453,6 +567,10 @@ test('B32 五主题面单按当前商品取帧，扫码前与目标分类无关'
     const pkg = {zone,itemName,revealed:true};
     for (const kind of ['normal','large','obscured','overweight','fragile','urgent'] as const) {
       assert.equal(parcelFace(theme,{...pkg,kind}),key);
+      const en = parcelFace(theme,{...pkg,kind},true);
+      assert.equal(en,theme.id==='region' ? key+'_en' : key);
+      assert.deepEqual(frames[theme.id][en].slice(2,4),[138,123]);
+      assert.deepEqual(frames[theme.id][en+'_label'].slice(2,4),[88,88]);
     }
     assert.equal(parcelFace(theme,{...pkg,kind:'obscured',revealed:false}),'pkg_covered');
     assert.deepEqual(frames[theme.id][key].slice(0,4),bounds.map(Number));
@@ -485,6 +603,53 @@ test('B32 店员工牌不接收投放，设备下沿和教学卡不侵入彼此'
     assert.ok(station.h>=48*k && bin.h>=48*k);
     assert.ok(bin.y+bin.h<props[0].y && props[0].y+props[0].h<f.bottom);
     assert.deepEqual(props,f.props);
+  }
+});
+
+test('B45 拖动经过列头时让出图标和数量，深入货架后恢复跟手', () => {
+  for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
+    for (const belts of [1,2] as const) {
+      const layout = computeLayout(6,6,belts,makeFrame(w,h));
+      const {k} = layout.frame, r = layout.zones[1];
+      const down = {x:700,y:layout.beltY,size:120,angle:0,sy:1};
+      for (const low of [true,false]) {
+        for (const y of [r.y,r.y+18*k,r.stackTop,r.stackTop+r.rowH]) {
+          const touch = {x:r.x+r.w/2,y};
+          const pose = heldPose(touch,down,down,.3,layout,low);
+          assert.ok(pose.y+pose.size*.451+8.99*k<=r.y);
+          assert.equal(hitZone(layout,touch.x,touch.y),1);
+          assert.equal(hitZone(layout,pose.x,pose.y),-1);
+        }
+        const deep = heldPose({x:280,y:layout.shelfEnd},down,down,.6,layout,low);
+        assert.ok(deep.y-deep.size*.451>r.stackTop);
+        assert.ok(deep.size>=140);
+      }
+    }
+  }
+});
+
+test('B45 回执锁定第二个清空列，落印后合入新分数不改列，飞箱不越界', () => {
+  const events: Dispatch[] = [];
+  const pack = {at:0,zone:0,gain:100,count:4,chain:1,multipliers:{chain:1,combo:1,flow:1,alert:1}};
+  const group = collectDispatch(events,pack,0);
+  collectDispatch(events,{...pack,zone:1,chain:2},.1);
+  assert.ok(strikeOnce(group,.2));
+  collectDispatch(events,{...pack,zone:2,chain:3},.24);
+  assert.equal(group.receiptZone,1);
+  assert.equal(group.points,300);
+  const next = collectDispatch(events,{...pack,zone:4},.26);
+  assert.ok(strikeOnce(next,.46));
+  assert.equal(next.receiptZone,4);
+  for (const room of [0,28,160]) {
+    let last = 0;
+    for (let i=0;i<=48;i++) {
+      const p = packPose(i/100);
+      const lift = flightLift(p.depart,32,room);
+      assert.ok(lift>=last && lift<=room);
+      if (i<=26) assert.equal(lift,0);
+      last = lift;
+    }
+    assert.equal(last,Math.min(room,32*2.42));
   }
 });
 

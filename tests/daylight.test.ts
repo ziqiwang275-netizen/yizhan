@@ -7,6 +7,19 @@ const themes=['region','promo','fresh','night','mega'] as const;
 const peaks=[3600,1780,2590,1520,2680];
 const zero=(n:number)=>assert.ok(Math.abs(n)<1e-9);
 
+test('B49 上窗落叶错峰、胶带回弹、云仓两次提箱，收静时全部归零',()=>{
+  const a=windowPose('region',1300,1),b=windowPose('region',7900,1);
+  assert.ok(a.theme==='region'&&a.near.alpha>0&&a.far.alpha===0);
+  assert.ok(b.theme==='region'&&b.near.alpha===0&&b.far.alpha>0);
+  const tape=windowPose('promo',2810,1);
+  assert.ok(tape.theme==='promo'&&tape.kick===1);
+  for(const [t,k,h] of [[2500,1,1],[8000,1,.48],[2500,.45,.45],[8000,0,0],[10800,1,0]]){
+    const pose=windowPose('mega',t,k);
+    assert.ok(pose.theme==='mega'&&pose.lift===h);
+  }
+  for(const theme of themes)assert.equal(windowPose(theme,3000,0).k,0);
+});
+
 test('B38 各景关键动作和错时方向沿用 B12',()=>{
   const leaf=windowPose('region',3600,1);
   assert.ok(leaf.theme==='region'&&leaf.x>.34&&leaf.alpha>.7&&leaf.shine>0);

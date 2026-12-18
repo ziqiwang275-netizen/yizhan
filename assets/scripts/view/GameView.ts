@@ -2,7 +2,7 @@ import { uiText, english } from './localization';
 import {
   collectDispatch, easeSpan, RECEIPT_LIFE, reserveReceipt, STAMP_AT, strikeOnce, type Dispatch,
   ButtonPress, LANDING_TIME, PACK_TIME, RETURN_TIME, arrivalTime, guideRows,
-  heldPose, landingSquash, remaining, returnPose, shelfState, type ParcelPose,
+  heldPose, headerLift, flightLift, landingSquash, remaining, returnPose, shelfState, type ParcelPose,
 } from './clayMotion';
 import { DAILY_THEMES } from '../core/daily';
 import { WindowFocus } from './ambientMotion';
@@ -45,6 +45,7 @@ import {
   drawFlowArrow,
   drawGuideSlot,
   drawSpotlight,
+  syncUrgent,
   scaleOrigin,
   drawSparkle,
   updateBoxOverlay,
@@ -67,6 +68,8 @@ import {
   ICON,
   beltX,
   computeLayout,
+  guideSource,
+  urgentBadges,
   workbenchFrame,
   hitZone,
   type Layout,
@@ -79,7 +82,7 @@ import {
   INK,
   PAL,
   addGraphics,
-  fillCircle,
+  fillCircle, fillEllipse, fillPoly, strokeCircle,
   fillRoundRect,
   makeLabel,
   makeNode,
@@ -210,6 +213,7 @@ export class GameView extends Component {
   private particles: ConfettiParticle[] = [];
   private packFlash = new Map<number, number>();
   private zoneBounceAt = new Map<number, number>();
+  private dragCue!: Graphics;
   private dragNode: Node | null = null;
   private dragPkgId = -1;
   private dragBorn = -1;
@@ -473,7 +477,7 @@ export class GameView extends Component {
     const stop=reducedMotion()||g.stalled||tutorialPaused||g.phase!=='playing'||(g.mode!=='relax'&&
       (g.overflow>=g.overflowLimit-1||(g.mode==='challenge'&&Math.ceil(g.timeLeft)<=10)));
     this.animateWindow(ms,this.windowFocus.strength(ms,stop,g.belt.some(p=>p.kind==='urgent')));
-    this.syncBelt();
+    const timer = this.syncBelt(tutorialStep && 'pkgId' in tutorialStep ? tutorialStep.pkgId : undefined);
     this.syncShelves(tutorialPaused);
     this.arrivals.clear();
     this.syncShelfSprings();
@@ -484,7 +488,7 @@ export class GameView extends Component {
     this.syncFloats();
     if (this.fxLayer) this.fxLayer.active = !tutorialPaused;
     this.syncFx(clampedDt, tutorialPaused);
-    this.syncTutorial(tutorialStep);
+    this.syncTutorial(tutorialStep,timer);
     this.syncToast();
     this.syncArcadeBanners();
     this.syncCat(tutorialPaused);
@@ -537,6 +541,7 @@ export class GameView extends Component {
 
     this.buildTutorialCard();
     this.dragLayer = makeNode('drag', this.node);
+    this.dragCue = addGraphics(makeNode('dragCue',this.dragLayer),DESIGN_W,this.frame.height);
 
     this.floatLayer = makeNode('floats', this.node);
     this.buildFxLayer();
@@ -605,7 +610,7 @@ export class GameView extends Component {
 
   // ---------- 2. 每帧按需同步（零泄漏） ----------
 
-  private syncBelt(): void {
+  private syncBelt(guideId?: number): Rect2D | undefined {
     const g = this.game!;
     const layout = this.layout!;
 
@@ -614,6 +619,7 @@ export class GameView extends Component {
 
     const alive = new Set<number>();
     const pkgSize = layout.beltYs.length === 2 ? Math.round(ICON * 0.86) : ICON;
+    const clocks: {node:Node; pkg:Package; x:number; y:number; size:number; lane:number; lesson:boolean}[] = [];
     for (const pkg of g.belt) {
       alive.add(pkg.id);
       let entry = this.beltPkgNodes.get(pkg.id);
@@ -644,7 +650,15 @@ export class GameView extends Component {
         const badge = entry.node.getChildByName('urgentBadge');
         if (badge) badge.active = !ghost;
       }
-      if (!ghost) updateBoxOverlay(entry.node, pkg, pkgSize, this.now, g, layout);
+      if (ghost) continue;
+      if (pkg.kind==='urgent') {
+        clocks.push({node:entry.node,pkg,x,y:by,size:pkgSize,lane:pkg.belt,lesson:pkg.id===guideId});
+      } else updateBoxOverlay(entry.node, pkg, pkgSize, this.now, g, layout);
+    }
+    let timer: Rect2D | undefined;
+    if (clocks.length) for (const {item,rect} of urgentBadges(layout.frame,clocks,g.stalled)) {
+      syncUrgent(item.node,item.pkg,rect,layout.frame.k,g.stalled,item.lesson);
+      if (item.lesson) timer = rect;
     }
     for (const [id, entry] of this.beltPkgNodes) {
       if (!alive.has(id)) {
@@ -654,6 +668,7 @@ export class GameView extends Component {
     }
     for (const id of this.returning.keys()) if (!alive.has(id)) this.endReturn(id);
     this.syncDragged();
+    return timer;
   }
 
   /** 同步磅秤称重进度与异常箱高亮/计数。 */
@@ -721,13 +736,30 @@ export class GameView extends Component {
       this.contact.setScale(size/ICON*(0.85+0.25*lifted), 1, 1);
       setNodeAlpha(this.contact, 1-0.35*lifted);
     }
-    this.poseNode(this.dragNode,this.heldAt(d));
+    const pose = this.heldAt(d);
+    this.poseNode(this.dragNode,pose);
+    // 方向尖和触点只描述手指位置，不读取包裹分类。
+    const cue = this.dragCue, {k} = this.frame, r = this.layout.zones[0];
+    cue.clear();
+    const bottom = pose.y+pose.size*.451*pose.sy;
+    fillEllipse(cue,pose.x,bottom-k,pose.size*.42,4*k,'#452000',85);
+    const u = bottom<=r.y-8*k ? headerLift(d.y,this.layout) : 0;
+    if (u>.05) {
+      const tip: Array<[number,number]> = [[pose.x-6*k,bottom],[pose.x,bottom+6*k],[pose.x+6*k,bottom]];
+      strokePoly(cue,tip,'#70421f',2*k,true,Math.round(255*u));
+      fillPoly(cue,tip,'#ffedbd',Math.round(255*u));
+    }
+    if (d.y>r.stackTop+9*k && hitZone(this.layout,d.x,d.y)>=0) {
+      strokeCircle(cue,d.x,d.y,6*k,'#47301a',3*k,136);
+      strokeCircle(cue,d.x,d.y,6*k,'#fff7da',1.6*k);
+    }
     updateBoxOverlay(this.dragNode, pkg, ICON, this.now, g, this.layout!);
   }
 
   private clearDraggingNode(): void {
     if(!this.dragging)this.windowFocus.release(this.now*1000,180);
     if (this.contact) this.contact.active = false;
+    this.dragCue?.clear();
     if (this.dragNode) {
       this.dragNode.destroy();
       this.dragNode = null;
@@ -1161,7 +1193,7 @@ export class GameView extends Component {
       const r = cols[a.zone];
       const stop = age>=PACK_TIME-1e-9 || this.packFlash.get(a.zone) !== a.born ||
         g.zones[a.zone].items.length>0 || protectedZone(a.zone);
-      const foot = r.rowH*(g.zones[a.zone].slots-.28)+r.stackTop;
+      const foot = r.rowH*g.zones[a.zone].slots+r.stackTop-5*k;
       if (a.parcels.length) {
         if (stop || low || age>=.068) {
           for (const e of a.parcels) { e.node.active = false; e.node.destroy(); }
@@ -1184,12 +1216,14 @@ export class GameView extends Component {
       const strike = !a.marked && age>=STAMP_AT-1e-9;
       a.marked ||= strike;
       a.node.active = !low || (a.marked && age<.405);
-      const p = a.animate(low ? .265 : strike ? STAMP_AT : age,a.lead,
-        a.group.vip || a.group.chain>1,low);
-      const width = Math.min(r.w*.83,r.rowH*1.32);
-      const scale = width/172*(1-p.depart*.37);
-      setDesignPos(a.node,r.x+r.w/2,foot-77*scale-p.depart*width*1.4);
-      a.node.setScale(scale,scale,1);
+      const p = a.animate(low ? .265 : strike ? STAMP_AT : age,a.lead,low);
+      const width = Math.min(r.w*.82,r.rowH*1.36);
+      const x = r.x+r.w/2;
+      const reserved = a.group.receiptZone===a.zone ? (a.group.alert ? 82 : 65)*k : 0;
+      const lift = flightLift(p.depart,r.rowH,foot-r.stackTop-reserved-width*.65);
+      setDesignPos(a.node,x,foot-width/2-lift);
+      a.node.setScale(width/100,width/100,1);
+      if (!low) this.drawShipment(x,foot,width,lift,age,p.alpha,a.lead,a.group.vip || a.group.chain>1);
       keep.push(a);
     }
     this.packFlys = keep;
@@ -1207,66 +1241,77 @@ export class GameView extends Component {
     const display = (zone: number, points: number, age: number, group?: Dispatch) => {
       if (shown>=2 || (!group && this.floats.some(f=>f.score) && shown>=1)) return;
       const order=group?.orderZone!==undefined && !group.vip && !group.alert && group.chain===1;
-      const span = group && !order && cols[0].w<104*k ? 2 : 1;
-      const height = (order ? 82 : group ? group.alert ? 79 : 60 : 31)*k;
-      const fits = free.map((ok,i)=>ok && (g.zones[i].slots-occupiedSlots(g.zones[i]))*cols[i].rowH>=height);
-      // 团购的单笔签只在原列可用时展示，保护新来件和下一次抓取。
-      const col = order ? (fits[zone] && !g.zones[zone].items.length ? zone : -1) : reserveReceipt(fits,zone,span);
+      const inset = group?.vip ? 15 : 7;
+      const height = (order ? 49 : group ? group.alert ? 63 : 46 : 23)+inset+8;
+      const fits = free.map((ok,i)=>ok && (g.zones[i].slots-occupiedSlots(g.zones[i]))*cols[i].rowH>=height*k);
+      // 发货回执只占锁定的一列。正瞄准、教学占用或补货后空间不足时暂时让位。
+      const col = group ? (fits[zone] && (!order || !g.zones[zone].items.length) ? zone : -1)
+        : reserveReceipt(fits,zone,1);
       if (col<0) return;
-      free.fill(false,col,col+span);
-      const r = cols[col], end = cols[col+span-1];
-      const width = end.x+end.w-r.x;
-      const ticket = this.receipts[shown++];
-      const lift = low ? 0 : 5*(1-easeSpan(age,0,.1))-4*easeSpan(age,.37,.55);
-      ticket.show(r.x+width/2,r.stackTop+(6+lift)*k,width-3*k,points,group);
-      const t=low?1:easeSpan(age,0,.16);
-      const scale=.84+.16*t+.061*Math.sin(t*Math.PI);
+      free[col] = false;
+      const r = cols[col], ticket = this.receipts[shown++];
+      const fade = easeSpan(age,group ? .461 : .37,group ? RECEIPT_LIFE : .48);
+      const lift = low ? 0 : 5*(1-easeSpan(age,0,.09))-4*fade;
+      ticket.show(r.x+r.w/2,r.stackTop+(inset+lift)*k,r.w-4*k,points,group);
+      const scale = low ? 1 : .84+.196*easeSpan(age,0,.062)-.036*easeSpan(age,.062,.122);
       ticket.node.setScale(scale,scale,1);
-      setNodeAlpha(ticket.node,1-easeSpan(age,group ? .465 : .37,group ? RECEIPT_LIFE : .48));
+      setNodeAlpha(ticket.node,1-fade);
     };
     for (const b of active) {
       if (!b.struck) continue;
       const age = this.now-b.born-STAMP_AT;
-      display(b.orderZone ?? b.zone,b.points,age,b);
-      const fly = keep.find(a=>a.group===b);
-      if (fly && !low) this.drawBurst(fly.zone,age,b.vip || b.chain>1 ? 14 : 8);
+      display(b.receiptZone ?? b.zone,b.points,age,b);
     }
     for (const [zone,e] of Array.from(this.entries).reverse()) {
       const age = this.now-e.born;
       if (age>=.48) { this.entries.delete(zone); continue; }
       if (protectedZone(zone)) continue;
       display(zone,e.points,age);
-      if (!low && age<.17) this.drawBurst(zone,age,3);
+      if (!low && age<.17) this.drawEntryBurst(zone,age);
     }
     for (;shown<2;shown++) this.receipts[shown].node.active = false;
   }
 
-  /** 解析轨迹，掉帧后不补发。先画本列星屑，再画飞箱与分签。 */
-  private drawBurst(zone: number, age: number, count: number): void {
+  /** 尾迹与星屑都使用已有特效层，随本列旧箱一起退场。 */
+  private drawShipment(x: number, foot: number, width: number, lift: number, age: number,
+    alpha: number, lead: boolean, strong: boolean): void {
+    const g = this.confetti!, k = this.frame.k;
+    if (lift>k) {
+      for (let i=-1; i<=1; i++) {
+        const h = lift*(i ? 1 : .7);
+        for (let j=0; j<5; j++) {
+          fillRoundRect(g,x+width*.26*i-1.5*k,foot-lift+h*j/5,3*k,h/5,0,
+            '#ffdc78',Math.round(alpha*(190-38*j)));
+        }
+      }
+    }
+    const u = (age-.182)/.26;
+    if (u<=0 || u>=1) return;
+    const count = lead ? strong ? 8 : 6 : 3;
+    for (let i=0; i<count && this.dispatchDust<36; i++) {
+      const side = i%2 ? 1 : -1, j = Math.floor(i/2);
+      const dx = (.14+.105*j+.105*Math.sin(u*Math.PI))*width*side;
+      const dy = width*(.73+(1.34-.298*j)*Math.sqrt(u)+.09*side);
+      const radius = (i%3===1 ? 3.3 : 5)*k*Math.sin(Math.PI*Math.sqrt(u))*alpha;
+      drawSparkle(g,x+dx,foot-dy,radius,i%2 ? '#fff8d8' : '#ffd056');
+      this.dispatchDust++;
+    }
+  }
+
+  private drawEntryBurst(zone: number, age: number): void {
     const r = this.layout.zones[zone], col = this.game!.zones[zone];
     const row = r.rowH, k = this.frame.k;
     const floor = r.stackTop+col.slots*row;
-    const y = floor-(count===3 ? (occupiedSlots(col)-.4)*row : row*.28+Math.min(r.w*.83,row*1.32)*.6);
-    // 落章的双环向外展开，限制在已经腾空的本列。使用现有星屑层。
-    if(count>3&&age<.22){
-      const p=easeSpan(age,0,.22),m=r.x+r.w/2;
-      const radius=Math.min(r.w*.46,row*.81)*( .62+.38*p);
-      const ring=this.confetti!;
-      const alpha=Math.round(240*(1-p));
-      strokeRoundRect(ring,m-radius,y-radius,2*radius,2*radius,radius,'#ffcb43',(4-2*p)*k,alpha);
-      strokeRoundRect(ring,m-radius*.86,y-radius*.86,1.72*radius,1.72*radius,radius*.86,'#fff8c6',1.7*k,alpha);
-    }
-    const colors = ['#ffdb54','#fff6d2','#8df1c2','#ff9566'];
-    for (let i=0; i<count && this.dispatchDust<36; i++) {
-      const life = count===3 ? .17 : count===14 ? .33+(i*47%91)/1000 : .28+(i*47%61)/1000;
-      const p = Math.max(0,age/life);
-      if (p>=1) continue;
-      const a = (i/count*2-.9)*Math.PI;
-      const x = r.x+r.w/2+(count===3 ? .33 : .44)*r.w*Math.sin(a)*(.8+.19*(2*p-p*p));
+    const y = floor-(occupiedSlots(col)-.4)*row;
+    const colors = ['#ffdb54','#fff6d2','#8df1c2'];
+    const p = Math.max(0,age/.17);
+    for (let i=0; i<3 && this.dispatchDust<36; i++) {
+      const a = (i/3*2-.9)*Math.PI;
+      const x = r.x+r.w/2+.33*r.w*Math.sin(a)*(.8+.19*(2*p-p*p));
       const top = Math.max(r.stackTop+6*k,Math.min(floor-6*k,y-row*(.6+Math.cos(a)*.68)*(.75+2*p-p*p)+row*.8*p*p));
-      const size = (i%3===0 ? 6.6 : 3.5)*k*(count===3?.8:1)*(1-.56*p);
-      if (i%3===0) drawSparkle(this.confetti!,x,top,size,colors[i%4]);
-      else fillRoundRect(this.confetti!,x-size/2,top-size,size,2*size,.35*size,colors[i%4],Math.round(255*(1-p*p)));
+      const size = (i===0 ? 6.6 : 3.5)*k*.8*(1-.56*p);
+      if (i===0) drawSparkle(this.confetti!,x,top,size,colors[i]);
+      else fillRoundRect(this.confetti!,x-size/2,top-size,size,2*size,.35*size,colors[i],Math.round(255*(1-p*p)));
       this.dispatchDust++;
     }
   }
@@ -1448,7 +1493,7 @@ export class GameView extends Component {
     return null;
   }
 
-  private syncTutorial(step: ActiveTutorialStep | null): void {
+  private syncTutorial(step: ActiveTutorialStep | null, timer?: Rect2D): void {
     const game = this.game!, layout = this.layout;
     const card = this.tutorialCardLayer, layer = this.tutorialLayer, gr = this.tutorialGraphics;
     const hand = this.guideHand;
@@ -1468,18 +1513,18 @@ export class GameView extends Component {
     const source = pkg && !drag && !returning ? this.visiblePose(pkg) : undefined;
     const {x:px=0,y:py=0,size:d=0} = source ?? {};
     const pulse = reducedMotion()||drag||returning ? 0 : Math.sin(this.now*Math.PI/1.15)**2;
-    const r = d*.52;
+    const spot = source && guideSource(this.frame,source,timer);
     const target = step.mode==='tap_pkg' ? undefined : step.mode==='drag_station'
       ? (step.station==='scale' ? station : bin) : layout.zones[step.targetZone];
-    drawSpotlight(gr,this.frame,source && {x:px-r-2*k,y:py-r,w:2*r+4*k,h:2*r},target);
-    if (source) {
-      for (const [color,line] of [['#704113',4],['#ffe667',2.4]] as const) {
-        strokeRoundRect(gr,px-r-2*k,py-r,2*r+4*k,2*r,9*k,color,line*k);
+    drawSpotlight(gr,this.frame,spot,target);
+    if (spot) {
+      for (const [color,line] of [['#713909',4.8],['#ffda53',3.1],['#fff7c7',1]] as const) {
+        strokeRoundRect(gr,spot.x,spot.y,spot.w,spot.h,11*k,color,line*k);
       }
-      const offset = px+d*.62+16*k>DESIGN_W ? -.62 : .62;
-      setDesignPos(hand,px+d*offset-offset*pulse*6*k,py+d*.27+pulse*5*k);
-      strokeRoundRect(gr,px-r-(4+pulse*2)*k,py-r-(2+pulse*2)*k,
-        2*r+(8+pulse*4)*k,2*r+(4+pulse*4)*k,11*k,'#fff7c4',1.5*k,Math.round(200-100*pulse));
+      const handSize = (compact?32:40)*k;
+      const right = spot.x+spot.w+handSize*.60 <= DESIGN_W;
+      const offset = handSize*.095 - pulse*2*k;
+      setDesignPos(hand,right ? spot.x+spot.w+offset : spot.x-offset,py+d*.29+pulse*3*k);
     }
     // 遮挡件尚未揭面时只显示问号和手势，不查询目标列。
     let targetX = 0, targetY = 0;
@@ -1495,17 +1540,17 @@ export class GameView extends Component {
       const index = step.targetZone;
       const {x,y,w,h,stackTop,rowH} = layout.zones[index];
       aligned = !!drag && hitZone(layout,drag.x,drag.y)===index;
-      strokeRoundRect(gr,x+k,y+k,w-2*k,h-2*k,8*k,'#0b654e',4*k);
-      strokeRoundRect(gr,x+2*k,y+2*k,w-4*k,h-4*k,7*k,'#fff3af',1.7*k);
+      strokeRoundRect(gr,x+1.3*k,y+1.2*k,w-2.6*k,h-2.4*k,9*k,'#105847',4.2*k);
+      strokeRoundRect(gr,x+1.3*k,y+1.2*k,w-2.6*k,h-2.4*k,9*k,'#fff4b2',1.65*k);
       const {first,count} = guideRows(game.zones[index],pkg,game.shrinkLargeLeft);
       const top = stackTop+first*rowH;
-      if (count) drawGuideSlot(gr,x+4*k,top+2*k,w-8*k,rowH*count-6*k,k);
+      if (count) drawGuideSlot(gr,x+5*k,top+2*k,w-10*k,rowH*count-6*k,k);
       targetX = x+w/2;
       targetY = top+rowH*count/2;
       if (!pkg) setDesignPos(hand,targetX+(17-pulse*3)*k,targetY+(18-pulse*3)*k);
     }
     if (pkg && !returning && targetY && !aligned) {
-      const startY=layout.zones[0].stackTop+2*k;
+      const startY=layout.zones[0].stackTop+5*k;
       const startX=drag?.x??px;
       drawFlowArrow(gr,startX,startY,targetX,targetY,k,reducedMotion()?0:this.now%1.15/1.15);
     }

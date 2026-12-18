@@ -26,6 +26,54 @@ function reserve(table,W,H,key,w,h){
  }
  throw Error('No empty space for '+key)
 }
+// B41：退货袋和工牌原位替换。B44 按主题输出箱面与面单。
+async function packageArt(groups,frames){
+ const dir=path.resolve(__dirname,'../docs/美术预览/v0.0.2/分批制作预览/B41/r01/parts')
+ const bitmap=async (img,width,height)=>({
+   width,height,data:await img.resize(width,height,{fit:'fill'}).ensureAlpha().raw().toBuffer()
+ })
+ for(const [key,file] of [['rtnMail','return_pouch'],['pkg_tag','clerk']]){
+   const [,,w,h]=frames.common[key]
+   groups.common[key]=await bitmap(sharp(path.join(dir,file+'.png')),w,h)
+ }
+}
+// B47：沿用定稿的小物分件。底牌和锁定票只烘焙材质，文案与状态由游戏绘制。
+function menuArt(groups){
+ const parts=require('../docs/美术预览/v0.0.2/分批制作预览/B47/r01/parts.cjs')
+ function render(width,height,paint){
+  const c=createCanvas(width,height),g=c.getContext('2d')
+  g.imageSmoothingQuality='high'
+  paint(g)
+  return {width,height,data:g.getImageData(0,0,width,height).data}
+ }
+ for(const [key,draw] of Object.entries(parts)){
+  groups.home['mode_'+key]=render(132,132,g=>{
+   g.shadowColor='#52230655';g.shadowOffsetY=4;g.shadowBlur=5
+   g.drawImage(draw(),1,0,130,130)
+  })
+ }
+ function bevel(w,h,r,colors){
+  return render(w*2,h*2,g=>{
+   g.scale(2,2)
+   const fill=g.createLinearGradient(0,0,w*.12,h)
+   colors.forEach((color,i)=>fill.addColorStop(i/(colors.length-1),color))
+   g.fillStyle='#49220d77';g.beginPath();g.roundRect(0,1.6,w,h-1.6,r);g.fill()
+   g.fillStyle=fill;g.beginPath();g.roundRect(0,0,w,h-2.5,r);g.fill()
+   g.strokeStyle='#ffffeb88';g.beginPath();g.roundRect(1.3,1,w-2.6,h-5,r-1);g.stroke()
+  })
+ }
+ groups.home.menu_tag=bevel(82,26,10,['#fffde6','#ffe6b1','#f4c078'])
+ // 箭头、投影和红点底圈与首页同批绘制，避免每个入口切换 Graphics。
+ groups.home.menu_rim=tile(40,40,14)
+ groups.home.menu_go=render(48,48,g=>{
+  g.fillStyle='#ffffeee0';g.beginPath();g.arc(24,24,23,0,Math.PI*2);g.fill()
+  g.lineCap=g.lineJoin='round';g.strokeStyle='#104f41';g.lineWidth=6
+  g.beginPath();g.moveTo(20,15);g.lineTo(29,24);g.lineTo(20,33);g.stroke()
+ })
+ groups.home.menu_disk=tile(48,48,24)
+ groups.common.locked_ticket=bevel(72,54,12,['#d9ead7','#c3dac9','#9dc6b4'])
+ groups.common.menu_disk=tile(84,84,42)
+}
 async function build(){
  const index=path.join(dir,'frames.json'),frames=JSON.parse(fs.readFileSync(index,'utf8'))
  const outputs=[]
@@ -42,9 +90,23 @@ async function build(){
    daylight:{flat:solid},
  }
  for(const theme of ['region','promo','fresh','night','mega'])groups[theme]={stripe:tile(10,76,4)}
+ await packageArt(groups,frames)
+ const machinery=await require('./build-conveyor.cjs')()
+ Object.assign(groups.common,machinery)
+ await require('./build-parcels.cjs')(groups,frames)
+ menuArt(groups)
+ await require('./build-acting.cjs')(groups,frames)
  for(const [group,parts] of Object.entries(groups)){
   const table=frames[group],file=atlasPath(group)
   const {data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  // 新旧机械件比例不同，先释放旧帧，保留其他所有分件的位置与像素。
+  if(group==='common')for(const key of Object.keys(machinery)){
+    if(!table[key])continue
+    const [x,y,w,h]=table[key]
+    if(w===machinery[key].width&&h===machinery[key].height)continue
+    for(let i=y;i<y+h;i++)data.fill(0,(i*info.width+x)*4,(i*info.width+x+w)*4)
+    delete table[key]
+  }
   for(const [key,part] of Object.entries(parts)){
    const {width:w,height:h}=part,[x,y]=reserve(table,info.width,info.height,key,w,h)
    for(let i=0;i<h;i++)data.set(part.data.subarray(i*w*4,(i+1)*w*4),((y+i)*info.width+x)*4)

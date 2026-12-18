@@ -4,7 +4,7 @@ import type { Game } from '../core/game';
 import { FLOW_COMBO_STEP, FLOW_DURATION } from '../core/levels';
 import { icon, picture } from './clay';
 import { comboPulseScale } from './coord';
-import { hudClock, overflowState, scoreTrack } from './hudState';
+import { modeGuide, hudClock, overflowState, scoreTrack } from './hudState';
 import type { Frame } from './layout';
 import {
   addGraphics, col, fillCircle, fillRect, fillRoundRect, makeLabel, makeNode,
@@ -40,7 +40,12 @@ export class HudView {
   private readonly clock: Node;
   private readonly flow: Node;
   private readonly vehicle: Node;
-  private readonly body: Node;
+  private readonly eventWidth: number;
+  private readonly plates = new Map<string,Node>();
+  private readonly bell: Node;
+  private readonly orderMark: Node;
+  private readonly freeze: Node;
+  private readonly modeMark?: Node;
   private readonly state: Node;
   private readonly statePlate: Graphics;
   private lastState='';
@@ -84,16 +89,27 @@ export class HudView {
     const top = (f.top-center)/k+5;
     this.header=makeNode('header',this.root);
     this.title=makeNode('titleBadge',this.header);
+    const guide = modeGuide(game.mode,game.level.label);
+    this.eventWidth = guide ? (english()?79:96) : (english()?72:80);
+    const x = 13+this.eventWidth, span = f.titleRight/k-x;
     this.titleCaps = [91,65].map(w => face('mint',9,top,w,34,this.title));
+    this.titleCaps.push(face(guide?'teal':'mint',8,top-1,this.eventWidth,36,this.title));
     this.captionCap = face(game.noFail?'sky':'cream',106,top,f.titleRight/k-106,34,this.header);
     this.captionCap.setSiblingIndex(0);
-    const bg = addGraphics(makeNode('dividers',this.root),width,h);
-    bars(bg,width-32,-1,18,white);
-    const dividers = [this.scoreEnd,this.comboEnd];
-    if (game.mode !== 'relax') dividers.push(this.timeStart);
-    for (const x of dividers) {
-      fillRect(bg,x,10-h/2,1.2,h-20,'#d1a77c');
-      fillRect(bg,x+1.2,10-h/2,1,h-20,white);
+    // 营业状态切换时只开关对应的陶片，秒数变化不重建节点。
+    const navPlate = (id:string, skin:string, left=x, width=span) => {
+      this.plates.set(id,face(skin,left,top-1,width,36,this.header));
+    };
+    if (guide) navPlate('mode','cream');
+    else {
+      navPlate('urge','apricot');
+      navPlate('order','mint');
+    }
+    if (game.mode!=='relax') {
+      navPlate('stop','sky');
+      const first = Math.min(english()?94:78,span-49);
+      navPlate('freeze','sky',x,first-2);
+      navPlate('double','apricot',x+first,span-first);
     }
     this.nav = addGraphics(makeNode('status',this.header,0,top),width,34);
     this.notice = makeNode('urgentTimeout',this.root,width/2,h/2+15);
@@ -106,14 +122,18 @@ export class HudView {
     const plate = addGraphics(makeNode('lastTen',this.timer),51,48);
     chip(plate,-25.5,-23,51,48);
     this.clock = icon(this.timer,'clock',0,-12,21);
-    this.themeMark = picture(this.title,'daylight',game.sortTheme.id+'Badge',13,top+3,25,25,'fit');
+    this.themeMark = guide ? icon(this.title,game.mode==='daily'?'flame':'cup',25,top+16,25)
+      : picture(this.title,'daylight',game.sortTheme.id+'Badge',13,top+3,25,25,'fit');
     this.flow = icon(this.nav.node,'flame',0,15,19);
-    this.vehicle=makeNode('breakdown',this.nav.node);
-    this.vehicle.setScale(-1,1,1);
-    picture(this.vehicle,'daylight','event_wheels',-17,-15,34,31);
-    this.body=makeNode('vehicleBody',this.vehicle);
-    picture(this.body,'daylight','event_van',-17,-15,34,31);
-    picture(this.body,'daylight','event_service',-16,-9,12,12);
+    this.vehicle = icon(this.nav.node,'eventVan',x+18,16,29);
+    this.bell = picture(this.nav.node,'daylight','event_bell',x+3.5,1.5,29,29,'fit');
+    this.bell.angle = 8;
+    this.orderMark = icon(this.nav.node,'eventOrder',x+18,16,27);
+    this.freeze = icon(this.nav.node,'breath',x+13,16,17);
+    if (guide) {
+      const group = game.mode==='daily' && guide.badge!=='rtnMail' ? 'tickets' : 'common';
+      this.modeMark = picture(this.nav.node,group,guide.badge,x+4.5,2.5,27,27,'fit');
+    }
     this.state=makeNode('pace',this.root,(this.scoreEnd+this.comboEnd)/2,0);
     this.statePlate=addGraphics(this.state,80,48);
     if (game.mode==='relax') icon(this.state,'clock',0,-10,20);
@@ -147,14 +167,14 @@ export class HudView {
     const urgent = game.belt.some(p => p.kind === 'urgent');
     const danger = risk === 'critical' || risk === 'failed' || timeout;
     const van=stop>0 && game.breakdownAge!==null;
-    this.vehicle.active=van;
     if (van) {
       const t=Math.min(1,game.breakdownAge!/.18);
-      setDesignPos(this.body,0,this.reduced?.matches?0:Math.sin(t*Math.PI)*1.4);
+      setDesignPos(this.vehicle,this.eventWidth+31,16+(this.reduced?.matches?0:Math.sin(t*Math.PI)*1.4));
     }
     const zone=game.zones.find(z=>game.isUrged(z.index));
     const urged=zone ? game.sortTheme.zones[zone.index].name+(game.sortTheme.id==='region'?'区':'')+
-      '催件 '+Math.ceil(game.urgeRemaining(zone.index))+'s' : '';
+      '催件' : '';
+    const seconds = zone ? Math.ceil(game.urgeRemaining(zone.index)) : 0;
     const last=game.packEvents[game.packEvents.length-1];
     const order=last?.groupOrder && game.time-last.at<.78;
     const rule = game.sortTheme.id === 'region' ? '满列自动打包' : game.sortTheme.subItemMode ? '按大类归档' : '按商品归类';
@@ -164,39 +184,59 @@ export class HudView {
       timeout ? '急件超时' : urged || (game.mode==='relax' ? game.level.label+'档' :
       game.mode==='daily' ? game.level.label ?? title : order ? '团购发货' :
       urgent ? '急件优先' : game.rushActive ? '爆单高峰' : rule);
-    const key = [title,caption,stop,flow,van,game.reviveBreath].join('|');
+    const key = [title,caption,seconds,stop,flow,van,game.reviveBreath].join('|');
     if (this.navKey === key) return;
     this.navKey = key;
     const g = this.nav, parent = g.node, busy = !!(stop || flow);
     const end = this.frame.titleRight/this.frame.k;
-    const compact = busy && !van && !(stop && game.mode==='daily');
-    const w = compact ? 65 : 91, x = w+14, unit = (end-x-5)/2;
+    const daily = game.mode==='daily';
+    const paired = !!(stop && flow && (van || daily));
+    const event = van || (daily && stop) ? 'stop' : busy || danger ? '' :
+      urged ? 'urge' : order ? 'order' : this.modeMark ? 'mode' : '';
+    const compact = busy && !event;
+    const w = event ? this.eventWidth : compact ? 65 : 91;
+    const x = w+(event?13:14), space = end-x, unit = (space-5)/2;
     g.clear();
-    this.titleCaps[0].active = !compact;
-    this.titleCaps[1].active = compact;
-    this.captionCap.active = !busy && !danger;
-    // 双状态保留 B29 的两块读数，不压缩关号或抢占警报位置。
+    this.titleCaps.forEach((plate,i)=>plate.active=i===(event?2:compact?1:0));
+    this.captionCap.active = !event && !busy && !danger;
+    for (const [id,plate] of this.plates) plate.active = paired ? id==='freeze' || id==='double' : id===event;
     this.themeMark.active = !compact;
-    this.text(this.title,'level',title,9+w/2+(compact?0:13),15-this.nav.node.position.y,16,pine,w-(compact?5:30));
-    this.flow.active = flow > 0;
-    if (van || (stop && game.mode==='daily')) {
-      const side=flow?Math.min(62,(end-x)*.4):0, width=end-x-side;
-      chip(g,x,0,width,34,'#b8e7fa','#74adc8');
-      setDesignPos(this.vehicle,x+19,15);
-      this.text(parent,'caption',(van?(flow?'':'抛锚 '):'停带 ')+stop+'s',
-        x+width/2+(van?16:0),15,16,blue,width-(van?36:7));
-      this.flow.active=false;
-      if (side) chip(g,end-side+2,0,side-2,34,'#fff0ca','#d3a87e');
-      this.text(parent,'effect',flow?'×2 '+flow+'s':'',end-side/2,15,15,'#85241c',side-6);
+    this.vehicle.active = van;
+    this.bell.active = event==='urge';
+    this.orderMark.active = event==='order';
+    this.freeze.active = event==='stop' && !van;
+    if (this.modeMark) this.modeMark.active = event==='mode';
+    this.flow.active = flow>0 && !event;
+    this.text(this.title,'level',title,(event?8:9)+w/2+(compact?0:event?12.5:13),(event?16:15)-parent.position.y,
+      16,event && this.modeMark ? white : pine,w-(compact?5:30));
+    for (const key of ['eventSeconds','effect']) {
+      const item = this.labels.get(key);
+      if (item) item.node.active = false;
+    }
+    if (event==='stop' && (paired || !van)) {
+      const first = paired ? Math.min(english()?94:78,space-49) : space;
+      const value = van ? stop+'s' : (english()?'Freeze ':'停带')+stop+'s';
+      this.text(parent,'caption',value,x+first/2+(van?16:9),16,van?17:14,blue,first-(van?36:26));
+      if (paired) this.text(parent,'effect','×2 '+flow+'s',(x+first+end)/2,16,16,'#752412',space-first-6);
+      return;
+    }
+    if (event==='urge' || van) {
+      const width = van?35:40;
+      this.text(parent,'caption',van?'货车抛锚':urged,x+33+(space-37-width)/2,16,16,
+        van?blue:'#682b10',space-width-43);
+      fillRoundRect(g,end-width-4,4,width,24,8,van?'#154f66':'#953417');
+      this.text(parent,'eventSeconds',(van?stop:seconds)+'s',end-4-width/2,16,17,white,width-3);
+      return;
+    }
+    if (event==='mode' || event==='order') {
+      this.text(parent,'caption',caption,x+(space+26)/2,16,game.mode==='relax'?19:16,daily?ink:pine,space-37);
       return;
     }
     if (!busy) {
       if (danger) chip(g,x,0,end-x,34);
-      else if (urged || (game.rushActive && game.mode==='challenge' && !urgent && !order))
+      else if (game.rushActive && game.mode==='challenge' && !urgent && !order)
         chip(g,x,0,end-x,34,'#ffb18b','#cc6449');
       this.text(parent,'caption',caption,(x+end)/2,15,16,danger?white:risk==='protected'?blue:ink,end-x-6);
-      const effect = this.labels.get('effect');
-      if (effect) effect.node.active = false;
       return;
     }
     if (stop) {
@@ -212,14 +252,23 @@ export class HudView {
   }
 
   private syncRisk(game: Game, risk: ReturnType<typeof overflowState>, busy: boolean) {
-    const key = [risk,game.overflow,game.overflowLimit,busy,game.mode,game.score].join('|');
+    const key = [risk,game.overflow,game.overflowLimit,busy,game.mode,game.mode==='challenge' ? game.score : 0].join('|');
     if (this.panelKey === key) return;
     this.panelKey = key;
     const g = this.panel, start = this.comboEnd, span = this.timeStart-start;
     const x = start+span/2, warning = risk === 'critical', compact = warning && busy;
     g.clear();
+    // 固定分隔线和风险底图共用顶栏坐标，合为一次绘制。连击和计时仍独立缩放。
+    const h = this.frame.hud/this.frame.k;
+    bars(g,this.frame.width-32,-1,18,white);
+    const dividers = [this.scoreEnd,this.comboEnd];
+    if (game.mode !== 'relax') dividers.push(this.timeStart);
+    for (const x of dividers) {
+      fillRect(g,x,10-h/2,1.2,h-20,'#d1a77c');
+      fillRect(g,x+1.2,10-h/2,1,h-20,white);
+    }
+    if (game.mode==='daily') fillRoundRect(g,16,5,this.scoreEnd-27,18,8,pine);
     if(game.mode==='challenge'){
-      // 分数线与容错标志共用一个绘制层，连发时不另开一批。
       const track=scoreTrack(game.score,game.level.targetScore);
       const w=this.scoreEnd-18,y=this.frame.compact?18:21;
       fillRoundRect(g,11,y,w,3.5,1.7,'#c9ad87');
@@ -284,7 +333,8 @@ export class HudView {
       game.mode === 'relax' ? '分拣得分' : track.label;
     if(this.labels.get('target')?.label.string!==uiText(detail)){
       const challenge=game.mode==='challenge';
-      this.text(this.root,'target',detail,sx,challenge?(short?8:10):14,challenge?15:16,
+      if (game.mode==='daily') this.text(this.root,'target',detail,(this.scoreEnd+5)/2,14,14.5,white,this.scoreEnd-32);
+      else this.text(this.root,'target',detail,sx,challenge?(short?8:10):14,challenge?15:16,
         track.passed&&challenge?pine:ink,sx-6,true);
     }
 

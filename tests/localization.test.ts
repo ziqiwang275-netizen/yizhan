@@ -44,3 +44,15 @@ test('视觉 0.0.2 · 嵌套目标、惩罚、奖励与排名保留数值及动�
   assert.equal(uiText('还差 3 颗星章解锁第 9 章'),'Need 3 stars for Ch. 9');
   setLanguage('zh');
 });
+
+test('B46 事件名称独立于秒数，题目提示与解压计数分开翻译', () => {
+  setLanguage('en');
+  for (const [zh,en] of [
+    ['西区催件','West rush'],['货车抛锚','Breakdown'],['团购发货','Bulk order'],
+    ['种子','Seed'],['已上架','Sorted'],['已打包','Shipped'],
+    ['点问号扫码，再按商品归类','Tap ? to scan, then sort'],['超重件先称重','Weigh first'],
+    ['退货投异常箱','Use Returns'],['留心上下两条传送带','Watch both belts'],
+    ['易碎件上架后点列加固','Tap shelf to wrap fragile boxes'],
+  ]) assert.equal(uiText(zh),en);
+  setLanguage('zh');
+});

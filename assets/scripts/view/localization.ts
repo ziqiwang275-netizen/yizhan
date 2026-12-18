@@ -351,6 +351,15 @@ VIP 发货|VIP
 急件超时|Too late
 @档|@
 团购发货|Bulk order
+货车抛锚|Breakdown
+@催件|@ rush
+种子|Seed
+已上架|Sorted
+易碎件上架后点列加固|Tap shelf to wrap fragile boxes
+点问号扫码，再按商品归类|Tap ? to scan, then sort
+超重件先称重|Weigh first
+退货投异常箱|Use Returns
+留心上下两条传送带|Watch both belts
 急件优先|Urgent first
 爆单高峰|Rush hour
 @催件 #s|@ rush #s

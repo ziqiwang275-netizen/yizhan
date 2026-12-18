@@ -1,4 +1,5 @@
-import { uiText } from './localization';
+import { modeGuide } from './hudState';
+import { english, uiText } from './localization';
 import { type Node, Sprite, UITransform } from 'cc';
 import type { Game } from '../core/game';
 import { BREATH_DURATION, HELPER_COUNT } from '../core/levels';
@@ -60,6 +61,78 @@ function propCard(parent: Node, labels:Node, layout: Layout, b: Layout['frame'][
   };
 }
 
+/** 短屏按实际字宽收进各自的格子。数字位数变化时才重新测量。 */
+function deskText(parent: Node, name: string, text: string, x: number, y: number,
+  size: number, width: number, color: string) {
+  const {label,node} = makeLabel(parent,'',x,y,Math.round(size),color,{name});
+  const update = (value: string) => {
+    const translated = uiText(value);
+    if (label.string===translated) return;
+    label.string = translated;
+    label.updateRenderData(true);
+    const scale = Math.min(1,width/Math.max(1,node.getComponent(UITransform)!.width));
+    node.setScale(scale,scale,1);
+  };
+  update(text);
+  return update;
+}
+
+type Guide = NonNullable<ReturnType<typeof modeGuide>>;
+
+function relaxDesk(parent: Node, layout: Layout, game: Game, guide: Guide) {
+  const {frame:f,shelfEnd} = layout, {k,compact} = f;
+  const h = (compact ? 104 : 132)*k, size = h*.49;
+  const card = makeNode('relaxCard',parent,0,(shelfEnd+f.bottom-h)/2);
+  picture(card,'common','cream',12*k,0,DESIGN_W-24*k,h,'slice');
+  icon(card,guide.icon,28*k+size/2,h*.30,size).angle = 6;
+  deskText(card,'relaxHint',guide.hint,(DESIGN_W+size+10*k)/2,h*.30,21*k,DESIGN_W-size-62*k,'#104f41');
+  const w = (DESIGN_W-62*k)/2, y = h*.735;
+  const counters = ['已上架','已打包'].map((title,i)=>{
+    const x = 27*k+i*(w+8*k);
+    patch(card,x,y-17*k,w,34*k,'#e6bb80',11*k);
+    patch(card,x,y-15.5*k,w,33*k,'#fff3cc',11*k);
+    icon(card,i ? 'packTable' : 'shelf',x+19*k,y,27*k);
+    deskText(card,'statTitle',title,x+w*.44,y,15*k,w*.41,INK);
+    return deskText(card,i ? 'packs' : 'stats','',x+w*.80,y,23*k,w*.31,'#104f41');
+  });
+  let placed = -1, packs = -1;
+  return () => {
+    if (placed!==game.placed) counters[0](String(placed=game.placed));
+    if (packs!==game.packs) counters[1](String(packs=game.packs));
+  };
+}
+
+function dailyDesk(parent: Node, layout: Layout, game: Game, guide: Guide, tag: string) {
+  const {station,bin,k,compact} = layout.frame;
+  const single = game.hasOverweight || game.hasReturn;
+  const side = game.hasOverweight ? bin : station;
+  const w = single ? side.w : Math.min(DESIGN_W-28*k,369*k);
+  const h = (compact ? 48 : 56)*k, size = single ? 38*k : Math.min(h-6*k,46*k);
+  const card = makeNode('dailyCard',parent,single ? side.x : (DESIGN_W-w)/2,station.y+station.h/2);
+  picture(card,'common','cream',0,-h/2,w,h,'slice');
+  picture(card,guide.icon==='dual_turbo' ? 'tickets' : 'common',guide.icon,
+    7*k,-size/2-k,size,size,'fit').angle = 4;
+  if (single) {
+    const x = (w+size+6*k)/2, room = w-size-17*k;
+    deskText(card,'dailyTheme',guide.hint,x,-10*k,16*k,room,'#104f41');
+    deskText(card,'dailySeed','种子 '+tag,x,9*k,14*k,room,INK);
+    return;
+  }
+  const split = w-72*k, begin = size+7*k;
+  for (let y=-h/2+7*k; y<h/2-8*k; y+=4.5*k) patch(card,split,y,k,2*k,'#ae7648',0,153);
+  deskText(card,'seedTitle','种子',split+36*k,-10*k,13*k,65*k,'#7a4827');
+  deskText(card,'dailySeed',tag,split+36*k,8*k,16*k,65*k,INK);
+  const x = (begin+split)/2, room = split-begin-9*k;
+  if (english() && guide.badge==='night_rush') {
+    deskText(card,'dailySubject','Fragile items',x,-11*k,15*k,room,'#104f41');
+    deskText(card,'dailyTheme','Tap the shelf to wrap',x,7*k,16*k,room,'#104f41');
+    return;
+  }
+  const hint = deskText(card,'dailyTheme',guide.hint,x,-k,16.5*k,room,'#104f41');
+  // 双带同时显示停带和加倍时，题名在工作台保留。
+  if (guide.badge==='dual_turbo') return () => hint(game.stalled || game.flowLeftTime>0 ? game.level.label! : guide.hint);
+}
+
 export function buildWorkbench(parent: Node, layout: Layout, game: Game, dailyTag = '') {
   const {frame:f,shelfEnd} = layout;
   const {k,station,bin,compact} = f;
@@ -72,19 +145,9 @@ export function buildWorkbench(parent: Node, layout: Layout, game: Game, dailyTa
   const captions=makeNode('stationLabels',parent);
   const scale = game.hasOverweight ? createScaleStation(parent,station,game.sortTheme,k,captions) : null;
   const returns = game.hasReturn ? createReturnBin(parent,bin,game.returnsHandled,k,captions) : null;
-  if (game.mode === 'relax') {
-    const tier=game.level.label;
-    const hint=tier==='悠闲'?'慢慢来，轻松整理':tier==='舒缓'?'留心大件包裹':'遇到易碎件，点列加固';
-    const card=makeNode('relaxCard',parent,0,(shelfEnd+f.bottom)/2);
-    const h=(compact?98:125)*k, size=(compact?54:66)*k, cx=(DESIGN_W+67*k)/2;
-    picture(card,'common','cream',13*k,-h/2,DESIGN_W-26*k,h,'slice');
-    picture(card,'daylight',game.sortTheme.id+'Badge',60*k-size/2,-size/2,size,size,'fit');
-    makeLabel(card,'解压分拣  ·  '+tier,cx,-21*k,Math.round(21*k),'#145743');
-    makeLabel(card,hint,cx,5*k,Math.round(16*k),INK,{name:'relaxHint'});
-    const stats=makeLabel(card,'',cx,29*k,Math.round(14*k),'#145743',{name:'stats'}).label;
-    return {scale,returns,actor:null,tiles:makeNode('propTiles',parent),sync(){
-      stats.string=uiText('已上架 '+game.placed+' 件    ·    打包 '+game.packs+' 次');
-    }};
+  const guide = modeGuide(game.mode,game.level.label);
+  if (game.mode==='relax' && guide) {
+    return {scale,returns,actor:null,tiles:makeNode('propTiles',parent),sync:relaxDesk(parent,layout,game,guide)};
   }
   const both = scale && returns;
   const single = scale || returns;
@@ -94,19 +157,14 @@ export function buildWorkbench(parent: Node, layout: Layout, game: Game, dailyTa
   if (clerk) {
     const cx = single ? DESIGN_W/2 : DESIGN_W-38*k;
     const badge = makeNode('clerkTag',parent,cx,mid);
-    patch(badge,-21*k,-21*k,42*k,43*k,'#145743',10*k);
-    icon(badge,'pkg_tag',0,-9*k,28*k);
-    makeLabel(badge,'店员',0,12*k,Math.round(13*k),PAL.white);
+    picture(badge,'common','pkg_tag',-21*k,-21.5*k,42*k,43*k);
+    makeLabel(badge,'店员',0,11.6*k,Math.round(12.4*k),'#fff9e8');
   }
   let actor: ReturnType<typeof deskActor> | null = null;
   let progress:ReturnType<typeof makeLabel>|undefined;
-  if (!both && game.mode==='daily') {
-    const side=scale?bin:station;
-    const cx=single?side.x+side.w/2:DESIGN_W/2;
-    const w=single?side.w:DESIGN_W*.56;
-    picture(parent,'common','cream',cx-w/2,mid-22*k,w,44*k,'slice');
-    makeLabel(parent,game.level.label ?? '今日爆单',cx,mid-10*k,Math.round(15*k),'#145743',{name:'dailyTheme'});
-    makeLabel(parent,'种子 '+dailyTag,cx,mid+8*k,Math.round(14*k),INK,{name:'dailySeed'});
+  let updateDaily: (() => void) | undefined;
+  if (!both && game.mode==='daily' && guide) {
+    updateDaily = dailyDesk(parent,layout,game,guide,dailyTag);
   } else if (!both) {
     // 只占用空闲台面。单设备时摘要在同侧分两行，保留原设备和工牌触点。
     const side = scale ? bin : station;
@@ -130,6 +188,7 @@ export function buildWorkbench(parent: Node, layout: Layout, game: Game, dailyTa
   return {
     scale, returns, tiles, actor,
     sync(now: number, save: SaveData | null, selecting: boolean) {
+      updateDaily?.();
       if(progress)progress.label.string=uiText('上架 '+game.placed+' 件  ·  打包 '+game.packs+' 次');
       const free = !!save && canClaimFreeBreath(save);
       for (const update of cards) update(now,game,save?.breathStock ?? 0,free,selecting);

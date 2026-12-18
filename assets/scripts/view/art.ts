@@ -5,7 +5,7 @@ import { reducedMotion } from './TapProxy';
 import { buildWindow } from './WindowView';
 import { dimensions, icon, picture } from './clay';
 import { urgentClock } from './hudState';
-import { Graphics, Label, Node } from 'cc';
+import { Graphics, Label, Node, Sprite, UITransform } from 'cc';
 import { binPose, easeSpan, packPose, parcelFace, type Dispatch } from './clayMotion';
 import { SCALE_DURATION, SCAN_DURATION } from '../core/levels';
 import type { Package, ScaleSlot } from '../core/types';
@@ -31,7 +31,7 @@ import {
 /** 教学的暂停键、带上目标和下方落点分属不同横带。逐带留空，避免半透明蒙版叠色。 */
 export function drawSpotlight(g: Graphics, frame: Frame, source?: Rect2D, target?: Rect2D): void {
   const shade = (x: number, y: number, w: number, h: number) => {
-    if (w>0 && h>0) fillRect(g,x,y,w,h,'#142036',118);
+    if (w>0 && h>0) fillRect(g,x,y,w,h,'#0f1e31',135);
   };
   let top = 0;
   for (const rect of [frame.pause,source,target]) {
@@ -42,14 +42,14 @@ export function drawSpotlight(g: Graphics, frame: Frame, source?: Rect2D, target
     shade(0,start,x,y+h-start);
     shade(x+w,start,DESIGN_W-x-w,y+h-start);
     // 圆角跟随亮框，四角不与横带重叠。
-    const r = Math.min((rect===frame.pause ? 14 : 9)*frame.k,w/2,(y+h-start)/2);
+    const r = Math.min((rect===frame.pause ? 14 : rect===source ? 11 : 9)*frame.k,w/2,(y+h-start)/2);
     for (const sx of [1,-1]) for (const sy of [1,-1]) {
       const cx = sx>0 ? x : x+w, cy = sy>0 ? start : y+h;
-      fillPoly(g,[[cx,cy],[cx+r*sx,cy],[cx+r*.3*sx,cy+r*.3*sy],[cx,cy+r*sy]],'#142036',118);
+      fillPoly(g,[[cx,cy],[cx+r*sx,cy],[cx+r*.3*sx,cy+r*.3*sy],[cx,cy+r*sy]],'#0f1e31',135);
     }
     top = Math.max(top,y+h);
   }
-  shade(0,top,DESIGN_W,frame.height-top);
+  shade(0,top,DESIGN_W,frame.props[0].y-top);
 }
 
 export type CatMood = 'idle' | 'happy' | 'panic';
@@ -64,125 +64,65 @@ export function buildRoom(parent:Node,theme:SortTheme['id'],frame:Frame,shelfTop
   return buildWindow(root,theme,frame,evening);
 }
 
-/** 两端固定，带面与轴心读取本局累计行程。停带后只更新入口状态。 */
+/** 轨道、履板与端口共享公共图集。行程只跟随游戏，停带后仍可切换告警。 */
 export function conveyor(parent: Node, layout: Layout) {
   const k = layout.frame.k, h = layout.railHeight/k, width = layout.frame.width;
-  const step = h*.39, radius = h*.105;
+  const step = h*.47, radius = h*.105;
+  const door = Math.min(h*1.035,54), right = width-door-.033*h;
   const lanes = layout.beltYs.map(y => {
     const root = makeNode('track',parent,0,y-layout.railHeight/2);
     root.setScale(k,k,1);
-    const bg = addGraphics(makeNode('bed',root),width,h);
-    fillRoundRect(bg,9,1,width-16,h*.94,h*.29,'#315b50');
-    fillRoundRect(bg,9,-1,width-16,h*.87,h*.29,'#91c8a6');
-    fillRoundRect(bg,11,h*.08,width-22,h*.61,h*.23,'#31525a');
-    fillRect(bg,16,h*.13,width-32,h*.5,'#788fad');
-    fillRect(bg,16,h*.23,width-32,h*.21,'#93a9c4');
-    fillRoundRect(bg,14,h*.62,width-37,h*.29,h*.1,'#589a84');
-    fillRoundRect(bg,14,h*.62,width-37,h*.17,h*.08,'#94ccaa');
-    fillRect(bg,18,h*.63,width-46,1.8,'#edffdb');
+    picture(root,'common','beltRail',.36*h,-.012*h,width-.76*h,.966*h);
+    // 一块履板的左右斜边各占 12/64 个节距，交叠处透出底槽。
+    const slats = Array.from({length:Math.ceil(width/step)},() =>
+      picture(root,'common','beltTread',0,.1*h,step*76/64,.55*h));
+    const arrows = Array.from({length:Math.ceil(width/83)},() =>
+      picture(root,'common','beltArrow',0,.255*h,.326*h,.287*h).getComponent(Sprite)!);
     const rollers: Node[] = [];
-    for (let x=53;x<width-43;x+=36) {
-      fillCircle(bg,x,h*.79,radius+1,'#376e63');
-      fillCircle(bg,x,h*.79,radius,'#ffdb9b');
-      fillCircle(bg,x,h*.8,radius*.82,'#dda460');
-      const shaft = patch(root,x-radius*.65,h*.79-.85,radius*1.3,1.7,'#6d4831',0,255,'common','axle');
-      rollers.push(shaft);
+    const span = width-h*2.265, count = Math.max(3,Math.round(span/(.8*h)));
+    for (let i=0;i<=count;i++) {
+      const x = 1.045*h+span*i/count;
+      icon(root,'beltWheel',x,.76*h,.265*h);
+      rollers.push(patch(root,x-.061*h,.744*h,.122*h,.032*h,'#7e4224',0,255,'common','axle'));
     }
-    const slats = Array.from({length:Math.ceil(width/step)},() => {
-      const tread=makeNode('tread',root);
-      // 与原斜线使用相同端点和行程，随转轴、箭头一次提交。
-      const length=Math.hypot(4,h*.47),y=h*.375-length/2;
-      const angle=-Math.atan2(4,h*.47)*180/Math.PI;
-      patch(tread,-.6,y,1.2,length,'#374867').angle=angle;
-      patch(tread,.6,y,.8,length,'#c9deed').angle=angle;
-      return tread;
-    });
-    const arrows = Array.from({length:Math.ceil(width/83)},() => icon(root,'beltArrow',0,h*.39,h*.41));
-    const ports = addGraphics(makeNode('ports',root),width,h);
-    return { rollers, slats, arrows, ports };
+    const outlets = ['beltOutlet','beltAlarm'].map(key =>
+      picture(root,'common',key,.023*h,-.02*h,.88*h,1.01*h));
+    const inlets = ['beltInlet','beltBoost','beltStop'].map(key =>
+      picture(root,'common',key,right,-.187*h,door,1.16*h));
+    return { rollers, slats, arrows, outlets, inlets };
   });
-  let previous = -1, previousMode = '';
+  let previous = -1, previousMode = -1;
   return (travel: number, rush: boolean, stop: boolean, critical: boolean) => {
     const distance = (beltX(0)-beltX(1))*travel/k;
-    const mode = [rush,stop,critical].join('/');
+    const inlet = stop ? 2 : rush ? 1 : 0;
+    const mode = inlet + (critical ? 3 : 0);
     if (distance === previous && mode === previousMode) return;
-    for (const { rollers, slats, arrows, ports:g } of lanes) {
+    for (const { rollers, slats, arrows, outlets, inlets } of lanes) {
       if (distance !== previous) {
-        for (const shaft of rollers) shaft.angle = distance/radius*180/Math.PI%360;
+        const angle = (distance/radius+.56)*180/Math.PI%360;
+        for (const shaft of rollers) shaft.angle = angle;
+        // 首尾在端口后换位，不使用逐帧裁切或蒙版。
         slats.forEach((node,i) => {
-          const x = 21+i*step-distance%step;
-          node.active = x>16 && x<width-16;
-          node.setPosition(x,0);
+          const x = .38*h+i*step-distance%step;
+          node.active = x>=.16*h && x<=right+door*.26;
+          node.setPosition(x+step*38/64,-.375*h);
         });
-        arrows.forEach((node,i) => {
-          const x = 26+i*83-distance%83;
-          node.active = x>18 && x<width-18;
-          node.setPosition(x,-h*.39);
+        arrows.forEach(({node},i) => {
+          const x = 1.395*h+i*83-distance%83;
+          node.active = x>.45*h && x<right+door*.55;
+          node.setPosition(x,-.398*h);
         });
       }
-      if (mode === previousMode) continue;
-      g.clear();
-      const outlet = h*.75, m = 6+outlet/2;
-      const lip = (inset: number, y: number, color: string) => {
-        const l=3+inset, r=outlet+9-inset;
-        fillPoly(g,[[l,h*.06+y],[r,h*.06+y],[r-2,h*.54+y],[r-9,h*.93+y],
-          [l+9,h*.93+y],[l+2,h*.54+y]],color);
-      };
-      lip(0,2,critical?'#812417':'#884122');
-      lip(0,0,critical?'#e84030':'#ffb45b');
-      lip(3,-2,'#452823');
-      fillRoundRect(g,4,h*.27,3,h*.43,1.5,'#ffdf96');
-      fillRoundRect(g,m-outlet*.3,h*.82,outlet*.6,h*.1,2,critical?'#ff6558':'#ffcb6b');
-      if (critical) {
-        fillRoundRect(g,m-2,h*.2,4,h*.25,2,'#fff7cf');
-        fillCircle(g,m,h*.56,2.2,'#fff7cf');
-      } else for (const a of [.29,.44]) {
-        strokePoly(g,[[m-h*.14,h*a],[m,h*(a+.11)],[m+h*.14,h*a]],'#ffde91',2.6,false);
-      }
-      const door = Math.min(h*.89,48), x = width-6-door;
-      fillRoundRect(g,x-2,-h*.105,door+6,h*.98,h*.22,'#286555');
-      fillRoundRect(g,x-2,-h*.21,door+6,h*.96,h*.33,'#94d3af');
-      fillRoundRect(g,x+3,h*.015,door-4,h*.71,h*.15,'#23564c');
-      fillRoundRect(g,x+6,h*.068,door-10,h*.58,h*.1,'#253d40');
-      fillRoundRect(g,x+5,-h*.19,door-8,h*.17,h*.085,stop?'#cbe9ff':rush?'#ffbd4c':'#fff1c3');
-      fillRoundRect(g,x+door-6,h*.03,9,h*.75,4,'#80bf9d');
-      fillCircle(g,x+door-1,h*.63,2.6,'#236859');
-      fillCircle(g,x+door-1,h*.62,1.8,'#ffd582');
-      if (stop) {
-        for (const offset of [-6,2]) fillRoundRect(g,x+door*.5+offset,h*.18,4,h*.32,1.6,'#deffff');
-      } else for (let j=0;j<(rush?3:2);j++) {
-        const dx=x+door*.48+7*(j-(rush?1:.5));
-        strokePoly(g,[[dx+3,h*.23],[dx-2,h*.35],[dx+3,h*.47]],rush?'#ffc75c':'#e7ffcf',2.8,false);
+      if (mode !== previousMode) {
+        outlets.forEach((n,i)=>n.active = i===Number(critical));
+        inlets.forEach((n,i)=>n.active = i===inlet);
+        const tint = col(stop ? '#d7ffff' : rush ? '#ffcb60' : '#fff4cf');
+        for (const arrow of arrows) arrow.color = tint;
       }
     }
     previous = distance;
     previousMode = mode;
   };
-}
-
-// 英文片区面单与箱体共用同一图集的纯色片，问号件保持原样。
-function compass(n:Node,zone:number,size:number,storedLarge=false){
-  if(!english())return;
-  const plate=makeNode('direction',n,0,size*(storedLarge?.105:.09));
-  const group=storedLarge?'common':'region';
-  const bar=(x:number,y:number,w:number,h:number,angle=0,fill='#3a271e')=>{
-    const p=patch(plate,(x-w/2)*size,(y-h/2)*size,w*size,h*size,fill,0,255,group,storedLarge?'flat':'stripe');
-    p.angle=angle;
-  };
-  bar(0,0,.49,.39,0,'#fffbf1');
-  const vertical=(x:number)=>bar(x,0,.065,.305);
-  const horizontal=(y:number)=>bar(0,y,.225,.061);
-  if(zone===0){
-    vertical(-.09);horizontal(-.123);horizontal(.123);horizontal(0);
-  }else if(zone===1){
-    bar(-.122,0,.059,.31,11);bar(.122,0,.059,.31,-11);
-    bar(-.046,.035,.055,.235,-19);bar(.046,.035,.055,.235,19);
-  }else if(zone===2){
-    horizontal(-.123);horizontal(0);horizontal(.123);
-    bar(-.086,-.061,.06,.14);bar(.086,.061,.06,.14);
-  }else{
-    vertical(-.098);vertical(.098);bar(0,0,.057,.344,34);
-  }
 }
 
 export function createBoxNode(parent: Node, name: string, pkg: Package, theme: SortTheme,
@@ -193,62 +133,43 @@ export function createBoxNode(parent: Node, name: string, pkg: Package, theme: S
   if (stored) {
     picture(n,theme.id,'rack_shadow',-size*.538,h*.5-size*.07,size*1.12,size*.135);
   }
-  const key = parcelFace(theme,pkg);
+  const key = parcelFace(theme,pkg,english());
   const hidden = key==='pkg_covered';
   if (hidden || key==='rtnMail' || key==='crVIP') {
-    icon(n,key,0,0,size);
-    if (pkg.kind === 'return') {
-      const rim = addGraphics(makeNode('returnRim',n),size,size);
-      strokeRoundRect(rim,-size*.48,-size*.43,size*.96,size*.86,size*.15,'#582e69',size*.024);
-    }
+    if (key==='crVIP') picture(n,'common',key,-size/2,-size/2,size,size);
+    else icon(n,key,0,0,size);
     if (hidden) {
-      const rim = addGraphics(makeNode('scanRim',n),size,size);
-      strokeRoundRect(rim,-size*.37,-size*.21,size*.74,size*.60,size*.1,'#fff5cf',size*.02);
-      picture(n, 'common', 'scanBeam', -size*0.49, -size*0.10, size*0.98, size*0.20).active = false;
+      picture(n,'common','scanBeam',-size*.49,-size*.10,size*.98,size*.20).active = false;
+    }
+  } else if (stored && pkg.kind === 'large') {
+    // 双格与压缩单格保留 B41 箱壳、扣件与面单位置。
+    picture(n,'common','rack_shell',-size/2,-h/2,size,h,'slice');
+    const side = size * (pkg.shrunk ? .60 : .92);
+    const centerY = size * (pkg.shrunk ? .13 : .026);
+    picture(n,theme.id,key+'_label',-side/2,centerY-side/2,side,side);
+    if (pkg.shrunk) picture(n,'common','bigClasp',-size*.4,-h/2,size*.8,size*.26);
+  } else if (pkg.kind==='large' || pkg.kind==='fragile' || pkg.kind==='overweight') {
+    const heavy = pkg.kind==='overweight';
+    const shell = heavy ? 'pkg_guard' : pkg.kind==='large' ? 'pkg_straps' :
+      pkg.wrapped ? 'pkg_sleeve' : 'fragGuard';
+    icon(n,shell,0,0,size);
+    // 按 B44 分件的 256 单位画布定位，厚底件抬高面单为底梁留空。
+    const u = size/256;
+    picture(n,theme.id,key+'_label',-96*u,(heavy ? -84 : -81)*u,192*u,(heavy ? 177 : 192)*u);
+    if (heavy) picture(n,'common','weighHeavy',-128*u,-128*u,96*u,102*u);
+    if (pkg.kind==='fragile') {
+      if (pkg.wrapped) picture(n,'common','pkg_ready',-128*u,-123*u,86*u,86*u);
+      else picture(n,'common','pkg_cup',36*u,-125*u,92*u,90*u);
     }
   } else {
-    if (stored && pkg.kind === 'large') {
-      // 只伸展捆带箱壳，东、西、南使用独立面单。其他主题保留实际商品。
-      picture(n,'common','rack_shell',-size/2,-h/2,size,h,'slice');
-      if (theme.id === 'region' && pkg.zone < 3) {
-        picture(n,'common','rack_face'+pkg.zone,-size*.342,-size*.17,size*.684,size*.558,'fit');
-      } else {
-        picture(n,theme.id,key,-size*.39,-size*.32,size*.78,size*.695,'fit');
-      }
-      if(theme.id==='region')compass(n,pkg.zone,size,true);
-      if (pkg.shrunk) picture(n,'common','bigClasp',-size*.4,-h/2,size*.8,size*.26);
-      return n;
-    }
-    picture(n, theme.id, key, -size/2, -size/2, size, size, 'fit');
-    if(theme.id==='region')compass(n,pkg.zone,size);
-    if (pkg.kind === 'large') {
-      picture(n,'common','pkg_straps',-size*.435,-size*.445,size*.87,size*.89);
-      picture(n,'common','bigClasp',-size*.49,-size*.435,size*.98,size*.25);
-    } else {
-      const tint = ['#ffd4c5','#cbe7fb','#fbe5a8','#e4d6f5','#cdeedc','#f6d6b2'][pkg.zone];
-      for (const x of [-.34,.29]) patch(n,x*size,-.1*size,.05*size,.38*size,tint,0,255,theme.id,'stripe');
-    }
-    if (pkg.kind === 'fragile') {
-      icon(n,'fragGuard',0,0,size);
-      icon(n,'pkg_cup',size*.32,-size*.29,size*.34);
-      if (pkg.wrapped) {
-        icon(n,'pkg_sleeve',0,0,size);
-        icon(n,'rack_check',-size*.34,-size*.26,size*.27);
-      }
-    }
-    if (pkg.kind === 'urgent') icon(n,'rushBolt',size*.32,-size*.25,size*.42);
-    // A 方案保留商品，厚底和左上秤标仅表示还需称重。
-    if (pkg.kind === 'overweight') {
-      icon(n,'pkg_guard',0,0,size);
-      icon(n,'weighHeavy',-size*.29,-size*.24,size*.47);
-    }
+    picture(n,theme.id,key,-size/2,-size/2,size,size,'fit');
+    if (pkg.kind==='urgent' && stored) icon(n,'rushBolt',size*.32,-size*.25,size*.42);
   }
   if (pkg.kind === 'urgent' && !stored) {
     const badge = makeNode('urgentBadge',n);
-    addGraphics(badge,65,25);
-    icon(badge,'rushBolt',-16,10,19);
-    const seconds = makeLabel(badge,'',8,10,48,INK,{name:'urgentSeconds'});
-    seconds.node.setScale(1/3,1/3,1);
+    addGraphics(badge,58,26);
+    icon(badge,'rushBolt',0,0,20);
+    makeLabel(badge,'',0,0,48,INK,{name:'urgentSeconds'});
   }
   if (pkg.kind === 'vip' || hidden) {
     addGraphics(makeNode('progressBar', n), size + 48, size + 56);
@@ -256,46 +177,49 @@ export function createBoxNode(parent: Node, name: string, pkg: Package, theme: S
   return n;
 }
 
-/** 秒牌跟随箱体。双带压缩到各自轨道上沿，拖起后恢复标准大小。 */
-function syncUrgent(node: Node, pkg: Package, size: number, game: Game, layout: Layout) {
+/** 用同一份排版结果定位秒牌和教学亮区。绘制单位为逻辑像素，不随包裹缩放。 */
+export function syncUrgent(node: Node, pkg: Package, rect: Rect2D, k: number, stopped: boolean, lesson: boolean) {
   const badge = node.getChildByName('urgentBadge');
   if (!badge || !pkg.urgentTotal || pkg.urgentLeft === undefined) return;
   const { seconds, ratio, late } = urgentClock(pkg.urgentLeft,pkg.urgentTotal);
-  const { k, nav, hud } = layout.frame;
-  const moving = node.name !== 'dragPkg', stopped = game.stalled;
-  const dual = layout.beltYs.length === 2 && moving;
-  const w = stopped ? 65 : 54, half = w/2;
-  let scale = k*(dual ? .68 : 1);
-  if (moving) {
-    for (const other of game.belt) {
-      if (other.id === pkg.id || other.kind !== 'urgent' || other.dragging || other.belt !== pkg.belt) continue;
-      const gap = Math.abs(beltX(pkg.progress)-beltX(other.progress));
-      scale = Math.min(scale,Math.max(k*.66,(gap-12)/w));
-    }
-  }
-  const x = Math.min(DESIGN_W-half*scale-2,Math.max(half*scale+2,node.position.x));
-  const top = dual ? layout.beltYs[pkg.belt]-layout.railHeight/2-7*k : nav+hud+k;
-  const y = Math.max(top,-node.position.y-size*.43-22*scale);
-  badge.setScale(scale/node.scale.x,scale/node.scale.y,1);
-  badge.setPosition((x-node.position.x)/node.scale.x,(-node.position.y-y)/node.scale.y);
+  const w = rect.w/k, h = rect.h/k;
+  badge.setScale(k/node.scale.x,k/node.scale.y,1);
+  badge.setPosition((rect.x+rect.w/2-node.position.x)/node.scale.x,(-node.position.y-rect.y)/node.scale.y);
   const g = badge.getComponent(Graphics)!;
+  const half = w/2, cy = (h-4.5)/2, color = late?'#fffbee':'#382316';
   g.clear();
-  fillRoundRect(g,-half,1,w,24,8,late?'#791d18':'#a95419');
-  fillRoundRect(g,-half,0,w,22,8,late?'#a11e1b':'#ffdc7e');
-  badge.getChildByName('rushBolt')!.setPosition(11-half,-10);
-  const t = badge.getChildByName('urgentSeconds')!;
-  t.setPosition(stopped?0:8,-10);
-  const label = t.getComponent(Label)!;
+  fillRoundRect(g,-half,.5,w,h-.5,7,late?'#6b181e':'#81421b');
+  fillRoundRect(g,.65-half,0,w-1.3,h-1.45,6.4,late?'#b52120':'#ffce5e');
+  fillRoundRect(g,1-half,.4,w-2,cy+2,5,late?'#d74935':'#ffe9a9',150);
+  strokeRoundRect(g,.65-half,0,w-1.3,h-1.45,6.4,late?'#ffbb88':'#fff6c1',.85);
+  const compact = stopped && w<45;
+  const sym = lesson?20:stopped?13:w<42?12:h<=20.1?15:17;
+  const bolt = badge.getChildByName('rushBolt')!;
+  bolt.active = !compact;
+  bolt.setScale(sym/20,sym/20,1);
+  bolt.setPosition((lesson?14:stopped||w<42?8:10)-half,-cy-.25);
+  const text = badge.getChildByName('urgentSeconds')!;
+  const font = lesson?19:h<=20.1?16:17;
+  text.setScale(font/48,font/48,1);
+  text.setPosition(compact?-5:stopped ? .55:(sym+1)/2,.2-cy);
+  const label = text.getComponent(Label)!;
   label.string = seconds+'s';
-  label.color = col(late?PAL.white:INK);
-  if (stopped) for (const x of [16,21]) fillRoundRect(g,x,5,3,10,1,late?PAL.white:INK);
-  fillRoundRect(g,5-half,19,w-10,4,2,'#522a1f');
-  fillRoundRect(g,5-half,19,Math.max(2,(w-10)*ratio),4,2,late?'#ffdf85':'#fff8cc');
-  if (late) for (const x of [9,14,19]) fillRect(g,half-x,18,2,6,PAL.white);
+  label.color = col(color);
+  if (stopped) for (const dx of [10,6]) fillRoundRect(g,half-dx,cy-4.4,2.5,8.8,1.1,color);
+  fillRoundRect(g,4-half,h-3.5,w-8,2.2,1.1,late?'#601821':'#6e3419');
+  fillRoundRect(g,4-half,h-3.5,Math.max(2,(w-8)*ratio),2.2,1.1,late?'#ffdc69':'#fffdea');
+  if (late) for (const dx of [6,10,14]) fillRoundRect(g,half-dx,h-3.85,1.5,2.85,.65,'#fff6d0');
 }
 
 export function updateBoxOverlay(node: Node, pkg: Package, size: number, timeSec: number, game: Game, layout: Layout): void {
-  if (pkg.kind === 'urgent') return syncUrgent(node,pkg,size,game,layout);
+  if (pkg.kind === 'urgent') {
+    // 拖起、回带时跟随实际姿态；带上的半透明占位不重复显示秒牌。
+    const { k,nav,hud } = layout.frame;
+    const w = (game.stalled?54:48)*k, h = 23*k;
+    const x = Math.max(2*k,Math.min(DESIGN_W-w-2*k,node.position.x-w/2));
+    const y = Math.max(nav+hud+2*k,-node.position.y-size*node.scale.y*.44-h+k);
+    return syncUrgent(node,pkg,{x,y,w,h},k,game.stalled,false);
+  }
   const barNode = node.getChildByName('progressBar');
   if (!barNode) return;
   const g = barNode.getComponent(Graphics);
@@ -333,12 +257,18 @@ export function updateBoxOverlay(node: Node, pkg: Package, size: number, timeSec
 
 // ---------- 4b. 磅秤台与异常箱 ----------
 
+/** 设备取 B42 的局部坐标。承重物与自动上架起点共用同一组尺寸。 */
+function stationArt(rect: Rect2D) {
+  return {cx:rect.w*.18,cy:rect.h*.46,s:Math.min(rect.h*.865,rect.w*.302)};
+}
+
 function station(parent: Node, name: string, rect: Rect2D, k: number, isBin: boolean, copy: Node) {
   const {x,y,w,h} = rect;
   const root = makeNode(name,parent,x,y);
   const accent = isBin ? '#65437b' : '#144b65';
+  const {cx,cy,s} = stationArt(rect);
   picture(root,'common','cream',0,0,w,h,'slice');
-  patch(root,3*k,3*k,w*.33,h-9*k,isBin ? '#d7bfef' : '#a6dcef',10*k);
+  picture(root,'common',isBin?'rtnFace':'weighDeck',cx-w*.165,cy-(h-8*k)/2,w*.33,h-8*k);
   const rim = addGraphics(makeNode('focus',root),w,h);
   let last = '';
   const focus = (color: string) => {
@@ -352,22 +282,30 @@ function station(parent: Node, name: string, rect: Rect2D, k: number, isBin: boo
   makeLabel(caption,isBin ? '异常箱' : '磅秤',mx,h*.29,Math.round((h/k<52 ? 16 : 18)*k),accent,{name:isBin?'returnTitle':'scaleTitle'});
   const status = makeLabel(caption,'',mx,h*.676,Math.round((w/k<150 || h/k<52 ? 13 : 14)*k),INK,
     {name:isBin ? 'returnCount' : 'scaleStatus'}).label;
-  return {root,focus,status,cx:w*.18,cy:h*.48,s:Math.min(h*.84,w*.29)};
+  return {root,focus,status,cx,cy,s};
+}
+
+function scaleLoad(rect: Rect2D, k: number) {
+  const {cx,cy,s} = stationArt(rect);
+  const size = s*.39;
+  // 盘面高于台面，利用上缘空隙，但不压住最后一排货物。
+  return {x:cx,y:Math.max(cy-s*.56,size/2-7*k),size,depth:s*14/256};
 }
 
 /** 自动上架从秤盘上当前包裹的位置起飞。 */
 export function scaleOrigin(rect: Rect2D, k: number) {
-  const s = Math.min(rect.h*.84,rect.w*.29);
-  return {x:rect.x+rect.w*.18,y:rect.y+rect.h*.48-s*.48+4*k,size:s*.39};
+  const {x,y,size,depth} = scaleLoad(rect,k);
+  return {x:rect.x+x,y:rect.y+y+(reducedMotion()?0:depth),size};
 }
 
 export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme, k: number, copy: Node) {
   const {root,focus,status,cx,cy,s} = station(parent,'scaleStation',rect,k,false,copy);
-  icon(root,'weighDial',cx,cy+s*.12,s*.69);
-  const pivot = makeNode('needle',root,cx,cy+s*.12);
-  picture(pivot,'common','weighHand',-s*.048,-s*.247,s*.096,s*.32);
-  const pan = makeNode('pan',root,cx,cy-s*.25);
-  picture(pan,'common','weighPan',-s*.47,-s*.085,s*.94,s*.17);
+  const unit = s/256, load = scaleLoad(rect,k);
+  icon(root,'weighDial',cx,cy,s);
+  const pivot = makeNode('needle',root,cx,cy+13*unit);
+  picture(pivot,'common','weighHand',-26*unit,-77*unit,52*unit,112*unit);
+  const pan = makeNode('pan',root,cx,cy);
+  picture(pan,'common','weighPan',-s/2,-s/2,s,72*unit);
   const progress = addGraphics(makeNode('progress',root,rect.w*.668,rect.h-8*k),70*k,3*k);
   let weight: Node | undefined, id: number | undefined;
   let release = -1, last = 0, idle = false;
@@ -383,12 +321,13 @@ export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme,
     const elapsed = slot ? slot.total-slot.timeLeft : 0;
     if (slot) last = Math.min(1,elapsed/Math.max(.01,slot.total));
     const sink = reducedMotion() ? 0 : slot ? easeSpan(elapsed,0,.085) : 1-easeSpan(age,0,.125);
-    pivot.angle = reducedMotion()?0:46-103*(slot ? last : last*(1-easeSpan(age,0,.175)));
-    pan.setPosition(cx,-cy+s*.25-4*k*sink);
+    const reading = slot ? last : last*(1-easeSpan(age,0,.175));
+    pivot.angle = reducedMotion()?0:(.74-1.67*reading)*180/Math.PI;
+    pan.setPosition(cx,-cy-load.depth*sink);
     if (slot && !weight) {
       id = slot.pkg.id;
-      weight = createBoxNode(pan,'weighing',slot.pkg,theme,s*.39);
-      weight.setPosition(0,s*.23);
+      weight = createBoxNode(pan,'weighing',slot.pkg,theme,load.size);
+      weight.setPosition(0,cy-load.y);
     }
     const waiting = slot && slot.timeLeft<=0;
     focus(slot ? '#144b65' : hover ? '#f29b34' : '');
@@ -407,13 +346,15 @@ export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme,
 export function createReturnBin(parent: Node, rect: Rect2D, count: number, k: number, copy: Node) {
   const {root,focus,status,cx,cy,s} = station(parent,'returnBin',rect,k,true,copy);
   const box = makeNode('bin',root,cx,cy);
-  picture(box,'common','rtnBed',-s*.5,-s*.155,s,s*.55);
-  const lid = makeNode('lid',box,-s*.48,-s*.15);
-  picture(lid,'common','rtnLid',-s*.02,-s*.085,s,s*.17);
+  const unit = s/256;
+  icon(box,'rtnBed',0,0,s);
+  const lid = makeNode('lid',box,-115*unit,-60*unit);
+  picture(lid,'common','rtnLid',-13*unit,-68*unit,s,96*unit);
   const mail = icon(box,'rtnMail',0,0,s*.5);
-  patch(box,-s*.31,-.04*s,.62*s,s*.32,'#fff6e1',4*k);
-  const turn = icon(box,'rtnArrow',0,s*.12,s*.45);
-  const check = icon(box,'rtnCheck',0,s*.12,s*.3);
+  // 箱体自带回转箭头，仅在确认收件时覆盖勾选回执。
+  const check = makeNode('received',box,0,24*unit);
+  patch(check,-70*unit,-45*unit,140*unit,90*unit,'#fff6e1',14*unit);
+  icon(check,'rtnCheck',0,0,80*unit);
   let born = -1, open = false, changed = -1, from = 0, angle = 0, idle = false;
   return (now: number, handled: number, hover: boolean) => {
     if (handled > count) born = now;
@@ -432,9 +373,14 @@ export function createReturnBin(parent: Node, rect: Rect2D, count: number, k: nu
     lid.angle = reducedMotion()?0:21*angle;
     box.setScale(1,reducedMotion()?1:1-.05*pose.press,1);
     mail.active = hover || (!reducedMotion() && pose.mail);
-    mail.setPosition(s*.18,cy+s*.06-(hover ? 0 : pose.drop*s*.65));
+    if (mail.active) {
+      // 袋子从开启的盖子前方落入箱口，收件时沿用原有的下落进度。
+      const drop = hover ? 0 : pose.drop;
+      const scale = 1-.8*drop;
+      mail.setPosition(s*(.18-.12*drop),s*(.60-.40*drop));
+      mail.setScale(scale,scale,1);
+    }
     check.active = pose.check && !hover;
-    turn.active = !check.active;
     status.string = uiText(hover ? '松手收件' : check.active ? '已收 '+count+' 件' : '退货 · '+count+' 件');
     idle = !hover && t===1 && age>=.42;
   };
@@ -497,72 +443,61 @@ export function createCatWidget(parent: Node, x: number, y: number, scale = 1): 
   } };
 }
 
-/** 局部原点在箱心，脚线在 y=77。手柄、纸箱和落印共用同一个采样时刻。 */
+/** 以箱宽 100、脚线 y=50 为局部坐标，合盖绕两侧铰链转动，落章时箱底贴地。 */
 export function createPackFlyNode(parent: Node) {
-  const node = makeNode('packFly', parent);
-  picture(node,'common','contact',-103,62,206,30);
-  const box = makeNode('package',node);
-  picture(box,'common','seal_body',-86,-77,172,154);
-  const lids = [-1,1].map(side => picture(box,'common','seal_flap',side*43-43,-77,86,23));
-  const tape = picture(box,'common','seal_tape',-19,-78,38,38);
-  const rim = addGraphics(makeNode('goldRim',box),126,99);
-  fillRoundRect(rim,-62,-25,124,98,15,'#ffca42');
-  const shine = addGraphics(makeNode('edgeShine',box),26,7);
-  fillRoundRect(shine,-13,-3,26,6,3,'#fffce3');
-  const label = picture(box,'common','seal_label',-56,-20,112,87);
-  const ink = icon(box,'seal_ink',0,23,80);
+  const node = makeNode('packFly',parent);
+  const contact = picture(node,'common','contact',-55,47,110,6);
+  const box = makeNode('package',node,0,50);
+  picture(box,'common','seal_body',-50,-85,100,85);
+  const lids = [-1,1].map(() => picture(box,'common','seal_flap',-25,-12,50,24));
+  const tape = picture(box,'common','seal_tape',-11.5,-20.5,23,41);
+  const label = picture(box,'common','seal_label',-27.5,-55.5,55,42);
+  const ink = picture(box,'common','seal_ink',-20.75,-51.8,41.5,33.6);
   const stamp = makeNode('stamp',node);
-  picture(stamp,'common','seal_block',-49,-68,98,70);
-  picture(stamp,'common','seal_handle',-29,-138,60,77);
-  return { node, animate(age: number, lead: boolean, strong: boolean, low: boolean) {
+  picture(stamp,'common','seal_handle',-22.5,-79.5,45,61);
+  picture(stamp,'common','seal_block',-33.5,-22.95,67,39.5);
+  return { node, animate(age: number, lead: boolean, low: boolean) {
     const p = packPose(age);
+    const a = (1-p.close)*1.24;
     for (let i=0; i<2; i++) {
       const side = i===0 ? -1 : 1;
-      const a = (1-p.close)*.8;
       lids[i].angle = -side*a*180/Math.PI;
-      lids[i].setPosition(side*(86-43*Math.cos(a)),66+43*Math.sin(a));
+      lids[i].setPosition(side*(47-23.6*Math.cos(a)),74+23.6*Math.sin(a));
     }
     tape.active = p.tape>0;
     tape.setScale(1,p.tape,1);
-    tape.setPosition(0,78-19*p.tape);
-    const on = easeSpan(age,.034,.099);
-    label.setScale(on,on,1);
-    rim.node.active = strong && on>0;
-    rim.node.setScale(on,on,1);
-    shine.node.active = strong && lead && !low && age>=.2 && age<.36;
-    if (shine.node.active) {
-      const u = (age-.2)/.16;
-      shine.node.setPosition((u-.5)*93,22);
-      setNodeAlpha(shine.node,Math.sin(u*Math.PI));
-    }
+    tape.setPosition(0,86.5-20.5*p.tape);
+    label.setScale(p.close,p.close,1);
     ink.active = p.marked;
-    const press = low ? 0 : Math.sin(Math.PI*easeSpan(age,.2,.33));
-    const size = (lead ? strong ? 1.04 : .95 : .8)*(1+.1*press);
-    ink.setScale(size,size,1);
-    const sy = low ? 1 : p.sy;
-    box.setScale(low ? 1 : p.sx,sy,1);
-    box.setPosition(0,77*(sy-1));
+    ink.setScale(p.ink,p.ink,1);
+    box.setScale(p.size*(low ? 1 : p.sx),p.size*(low ? 1 : p.sy),1);
     stamp.active = lead && !low && p.stampAlpha>0;
     if (stamp.active) {
-      stamp.setPosition(0,54*sy-77+122*(1-p.seal));
-      stamp.setScale(1+.05*p.seal,1-.05*p.seal,1);
+      stamp.setPosition(0,113-137*p.seal+14*p.release);
+      stamp.angle = (.14*(1-p.seal)-.33*p.release)*180/Math.PI;
       setNodeAlpha(stamp,p.stampAlpha);
     }
-    setNodeAlpha(node,low ? 1 : p.alpha*easeSpan(age,.024,.061));
+    contact.setScale(1-.65*p.depart/1.1,1,1);
+    setNodeAlpha(node,p.alpha);
     return p;
   } };
 }
 
-/** 两张常驻分签。复用同一层级的文字与图标，只有内容变化时重绘底板。 */
+/** 两张常驻回执，标题、分数、风险和冠标各自占一行，只在内容变化时量字。 */
 export function createReceipt(parent: Node, k: number) {
   const node = makeNode('receipt',parent);
-  const bg = addGraphics(node,280*k,75*k);
-  const head = makeLabel(node,'',0,12*k,Math.round(15*k),'#fff7da',{name:'dispatchTitle'});
-  const amount = makeLabel(node,'',0,35*k,Math.round(26*k),'#42291d',{name:'netGain'});
-  const danger = makeLabel(node,'危急 ×2',0,56*k,Math.round(14*k),'#fff7da');
-  const crown = icon(node,'rack_crown',0,12*k,20*k);
+  const bg = addGraphics(node,150*k,80*k);
+  const head = makeLabel(node,'',0,11*k,13*k,'#fff8d8',{name:'dispatchTitle'});
+  const amount = makeLabel(node,'',0,33*k,19*k,'#45240e',{name:'netGain'});
+  const danger = makeLabel(node,'危急 ×2',0,53*k,12*k,'#fffce6');
+  const crown = icon(node,'rack_crown',0,0,34*k);
   node.active = false;
   let previous = '';
+  function fit(label: Label, width: number) {
+    label.updateRenderData(true);
+    const scale = Math.min(1,width/Math.max(1,label.node.getComponent(UITransform)!.width));
+    label.node.setScale(scale,scale,1);
+  }
   return {node, show(x: number, y: number, width: number, points: number, group?: Dispatch) {
     node.active = true;
     setDesignPos(node,x,y);
@@ -570,45 +505,41 @@ export function createReceipt(parent: Node, k: number) {
     const key = [width,points,order,group?.vip,group?.chain,group?.alert].join('/');
     if (key===previous) return;
     previous = key;
-    const w = Math.min(width,(group ? 143 : 76)*k);
-    const h = (group?.alert ? 68 : 49)*k;
-    const r = 10*k;
+    const w = Math.min(width,(group ? 112 : 76)*k);
+    const h = (group?.alert ? 63 : 46)*k;
     head.node.active = !!group;
     danger.node.active = !!group?.alert;
     crown.active = !!group?.vip;
     bg.clear();
-    const score = '+'+points;
-    amount.label.string = score;
-    amount.label.color = col(group ? '#42291d' : '#fff5d9');
-    amount.label.fontSize = Math.floor(Math.min((group ? 26 : 16)*k,(w-6*k)/(.63*score.length)));
-    setDesignPos(amount.node,0,(group ? 35 : 11)*k);
-    head.label.color = col(order ? '#145743' : '#fff7da');
-    if (order) {
-      fillRoundRect(bg,-w/2,2*k,w,68*k,r,'#623119',155);
-      fillRoundRect(bg,-w/2,0,w,68*k,r,'#fff3d5');
-      setDesignPos(head.node,0,23*k);
-      head.label.string = uiText('团购\n发货');
-      head.label.fontSize = Math.floor(15*k);
-      head.label.lineHeight = Math.round(17*k);
-      setDesignPos(amount.node,0,52*k);
-      amount.label.fontSize = Math.floor(Math.min(19*k,(w-4*k)/(.63*score.length)));
-      amount.label.color = col('#85241c');
-      return;
-    }
+    amount.label.string = '+'+points;
+    amount.label.color = col(!group ? '#fff5d9' : '#45240e');
+    amount.label.fontSize = Math.floor((order ? 18 : group ? 19 : 16)*k);
+    setDesignPos(amount.node,0,(order ? 35 : group ? 33 : 11)*k);
+    fit(amount.label,w-5*k);
     if (!group) {
       fillRoundRect(bg,-w/2,0,w,23*k,8*k,'#6d3b21');
       return;
     }
-    fillRoundRect(bg,-w/2,3*k,w,h,r,'#632c18',156);
-    fillRoundRect(bg,-w/2,0,w,h,r,group.vip || group.chain>1 ? '#ffca48' : '#eab370');
-    fillRoundRect(bg,-w/2+2*k,2*k,w-4*k,h-4*k,8*k,'#fff5d9');
-    fillRoundRect(bg,-w/2+3*k,3*k,w-6*k,19*k,7*k,'#105441');
-    if (group.alert) fillRoundRect(bg,-w/2+5*k,48*k,w-10*k,16*k,6*k,'#982f25');
-    setDesignPos(crown,-w/2+16*k,12*k);
-    setDesignPos(head.node,group.vip ? 10*k : 0,12*k);
-    head.label.string = uiText(group.chain>1 ? group.chain+' 连包' : group.vip ? 'VIP 发货' : '已发货');
-    const units = group.chain>1 ? 2.3+.59*String(group.chain).length : group.vip ? 4.2 : 3;
-    head.label.fontSize = Math.floor(Math.min(15*k,(w-(group.vip ? 36 : 10)*k)/units));
+
+    head.label.string = uiText(order ? (english()?'Sent':'已发货') : group.chain>1 ? group.chain+' 连包' : group.vip ? 'VIP 发货' : '已发货');
+    head.label.fontSize = Math.floor((order ? 13.5 : 13)*k);
+    head.label.lineHeight = Math.round((order ? 17 : 15)*k);
+    setDesignPos(head.node,0,(order ? 12 : 11)*k);
+    fit(head.label,w-6*k);
+    if (order) {
+      fillRoundRect(bg,-w/2,0,w,49*k,7*k,'#edaa48');
+      fillRoundRect(bg,-w/2+k,k,w-2*k,46*k,6*k,'#fff7df');
+      fillRoundRect(bg,-w/2+2*k,2*k,w-4*k,20*k,5*k,'#104f41');
+      return;
+    }
+    fillRoundRect(bg,-w/2-k,0,w+2*k,h+2*k,7*k,'#703512');
+    fillRoundRect(bg,-w/2,0,w,h,6*k,group.chain>1 ? '#ffc04c' : '#edb275');
+    fillRoundRect(bg,-w/2+1.5*k,1.5*k,w-3*k,h-3*k,5*k,'#fff7db');
+    fillRoundRect(bg,-w/2+2*k,2*k,w-4*k,18*k,4*k,'#0f5e49');
+    if (group.alert) {
+      fillRoundRect(bg,-w/2+2*k,h-19*k,w-4*k,17*k,4*k,'#ae351d');
+      fit(danger.label,w-6*k);
+    }
   }};
 }
 
@@ -649,12 +580,12 @@ export function drawFlowArrow(g: Graphics, x: number, y: number, toX: number, to
 }
 
 export function drawGuideSlot(g: Graphics, x: number, y: number, w: number, h: number, k: number) {
-  fillRoundRect(g,x,y,w,h,5*k,'#ffde68',46);
-  strokeRoundRect(g,x,y,w,h,5*k,'#774b26',4*k);
+  fillRoundRect(g,x,y,w,h,6*k,'#ffdd59',89);
+  strokeRoundRect(g,x,y,w,h,6*k,'#613314',3.7*k);
   for (let i=4*k;i<w-4*k;i+=11*k) {
-    for (const dy of [0,h]) fillRect(g,x+i,y+dy-k,Math.min(7*k,w-4*k-i),2*k,'#ffe36d');
+    for (const dy of [0,h]) fillRect(g,x+i,y+dy-k,Math.min(7*k,w-4*k-i),2*k,'#ffe169');
   }
   for (let i=4*k;i<h-4*k;i+=11*k) {
-    for (const dx of [0,w]) fillRect(g,x+dx-k,y+i,2*k,Math.min(7*k,h-4*k-i),'#ffe36d');
+    for (const dx of [0,w]) fillRect(g,x+dx-k,y+i,2*k,Math.min(7*k,h-4*k-i),'#ffe169');
   }
 }

@@ -153,6 +153,42 @@ export function beltX(progress: number): number {
   return BELT_RIGHT - progress * (BELT_RIGHT - BELT_LEFT);
 }
 
+/** 秒牌按实际绘制位置排布，包含出口抖动。回带缓冲使同带包裹贴近时，只移动秒牌。 */
+export function urgentBadges<T extends {x:number; y:number; size:number; lane:number; lesson:boolean}>(
+  frame: Frame, items: readonly T[], stopped: boolean,
+) {
+  const {k,nav,hud,compact} = frame;
+  const ordered = [...items].sort((a,b)=>a.lane-b.lane || a.x-b.x);
+  const badges = ordered.map((item,i) => {
+    const {x,y,size,lane,lesson} = item;
+    const prev = ordered[i-1], next = ordered[i+1];
+    const gap = Math.min(prev?.lane===lane ? x-prev.x : Infinity, next?.lane===lane ? next.x-x : Infinity);
+    const w = k*(lesson ? 58 : Math.min(stopped ? 54 : 48,Math.max(38,Math.floor(gap/k-3))));
+    const h = k*(lesson ? 26 : compact ? 20 : 23);
+    const top = lesson ? y-size*.44-h+k : y-(compact ? 26*k : size*.44+13*k);
+    return {item, rect:{x:Math.max(2*k,x-w/2),y:Math.max(nav+hud+2*k,top),w,h}};
+  });
+  for (let i=1;i<badges.length;i++) {
+    const a = badges[i-1], b = badges[i];
+    if (a.item.lane===b.item.lane) b.rect.x = Math.max(b.rect.x,a.rect.x+a.rect.w+3*k);
+  }
+  for (let i=badges.length-1;i>=0;i--) {
+    const {item,rect} = badges[i], next = badges[i+1];
+    const edge = next?.item.lane===item.lane ? next.rect.x-3*k : DESIGN_W-2*k;
+    rect.x = Math.min(rect.x,edge-rect.w);
+  }
+  return badges;
+}
+
+/** 教学亮区同时包住秒牌和包裹，保留 4 个逻辑像素的描边间隙。 */
+export function guideSource(frame: Frame, source: {x:number; y:number; size:number}, timer?: Rect2D): Rect2D {
+  const {x,y,size} = source, pad = 4*frame.k;
+  const left = Math.max(0,Math.min(x-size/2,timer?.x ?? x)-pad);
+  const right = Math.min(DESIGN_W,Math.max(x+size/2,timer ? timer.x+timer.w : x)+pad);
+  const top = Math.max(frame.nav+frame.hud,Math.min(y-size/2,timer?.y ?? y)-pad);
+  return {x:left,y:top,w:right-left,h:y+size/2+pad-top};
+}
+
 /** 地区码（3.2：东/西/南/北/中/郊）。 */
 export const ZONE_LABELS = ['东', '西', '南', '北', '中', '郊'];
 

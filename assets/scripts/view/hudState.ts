@@ -1,3 +1,4 @@
+import { DAILY_THEMES } from '../core/daily';
 import type { Game } from '../core/game';
 
 /** 判负和计分是两件事。教学关仍参与原有倍率计算，但不显示爆仓预警。 */
@@ -60,4 +61,25 @@ export function urgentClock(left: number, total: number) {
     ratio: Math.max(0, Math.min(1, left / total)),
     late: left < total * 0.35,
   };
+}
+
+// 题目与档位按关卡原始名称匹配，切换语言不改变映射。
+export function modeGuide(mode: Game['mode'], label?: string) {
+  if (mode==='relax') {
+    switch (label) {
+      case '悠闲': return {badge:'tierEasy', icon:'cup', hint:'慢慢来，轻松整理'};
+      case '舒缓': return {badge:'tierMild', icon:'hintLarge', hint:'留心大件包裹'};
+      case '轻快': return {badge:'tierBrisk', icon:'hintFragile', hint:'易碎件上架后点列加固'};
+    }
+  }
+  if (mode==='daily') {
+    switch (DAILY_THEMES.find(t=>t.title===label)?.id) {
+      case 'night_rush': return {badge:'night_rush', icon:'hintFragile', hint:'易碎件上架后点列加固'};
+      case 'scan_mystery': return {badge:'scan_mystery', icon:'pkg_covered', hint:'点问号扫码，再按商品归类'};
+      case 'heavy_express': return {badge:'heavy_express', icon:'hintHeavy', hint:'超重件先称重'};
+      case 'return_storm': return {badge:'rtnMail', icon:'rtnMail', hint:'退货投异常箱'};
+      case 'dual_turbo': return {badge:'dual_turbo', icon:'dual_turbo', hint:'留心上下两条传送带'};
+    }
+  }
+  return null;
 }

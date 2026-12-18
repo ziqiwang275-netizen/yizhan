@@ -37,5 +37,5 @@ module.exports=packActor
 if (require.main===module) {
   const file=path.join(dir,'frames.json')
   const frames=JSON.parse(fs.readFileSync(file,'utf8'))
-  packActor(frames).then(()=>fs.writeFileSync(file,JSON.stringify(frames,null,1)+'\n'))
+  packActor(frames).then(()=>fs.writeFileSync(file,JSON.stringify(frames,null,1)+'\n')).then(()=>require('./build-batch-tiles.cjs')())
 }

@@ -8,6 +8,41 @@ function batch(born=0): Dispatch {
   return {born,zone:0,points:213,chain:1,vip:false,alert:false,struck:false};
 }
 
+test('B49 先收爪提箱再落桌，日光落叶在主动作结束后收静',()=>{
+  const prep=lobbyPose(6.4),lift=lobbyPose(6.9),land=lobbyPose(7.43);
+  assert.ok(prep.prep>.99&&prep.lift===0);
+  assert.ok(lift.lift===1&&lift.grip===1&&lift.leaf>0);
+  assert.ok(land.lift===0&&land.land===1);
+  assert.equal(lobbyPose(9).leaf,0);
+  assert.equal(lobbyPose(9).light,0);
+  for(const t of [5.8,6.4,6.9,7.43,8.2,10.8])assert.deepEqual(lobbyPose(t,true),lobbyPose(0,true));
+});
+
+test('B49 预警后松肩眨眼跟随解除时刻，中断和减动不补播',()=>{
+  const dog=new DeskMotion();
+  dog.sample(8,true,null,false,false);
+  assert.equal(dog.sample(8.5,true,null,false,false).drip,1);
+  dog.sample(9,false,null,false,false);
+  assert.equal(dog.sample(9.22,false,null,false,false).release,1);
+  assert.equal(dog.sample(9.22,false,null,false,true).release,0);
+  dog.interrupt();
+  assert.equal(dog.sample(9.23,false,null,false,false).release,0);
+});
+
+test('B49 举单高光只出现一次，正帽后点头，左右爪错时收回',()=>{
+  assert.equal(resultPose('win',580).shine,1);
+  assert.equal(resultPose('win',680).glint,1);
+  assert.equal(resultPose('win',1100).glint,0);
+  assert.equal(resultPose('win',580,true).shine,0);
+  const bow=resultPose('loss',1550);
+  assert.equal(bow.reach,0);
+  assert.equal(bow.nod,1);
+  const rest=resultPose('rest',1000);
+  assert.ok(rest.handL[1]>rest.handR[1]);
+  for(const key of ['win','rest','loss'] as const)
+    assert.deepEqual(resultPose(key,2100),resultPose(key,3400));
+});
+
 test('B35 首页呼吸和接箱顺序，循环与减动不漂移',()=>{
   assert.deepEqual(lobbyPose(0),lobbyPose(10.8));
   assert.ok(lobbyPose(6.18).look>lobbyPose(6.18).grip);

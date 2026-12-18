@@ -1,5 +1,5 @@
 import { uiText, english } from './localization';
-import { type Node, Sprite } from 'cc';
+import { type Node, Sprite, UITransform } from 'cc';
 import type { SortTheme } from '../core/categories';
 import { occupiedSlots } from '../core/shelf';
 import { WRAP_DURATION } from '../core/levels';
@@ -86,19 +86,30 @@ export function buildRack(parent: Node, layout: Layout, zones: Zone[], theme: So
     const sw=Math.min(w+k,Math.max(58*k,w*.75));
     const backing=patch(plate,m-sw/2,top-20*k,sw,17*k,'#fff1d2',6*k).getComponent(Sprite)!;
     const capH = top-23*k;
-    picture(plate,'common','rack_plaque'+i,-.6*k,4*k,w+1.2*k,capH,'slice');
     const region = theme.id === 'region', stack = !region && dense && !compact;
+    const six = n===6 && !region;
+    if (six) picture(plate,'common','rack_plaque'+i,-.5*k,k,w+k,top-21*k,'slice');
+    else picture(plate,'common','rack_plaque'+i,-.6*k,4*k,w+1.2*k,capH,'slice');
     const label = theme.zones[i].name+(region?'区':'');
     let textX = m, textY = 4*k+capH*.45;
     let font = (compact?21:24)*k;
-    if (region) {
+    if (six) {
+      const size = (compact?16.5:22)*k;
+      icon(plate,'rack_'+signs[theme.id][i],m,2.1*k+size/2,size);
+      const pt = english() ? (compact?14:15) : (compact?15:16);
+      const {node,label:word} = makeLabel(sign,label,m,top-(compact?29.8:31.5)*k,Math.round(pt*k),'#2f201c',{name:'sign'});
+      word.enableWrapText = false;
+      word.updateRenderData(true);
+      const scale = Math.min(1,(w-3*k)/Math.max(1,node.getComponent(UITransform)!.width));
+      node.setScale(scale,scale,1);
+    } else if (region) {
       for (const px of [9*k,w-9*k]) icon(plate,'rack_rivet',px,textY,6*k);
     } else {
       font = (dense && compact ? 16 : 18)*k;
       if (stack) textY = capH-10*k;
       else textX += (dense?8:12)*k;
       const key = signs[theme.id][i];
-      // 窄屏六列保留整行英文，其余宽度仍显示图标。
+      // 五列短屏仍沿用原来的单行英文布局。
       const showIcon=!english()||stack||!dense;
       if (english()) {
         const space=stack||!showIcon ? w-5*k : w-26*k;
@@ -109,7 +120,7 @@ export function buildRack(parent: Node, layout: Layout, zones: Zone[], theme: So
       if (key&&showIcon) icon(plate,'rack_'+key,stack?m:english()?12*k:m-font-k,stack?14*k:textY,
         (stack?19:english()?18:dense?16:23)*k);
     }
-    makeLabel(sign,label,textX,textY,Math.floor(english()?(region?17*k:font):Math.min(font,(w-50)/2)),PAL.text,{name:'sign'});
+    if (!six) makeLabel(sign,label,textX,textY,Math.floor(english()?(region?17*k:font):Math.min(font,(w-50)/2)),PAL.text,{name:'sign'});
     const status = makeLabel(sign,'',m,top-12*k,Math.round(14*k),PAL.text,{name:'status'});
     const urge = makeNode('urge',overlay,m,top+20*k);
     const bell = picture(urge,'daylight','event_bell',-17*k,-17*k,34*k,34*k);
@@ -150,8 +161,16 @@ export function drawColumn(view: Column, layout: Layout, zone: Zone,
   view.backing.color=col(bg);
   // 常态只读已占格数。满列前一格、设备、锁列和瞄准仍给动作提示。
   const label=tone==='idle'? (zone.slots-state.free)+' / '+zone.slots : state.status;
-  status.label.string=uiText(label);
+  const text = uiText(label);
+  const changed = status.label.string!==text;
+  status.label.string=text;
   status.label.fontSize=Math.floor(Math.min((tone==='idle'?13:14)*k,(sw-2*k)/label.replace(/ /g,'').length));
+  // 邻列同时发货时，按英文实际字宽留出间距。状态切换后恢复原比例。
+  if (changed && english()) {
+    status.label.updateRenderData(true);
+    const scale = Math.min(1,(sw-5*k)/Math.max(1,status.node.getComponent(UITransform)!.width));
+    status.node.setScale(scale,scale,1);
+  }
   status.label.color = col(dark?PAL.white:tone==='idle'?'#684333':PAL.text);
   if (imprint || (urged && !landing && !crown.active))
     strokeRoundRect(g,2*k,top+2*k,w-4*k,bottom-top-4*k,5*k,imprint?'#fff3ab':'#f9db8c',2*k);

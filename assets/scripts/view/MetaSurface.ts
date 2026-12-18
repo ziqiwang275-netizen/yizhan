@@ -31,7 +31,7 @@ export function releaseMenuText(root: Node) {
 export function stationery(root: Node,f: Frame,menu=false,cacheText=menu) {
   const {k,width:w}=f;
   const buttons: MetaButton[]=[];
-  // 经营页和单层弹窗按底板、图鉴、徽记和文字分层，结算维持原叠放顺序。
+  // 经营页、结算票和弹窗按底板、图鉴、徽记和文字分层，角色与评级仍按出场顺序叠放。
   const paper=menu?makeNode('paper',root):root;
   const layers=menu ? [makeNode('cards',root),makeNode('marks',root),makeNode('copy',root)] : [];
   let parent=paper,overlays=layers;
@@ -43,6 +43,9 @@ export function stationery(root: Node,f: Frame,menu=false,cacheText=menu) {
     if (line) strokeRoundRect(graphics(),x*k,y*k,width*k,h*k,r*k,rgb,line*k,a);
     else if (menu) patch(parent,x*k,y*k,width*k,h*k,rgb,r*k,a);
     else fillRoundRect(graphics(),x*k,y*k,width*k,h*k,r*k,rgb,a);
+  }
+  function disk(cx:number,cy:number,r:number,color:string) {
+    patch(parent,(cx-r)*k,(cy-r)*k,2*r*k,2*r*k,color,0,255,'common','menu_disk');
   }
   function txt(str:string|number,x:number,y:number,size:number,color=ink,limit=1000,
     align:'center'|'left'|'right'='center',floor=12) {
@@ -56,14 +59,15 @@ export function stationery(root: Node,f: Frame,menu=false,cacheText=menu) {
       const fit=limit*k/width;
       node.setScale(fit,Math.max(floor/size,fit),1);
     }
+    return Math.min(width/k,limit);
   }
   function icon(key:string,x:number,y:number,width:number,h=width) {
-    const group=marks.includes(key)?'tickets':key.startsWith('card_')||key.startsWith('lock_')?'book':'common';
+    const group=marks.includes(key)||key.startsWith('receipt_')?'tickets':key.startsWith('card_')||key.startsWith('lock_')?'book':'common';
     const layer=group==='book'?overlays[0]:group==='tickets'||key==='lock'?overlays[1]:null;
     return picture(layer??parent,group,alias[key]??key,(x-width/2)*k,(y-h/2)*k,width*k,h*k,'fit');
   }
   function tile(key:string,x:number,y:number,width:number,h:number,r=16) {
-    const group=key==='pill'?'home':'common';
+    const group=key==='pill'?'home':key==='receipt_cap'?'tickets':'common';
     const [,,iw,ih]=dimensions(group,key);
     const scale=Math.min(r,width*.48,h*.48)*k/Math.round(Math.min(iw,ih)*.38);
     const panel=picture(parent,group,key,0,0,width*k/scale,h*k/scale,'slice');
@@ -111,6 +115,29 @@ export function stationery(root: Node,f: Frame,menu=false,cacheText=menu) {
       txt(label,x+width*.5+(sym?10:0),cy,pt,off?'#574330':ink,width-(sym?33:12),'center',14);
     });
   }
+  // B48 结算和弹窗共用主键、次键和取消键，禁用状态仍由调用方传入。
+  function ticketBtn(key:string,label:string,x:number,y:number,width:number,h:number,action:()=>void,
+    style:'coral'|'mint'|'cream'|'quiet',sym:string,off=false,small=false) {
+    control(key,x,y,width,h,off,action,()=>{
+      const cy=y+h/2-1,primary=style==='coral',quiet=style==='quiet';
+      if(off||quiet) {
+        const dy=off?2:3,bh=h-(off?4:7);
+        box(x+1,y+dy,width-2,bh,13,off?'#cfb98f':'#d2ae79');
+        box(x+2,y+dy+1,width-4,bh-2,12,off?'#e9d7b4':'#f6e6c8');
+      } else if(primary)tile('receipt_cap',x,y,width,h,h*.375);
+      else slab(style,x,y,width,h,16);
+      if(sym) {
+        const ix=x+(small?19:26),r=Math.min(15,h*.295);
+        if(primary&&!off&&sym==='play') {
+          disk(ix,cy,r,'#763019');
+          icon(sym,ix+1,cy,h*.316);
+        } else if(primary&&!off&&sym==='retry')icon('receipt_retry',ix,cy,r*2);
+        else icon(sym,ix,cy,small?21:Math.min(h*.53,27));
+      }
+      const inset=sym?(small?36:48):10;
+      txt(label,x+(width+inset-10)/2,cy,small?16:primary?20:17,off?'#705137':quiet?'#73371f':ink,width-inset-10);
+    });
+  }
   function line(x:number,y:number,X:number,Y:number,color='#ae7748') {
     const vertical=x===X;
     if(menu){
@@ -122,11 +149,11 @@ export function stationery(root: Node,f: Frame,menu=false,cacheText=menu) {
     for(let i=0;i<(vertical?Y-y:X-x);i+=6)
       fillRect(g,(x+(vertical?0:i))*k,(y+(vertical?i:0))*k,(vertical?1:3)*k,(vertical?3:1)*k,color);
   }
-  function chip(label:string,x:number,y:number,width:number,color=pine,fg=white,pt=14) {
-    box(x,y,width,21,8,color);
-    txt(label,x+width/2,y+10,pt,fg,width-4);
+  function chip(label:string,x:number,y:number,width:number,color=pine,fg=white,pt=14,h=21) {
+    box(x,y,width,h,8,color);
+    txt(label,x+width/2,y+h/2-.5,pt,fg,width-5);
   }
-  return {buttons,box,txt,icon,tile,slab,control,btn,line,chip,paper};
+  return {buttons,box,disk,txt,icon,tile,slab,control,btn,ticketBtn,line,chip,paper};
 }
 
 export function surface(root: Node,f: Frame,save: SaveData,title: string,symbol: string,back: ()=>void,
@@ -134,14 +161,15 @@ export function surface(root: Node,f: Frame,save: SaveData,title: string,symbol:
   const layout=metaLayout(f);
   const {w,n,foot,tiny,rh,titleW}=layout;
   const {k}=f,c=w/2;
-  const {buttons,box,txt,icon,tile,slab,control,btn,line,chip,paper}=stationery(root,f,true);
+  const {buttons,box,disk,txt,icon,tile,slab,control,btn,line,chip,paper}=stationery(root,f,true);
   function banner(title:string,sub:string,sym:string,h:number) {
     const y=layout.bannerY;
     slab('mint',12,y,w-24,h,17);
-    icon(sym,47,y+h*.45,Math.min(50,h*.75));
-    txt(title,78,y+h*.305,tiny?17:20,pine,w-149,'left');
-    txt(sub,78,y+h*.661,14,ink,w-145,'left');
-    icon('desk_left',w-47,y+h*.5,Math.min(66,h*.94));
+    const size=Math.min(h*.85,73);
+    icon(sym,49,y+h*.47,size*.85).angle=6;
+    txt(title,85,y+h*.32,tiny?17:20,pine,w-166,'left');
+    txt(sub,85,y+h*.661,14,ink,w-163,'left');
+    icon('desk_left',w-48,y+h*.5,size);
     return y+h+8;
   }
 
@@ -171,5 +199,5 @@ export function surface(root: Node,f: Frame,save: SaveData,title: string,symbol:
     btn('back','首页',12,foot,w*.30,48,back,'cream','back');
     btn('forward',extra.label,20+w*.30,foot,w*.70-32,48,extra.action,'coral',extra.symbol,false,19);
   } else btn('back','返回首页',c-94,foot,188,48,back,'cream','back');
-  return {...layout,c,buttons,box,txt,icon,slab,control,btn,line,chip,banner};
+  return {...layout,c,buttons,box,disk,txt,icon,tile,slab,control,btn,line,chip,banner};
 }

@@ -30,7 +30,8 @@ async function setup(p,key,low=false) {
   const v=flow.gameView
   v.enabled=false;v.tutorialDone=true;v.activeChainBanner=null;v.chainBannerNode.active=false
   v.toastNode.active=false;v.toastUntil=0;v.particles=[];v.shakeLeft=0;v.node.setPosition(0,0)
-  const g=v.game=new v.game.constructor(v.game.level,a.seed??19,a.mode)
+  // 保留场景与工作台绑定的同一个 Game 实例，只重置取样状态。
+  const g=Object.assign(v.game,new v.game.constructor(v.game.level,a.seed??19,a.mode))
   g.time=a.start;g.spawnTimer=-100
   g.level.events.forEach((e,i)=>{if(e.at*g.level.duration<a.start)g.firedEvents.add(i)})
   g.score=a.mode==='relax'?0:a.mode==='daily'?2060:1860
@@ -83,7 +84,9 @@ async function sample(p,key,t,low,dir){
     wave:g.dailyWave,over:g.overflow,counts:g.zones.map(z=>z.items.length),locks,
     positions:g.belt.map(z=>[Math.round(z.progress*1e5),Math.round((z.urgentLeft||0)*1000)]),
     draws:cc.director.root.device.numDrawCalls,dust:v.dispatchDust+v.particles.length,
-    title:labels.caption,pace:labels.paceText||'',seed:labels.dailySeed,stats:labels.stats,
+    title:labels.caption,pace:labels.paceText||'',seed:[labels.seedTitle,labels.dailySeed].filter(Boolean).join(' '),
+    stats:labels.stats,shipped:labels.packs,placed:g.placed,packs:g.packs,
+    seconds:labels.eventSeconds,hint:labels.dailyTheme||labels.relaxHint,
     order:labels.dispatchTitle,points:labels.netGain,ring:v.zoneViews.some(z=>z.ring&&z.lock.parent.getChildByName('urge').active),
     van:!!v.hud.vehicle?.active,image:src.toDataURL().split(',')[1]}
   })
@@ -98,11 +101,19 @@ async function sample(p,key,t,low,dir){
   if(low)assert.equal(report.dust,0,id)
   assert.equal(report.van,s.van,id)
   assert.equal(report.ring,!!s.urge,id)
-  if(a.mode==='daily')assert.equal(report.seed,'种子 '+a.tag,id)
-  if(a.mode==='relax')assert(report.stats&&report.pace==='不计时',id)
+  if(a.mode==='daily'){
+    assert.equal(report.seed,'种子 '+a.tag,id)
+    assert(report.hint,id)
+  }
+  if(a.mode==='relax'){
+    assert.equal(report.stats,String(report.placed),id)
+    assert.equal(report.shipped,String(report.packs),id)
+    assert(report.hint&&report.pace==='不计时',id)
+  }
+  if(s.van&&!s.flow)assert.equal(report.seconds,s.stop+'s',id)
   if(s.stop)assert.equal(report.pace,'停带',id)
   if(s.danger)assert.notEqual(report.pace,'加速',id)
-  if(key==='group'&&t>=800&&t<1380){assert.equal(report.order,'团购\n发货');assert.equal(report.points,'+200')}
+  if(key==='group'&&t>=800&&t<1380){assert.equal(report.title,'团购发货');assert.equal(report.order,'已发货');assert.equal(report.points,'+200')}
   if(['empty','locked'].includes(key))assert(!report.order&&!report.points)
  }
  assert.deepEqual(p.errors,[])
@@ -117,7 +128,7 @@ async function run(b,w,h){
     await setup(p,key,low)
     for(const t of times){
      const [id,report]=await sample(p,key,t,low,dir)
-     if(low)for(const field of ['score','positions','wave','over','stop','flow','counts','locks','title','pace','points'])
+     if(low)for(const field of ['score','positions','wave','over','stop','flow','counts','locks','title','pace','points','hint','seed','stats','shipped','seconds'])
       assert.deepEqual(report[field],data[key+'-'+t][field],id+' '+field)
      data[id]=report
     }
