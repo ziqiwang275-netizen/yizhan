@@ -63,8 +63,7 @@ export function makeFrame(width: number, height: number, insets: Insets = {}) {
     modes:[0,1,2].map(i=>rect(20+i*((width-60)/3+10),modesY,(width-60)/3,modesH)),
     entries:[0,1,2,3].map(i=>rect(20+i*(width-32)/4,foot,(width-32)/4-8,mix(66,77,84,78))),
     shelfTop:(nav+hud+mix(99,137,157,142))*k, singleTop:(nav+hud+mix(86,116,131,119))*k,
-    shelfEnd:end*k, rail:mix(38,51,58,52)*k, first:(nav+hud+mix(9,12,15,12))*k,
-    second:(nav+hud+mix(54,76,88,77))*k,
+    shelfEnd:end*k, rail:mix(35,51,58,52)*k,
   };
 }
 export type Frame = ReturnType<typeof makeFrame>;
@@ -82,6 +81,11 @@ export const BELT_RIGHT = 1010;
 /** 包裹图标边长（3.2：140px）。 */
 export const ICON = 140;
 
+/** 履板占整条轨道的 10%–65%，前沿以下是滚轮。箱底留在履板内。 */
+export const TREAD_TOP = .10;
+export const TREAD_BOTTOM = .65;
+const PARCEL_BASE = TREAD_BOTTOM - .03;
+
 export interface ZoneRect {
   x: number;
   y: number;
@@ -98,10 +102,12 @@ export interface Layout {
   shelfTop: number;
   shelfEnd: number;
   railHeight: number;
+  railTops: number[];
+  beltParcelSize: number;
   zones: ZoneRect[];
-  /** 主传送带中心 y（兼容单带引用）。 */
+  /** 主带包裹中心 y。 */
   beltY: number;
-  /** 全部传送带中心 y（单带 1 项，双带 2 项）。 */
+  /** 逐带包裹中心，供绘制、拾取、回带和教学共用。 */
   beltYs: number[];
 }
 
@@ -120,8 +126,11 @@ export function computeLayout(zones: number, slots: number, belts: 1 | 2 = 1, fr
   const shelfTop = dual ? frame.shelfTop : frame.singleTop;
   const shelfEnd = frame.shelfEnd - (dual ? 0 : 8*k);
   const railHeight = dual ? frame.rail : (frame.compact ? 46 : 62)*k;
-  const beltYs = dual ? [frame.first + railHeight/2, frame.second + railHeight/2] :
-    [shelfTop - railHeight/2 - 7*k];
+  const bottomTrack = shelfTop - railHeight - (dual ? 3 : 7)*k;
+  // 从货架向上排轨道，双带间留出秒牌间距。小屏只缩带上的箱体，不缩拾取热区。
+  const railTops = dual ? [bottomTrack - railHeight - 6*k, bottomTrack] : [bottomTrack];
+  const beltParcelSize = dual ? Math.min(Math.round(ICON*.86),railHeight*.86) : Math.min(ICON,railHeight*.9);
+  const beltYs = railTops.map(top => top + railHeight*PARCEL_BASE - beltParcelSize/2);
   // 两列预留侧板，密集列收窄边框。列缝继续沿用 B28 的非接收区。
   const margin = (zones === 2 ? 22 : zones === 3 ? 14 : zones === 4 ? 11 : 9)*k;
   const gap = 6*k;
@@ -132,7 +141,7 @@ export function computeLayout(zones: number, slots: number, belts: 1 | 2 = 1, fr
   const rects = Array.from({length:zones}, (_,i) => ({
     x:margin+i*(colW+gap), y:shelfTop, w:colW, h:shelfEnd-shelfTop, rowH, stackTop,
   }));
-  return { frame, shelfTop, shelfEnd, railHeight, zones:rects, beltY:beltYs[0], beltYs };
+  return { frame, shelfTop, shelfEnd, railHeight, railTops, beltParcelSize, zones:rects, beltY:beltYs[0], beltYs };
 }
 
 /**
@@ -165,7 +174,7 @@ export function urgentBadges<T extends {x:number; y:number; size:number; lane:nu
     const gap = Math.min(prev?.lane===lane ? x-prev.x : Infinity, next?.lane===lane ? next.x-x : Infinity);
     const w = k*(lesson ? 58 : Math.min(stopped ? 54 : 48,Math.max(38,Math.floor(gap/k-3))));
     const h = k*(lesson ? 26 : compact ? 20 : 23);
-    const top = lesson ? y-size*.44-h+k : y-(compact ? 26*k : size*.44+13*k);
+    const top = lesson ? y-size*.44-h+k : y-size/2-(compact ? 9 : 11)*k;
     return {item, rect:{x:Math.max(2*k,x-w/2),y:Math.max(nav+hud+2*k,top),w,h}};
   });
   for (let i=1;i<badges.length;i++) {

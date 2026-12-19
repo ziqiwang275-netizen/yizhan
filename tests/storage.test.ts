@@ -7,6 +7,7 @@ import { test } from 'node:test';
 
 import {
   CHAPTER_STARS,
+  campaignGoal,
   buyBreath,
   canClaimFreeBreath,
   claimFreeBreath,
@@ -229,4 +230,31 @@ test('设施升级红点与最便宜可升项检测 hasAffordableFacilityUpgrade
   assert.equal(maxed.affordable, false);
   assert.equal(maxed.count, 0);
   assert.equal(maxed.cheapestId, null);
+});
+
+test('P07 · 补星优先一星关，解锁后回到主线，同关最高分与最佳星级独立',()=>{
+  const data=fresh();
+  assert.deepEqual(CHAPTER_STARS,[0,12,30,48,65,82,99,116,133,150]);
+  for(let i=1;i<=10;i++)recordResult(data,i,'B',1,120);
+  recordResult(data,1,'A',2,400);
+  assert.equal(campaignGoal(data).gap,1);
+  assert.equal(campaignGoal(data).recommended,2);
+  recordResult(data,2,'A',2,3500);
+  assert.equal(campaignGoal(data).recommended,11);
+  assert.equal(campaignGoal(data).gap,0);
+  recordResult(data,1,'S',3,300);
+  assert.deepEqual(data.records[1],{stars:3,grade:'S',bestScore:400});
+  assert.equal(campaignGoal(data).recommended,11);
+});
+
+test('P07 · 已通关未满星持续推荐，297 星后不再补星；旧门槛已开章节均保留',()=>{
+  const data=fresh();
+  const old=[0,12,30,50,72,95,115,135,155,175];
+  for(let i=1;i<=99;i++)recordResult(data,i,i===47?'A':'S',i===47?2:3,90000);
+  assert.ok(CHAPTER_STARS.every((n,i)=>n<=old[i]));
+  assert.equal(campaignGoal(data).finished,true);
+  assert.equal(campaignGoal(data).recommended,47);
+  recordResult(data,47,'S',3,88000);
+  assert.equal(campaignGoal(data).replay,0);
+  assert.equal(campaignGoal(data).stars,297);
 });

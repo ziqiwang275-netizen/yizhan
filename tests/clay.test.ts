@@ -7,7 +7,7 @@ import { DAILY_THEMES, buildDailyLevel } from '../assets/scripts/core/daily';
 import { LEVELS, RELAX_TIERS, relaxLevel } from '../assets/scripts/core/levels';
 import { FACILITIES, CODEX_ENTRIES, NO_BUFFS } from '../assets/scripts/core/meta';
 import { arrivalTime, binPose, flightLift, guideRows, heldPose, landingSquash, returnPose, RETURN_TIME, ButtonPress, homeIdle, parcelFace, PACK_TIME, packPose, remaining, shelfHint, shelfState } from '../assets/scripts/view/clayMotion';
-import { DESIGN_W, makeFrame, computeLayout, hitZone, modalBounds, workbenchFrame, guideSource, urgentBadges } from '../assets/scripts/view/layout';
+import { DESIGN_W, TREAD_TOP, TREAD_BOTTOM, makeFrame, computeLayout, hitZone, modalBounds, workbenchFrame, guideSource, urgentBadges } from '../assets/scripts/view/layout';
 import { hudClock, modeGuide, overflowState, urgentClock } from '../assets/scripts/view/hudState';
 import { Game } from '../assets/scripts/core/game';
 
@@ -343,7 +343,7 @@ test('B29 教学保护、溢出预警、爆仓与复活分别读取真实状态'
     game.update(6);
     assert.equal(game.reviveBreath,false);
     game.useProp('breath');
-    assert.equal(game.stallLeftTime,10);
+    assert.equal(game.stallLeftTime,5);
     assert.equal(game.reviveBreath,false);
   }
 });
@@ -379,16 +379,40 @@ test('B29 急件按原始时长判末段，停带与加倍先后结束，拖起�
     game.combo = 3;
     game.score = score;
     assert.ok(game.useProp('breath').ok);
-    game.update(6.02);
-    assert.equal(game.flowLeftTime,0);
-    assert.equal(Math.ceil(game.stallLeftTime),4);
+    game.update(4.02);
+    assert.equal(Math.ceil(game.flowLeftTime),2);
+    assert.equal(Math.ceil(game.stallLeftTime),1);
     assert.equal(game.belt[0].urgentLeft,1.26);
-    game.update(4.4);
+    game.update(1.4);
+    assert.ok(game.inFlow && !game.stalled);
     assert.equal(Math.ceil(game.belt[0].urgentLeft!),1);
     game.update(.85);
+    assert.equal(game.flowLeftTime,0);
     assert.equal(game.belt.some(p => p.id === 1000),false);
     assert.deepEqual([game.combo,game.overflow,game.score],[0,1,Math.max(0,score-50)]);
     assert.equal(game.log.find(l => l.urgentLoss !== undefined)?.urgentLoss,Math.min(score,50));
+  }
+});
+
+test('传送带各画幅的包裹底边落在履板内，秒牌和包裹不跨带遮挡', () => {
+  for(const w of [320,360,375,390,393,414,430]) {
+    for(let h=640;h<=940;h+=5) {
+      const f=makeFrame(w,h);
+      for(const belts of [1,2] as const){
+        const {railTops,railHeight,beltYs,beltParcelSize:size,shelfTop}=computeLayout(6,6,belts,f);
+        const items=beltYs.map((y,lane)=>({x:540,y,size,lane,lesson:false}));
+        const clocks=urgentBadges(f,items,false);
+        assert.equal(beltYs.length,belts);
+        for(const {item:{lane,y},rect} of clocks){
+          const top=railTops[lane],bottom=y+size/2;
+          assert.ok(bottom>top+TREAD_TOP*railHeight && bottom<top+TREAD_BOTTOM*railHeight);
+          assert.ok(bottom<top+.63*railHeight && top+railHeight<=shelfTop);
+          assert.ok(y-size/2>f.nav+f.hud && rect.y>=f.nav+f.hud);
+          assert.ok(rect.y+rect.h<y,`秒牌遮住面单中心 ${w}x${h}`);
+          if(lane)assert.ok(rect.y>beltYs[lane-1]+size/2,`下带秒牌侵入上带 ${w}x${h}`);
+        }
+      }
+    }
   }
 });
 
@@ -397,7 +421,7 @@ test('B43 急件教学完整照亮秒牌和箱体，双带引导不压住货架'
     const f=makeFrame(w,h);
     for (const belts of [1,2] as const) {
       const layout=computeLayout(4,6,belts,f);
-      const item={x:690,y:layout.beltYs[belts-1],lane:belts-1,size:belts===1?140:120,lesson:true};
+      const item={x:690,y:layout.beltYs[belts-1],lane:belts-1,size:layout.beltParcelSize,lesson:true};
       const timer=belts===1?urgentBadges(f,[item],false)[0].rect:undefined;
       const box=guideSource(f,item,timer);
       assert.ok(box.y>=f.nav+f.hud && box.y+box.h<layout.shelfTop);
@@ -496,7 +520,7 @@ test('B30 轨道与包裹共用行程，跨停带末帧与提速波次同步', (
   const before = game.beltTravel;
   assert.ok(before>0);
   assert.ok(game.useProp('breath').ok);
-  game.update(9.99);
+  game.update(4.99);
   assert.equal(game.beltTravel,before);
   game.update(.03);
   assert.ok(Math.abs(game.beltTravel-before-.02/game.beltTime)<1e-8);

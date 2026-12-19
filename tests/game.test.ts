@@ -424,6 +424,7 @@ test('评级阈值与「通关 = 评级 ≥ B」', () => {
   ];
   for (const [score, overflow, grade, cleared] of cases) {
     const g = new Game(simpleLevel(), 1, 'challenge');
+    g.manualHandled = g.placed = 1;
     g.score = score;
     g.overflow = overflow;
     g.time = g.level.duration;
@@ -659,13 +660,58 @@ test('命中测试必须校验 y：货架区外松手不算投放', () => {
 
 // ---------- 局内道具 ----------
 
-test('喘息：传送带暂停 10 秒', () => {
+test('P05 扫码、错放、称重等待不计件，成功投递退货、称重入列和手动上架只计一次', () => {
+  const g = new Game(simpleLevel({spawnInterval:99}), 7);
+  const a=inject(g,'obscured',0);
+  assert.equal(g.place(a.id,0).accepted,false);
+  assert.ok(g.scan(a.id).ok);
+  g.update(1);
+  assert.equal(g.place(a.id,1).accepted,false);
+  assert.equal(g.manualHandled,0);
+  assert.ok(g.place(a.id,0).accepted);
+  assert.ok(!g.place(a.id,0).accepted);
+  const heavy=inject(g,'overweight',0,.1);
+  assert.ok(g.weigh(heavy.id).ok);
+  assert.equal(g.manualHandled,1);
+  g.update(.81);
+  assert.equal(g.manualHandled,2);
+  assert.equal(g.fastPlacements,0);
+  assert.ok(g.disposeReturn(inject(g,'return',-1).id).accepted);
+  assert.ok(g.place(inject(g,'vip',0).id,0).accepted);
+  assert.deepEqual([...g.manualKinds],['obscured','overweight','return','vip']);
+  g.end();
+  assert.equal(g.settlement!.manualHandled,4);
+});
+
+test('P05 帮手处理五种包裹和清仓均不算手动，复活保留手动件数', () => {
+  const g = new Game(simpleLevel({spawnInterval:99}), 7);
+  for (const kind of ['return','obscured','overweight','normal','vip'] as const) inject(g,kind,0);
+  assert.ok(g.useProp('helper').ok);
+  for(let i=0;i<5;i++)g.update(.02);
+  assert.equal(g.placed,5);
+  assert.equal(g.manualHandled,0);
+  assert.equal(g.manualKinds.size,0);
+  assert.ok(g.place(inject(g,'normal',1).id,1).accepted);
+  assert.ok(g.useProp('clear',1).ok);
+  g.overflow=g.overflowLimit;
+  g.update(.01);
+  assert.equal(g.settlement!.manualHandled,1);
+  assert.ok(g.revive());
+  assert.ok(g.disposeReturn(inject(g,'return',-1).id).accepted);
+  g.end();
+  assert.equal(g.settlement!.manualHandled,2);
+  assert.equal(g.settlement!.placed,7);
+});
+
+test('喘息：传送带暂停 5 秒，恢复后双倍仍剩 1 秒', () => {
   const g = new Game(simpleLevel({ spawnInterval: 99 }), 7);
   const p = inject(g, 'normal', 0, 0.1);
   const r = g.useProp('breath');
   assert.equal(r.ok, true);
   assert.equal(g.stalled, true);
+  assert.equal(BREATH_DURATION, 5);
   g.update(5);
+  assert.equal(g.flowLeftTime, 1);
   assert.equal(p.progress, 0.1, '暂停期间传送带不移动');
   g.update(BREATH_DURATION - 5 + 0.1);
   assert.equal(g.stalled, false);
@@ -680,10 +726,11 @@ test('喘息与抛锚取较大值，不累加', () => {
   g.update(0.2);
   assert.equal(g.stalled, true, '抛锚已生效（3 秒）');
   g.useProp('breath');
-  // 剩余停顿应为 10 秒而非 3 + 10 = 13 秒
+  // 剩余停顿应为 5 秒而非 3 + 5 = 8 秒
   const p = inject(g, 'normal', 0, 0.1);
-  g.update(11);
-  assert.equal(g.stalled, false, '应在 10 秒后恢复，而非 13 秒');
+  assert.equal(g.stallLeftTime,5);
+  g.update(5.1);
+  assert.equal(g.stalled, false, '应在 5 秒后恢复，而非 8 秒');
   assert.ok(p.progress > 0.1);
 });
 

@@ -90,6 +90,10 @@ async function validate(p){
  const save=()=>p.evaluate(()=>flow.save)
  const scene=()=>p.evaluate(()=>flow.screen)
  const match=async(key,value)=>assert((await p.evaluate(()=>labels())).includes(value),key+' lacks '+value)
+ const targets=await p.evaluate(async()=>{
+   const {LEVELS,gradeTargets}=await System.import('chunks:///_virtual/levels.ts')
+   return LEVELS.map(l=>gradeTargets(l))
+ })
  for(const profile of ['new','early','gate','across','mid','final','complete']){
    const pr=B36.profiles[profile]
    for(let ch=1;ch<=10;ch++){
@@ -100,9 +104,13 @@ async function validate(p){
      assert.equal(s.buttons.length,ch===10?12:13)
      B36.chapters[ch-1].levels.forEach((l,i)=>{
        assert.equal(s.buttons[i+3][4],!pr.unlocked[l.id-1])
-       assert(s.text.includes('目标 '+l.targetScore))
+       const record=pr.records[l.id],{B,A,S}=targets[l.id-1]
+       const target=!record?'B '+B:record.stars===1?'A '+A:
+          record.stars===2?'S '+S:'最佳 '+record.bestScore
+       assert(s.text.includes(target),profile+' '+l.id+' '+target)
      })
-     assert.equal(s.text.includes('当前'),Math.ceil(pr.current/10)===ch)
+     const marker=profile==='gate'?'补星':'当前'
+     assert.equal(s.text.includes(marker),Math.ceil(pr.current/10)===ch)
    }
  }
  console.log('chapters',report.length)

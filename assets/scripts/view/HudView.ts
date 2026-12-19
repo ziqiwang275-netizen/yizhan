@@ -4,6 +4,7 @@ import type { Game } from '../core/game';
 import { FLOW_COMBO_STEP, FLOW_DURATION } from '../core/levels';
 import { icon, picture } from './clay';
 import { comboPulseScale } from './coord';
+import { nextDailyTier } from '../core/daily';
 import { modeGuide, hudClock, overflowState, scoreTrack } from './hudState';
 import type { Frame } from './layout';
 import {
@@ -179,10 +180,12 @@ export class HudView {
     const order=last?.groupOrder && game.time-last.at<.78;
     const rule = game.sortTheme.id === 'region' ? '满列自动打包' : game.sortTheme.subItemMode ? '按大类归档' : '按商品归类';
     const title = game.mode === 'daily' ? '今日爆单' : game.mode === 'relax' ? '解压分拣' : `第 ${game.level.id} 关`;
+    const nextTier=game.mode==='daily'?nextDailyTier(game.score):undefined;
+    const dailyGoal=nextTier?nextTier.name+' '+nextTier.min:'已达最高段位';
     const caption = risk === 'failed' ? (game.canRevive ? '等待救场' : '已爆仓') :
       risk === 'critical' ? '再漏 1 件就爆仓' : risk === 'protected' ? '教学保护' :
       timeout ? '急件超时' : urged || (game.mode==='relax' ? game.level.label+'档' :
-      game.mode==='daily' ? game.level.label ?? title : order ? '团购发货' :
+      game.mode==='daily' ? (game.time<4?game.level.label??title:dailyGoal) : order ? '团购发货' :
       urgent ? '急件优先' : game.rushActive ? '爆单高峰' : rule);
     const key = [title,caption,seconds,stop,flow,van,game.reviveBreath].join('|');
     if (this.navKey === key) return;
@@ -252,7 +255,7 @@ export class HudView {
   }
 
   private syncRisk(game: Game, risk: ReturnType<typeof overflowState>, busy: boolean) {
-    const key = [risk,game.overflow,game.overflowLimit,busy,game.mode,game.mode==='challenge' ? game.score : 0].join('|');
+    const key = [risk,game.overflow,game.overflowLimit,busy,game.mode,game.mode==='challenge' ? game.score : 0,game.manualHandled>0].join('|');
     if (this.panelKey === key) return;
     this.panelKey = key;
     const g = this.panel, start = this.comboEnd, span = this.timeStart-start;
@@ -269,12 +272,14 @@ export class HudView {
     }
     if (game.mode==='daily') fillRoundRect(g,16,5,this.scoreEnd-27,18,8,pine);
     if(game.mode==='challenge'){
-      const track=scoreTrack(game.score,game.level.targetScore);
+      const track=scoreTrack(game);
       const w=this.scoreEnd-18,y=this.frame.compact?18:21;
       fillRoundRect(g,11,y,w,3.5,1.7,'#c9ad87');
       if(track.ratio>0)fillRoundRect(g,11,y,Math.max(3.5,w*track.ratio),3.5,1.7,'#16725a');
-      fillCircle(g,11+w*.6,y+1.7,3.1,'#70412a');
-      fillCircle(g,11+w*.6,y+1.7,2.1,track.passed?'#ffe582':'#fffcf2');
+      for(const mark of track.marks){
+        fillCircle(g,11+w*mark.at,y+1.7,3.1,'#70412a');
+        fillCircle(g,11+w*mark.at,y+1.7,2.1,mark.lit?'#ffe582':'#fffcf2');
+      }
     }
     let title = '溢出', sub = '', color = ink, cx = x, cy = -10, width = span-4;
     if (risk === 'relax') {
@@ -328,7 +333,7 @@ export class HudView {
     const score = String(game.score);
     if (this.labels.get('score')?.label.string !== score)
       this.text(this.root,'score',score,sx,short?-11:-12,short?29:33,pine,sx-6,true);
-    const track=scoreTrack(game.score,game.level.targetScore);
+    const track=scoreTrack(game);
     const detail = game.mode === 'daily' ? `第 ${game.dailyWave} 波` :
       game.mode === 'relax' ? '分拣得分' : track.label;
     if(this.labels.get('target')?.label.string!==uiText(detail)){

@@ -14,14 +14,14 @@ const concise:Record<string,string>={
   '按面单上的字选择货架':'按面单分区','上下两条传送带都会漏件':'留心上下两条带',
   '返回关卡列表':'返回选关','返回每日爆单榜':'今日榜','继续分拣':'继续',
   '前往每日签到':'每日签到','今日已签到，明天再来':'今日已签','返回首页':'首页',
-  '7 日循环  ·  断签不重置':'断签不重置','传送带暂停 10 秒':'停带 10 秒',
+  '7 日循环  ·  断签不重置':'断签不重置','传送带暂停 5 秒':'停带 5 秒',
   '同时获得 6 秒得分 ×2':'6 秒得分 ×2','选择一列有包裹的货架':'选择非空货架',
   '选列前取消不扣次数':'取消选列不扣次数','模拟视频播放中…':'模拟视频…',
   '放弃，进入结算':'结束本局','换档会重新开始整理':'换档将重开',
   '已达 S 线，溢出需 ≤ 1 次':'S 级需溢出 ≤ 1 次','刷新本关最佳成绩！':'本关新纪录',
   '再战今日 · 同一题':'再战今日','再战今日爆单':'再战今日','重开今日 · 同一题':'重开今日',
   '重开后仍是今日同一题':'今日同一题',
-  '遇到对应包裹并完成对局，解锁后好评 +20':'遇到并完成本局，好评 +20',
+  '手动处理对应包裹，结算时解锁，好评 +20':'手动处理该类包裹，结算好评 +20',
 };
 
 // # 为数值，@ 为需要继续翻译的名称，~ 为换行。完整短语先于通用组合。
@@ -107,6 +107,37 @@ function catalog(){return `选择关卡|Levels
 普通 · #s|#s
 目标 #|Goal #
 过关分 #|Pass #
+A 线 #|A #
+A 级 · 溢出超限|A · 2+ misses
+已达 S 线|S reached
+距 A 级还差 # 分|# pts to A
+距 S 级还差 # 分|# pts to S
+S 级需溢出 ≤ 1 次|S needs at most 1 miss
+满星 · 重玩终章|All stars · Replay 99
+补星 · 第 # 关|Get stars · Lv. #
+再试一次 · 补星|Retry for stars
+补星|Stars
+补星 · 差 #|Need # more
+全 # 星|All # stars
+本章 # / #|Ch. # / #
+最佳 #|Best #
+全 # 星达成！|All # stars earned!
+已通关 · 还差 # 星满星|Clear! # stars left
+模拟榜第 # 名 · 超越 #%|Local No. # · Beat #%
+模拟榜首 · @|Local No. 1 · @
+@ · 模拟榜 · 无设施加成|@ · NPCs · No boosts
+刷新今日最佳还差 # 分|# pts to beat today’s best
+挑战历史最佳 #|New best at #
+已达最高段位|Top tier
+距「@」还差 # 分|@ leads by #
+距@还差 # 分|@ in # pts
+本关最佳|Best
+跨日 · 成绩计入开局日|Score counts for start date
+挑战新一日|Play new daily
+白银快手 #|Silver #
+黄金站长 #|Gold #
+铂金闪电手 #|Platinum #
+传说爆单王 #|Legend #
 当前|Here
 本章|Tier
 先过|Beat
@@ -146,7 +177,16 @@ function catalog(){return `选择关卡|Levels
 前往每日签到|Check in
 每日 0 点刷新|Resets at midnight
 全部完成可领 # 钞票|# cash in total
-完成 3 局分拣|Play 3 rounds
+完成3局，每局手动≥#件|3 runs, #+ by hand each
+需手动分拣|Sort by hand
+手动 / 自动|Manual / Auto
+本局未计成绩|Run not counted
+手动分拣至少 1 件才计成绩|Sort at least 1 parcel by hand to qualify
+手动分拣|Manual
+自动分拣|Auto
+完成打包|Packed
+手动满3件可获补贴|Sort 3 by hand for cash
+本局未获得奖励|No rewards this run
 单局达成 15 连击|15-hit combo
 单局零溢出通关|Win with no misses
 已领取|Claimed
@@ -172,7 +212,7 @@ function catalog(){return `选择关卡|Levels
 特殊 #|Rare #
 奇葩 #|Odd #
 尚未收集 · @|Locked · @
-遇到对应包裹并完成对局，解锁后好评 +#|Find it and finish for +# likes
+手动处理对应包裹，结算时解锁，好评 +#|Sort this type by hand for +# likes
 普通件 · 占 1 格|1 slot
 大件 · 占 2 格|2 slots
 急件 · 倒计时|Timed
@@ -476,7 +516,6 @@ VIP 发货|VIP
 已达 S 线，溢出需 ≤ 1 次|S needs at most 1 miss
 刷新本关最佳成绩！|Personal best!
 本关已通过|Level clear
-距「@」还差 # 分|@ leads by #
 今日最高 # 分|Daily best #
 @ · 第 # 次|@ · Run #
 B 线 #|Pass #
@@ -504,6 +543,15 @@ S 线 #|S #
 模拟 ×2 +#|Demo ×2 +#
 视频 ×2 +#|Ad ×2 +#
 去强化 #|Upgrade #
+还差 #|Need #
+差一点过关|Close finish
+高峰积压|Rush buildup
+遮挡件漏出|Hidden misses
+大件较多|Bulky loads
+普通件积压|Parcel buildup
+溢出爆仓|Overflow
+攒钱升级|Save for
+优先升级|Upgrade first
 再来一次 · @|Replay · @
 再战今日 · 同一题|Replay daily
 今日爆单榜|Ranks

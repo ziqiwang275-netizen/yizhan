@@ -1,112 +1,86 @@
 /**
- * 关卡校准脚本：对全部 99 关跑 4 档 bot，计算目标分与通关率，写入 assets/scripts/core/tuning.ts。
- *
- * 用法：npm run build && node tools/calibrate.mjs
- *
- * 校准口径：
- * - 第一章保留新手闯关目标分，后续章节按可维持对局的基准档均分 ÷ 1.2 取整到 100
- *   （使熟练 bot 稳定拿 A、高手拿 S、新手落在 B 附近）
- * - clearRate   = 混合人群通关率（新手 40% / 普通 35% / 熟练 20% / 高手 5%）
- *
- * 注意：目标分依赖计分模型。若装置实装或计分规则变更，必须重新校准。
+ * 运行 npm run calibrate，或 node tools/calibrate.mjs <tsconfig.test.json 的编译目录>。
+ * 首章沿用已验收的目标分和通关率。P06 以无设施、无道具的 4 档独立对局
+ * 校准其余各关。设施收益单独用 check-progression.mjs 检查。
  */
-
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 import { writeFileSync } from 'node:fs';
-import { BOT_PROFILES, POPULATION_MIX, clearRateAt, simulateLevel } from '../.typecheck/assets/scripts/core/bot.js';
-import { LEVELS, beltTime } from '../.typecheck/assets/scripts/core/levels.js';
 
-const RUNS = Number(process.env.RUNS ?? 200);
-
-// 保护：低样本会让目标分严重偏离（实测 RUNS=10 时第 2 关目标分从 2700 掉到 1700），
-// 而本脚本会**直接覆盖** tuning.ts。因此低于 60 局时拒绝写入。
-if (RUNS < 60) {
-  console.error(
-    `拒绝校准：RUNS=${RUNS} 过小。目标分对样本量敏感，低样本会破坏已校准的数据。\n` +
-      '正式校准请用 RUNS≥120；调试可加 DRY_RUN=1 只打印不写回。',
-  );
-  if (process.env.DRY_RUN !== '1') process.exit(1);
-}
-const rows = [];
-
-for (const lv of LEVELS) {
-  const stats = {};
-  for (const p of BOT_PROFILES) stats[p.name] = simulateLevel(lv, p, RUNS);
-
-  // 基准档位：**默认用「熟练」**（保证评级梯度：新手 B、熟练 A、高手 S）。
-  // 但当熟练**无法维持本关**（溢出失败率 > 40%）时，改用能维持的最弱档位——
-  // 第 51 关起熟练 100% 溢出，其均分被失败局拉低，会导致目标分随关卡倒挂。
-  //
-  // 判据必须用**溢出失败率**而非通关率：通关率依赖目标分，
-  // 用它选基准会形成「目标分 ← 基准档位 ← 通关率 ← 目标分」的循环依赖。
-  const SUSTAIN = 0.4;
-  const sustain = (name) => stats[name].overflowFailRate <= SUSTAIN;
-  const ref =
-    sustain('熟练')
-      ? BOT_PROFILES.find((p) => p.name === '熟练')
-      : (BOT_PROFILES.find((p) => sustain(p.name)) ?? BOT_PROFILES[BOT_PROFILES.length - 1]);
-  const skilled = stats[ref.name];
-  // 首章沿用关卡表目标分，仍按本次模拟更新通关率。
-  const target =
-    lv.chapter === 1
-      ? lv.targetScore
-      : Math.max(100, Math.round(skilled.avgScore / 1.2 / 100) * 100);
-
-  const peak = lv.waves.length ? Math.max(...lv.waves.map((w) => w.rate)) : 1;
-  const bt = beltTime(lv.spawnInterval, peak);
-
-  // 用**当次算出的目标分**重算各档通关率（不能用关卡里旧的 targetScore）
-  for (const p of BOT_PROFILES) stats[p.name].clearRate = clearRateAt(stats[p.name], target);
-
-  // 混合人群通关率
-  let mixed = 0;
-  for (const part of POPULATION_MIX) {
-    mixed += stats[part.profile].clearRate * part.weight;
-  }
-
-  rows.push({
-    id: lv.id,
-    chapter: lv.chapter,
-    type: lv.type,
-    zones: lv.zones,
-    slots: lv.slotsPerZone,
-    interval: lv.spawnInterval,
-    beltTime: bt,
-    rescue: lv.rescueInterval,
-    target,
-    clearRate: Number(mixed.toFixed(2)),
-    novice: stats['新手'],
-    normal: stats['普通'],
-    skilled: stats['熟练'],
-    expert: stats['高手'],
-    ref: ref.name,
-  });
+const require = createRequire(import.meta.url);
+const core = resolve(process.argv[2] ?? '.typecheck', 'assets/scripts/core');
+const { BOT_PROFILES, POPULATION_MIX, clearRateAt, simulateLevel } = require(resolve(core, 'bot.js'));
+const { LEVELS, minBeltTime, BELT_TIME_MIN, RUSH_WAVE_THRESHOLD } = require(resolve(core, 'levels.js'));
+const { TUNING } = require(resolve(core, 'tuning.js'));
+const runs = Number(process.env.RUNS ?? 200);
+const dry = process.env.DRY_RUN === '1';
+if (!Number.isSafeInteger(runs) || runs < (dry ? 1 : 120)) {
+  throw Error('正式校准至少需要每关每档 120 局。低样本调试请使用 DRY_RUN=1');
 }
 
-// 校验 beltTime 硬约束
-const violations = rows.filter((r) => r.beltTime < 2.0);
-if (violations.length > 0) {
-  console.error('beltTime 硬约束违反：', violations.map((v) => `第${v.id}关 ${v.beltTime.toFixed(2)}s`));
-  process.exit(1);
+// 只看撑到计时结束的局，避免爆仓局把目标分拉低，也避免旧目标影响样本选择。
+function median(stat) {
+  const scores = stat.outcomes.filter(o=>!o.failed).map(o=>o.score).sort((a,b)=>a-b);
+  if (!scores.length) throw Error('基准档没有完成样本，检查第 ' + stat.levelId + ' 关');
+  const mid = Math.floor(scores.length / 2);
+  return (scores[mid] + scores[scores.length-1-mid]) / 2;
 }
-// 冻结时长必须小于 beltTime，否则目标为被冻结列的包裹必然溢出
-const freezeViolations = rows.filter((r) => r.rescue >= r.beltTime);
-if (freezeViolations.length > 0) {
-  console.error(
-    '易碎件冻结时长 ≥ beltTime（结构性死局）：',
-    freezeViolations.map((v) => `第${v.id}关 冻结${v.rescue}s ≥ beltTime${v.beltTime.toFixed(2)}s`),
-  );
-  process.exit(1);
+
+// P08.1 单带积压保护对不同速度的玩家影响不同。五个压力关用四档和连续存档
+// 交叉验证后的目标，其他关卡沿用原公式。重跑校准时仍按实测更新混合通过率。
+const singleBeltTargets = new Map([
+  [38, 17800], [40, 18600], [45, 21200], [48, 19200], [50, 22200],
+]);
+
+// P08.4 下调第 90、95、99 关目标，其余压力关沿用 P08.3。升级后的高峰会改变出件数，独立锁定目标，避免重算时重复提价。
+const lateTargets = new Map([
+  [55, 30000], [58, 24300], [60, 30400],
+  [65, 37200], [68, 33600], [70, 36800],
+  [75, 40600], [78, 38400], [80, 42400],
+  [85, 45000], [88, 41100], [90, 44900],
+  [95, 49600], [97, 45700], [99, 52100],
+]);
+
+function targetFor(level, stats) {
+  if (lateTargets.has(level.id)) return lateTargets.get(level.id);
+  if (singleBeltTargets.has(level.id)) return singleBeltTargets.get(level.id);
+  // 第二章从普通档起步，第三章混合两档，之后由熟练档承接。
+  const ch = level.chapter;
+  const skilled = median(stats['熟练']);
+  const reference = ch === 2 ? median(stats['普通'])
+    : ch === 3 ? (median(stats['普通']) + skilled) / 2 : skilled;
+  const factor = [.83, .86, .89, .94, .98, 1.02, 1.06, 1.1, 1.14][ch-2];
+  const pressure = level.waves.filter(w=>w.rate >= RUSH_WAVE_THRESHOLD).length >= 2;
+  return 100 * Math.round(reference * (factor + (ch >= 7 && pressure ? .06 : 0)) / 100);
 }
 
 const tuning = {};
-for (const r of rows) tuning[r.id] = { targetScore: r.target, clearRate: r.clearRate };
+console.log('关 时长 间隔 峰值窗口 目标分 混合% 新手% 普通% 熟练% 高手% 普通爆仓%');
+for (const level of LEVELS) {
+  const { id, chapter, duration, spawnInterval, rescueInterval } = level;
+  const window = minBeltTime(level);
+  if (window < BELT_TIME_MIN || rescueInterval >= window) throw Error('传送带或锁列窗口异常 L' + id);
+  if (chapter === 1) {
+    if (TUNING[id].targetScore !== level.targetScore) throw Error('首章校准表和配置不一致 L' + id);
+    tuning[id] = TUNING[id];
+    continue;
+  }
+  const stats = Object.fromEntries(BOT_PROFILES.map(p=>[p.name,simulateLevel(level,p,runs)]));
+  const targetScore = targetFor(level,stats);
+  const rates = POPULATION_MIX.map(part=>clearRateAt(stats[part.profile],targetScore));
+  const mixed = rates.reduce((sum,rate,i)=>sum+rate*POPULATION_MIX[i].weight,0);
+  const clearRate = Number(mixed.toFixed(2));
+  if (!(targetScore>0 && clearRate>0 && clearRate<=1)) throw Error('校准结果异常 L' + id);
+  tuning[id] = {targetScore,clearRate};
+  console.log(id,duration,spawnInterval,window.toFixed(2),targetScore,Math.round(clearRate*100),
+    ...rates.map(r=>Math.round(r*100)),Math.round(stats['普通'].overflowFailRate*100));
+}
 
 const body = `/**
  * 关卡目标分与通关率（由 tools/calibrate.mjs 自动生成，请勿手改）。
  *
- * 校准口径：
- * - 第一章保留新手闯关目标分，后续章节按可维持对局的基准档均分 ÷ 1.2 取整到 100
- * - clearRate   = 按混合人群（新手 40% / 普通 35% / 熟练 20% / 高手 5%）估算
+ * 第一章保留 P03 校准值。P06 按无设施完成局的中位分逐章标定，P08.1 单带和 P08.3 双带压力关单独校准。
+ * 通关率为新手 40%、普通 35%、熟练 20%、高手 5% 的独立模拟估计。
  */
 
 export interface LevelTuning {
@@ -116,31 +90,5 @@ export interface LevelTuning {
 
 export const TUNING: Record<number, LevelTuning> = ${JSON.stringify(tuning, null, 2)};
 `;
-if (process.env.DRY_RUN === '1') {
-  console.log('\n[DRY_RUN] 未写回 tuning.ts');
-} else {
-  writeFileSync(new URL('../assets/scripts/core/tuning.ts', import.meta.url), body, 'utf8');
-}
-
-console.log(`已校准 ${rows.length} 关（每关每档 ${RUNS} 局）\n`);
-console.log('关  章  类型      分区×格  间隔    beltTime  冻结    目标分   基准  通关率  新手  普通  熟练  高手');
-for (const r of rows) {
-  console.log(
-    [
-      String(r.id).padStart(2),
-      String(r.chapter).padStart(2),
-      r.type.padEnd(8),
-      `${r.zones}×${r.slots}`.padStart(6),
-      `${r.interval.toFixed(2)}s`.padStart(7),
-      `${r.beltTime.toFixed(1)}s`.padStart(8),
-      `${r.rescue.toFixed(1)}s`.padStart(6),
-      String(r.target).padStart(8),
-      r.ref.padStart(4),
-      `${Math.round(r.clearRate * 100)}%`.padStart(7),
-      `${Math.round(r.novice.clearRate * 100)}%`.padStart(5),
-      `${Math.round(r.normal.clearRate * 100)}%`.padStart(5),
-      `${Math.round(r.skilled.clearRate * 100)}%`.padStart(5),
-      `${Math.round(r.expert.clearRate * 100)}%`.padStart(5),
-    ].join('  '),
-  );
-}
+if (!dry) writeFileSync(new URL('../assets/scripts/core/tuning.ts', import.meta.url), body, 'utf8');
+console.log(dry ? '仅预览，未写回' : '已写回 tuning.ts', '每关每档', runs, '局');

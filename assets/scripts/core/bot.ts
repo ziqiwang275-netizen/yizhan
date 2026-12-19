@@ -6,6 +6,7 @@
  */
 
 import { Game } from './game';
+import { Rng } from './rng';
 import type { StationBuffs } from './meta';
 import { isLocked, isWrapping } from './shelf';
 import type { LevelConfig, Mode, Settlement } from './types';
@@ -53,8 +54,18 @@ export const BOT_PROFILES: BotProfile[] = [
   { name: '高手', delay: 0.35, dragTime: 0.45, errorRate: 0.0, retry: true },
 ];
 
-/** 单局模拟。dt 建议 1/60。 */
-export function simulate(
+/** 独立于出件、图标和扫码的误放随机流。避免大整数连乘丢失低位。 */
+export function botErrorRng(seed: number): Rng {
+  return new Rng(seed ^ 0x9e3779b1);
+}
+
+/** 兼容单局统计调用；连续闯关还需要结算时的手动包裹种类。 */
+export function simulate(...args: Parameters<typeof simulateGame>): Settlement {
+  return simulateGame(...args).settlement!;
+}
+
+/** 单局模拟。dt 建议 1/60。返回已结算的对局供存档模拟读取。 */
+export function simulateGame(
   level: LevelConfig,
   profile: BotProfile,
   seed: number,
@@ -62,7 +73,7 @@ export function simulate(
   dt = 1 / 60,
   propPolicy: PropPolicy = NO_PROPS,
   buffs?: StationBuffs,
-): Settlement {
+): Game {
   const game = new Game(level, seed, mode, buffs);
   const firstSeen = new Map<number, number>();
   const done = new Set<number>();
@@ -70,12 +81,7 @@ export function simulate(
   const corrected = new Set<number>();
   /** 下一次可以开始拖拽的时刻（真人一次只能拖一个）。 */
   let nextFreeAt = 0;
-  let roll = seed * 2654435761;
-
-  const rand = () => {
-    roll = (roll * 1103515245 + 12345) & 0x7fffffff;
-    return roll / 0x7fffffff;
-  };
+  const errors = botErrorRng(seed);
 
   // 解压模式与每日无尽模式没有固定结束时间，为批量模拟设置安全上限。
   const maxTime = mode === 'relax' ? level.duration : mode === 'daily' ? 300 : Infinity;
@@ -149,7 +155,7 @@ export function simulate(
 
       // 5. 其余件（普通 / 大件 / 易碎 / 已显形遮挡 / 急件）：拖入目标货架
       let target = pkg.zone;
-      if (!corrected.has(pkg.id) && profile.errorRate > 0 && rand() < profile.errorRate) {
+      if (!corrected.has(pkg.id) && profile.errorRate > 0 && errors.next() < profile.errorRate) {
         target = (pkg.zone + 1) % level.zones;
       }
       const r = game.place(pkg.id, target);
@@ -188,7 +194,7 @@ export function simulate(
   }
 
   if (game.phase === 'playing') game.end();
-  return game.settlement!;
+  return game;
 }
 
 /**

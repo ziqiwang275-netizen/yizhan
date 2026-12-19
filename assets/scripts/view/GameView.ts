@@ -166,6 +166,7 @@ export class GameView extends Component {
   // 分层节点
   private shelfLayer: Node | null = null;
   private beltLayer: Node | null = null;
+  private beltShadows!: Node;
   private animateBelt?: ReturnType<typeof conveyor>;
   private funcLayer: Node | null = null;
   private bench?: ReturnType<typeof buildWorkbench>;
@@ -201,7 +202,7 @@ export class GameView extends Component {
 
   // 常驻复用集合
   private zoneViews: ZoneViewState[] = [];
-  private beltPkgNodes = new Map<number, { node: Node; revealed: boolean; ghost: boolean }>();
+  private beltPkgNodes = new Map<number, { node: Node; shadow: Node; revealed: boolean; ghost: boolean }>();
   private floats: FloatItem[] = [];
   private packFlys: PackFlyAnim[] = [];
   private particles: ConfettiParticle[] = [];
@@ -515,6 +516,8 @@ export class GameView extends Component {
     this.beltLayer = makeNode('belt', this.node);
     const beltBg = makeNode('beltBg', this.beltLayer);
     this.animateBelt = conveyor(beltBg, layout);
+    // 贴带阴影与轨道共用图集，集中绘制，避免在急件的箱体和秒牌之间切换材质。
+    this.beltShadows = makeNode('beltShadows',this.beltLayer);
     this.contact = picture(this.beltLayer!, 'common', 'contact', 0, 0, ICON*1.15, 34);
     this.contact.active = false;
     // 功能区与道具栏层
@@ -612,7 +615,7 @@ export class GameView extends Component {
     this.animateBelt?.(reducedMotion()?0:g.beltTravel,g.rushActive&&!critical&&!g.stalled,g.stalled,critical);
 
     const alive = new Set<number>();
-    const pkgSize = layout.beltYs.length === 2 ? Math.round(ICON * 0.86) : ICON;
+    const pkgSize = layout.beltParcelSize;
     const clocks: {node:Node; pkg:Package; x:number; y:number; size:number; lane:number; lesson:boolean}[] = [];
     for (const pkg of g.belt) {
       alive.add(pkg.id);
@@ -620,13 +623,15 @@ export class GameView extends Component {
       if (!entry || entry.revealed !== pkg.revealed) {
         if (entry) entry.node.destroy();
         const node = createBoxNode(this.beltLayer!, `pkg_${pkg.id}`, pkg, g.sortTheme, pkgSize, 1);
-        entry = { node, revealed: pkg.revealed, ghost: false };
+        const shadow = entry?.shadow ?? picture(this.beltShadows,'common','rack_shadow',0,0,pkgSize*1.06,pkgSize*.14);
+        entry = { node, shadow, revealed: pkg.revealed, ghost: false };
         this.beltPkgNodes.set(pkg.id, entry);
       }
       const by = layout.beltYs[pkg.belt] ?? layout.beltY;
       const jitter = !reducedMotion() && !g.stalled && pkg.progress>=.72 ? Math.sin(this.now*42+pkg.id)*5 : 0;
       const x = beltX(pkg.progress)+jitter;
       entry.node.setPosition(x,-by);
+      entry.shadow.setPosition(x,-by-pkgSize*.43);
       const back = this.returning.get(pkg.id);
       if (back) {
         const age = this.now-back.born;
@@ -638,6 +643,7 @@ export class GameView extends Component {
         }
       }
       const ghost = this.dragging?.id===pkg.id || this.returning.has(pkg.id);
+      entry.shadow.active = !ghost;
       if (entry.ghost!==ghost) {
         entry.ghost = ghost;
         setNodeAlpha(entry.node,ghost ? .24 : 1);
@@ -657,6 +663,7 @@ export class GameView extends Component {
     for (const [id, entry] of this.beltPkgNodes) {
       if (!alive.has(id)) {
         entry.node.destroy();
+        entry.shadow.destroy();
         this.beltPkgNodes.delete(id);
       }
     }
@@ -684,7 +691,7 @@ export class GameView extends Component {
   private visiblePose(pkg: Package): ParcelPose {
     const air = this.returning.get(pkg.id)?.node;
     const node = air ?? this.beltPkgNodes.get(pkg.id)?.node;
-    const size = this.layout.beltYs.length===2 ? Math.round(ICON*.86) : ICON;
+    const size = this.layout.beltParcelSize;
     return {
       x: node?.position.x ?? beltX(pkg.progress), y: node ? -node.position.y : this.layout.beltYs[pkg.belt],
       size: air ? ICON*air.scale.x : size, angle: air?.angle ?? 0, sy: air ? air.scale.y/air.scale.x : 1,
@@ -725,7 +732,7 @@ export class GameView extends Component {
     if (this.contact) {
       this.contact.active = true;
       const lifted = 1-remaining(age, 0.16);
-      const size = this.layout!.beltYs.length === 2 ? ICON*0.86 : ICON;
+      const size = this.layout.beltParcelSize;
       this.contact.setPosition(beltX(pkg.progress), -this.layout!.beltYs[pkg.belt]-size*0.39);
       this.contact.setScale(size/ICON*(0.85+0.25*lifted), 1, 1);
       setNodeAlpha(this.contact, 1-0.35*lifted);

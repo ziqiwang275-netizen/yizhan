@@ -1,9 +1,8 @@
 /**
  * 关卡目标分与通关率（由 tools/calibrate.mjs 自动生成，请勿手改）。
  *
- * 校准口径：
- * - 第一章保留新手闯关目标分，后续章节按可维持对局的基准档均分 ÷ 1.2 取整到 100
- * - clearRate   = 按混合人群（新手 40% / 普通 35% / 熟练 20% / 高手 5%）估算
+ * 第一章保留 P03 校准值。P06 按无设施完成局的中位分逐章标定，P08.1 单带和 P08.3 双带压力关单独校准。
+ * 通关率为新手 40%、普通 35%、熟练 20%、高手 5% 的独立模拟估计。
  */
 
 export interface LevelTuning {
@@ -53,359 +52,359 @@ export const TUNING: Record<number, LevelTuning> = {
     "clearRate": 0.81
   },
   "11": {
-    "targetScore": 40000,
-    "clearRate": 0.32
+    "targetScore": 6800,
+    "clearRate": 0.91
   },
   "12": {
-    "targetScore": 40800,
-    "clearRate": 0.3
+    "targetScore": 7300,
+    "clearRate": 0.9
   },
   "13": {
-    "targetScore": 41800,
-    "clearRate": 0.29
+    "targetScore": 7500,
+    "clearRate": 0.89
   },
   "14": {
-    "targetScore": 42300,
-    "clearRate": 0.25
+    "targetScore": 6300,
+    "clearRate": 0.91
   },
   "15": {
-    "targetScore": 53200,
-    "clearRate": 0.25
+    "targetScore": 10600,
+    "clearRate": 0.81
   },
   "16": {
-    "targetScore": 41100,
-    "clearRate": 0.25
+    "targetScore": 5700,
+    "clearRate": 0.93
   },
   "17": {
-    "targetScore": 46500,
-    "clearRate": 0.25
+    "targetScore": 7700,
+    "clearRate": 0.88
   },
   "18": {
-    "targetScore": 46700,
-    "clearRate": 0.25
+    "targetScore": 9600,
+    "clearRate": 0.77
   },
   "19": {
-    "targetScore": 44000,
-    "clearRate": 0.25
+    "targetScore": 5700,
+    "clearRate": 0.93
   },
   "20": {
-    "targetScore": 49200,
-    "clearRate": 0.25
+    "targetScore": 10800,
+    "clearRate": 0.75
   },
   "21": {
-    "targetScore": 49100,
-    "clearRate": 0.25
+    "targetScore": 9100,
+    "clearRate": 0.85
   },
   "22": {
-    "targetScore": 46300,
-    "clearRate": 0.25
+    "targetScore": 8800,
+    "clearRate": 0.84
   },
   "23": {
-    "targetScore": 54300,
-    "clearRate": 0.25
+    "targetScore": 10900,
+    "clearRate": 0.77
   },
   "24": {
-    "targetScore": 54500,
-    "clearRate": 0.25
+    "targetScore": 9200,
+    "clearRate": 0.86
   },
   "25": {
-    "targetScore": 58900,
-    "clearRate": 0.25
+    "targetScore": 12800,
+    "clearRate": 0.77
   },
   "26": {
-    "targetScore": 48500,
-    "clearRate": 0.25
+    "targetScore": 8600,
+    "clearRate": 0.86
   },
   "27": {
-    "targetScore": 48600,
-    "clearRate": 0.25
+    "targetScore": 9300,
+    "clearRate": 0.82
   },
   "28": {
-    "targetScore": 46300,
-    "clearRate": 0.25
+    "targetScore": 10500,
+    "clearRate": 0.79
   },
   "29": {
-    "targetScore": 50500,
-    "clearRate": 0.25
+    "targetScore": 9000,
+    "clearRate": 0.84
   },
   "30": {
-    "targetScore": 51200,
-    "clearRate": 0.25
+    "targetScore": 12500,
+    "clearRate": 0.7
   },
   "31": {
-    "targetScore": 51300,
-    "clearRate": 0.25
+    "targetScore": 11100,
+    "clearRate": 0.78
   },
   "32": {
-    "targetScore": 53600,
-    "clearRate": 0.25
+    "targetScore": 12000,
+    "clearRate": 0.75
   },
   "33": {
-    "targetScore": 56400,
-    "clearRate": 0.25
+    "targetScore": 11400,
+    "clearRate": 0.75
   },
   "34": {
-    "targetScore": 53700,
-    "clearRate": 0.25
+    "targetScore": 12400,
+    "clearRate": 0.75
   },
   "35": {
-    "targetScore": 65600,
-    "clearRate": 0.25
+    "targetScore": 18600,
+    "clearRate": 0.66
   },
   "36": {
-    "targetScore": 59100,
-    "clearRate": 0.25
+    "targetScore": 12000,
+    "clearRate": 0.73
   },
   "37": {
-    "targetScore": 56200,
-    "clearRate": 0.25
+    "targetScore": 12500,
+    "clearRate": 0.73
   },
   "38": {
-    "targetScore": 58900,
-    "clearRate": 0.25
+    "targetScore": 17800,
+    "clearRate": 0.63
   },
   "39": {
-    "targetScore": 63500,
-    "clearRate": 0.25
+    "targetScore": 12000,
+    "clearRate": 0.74
   },
   "40": {
-    "targetScore": 61700,
-    "clearRate": 0.25
+    "targetScore": 18600,
+    "clearRate": 0.62
   },
   "41": {
-    "targetScore": 62300,
-    "clearRate": 0.24
+    "targetScore": 15000,
+    "clearRate": 0.7
   },
   "42": {
-    "targetScore": 60800,
-    "clearRate": 0.24
+    "targetScore": 13400,
+    "clearRate": 0.72
   },
   "43": {
-    "targetScore": 56800,
-    "clearRate": 0.24
+    "targetScore": 15200,
+    "clearRate": 0.67
   },
   "44": {
-    "targetScore": 58700,
-    "clearRate": 0.24
+    "targetScore": 15100,
+    "clearRate": 0.67
   },
   "45": {
-    "targetScore": 71200,
-    "clearRate": 0.24
+    "targetScore": 21200,
+    "clearRate": 0.58
   },
   "46": {
-    "targetScore": 58900,
-    "clearRate": 0.23
+    "targetScore": 14200,
+    "clearRate": 0.71
   },
   "47": {
-    "targetScore": 64100,
-    "clearRate": 0.19
+    "targetScore": 16100,
+    "clearRate": 0.66
   },
   "48": {
-    "targetScore": 66200,
-    "clearRate": 0.17
+    "targetScore": 19200,
+    "clearRate": 0.57
   },
   "49": {
-    "targetScore": 64900,
-    "clearRate": 0.18
+    "targetScore": 14800,
+    "clearRate": 0.67
   },
   "50": {
-    "targetScore": 65700,
-    "clearRate": 0.21
+    "targetScore": 22200,
+    "clearRate": 0.54
   },
   "51": {
-    "targetScore": 88700,
-    "clearRate": 0.1
+    "targetScore": 17200,
+    "clearRate": 0.59
   },
   "52": {
-    "targetScore": 83500,
-    "clearRate": 0.11
+    "targetScore": 18700,
+    "clearRate": 0.57
   },
   "53": {
-    "targetScore": 87300,
-    "clearRate": 0.08
+    "targetScore": 19800,
+    "clearRate": 0.58
   },
   "54": {
-    "targetScore": 88900,
-    "clearRate": 0.07
+    "targetScore": 21100,
+    "clearRate": 0.57
   },
   "55": {
-    "targetScore": 103100,
-    "clearRate": 0.06
+    "targetScore": 30000,
+    "clearRate": 0.54
   },
   "56": {
-    "targetScore": 85300,
-    "clearRate": 0.05
+    "targetScore": 16000,
+    "clearRate": 0.61
   },
   "57": {
-    "targetScore": 86600,
-    "clearRate": 0.05
+    "targetScore": 20200,
+    "clearRate": 0.56
   },
   "58": {
-    "targetScore": 84900,
-    "clearRate": 0.05
+    "targetScore": 24300,
+    "clearRate": 0.55
   },
   "59": {
-    "targetScore": 87200,
-    "clearRate": 0.05
+    "targetScore": 16900,
+    "clearRate": 0.57
   },
   "60": {
-    "targetScore": 91400,
-    "clearRate": 0.05
+    "targetScore": 30400,
+    "clearRate": 0.42
   },
   "61": {
-    "targetScore": 89000,
-    "clearRate": 0.05
+    "targetScore": 19600,
+    "clearRate": 0.55
   },
   "62": {
-    "targetScore": 89000,
-    "clearRate": 0.05
+    "targetScore": 22300,
+    "clearRate": 0.54
   },
   "63": {
-    "targetScore": 98600,
-    "clearRate": 0.05
+    "targetScore": 23300,
+    "clearRate": 0.56
   },
   "64": {
-    "targetScore": 94500,
-    "clearRate": 0.05
+    "targetScore": 22800,
+    "clearRate": 0.56
   },
   "65": {
-    "targetScore": 109200,
-    "clearRate": 0.05
+    "targetScore": 37200,
+    "clearRate": 0.43
   },
   "66": {
-    "targetScore": 100900,
-    "clearRate": 0.05
+    "targetScore": 19900,
+    "clearRate": 0.57
   },
   "67": {
-    "targetScore": 96700,
-    "clearRate": 0.05
+    "targetScore": 22900,
+    "clearRate": 0.55
   },
   "68": {
-    "targetScore": 99600,
-    "clearRate": 0.05
+    "targetScore": 33600,
+    "clearRate": 0.37
   },
   "69": {
-    "targetScore": 101900,
-    "clearRate": 0.05
+    "targetScore": 21900,
+    "clearRate": 0.55
   },
   "70": {
-    "targetScore": 101600,
-    "clearRate": 0.05
+    "targetScore": 36800,
+    "clearRate": 0.29
   },
   "71": {
-    "targetScore": 110300,
-    "clearRate": 0.05
+    "targetScore": 23800,
+    "clearRate": 0.53
   },
   "72": {
-    "targetScore": 105800,
-    "clearRate": 0.05
+    "targetScore": 25000,
+    "clearRate": 0.54
   },
   "73": {
-    "targetScore": 113400,
-    "clearRate": 0.05
+    "targetScore": 28800,
+    "clearRate": 0.53
   },
   "74": {
-    "targetScore": 111800,
-    "clearRate": 0.05
+    "targetScore": 27900,
+    "clearRate": 0.51
   },
   "75": {
-    "targetScore": 121000,
-    "clearRate": 0.05
+    "targetScore": 40600,
+    "clearRate": 0.47
   },
   "76": {
-    "targetScore": 113800,
-    "clearRate": 0.05
+    "targetScore": 25900,
+    "clearRate": 0.53
   },
   "77": {
-    "targetScore": 113300,
-    "clearRate": 0.05
+    "targetScore": 26800,
+    "clearRate": 0.53
   },
   "78": {
-    "targetScore": 109400,
-    "clearRate": 0.05
+    "targetScore": 38400,
+    "clearRate": 0.35
   },
   "79": {
-    "targetScore": 119700,
-    "clearRate": 0.05
+    "targetScore": 26200,
+    "clearRate": 0.52
   },
   "80": {
-    "targetScore": 118700,
-    "clearRate": 0.05
+    "targetScore": 42400,
+    "clearRate": 0.3
   },
   "81": {
-    "targetScore": 119400,
-    "clearRate": 0.05
+    "targetScore": 26000,
+    "clearRate": 0.54
   },
   "82": {
-    "targetScore": 124400,
-    "clearRate": 0.05
+    "targetScore": 32700,
+    "clearRate": 0.48
   },
   "83": {
-    "targetScore": 123400,
-    "clearRate": 0.05
+    "targetScore": 30300,
+    "clearRate": 0.51
   },
   "84": {
-    "targetScore": 121500,
-    "clearRate": 0.05
+    "targetScore": 29900,
+    "clearRate": 0.52
   },
   "85": {
-    "targetScore": 139400,
-    "clearRate": 0.05
+    "targetScore": 45000,
+    "clearRate": 0.39
   },
   "86": {
-    "targetScore": 124500,
-    "clearRate": 0.05
+    "targetScore": 26800,
+    "clearRate": 0.54
   },
   "87": {
-    "targetScore": 127800,
-    "clearRate": 0.05
+    "targetScore": 29600,
+    "clearRate": 0.53
   },
   "88": {
-    "targetScore": 131800,
-    "clearRate": 0.04
+    "targetScore": 41100,
+    "clearRate": 0.35
   },
   "89": {
-    "targetScore": 130500,
-    "clearRate": 0.04
+    "targetScore": 27800,
+    "clearRate": 0.52
   },
   "90": {
-    "targetScore": 130800,
-    "clearRate": 0.05
+    "targetScore": 44900,
+    "clearRate": 0.29
   },
   "91": {
-    "targetScore": 133100,
-    "clearRate": 0.04
+    "targetScore": 33100,
+    "clearRate": 0.51
   },
   "92": {
-    "targetScore": 130100,
-    "clearRate": 0.04
+    "targetScore": 34600,
+    "clearRate": 0.47
   },
   "93": {
-    "targetScore": 130100,
-    "clearRate": 0.05
+    "targetScore": 33700,
+    "clearRate": 0.51
   },
   "94": {
-    "targetScore": 131800,
-    "clearRate": 0.03
+    "targetScore": 38200,
+    "clearRate": 0.44
   },
   "95": {
-    "targetScore": 158600,
-    "clearRate": 0.03
+    "targetScore": 49600,
+    "clearRate": 0.31
   },
   "96": {
-    "targetScore": 140900,
-    "clearRate": 0.04
+    "targetScore": 29100,
+    "clearRate": 0.52
   },
   "97": {
-    "targetScore": 135600,
-    "clearRate": 0.02
+    "targetScore": 45700,
+    "clearRate": 0.31
   },
   "98": {
-    "targetScore": 133000,
-    "clearRate": 0.01
+    "targetScore": 32700,
+    "clearRate": 0.49
   },
   "99": {
-    "targetScore": 141800,
-    "clearRate": 0.04
+    "targetScore": 52100,
+    "clearRate": 0.27
   }
 };

@@ -12,6 +12,7 @@ import {
   DAILY_TASKS,
   FACILITIES,
   calcRunCash,
+  TASK_MIN_HANDLED,
   emptyFacilities,
   getFacilityDef,
   upgradeCost,
@@ -243,8 +244,8 @@ export function totalStars(data: SaveData): number {
   return sum;
 }
 
-/** 章节解锁所需累计星章（10 章共 99 关，满星 297；中后期按均星 ~1.9★ 递进确保可全通）。 */
-export const CHAPTER_STARS = [0, 12, 30, 50, 72, 95, 115, 135, 155, 175];
+/** 章节解锁所需累计星章（前两次解锁不变，中后期每章再积累 17 星，允许 B、A 混合推进）。 */
+export const CHAPTER_STARS = [0, 12, 30, 48, 65, 82, 99, 116, 133, 150];
 
 export function isChapterUnlocked(data: SaveData, chapter: number): boolean {
   const need = CHAPTER_STARS[chapter - 1] ?? 0;
@@ -271,6 +272,25 @@ export function highestUnlockedLevel(data: SaveData, totalLevels = TOTAL_LEVELS)
   return latest;
 }
 
+/** 主线遇到星章门槛或全通后，优先推荐最早的一星关，再补二星关。 */
+export function campaignGoal(data: SaveData) {
+  const latest = highestUnlockedLevel(data);
+  const stars = totalStars(data);
+  const cleared = data.records[latest]?.stars >= 1;
+  const finished = cleared && latest === TOTAL_LEVELS;
+  const nextChapter = Math.ceil((latest + 1) / 10);
+  const gap = cleared && !finished ? Math.max(0, CHAPTER_STARS[nextChapter - 1] - stars) : 0;
+  let replay = 0;
+  if (gap || finished) {
+    for (let id = 1; id <= latest; id++) {
+      const count = data.records[id]?.stars;
+      if (count === 1 || (count === 2 && !replay)) replay = id;
+      if (count === 1) break;
+    }
+  }
+  return { latest, recommended: replay || latest, replay, gap, nextChapter, finished, stars };
+}
+
 /** 教学时停记录：避免重玩关卡或已看过教学时再次打断节奏。 */
 export function hasSeenTutorial(data: SaveData, kind: TutorialKind): boolean {
   return data.tutorialsSeen.includes(kind);
@@ -286,6 +306,33 @@ export function resetTutorialsSeen(data: SaveData): void {
   if (data.tutorialsSeen.length === 0) return;
   data.tutorialsSeen = [];
   writeSave(data);
+}
+
+/** 按实际卡点和已解锁进度建议下一次投资。建议不修改余额或可购买状态。 */
+export function recommendUpgrade(data: SaveData, need?: FacilityId) {
+  const stage = highestUnlockedLevel(data);
+  const levels = data.facilities;
+  const order: FacilityId[] = stage <= 10 ? ['shelf','conveyor']
+    : stage <= 20 ? ['scanner','packTable','conveyor','shelf']
+    : stage <= 30 ? ['conveyor','shelf','packTable','scanner','basket']
+    : stage <= 40 ? ['clerk','basket','conveyor','shelf','scanner','packTable']
+    : stage <= 50 ? ['scanner','conveyor','clerk','basket','packTable','shelf']
+    : stage <= 70 ? ['conveyor','clerk','basket','scanner','packTable','shelf']
+    : ['shelf','conveyor','scanner','packTable','clerk','basket'];
+  // 同一阶段先补低等级，避免把预算连续投入同一项。扫码枪从 14 关开始生效。
+  // 41–50 关先将扫码与传送带补到三级，避免低等级店员、篮子连续占用预算。
+  const focus = (id: FacilityId) => stage >= 41 && stage <= 50 &&
+    (id === 'scanner' || id === 'conveyor') && levels[id] < 3;
+  order.sort((a,b) => Number(focus(b)) - Number(focus(a)) || levels[a] - levels[b]);
+  if (stage >= 31 && stage <= 40 && !levels.clerk) order.unshift('clerk');
+  if (need) order.unshift(need);
+  for (const id of order) {
+    if (id === 'scanner' && stage < 14) continue;
+    const cost = upgradeCost(id, levels[id]);
+    if (cost === null) continue;
+    return {id, name:getFacilityDef(id).name, cost, saving:data.cash < cost, targeted:id === need};
+  }
+  return null;
 }
 
 export interface AffordableUpgradeInfo {
@@ -423,8 +470,11 @@ export function ensureDailyTasks(data: SaveData, now = new Date()): DailyTaskSta
 }
 
 export function recordDailyTaskProgress(data: SaveData, s: Settlement, now = new Date()): void {
+  if (s.manualHandled === 0) return;
   const state = ensureDailyTasks(data, now);
-  state.progress.runs3 = Math.min(3, state.progress.runs3 + 1);
+  if (s.manualHandled >= TASK_MIN_HANDLED) {
+    state.progress.runs3 = Math.min(3, state.progress.runs3 + 1);
+  }
   if (s.maxCombo > state.progress.combo15) {
     state.progress.combo15 = Math.min(15, s.maxCombo);
   }
@@ -481,15 +531,15 @@ export function claimCheckIn(data: SaveData, now = new Date()): CheckInDayReward
 // ---------- 30 种包裹图鉴解锁（策划案 7） ----------
 
 /**
- * 按本局遇到过的包裹类型解锁新图鉴（每次最多解锁 `maxPerRun` 种以保持持续收集节奏）。
+ * 按本局手动处理成功的包裹类型解锁新图鉴（每次最多解锁 `maxPerRun` 种以保持持续收集节奏）。
  * 每解锁 1 种自动发放 +20 好评。
  */
 export function unlockCodexFromKinds(
   data: SaveData,
-  encounteredKinds: Iterable<PackageKind>,
+  manualKinds: Iterable<PackageKind>,
   maxPerRun = 2,
 ): CodexEntry[] {
-  const kindSet = new Set(encounteredKinds);
+  const kindSet = new Set(manualKinds);
   if (kindSet.size === 0) return [];
   const unlocked: CodexEntry[] = [];
   for (const entry of CODEX_ENTRIES) {
@@ -516,18 +566,19 @@ export function grantRunMetaRewards(
   chapter: number,
   levelId: number,
   settlement: Settlement,
-  encounteredKinds: Iterable<PackageKind>,
+  manualKinds: Iterable<PackageKind>,
   now = new Date(),
 ): RunMetaRewardSummary {
+  if (settlement.manualHandled === 0) return { cashEarned: 0, unlockedCodex: [], praiseFromCodex: 0 };
   const priorClears = data.levelClears[levelId] ?? 0;
-  const cashEarned = calcRunCash(chapter, settlement.grade, priorClears);
+  const cashEarned = calcRunCash(chapter, settlement.grade, priorClears, settlement.manualHandled);
   data.cash += cashEarned;
   if (settlement.cleared) {
     data.levelClears[levelId] = priorClears + 1;
   }
 
   recordDailyTaskProgress(data, settlement, now);
-  const unlockedCodex = unlockCodexFromKinds(data, encounteredKinds, 2);
+  const unlockedCodex = unlockCodexFromKinds(data, manualKinds, 2);
   const praiseFromCodex = unlockedCodex.reduce((sum, e) => sum + e.rewardPraise, 0);
   writeSave(data);
   return { cashEarned, unlockedCodex, praiseFromCodex };
@@ -573,23 +624,27 @@ export interface DailyEndlessSummary {
 export function recordDailyEndless(
   data: SaveData,
   settlement: Settlement,
-  encounteredKinds: Iterable<PackageKind>,
+  manualKinds: Iterable<PackageKind>,
   now = new Date(),
 ): DailyEndlessSummary {
   const today = ensureDailyEndlessToday(data, now);
+  if (settlement.manualHandled === 0) {
+    return {
+      dateKey: today.date, isNewDailyBest: false, isNewAllTimeBest: false,
+      cashEarned: 0, todayBest: today.bestScore, allTimeBest: data.dailyEndless.allTime.bestScore,
+      attemptsToday: today.attempts, unlockedCodex: [], praiseFromCodex: 0,
+    };
+  }
   const priorAttempts = today.attempts;
   today.attempts += 1;
 
+  // 榜单上的时间、连击和打包数必须来自最高分的同一局。
   const isNewDailyBest = settlement.score > today.bestScore;
   if (isNewDailyBest) {
     today.bestScore = settlement.score;
     today.bestDuration = settlement.duration;
     today.bestCombo = settlement.maxCombo;
     today.bestPacks = settlement.packs;
-  } else {
-    if (settlement.duration > today.bestDuration) today.bestDuration = settlement.duration;
-    if (settlement.maxCombo > today.bestCombo) today.bestCombo = settlement.maxCombo;
-    if (settlement.packs > today.bestPacks) today.bestPacks = settlement.packs;
   }
 
   const isNewAllTimeBest = settlement.score > data.dailyEndless.allTime.bestScore;
@@ -605,7 +660,7 @@ export function recordDailyEndless(
   data.cash += cashEarned;
 
   recordDailyTaskProgress(data, settlement, now);
-  const unlockedCodex = unlockCodexFromKinds(data, encounteredKinds, 2);
+  const unlockedCodex = unlockCodexFromKinds(data, manualKinds, 2);
   const praiseFromCodex = unlockedCodex.reduce((sum, e) => sum + e.rewardPraise, 0);
   writeSave(data);
 

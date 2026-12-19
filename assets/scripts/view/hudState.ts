@@ -1,5 +1,6 @@
 import { DAILY_THEMES } from '../core/daily';
 import type { Game } from '../core/game';
+import { gradeTargets, S_MAX_OVERFLOW } from '../core/levels';
 
 /** 判负和计分是两件事。教学关仍参与原有倍率计算，但不显示爆仓预警。 */
 export function overflowState(game: Game) {
@@ -20,12 +21,15 @@ export function hudClock(game: Game) {
   return { text: sec + 's', last: sec <= 10 };
 }
 
-// 星级只是一条分数线。爆仓与时间是否结束仍由 Game.settle 判断。
-export function scoreTrack(score:number,target:number) {
-  const threshold=Math.ceil(target*.6);
-  const passed=score>=threshold;
-  return {passed,threshold,ratio:Math.max(0,Math.min(1,score/Math.max(1,target))),
-    label:!passed?'过关分 '+threshold:'目标 '+target};
+// 进度条始终使用同一刻度，过线后只切换追分提示，不让进度倒退。
+export function scoreTrack({score,level,manualHandled,overflow}:Pick<Game,'score'|'level'|'manualHandled'|'overflow'>) {
+  const {B,A,S}=gradeTargets(level);
+  const needsManual=score>=B && manualHandled===0;
+  const passed=score>=B && !needsManual;
+  const label=needsManual?'需手动分拣':!passed?'过关分 '+B:score<A?'A 线 '+A:
+    overflow>S_MAX_OVERFLOW?'A 级 · 溢出超限':score<S?'S 线 '+S:'已达 S 线';
+  return {passed,label,ratio:Math.max(0,Math.min(1,score/Math.max(1,S))),
+    marks:[B,A].map(value=>({at:value/Math.max(1,S),lit:passed&&score>=value}))};
 }
 
 /** 公告和胶囊使用同一套安全区。预留最多 2% 的弹性余量。 */

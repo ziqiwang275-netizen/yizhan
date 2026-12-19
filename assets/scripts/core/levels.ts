@@ -44,7 +44,7 @@ export const BELT_TIME_MIN = 2.0;
 // ---------- 局内道具（策划案 5.1） ----------
 
 /** 喘息：传送带暂停时长（秒）。 */
-export const BREATH_DURATION = 10;
+export const BREATH_DURATION = 5;
 
 /** 帮手：一次使用可自动上架的件数（5 件连飞上架，强爽感且易触发打包链）。 */
 export const HELPER_COUNT = 5;
@@ -437,37 +437,57 @@ function lerp(a: number, b: number, t: number): number {
 }
 
 /**
- * 第 11–99 关的参数公式（第 2–10 章；第 10 章为 9 关，第 99 关为终极总 Boss）。
- *
- * 难度沿四个维度逐章递增：
- * 1. 到达间隔：1.06 s → 0.46 s（严格保障峰值 beltTime ≥ 2.0s 硬约束）
- * 2. 分区与格数：4×4 → 6×6（第 61 关起 6 区全开）
- * 3. 7 大装置全线引入：L14 遮挡、L24 超重、L33 急件、L42 退货、L51 双传送带
- * 4. 波次峰值与事件频率：峰值 ×1.36 → ×1.48，事件 0 → 3 次
+ * P06 每章给出基础局长以及各关的出件间隔（秒）。
+ * P08.1 单带后段按保护后的实际处理量标定，保留两次高峰与章末三波。
+ * 第 5、8 关提速，第 6、9 关回落，章末三波压轴。终章只有 9 关，
+ * 第 98 关留作最后一次缓冲。教学、扩区和换格时优先留出适应时间。
  */
+const CHAPTER_PACE = [
+  { seconds: 65, intervals: [1.45, 1.43, 1.42, 1.46, 1.43, 1.46, 1.42, 1.42, 1.46, 1.43] },
+  { seconds: 70, intervals: [1.43, 1.41, 1.39, 1.43, 1.39, 1.43, 1.39, 1.38, 1.42, 1.41] },
+  { seconds: 75, intervals: [1.37, 1.34, 1.39, 1.32, 1.28, 1.37, 1.31, 1.29, 1.35, 1.32] },
+  { seconds: 80, intervals: [1.29, 1.32, 1.26, 1.23, 1.27, 1.28, 1.21, 1.25, 1.26, 1.27] },
+  { seconds: 85, intervals: [1.28, 1.21, 1.18, 1.16, 1.12, 1.24, 1.15, 1.11, 1.2, 1.09] },
+  { seconds: 90, intervals: [1.19, 1.15, 1.13, 1.11, 1.08, 1.17, 1.11, 1.06, 1.15, 1.065] },
+  { seconds: 95, intervals: [1.15, 1.12, 1.1, 1.09, 1.04, 1.14, 1.09, 1.02, 1.13, 1.045] },
+  { seconds: 100, intervals: [1.13, 1.09, 1.08, 1.06, 1.05, 1.12, 1.06, 1.045, 1.1, 1.045] },
+  { seconds: 105, intervals: [1.11, 1.07, 1.05, 1.04, 1.055, 1.1, 1.045, 1.09, 1.05] },
+];
+
+function laterPace(n: number, chapter: number, inChapter: number, tutorial: boolean) {
+  const { seconds, intervals } = CHAPTER_PACE[chapter - 2];
+  const spawnInterval = intervals[inChapter - 1];
+  const boss = n === TOTAL_LEVELS || inChapter === 10;
+  const surge = inChapter === 5 || (chapter === 10 ? inChapter === 7 : inChapter === 8);
+  const rest = tutorial || inChapter === 1 || inChapter === 6 || (chapter === 10 ? inChapter === 8 : inChapter === 9);
+  const duration = seconds + (boss ? 10 : surge ? 5 : 0);
+  const peak = Number((RUSH_WAVE_THRESHOLD + (chapter - 2) * .01).toFixed(2));
+  // 首次接触新机制先走一轮平稳波次。双带教学在后段保留一次短爆单。
+  const regular = Number(((rest ? 1.15 : 1.22) + (chapter - 2) * .015).toFixed(2));
+  // 末两章高峰更快，缩短连续爆单时间，让积压有机会在下一波前清完。
+  const recovery = chapter >= 9 ? .02 : 0;
+  const rates = boss
+    ? [[0, 1], [.2, 1.22], [.34, 1], [.48, RUSH_WAVE_THRESHOLD], [.62 - recovery, .96], [.8, peak]]
+    : surge
+    ? [[0, 1], [.26, RUSH_WAVE_THRESHOLD], [.43 - recovery, .95], [.7, peak], [.87 - recovery, 1]]
+    : [[0, 1], [.3, regular - .06], [.44, .96], [.72, n === 51 ? RUSH_WAVE_THRESHOLD : regular], [.88, 1]];
+  // P08.3 只提前两个高峰的起点，保留原结束时间、局长和章末预热波。
+  const pressure = chapter >= 6 && (boss || surge);
+  // 后三章基础间隔已经很短，过度提速会使零设施局爆仓，同时给高设施局送分。
+  const multiplier = chapter <= 7 ? 1.03 : 1.01;
+  const waves: Wave[] = rates.map(([at, rate]) =>
+    pressure && rate >= RUSH_WAVE_THRESHOLD
+      ? { at: at - 1 / duration, rate: Number((rate * multiplier).toFixed(3)) }
+      : { at, rate: Number(rate.toFixed(2)) });
+  return { duration, spawnInterval, waves };
+}
+
 function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
   const chapter = Math.ceil(n / 10);
   const inChapter = ((n - 1) % 10) + 1;
-  const t = (n - 11) / 88; // 0..1，跨第 11–99 关
-
-  // 到达间隔按 10 章 99 关平滑延展：
-  // 终章底部精准锁在 0.68s（高手无道具极限通关率 30%–50%，绝不倒挂），
-  // 普通/熟练玩家需依靠驿站升级与道具救场攻克中后期高潮关卡。
-  // 最慢峰值（L99）beltTime = 7 × (0.68 / 1.44) = 3.31s ≥ 2.0s。
-  const spawnInterval =
-    n <= 20 ? lerp(1.06, 1.01, (n - 11) / 9)
-    : n <= 30 ? lerp(1.00, 0.95, (n - 21) / 9)
-    : n <= 40 ? lerp(0.94, 0.89, (n - 31) / 9)
-    : n <= 50 ? lerp(0.88, 0.84, (n - 41) / 9)
-    : n <= 60 ? lerp(0.83, 0.79, (n - 51) / 9)
-    : n <= 70 ? lerp(0.78, 0.75, (n - 61) / 9)
-    : n <= 80 ? lerp(0.74, 0.72, (n - 71) / 9)
-    : n <= 90 ? lerp(0.71, 0.69, (n - 81) / 9)
-    : lerp(0.69, 0.68, (n - 91) / 8);
-
+  const t = (n - 11) / 88;
   const zones = n <= 35 ? 4 : n <= 55 ? 5 : 6;
   const slotsPerZone = n <= 25 ? 4 : n <= 55 ? 5 : 6;
-  const duration = Math.round(lerp(95, 150, t) / 5) * 5;
 
   const large = Number(lerp(0.11, 0.16, t).toFixed(3));
   const fragile = Number(lerp(0.08, 0.12, t).toFixed(3));
@@ -491,28 +511,6 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
 
   const type: LevelConfig['type'] =
     n === TOTAL_LEVELS || inChapter === 10 ? 'boss' : inChapter === 5 ? 'rush' : 'normal';
-
-  // 波次结构差异化：
-  // - Boss 关（每章第 10 关与第 99 关）：三波压轴阶梯爆单潮，节奏张力更强
-  // - 常规 / 冲分关：双爆单高峰波次，制造「险象环生 → 道具救场 → 连锁翻盘」节奏
-  const peak = Number(lerp(1.36, 1.44, t).toFixed(2));
-  const midPeak = Number(Math.max(1.35, peak * 0.96).toFixed(2));
-  const waves: Wave[] =
-    type === 'boss'
-      ? [
-          { at: 0, rate: 1.0 },
-          { at: 0.22, rate: Number(Math.max(1.35, peak * 0.92).toFixed(2)) },
-          { at: 0.44, rate: 1.02 },
-          { at: 0.56, rate: midPeak },
-          { at: 0.72, rate: 1.04 },
-          { at: 0.80, rate: peak },
-        ]
-      : [
-          { at: 0, rate: 1.0 },
-          { at: 0.28, rate: midPeak },
-          { at: 0.55, rate: 1.04 },
-          { at: 0.72, rate: peak },
-        ];
 
   // 事件：前 14 关无，15–30 关 1 次，31–70 关 2 次，71–99 关 3 次；终极总 Boss L99 终盘追加正面团购爆发
   const events: LevelEvent[] = [];
@@ -540,6 +538,8 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
     : n === 51 ? 'dual_belt'
     : undefined;
 
+  const { duration, spawnInterval, waves } = laterPace(n, chapter, inChapter, !!tutorial);
+
   // 终极总 Boss（L99）开局双列差 1 件满，开局 3 秒即享 DOUBLE! 双连开场高燃仪式感
   const prefill =
     n === TOTAL_LEVELS
@@ -556,7 +556,7 @@ function buildLater(n: number): Omit<LevelConfig, 'rescueInterval'> {
     duration,
     zones,
     slotsPerZone,
-    spawnInterval: Number(spawnInterval.toFixed(3)),
+    spawnInterval,
     belts,
     targetScore: 0,
     packageMix,
@@ -592,6 +592,14 @@ export const CHAPTER_COUNT = 10;
 
 /** 全关卡满星章上限（99 × 3 = 297）。 */
 export const MAX_STARS = TOTAL_LEVELS * 3;
+
+/** P08.3：保留通关和二星线。后期按章缩小三星分差，仍要求至多漏一件。 */
+const S_PERCENT = [150, 130, 120, 115, 115, 110, 108, 105, 104, 104];
+export const S_MAX_OVERFLOW = 1;
+export function gradeTargets(level: Pick<LevelConfig, 'targetScore' | 'chapter'>) {
+  const { targetScore: A, chapter } = level;
+  return { B: Math.ceil(A * 60 / 100), A, S: Math.ceil(A * (S_PERCENT[chapter - 1] ?? 150) / 100) };
+}
 
 /** 全部 99 关（第 1–10 关手工配置，第 11–99 关公式生成）。 */
 export const LEVELS: LevelConfig[] = [

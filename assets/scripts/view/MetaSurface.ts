@@ -117,7 +117,7 @@ export function stationery(root: Node,f: Frame,menu=false,cacheText=menu) {
   }
   // B48 结算和弹窗共用主键、次键和取消键，禁用状态仍由调用方传入。
   function ticketBtn(key:string,label:string,x:number,y:number,width:number,h:number,action:()=>void,
-    style:'coral'|'mint'|'cream'|'quiet',sym:string,off=false,small=false) {
+    style:'coral'|'mint'|'cream'|'quiet',sym:string,off=false,small=false,centerText=false) {
     control(key,x,y,width,h,off,action,()=>{
       const cy=y+h/2-1,primary=style==='coral',quiet=style==='quiet';
       if(off||quiet) {
@@ -135,7 +135,9 @@ export function stationery(root: Node,f: Frame,menu=false,cacheText=menu) {
         else icon(sym,ix,cy,small?21:Math.min(h*.53,27));
       }
       const inset=sym?(small?36:48):10;
-      txt(label,x+(width+inset-10)/2,cy,small?16:primary?20:17,off?'#705137':quiet?'#73371f':ink,width-inset-10);
+      // 结算键的图标固定靠左，两侧留相同空间，让文案对齐整键中线。
+      const right=centerText?inset:10;
+      txt(label,x+(width+inset-right)/2,cy,small?16:primary?20:17,off?'#705137':quiet?'#73371f':ink,width-inset-right);
     });
   }
   function line(x:number,y:number,X:number,Y:number,color='#ae7748') {

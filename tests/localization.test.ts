@@ -56,3 +56,14 @@ test('B46 事件名称独立于秒数，题目提示与解压计数分开翻译'
   ]) assert.equal(uiText(zh),en);
   setLanguage('zh');
 });
+
+test('P07 · 中英文追分、补星和模拟榜提示',()=>{
+  setLanguage('en');
+  try{
+    for(const phrase of ['本章 23 / 30','补星 · 第 2 关','A 级 · 溢出超限','距 S 级还差 750 分',
+      '全 297 星达成！','白银快手 · 距黄金站长还差 500 分','模拟榜第 11 名 · 超越 0%',
+      '2026-12-18 · 模拟榜 · 无设施加成','距「午夜拆箱猫」还差 100 分','当前 800 分 · 已达 S 线']){
+      assert.doesNotMatch(uiText(phrase),/[一-鿿]/);
+    }
+  }finally{setLanguage('zh');}
+});

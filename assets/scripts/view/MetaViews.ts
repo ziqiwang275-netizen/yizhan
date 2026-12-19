@@ -2,15 +2,15 @@ import { uiText, english } from './localization';
 /** B47 配送票、经营卡和收藏册，只向 AppFlow 返回已有动作。 */
 import type { Node } from 'cc';
 import { getSortTheme, sortThemeForChapter } from '../core/categories';
-import { buildDailyLeaderboard, buildDailyLevel, dailyRankTier } from '../core/daily';
-import { chapterLevels, CHAPTER_COUNT } from '../core/levels';
+import { buildDailyLeaderboard, buildDailyLevel, dailyRankTier, nextDailyTier } from '../core/daily';
+import { chapterLevels, CHAPTER_COUNT, gradeTargets, MAX_STARS } from '../core/levels';
 import {
   CHECK_IN_REWARDS, CODEX_ENTRIES, CODEX_REWARD_PRAISE, DAILY_TASKS, FACILITIES,
   upgradeCost, type DailyTaskId, type FacilityId,
 } from '../core/meta';
 import {
   canCheckInToday, checkInCycleDay, CHAPTER_STARS, ensureDailyEndlessToday, ensureDailyTasks,
-  highestUnlockedLevel, isDailyTaskClaimable, isUnlocked, todayKey, totalStars, type SaveData,
+  recommendUpgrade, campaignGoal, isDailyTaskClaimable, isUnlocked, todayKey, type SaveData,
 } from '../platform/storage';
 import type { Frame } from './layout';
 import { briefEffect, entries, shelf, tabs, type CodexFilter } from './metaLayout';
@@ -23,17 +23,21 @@ export function buildLevelsScreen(root: Node,f: Frame,save: SaveData,ch: number,
   change: (chapter:number)=>void, start: (id:number)=>void,back: ()=>void) {
   const {w,c,n,tiny,levelH:h,buttons,btn,txt,icon,box,disk,tile,slab,control,line,chip}=
     surface(root,f,save,'第 '+ch+' 章 · '+name,'flag',back);
-  const stars=totalStars(save), threshold=CHAPTER_STARS[ch-1], need=max(0,threshold-stars);
-  const current=highestUnlockedLevel(save);
+  const {stars,recommended:current,replay,gap}=campaignGoal(save);
+  const threshold=CHAPTER_STARS[ch-1], need=max(0,threshold-stars);
+  const chapter=chapterLevels(ch);
+  const earned=chapter.reduce((sum,l)=>sum+(save.records[l.id]?.stars??0),0);
   const theme=getSortTheme(sortThemeForChapter(ch)).badge.split(' ').pop()!;
   btn('prior','上章',12,n,83,48,()=>change(ch-1),'cream','prev',ch===1);
   btn('later','下章',w-95,n,83,48,()=>change(ch+1),'cream','next',ch===CHAPTER_COUNT);
   box(101,n,w-202,48,12,'#124a3d');
   txt(theme,c,n+12,16,white,w-212);
   icon('star',c-(need?61:41),n+34,19);
-  txt(need?stars+' / '+threshold+' · 差 '+need:stars+' 星章',c+10,n+34,15,gold,w-232);
-  chapterLevels(ch).forEach((level,i)=>{
-    const {id,type,duration,targetScore}=level;
+  const progress=need?stars+' / '+threshold+' · 差 '+need:gap?'补星 · 差 '+gap:
+    stars===MAX_STARS?'全 '+MAX_STARS+' 星':'本章 '+earned+' / '+chapter.length*3;
+  txt(progress,c+10,n+34,15,gold,w-232);
+  chapter.forEach((level,i)=>{
+    const {id,type,duration}=level;
     const wide=id===99,b=wide?w-24:(w-32)/2,x=12+i%2*(b+8),y=n+56+Math.floor(i/2)*(h+8);
     const active=id===current,open=isUnlocked(save,id),rec=save.records[id];
     const stub=wide?102:tiny?56:65,sep=x+b-stub,m=(x+sep)/2,rx=sep+stub/2-1;
@@ -60,12 +64,14 @@ export function buildLevelsScreen(root: Node,f: Frame,save: SaveData,ch: number,
       txt(tag==='普通'?duration+'s':tag+' · '+duration+'s',m,y+h*.507,15,open?'#73371f':'#395444',main);
       const targetW=min(main,wide?145:120);
       if(open)box(m-targetW/2,y+h*.748-10.5,targetW,21,7,active?'#fff2c9':'#c5e6c595');
-      txt('目标 '+targetScore,m,y+h*.748,16,pine,targetW-3);
+      const {B,A,S}=gradeTargets(level);
+      const goal=!rec?'B '+B:rec.stars===1?'A '+A:rec.stars===2?'S '+S:'最佳 '+(rec.bestScore??0);
+      txt(goal,m,y+h*.748,16,pine,targetW-3);
       // 终章通关后当前票仍展示真实评级与星章，不能被开始标记覆盖。
       const badgeH=tiny?19:22;
       if(active) {
         const width=min(70,stub-13);
-        chip('当前',rx-width/2,y+h*(rec ? .823 : .73)-badgeH/2,width,pine,white,14,badgeH);
+        chip(replay?'补星':'当前',rx-width/2,y+h*(rec ? .823 : .73)-badgeH/2,width,pine,white,14,badgeH);
       }
       if(!open) {
         icon('lock',rx,y+h*.266,min(33,h*.338));
@@ -89,15 +95,26 @@ export function buildLevelsScreen(root: Node,f: Frame,save: SaveData,ch: number,
   return buttons;
 }
 
-export function buildUpgradesScreen(root:Node,f:Frame,save:SaveData,toast:string|null,buy:(id:FacilityId)=>void,back:()=>void) {
+export function buildUpgradesScreen(root:Node,f:Frame,save:SaveData,toast:string|null,buy:(id:FacilityId)=>void,back:()=>void,need?:FacilityId) {
   const {w,c,n,rh,tiny,upY,upH:b,buttons,txt,icon,slab,box,chip,control}=surface(root,f,save,'驿站升级','upgrade',back);
-  if(toast)txt(toast,c,n+rh+(tiny?13:18),15,white,w-24);
+  const pick=recommendUpgrade(save,need);
+  const reasons:Record<FacilityId,string>={
+    shelf:'差一点过关', conveyor:'高峰积压', scanner:'遮挡件漏出',
+    packTable:'大件较多', clerk:'普通件积压', basket:'溢出爆仓',
+  };
+  const hint=pick && [
+    ...(pick.targeted?[uiText(reasons[pick.id])]:[]),
+    uiText(pick.saving?'攒钱升级':'优先升级')+' '+uiText(pick.name),
+    pick.saving?save.cash+'/'+pick.cost:String(pick.cost),
+  ].join(' · ');
+  if(toast||hint)txt(toast||hint||'',c,n+rh+(tiny?13:18),15,white,w-24);
   FACILITIES.forEach(({id,name,maxLevel},i)=>{
     const y=upY+i*(b+8),cy=y+b/2,level=save.facilities[id]??0,cost=upgradeCost(id,level);
     const ok=cost!==null && save.cash>=cost;
     const s=tiny?42:50,x=s+23,tx=w-(tiny?104:110),bw=w-19-tx,room=tx-x-5;
     const titleY=y+b*.204,nextY=y+b*.756;
     slab('cream',12,y,w-24,b,14);
+    if(pick?.id===id)box(13,y+10,4,b-20,2,pine);
     box(18,cy-s/2,s,s,10,['#c7e7b9','#ffe1a6','#c5e6f2','#ffdeb5','#cee8da','#ccdff0'][i]);
     icon(id,18+s/2,cy-1,s*.92);
     txt(name,x,titleY,17,ink,room-52,'left',16);
@@ -246,7 +263,7 @@ export function buildCodexScreen(root:Node,f:Frame,save:SaveData,filter:CodexFil
   slab('cream',12,detail,w-24,bh,17);
   if(!tiny)icon((known?'card_':'lock_')+active.id,53,detail+bh/2,65);
   const title=known?active.name+'  ·  '+active.trait:'尚未收集  ·  '+active.name;
-  const tip=known?active.quip:'遇到对应包裹并完成对局，解锁后好评 +'+active.rewardPraise;
+  const tip=known?active.quip:'手动处理对应包裹，结算时解锁，好评 +'+active.rewardPraise;
   const a=dx+(w-dx-20)/2;
   txt(title,a,detail+bh*(tiny?.29:.268),16,pine,w-dx-20);
   const detailText=english()&&known?'Collected  ·  +'+active.rewardPraise+' likes':uiText(tip);
@@ -269,7 +286,7 @@ export function buildDailyBoardScreen(root:Node,f:Frame,save:SaveData,start:()=>
   icon(bundle.theme.id,43,y+bh*.23,min(bh*.4,49));
   txt(bundle.theme.title,74,y+bh*.15,21,pine,w-171,'left');
   chip(bundle.seedTag,w-91.5,y+bh*.162-11,69,pine,white,14,22);
-  txt(key+'   ·   无设施加成',74,y+bh*.344,14,muted,w-94,'left');
+  txt(key+' · 模拟榜 · 无设施加成',74,y+bh*.344,14,muted,w-94,'left');
   const rank=board.playerRank;
   const place=rank?'第 '+rank+' 名':today.attempts?'未上榜':'未挑战';
   const stats=[['今日最佳',today.bestScore],['今日排名',place],['历史最高',save.dailyEndless.allTime.bestScore||'--']];
@@ -302,7 +319,10 @@ export function buildDailyBoardScreen(root:Node,f:Frame,save:SaveData,start:()=>
     txt(r.maxCombo,col[3],cy,size,fg,limits[3]);
     txt(r.score,w-23,cy,tiny?15:16,podium||r.isPlayer?'#753511':gold,limits[4],'right');
   });
-  const note=rank?dailyRankTier(today.bestScore).name+(rank>10?'  ·  未进前 10 名':'  ·  今日第 '+rank+' 名'):hints[bundle.theme.id];
+  const next=nextDailyTier(today.bestScore);
+  const goal=next?'距'+next.name+'还差 '+(next.min-today.bestScore)+' 分':
+    '挑战历史最佳 '+(save.dailyEndless.allTime.bestScore+1);
+  const note=rank?dailyRankTier(today.bestScore).name+' · '+goal:hints[bundle.theme.id];
   box(12,bottom-head,w-24,head,7,'#0c4235');
   txt(note,c,bottom-head/2,15,gold,w-32);
   return buttons;

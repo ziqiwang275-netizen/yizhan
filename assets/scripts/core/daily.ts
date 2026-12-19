@@ -4,7 +4,7 @@
  * 设计要点：
  * 1. 同一日期（YYYY-MM-DD）通过确定性哈希生成全局唯一固定种子，所有玩家遭遇完全一致的出件与波次。
  * 2. 每 30 秒提升 1 波，每波后 10 秒进入「爆单狂潮峰值」，严格满足 beltTime ≥ BELT_TIME_MIN 硬约束。
- * 3. 基于当日固定种子确定性生成 9 位同城店长 NPC 榜单，与玩家当日最佳成绩实时合并排序，提供冲榜目标感。
+ * 3. 基于当日固定种子确定性生成 10 位同城店长 NPC 榜单，与玩家当日最佳成绩实时合并排序，提供冲榜目标感。
  */
 
 import { BELT_CAPACITY, BELT_TIME_MIN, DAILY_WAVE_SECONDS, rescueIntervalFor } from './levels';
@@ -179,13 +179,22 @@ export interface DailyTierInfo {
   color: string;
 }
 
-/** 按单局无尽得分评定当日爆单段位勋章（对齐实测各档 bot 得分分布）。 */
+// 以 365 个日期样本校准前两个晋级点，高段位保留长局目标。
+const TIERS: ReadonlyArray<DailyTierInfo & { min: number }> = [
+  { min: 0, name: '青铜分拣员', icon: '🥉', color: '#E09F70' },
+  { min: 4000, name: '白银快手', icon: '🥈', color: '#C7D6F5' },
+  { min: 32000, name: '黄金站长', icon: '🥇', color: '#FF9F43' },
+  { min: 100000, name: '铂金闪电手', icon: '💎', color: '#52E0FF' },
+  { min: 200000, name: '传说爆单王', icon: '👑', color: '#FFD038' },
+];
+
 export function dailyRankTier(score: number): DailyTierInfo {
-  if (score >= 200000) return { name: '传说爆单王', icon: '👑', color: '#FFD038' };
-  if (score >= 100000) return { name: '铂金闪电手', icon: '💎', color: '#52E0FF' };
-  if (score >= 45000) return { name: '黄金站长', icon: '🥇', color: '#FF9F43' };
-  if (score >= 15000) return { name: '白银快手', icon: '🥈', color: '#C7D6F5' };
-  return { name: '青铜分拣员', icon: '🥉', color: '#E09F70' };
+  for (let i = TIERS.length - 1; i > 0; i--) if (score >= TIERS[i].min) return TIERS[i];
+  return TIERS[0];
+}
+
+export function nextDailyTier(score: number) {
+  return TIERS.find(t => t.min > Math.max(0, score));
 }
 
 export interface DailyBoardRow {
@@ -226,7 +235,7 @@ const NPC_NAMES = [
 
 /**
  * 构建今日固定种子的每日无尽爆单 Top 10 排行榜。
- * 9 位 NPC 成绩由当日种子确定性生成；若玩家今日已有成绩则合并排名。
+ * 10 位 NPC 成绩由当日种子确定性生成；若玩家今日已有成绩则合并排名。
  */
 export function buildDailyLeaderboard(
   dateKey: string,
@@ -237,7 +246,7 @@ export function buildDailyLeaderboard(
   const seed = dailySeedFromDateKey(dateKey);
   const rng = new Rng((seed ^ 0x9e3779b9) >>> 0);
 
-  // 洗牌选取 9 个不重复店长名
+  // 洗牌选取 10 个不重复店长名
   const pool = [...NPC_NAMES];
   for (let i = pool.length - 1; i > 0; i--) {
     const j = rng.int(0, i + 1);
@@ -290,8 +299,9 @@ export function buildDailyLeaderboard(
   if (playerBestScore > 0) {
     const fullIdx = entries.findIndex((e) => e.isPlayer);
     playerRank = fullIdx + 1;
-    const beaten = entries.length - 1 - fullIdx;
-    beatPercent = Math.min(99, Math.max(5, Math.round(((beaten + 0.5) / entries.length) * 100)));
+    // 同分时玩家排在前面，但不算严格超越。
+    const beaten = entries.filter(e => e.score < playerBestScore).length;
+    beatPercent = Math.round(beaten * 100 / anchors.length);
     if (fullIdx > 0) {
       const ahead = entries[fullIdx - 1];
       gapToNext = Math.max(1, ahead.score - playerBestScore);

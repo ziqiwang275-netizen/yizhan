@@ -20,7 +20,7 @@ import type { Mode, Settlement } from '../core/types';
 import { RunAdQuota } from '../platform/ad';
 import { sfx } from '../platform/sfx';
 import {
-  CHAPTER_STARS,
+  campaignGoal,
   canCheckInToday,
   claimCheckIn,
   claimDailyTask,
@@ -30,13 +30,11 @@ import {
   hasAffordableFacilityUpgrade,
   hasClaimableDailyTask,
   highestUnlockedLevel,
-  isUnlocked,
   loadSave,
   recordDailyEndless,
   recordRelax,
   recordResult,
   todayKey,
-  totalStars,
   upgradeFacility,
   writeSave,
   type DailyEndlessSummary,
@@ -135,6 +133,7 @@ export class AppFlow extends Component {
   private chapter = 1;
   private relaxTier = 'easy';
   private lastLevelId = 1;
+  private upgradeNeed?: FacilityId;
   private lastResult: Settlement | null = null;
   private lastMetaReward: RunMetaRewardSummary | null = null;
   private lastDailySummary: DailyEndlessSummary | null = null;
@@ -146,6 +145,7 @@ export class AppFlow extends Component {
   private chapterPraise=0;
   private discounted=false;
   private resultNote='';
+  private dailyStarted?:Date;
   private dailyTag='';
   private stamps?: (ms:number)=>void;
   private readonly video=new VideoWait();
@@ -319,7 +319,7 @@ export class AppFlow extends Component {
     this.metaToast = null;
     const root = this.newScreen('home');
     const f = this.frame;
-    const latest = highestUnlockedLevel(this.save);
+    const {recommended:latest,replay,finished} = campaignGoal(this.save);
     const chapter = Math.ceil(latest/10);
     const home = drawHome(root, f, this.save, this.mode, chapter, CHAPTER_NAMES[chapter-1],
       getRelaxTier(this.relaxTier).label);
@@ -339,6 +339,7 @@ export class AppFlow extends Component {
     });
     entry(f.modes[2], () => this.startRelax());
     const title = this.mode === 'daily' ? '进入今日爆单' : this.mode === 'relax' ? '开始解压分拣' :
+      replay?'补星 · 第 '+replay+' 关':finished?'满星 · 重玩终章':
       (latest > 1 || this.save.records[1] ? '继续第 ' : '开始第 ') + latest + ' 关';
     buttons.push({rect:f.start, setPressed:home.start(title), action:() => {
       if (this.mode === 'relax') this.startRelax();
@@ -378,6 +379,7 @@ export class AppFlow extends Component {
       this.metaToast,
       (id: FacilityId) => {
         const res = upgradeFacility(this.save, id);
+        if (res.ok) this.upgradeNeed = undefined;
         this.metaToast = res.ok
           ? `升级成功！已升至 Lv.${res.newLevel}（消耗 ${res.cost} 钞票）`
           : res.reason === 'max_level'
@@ -386,6 +388,7 @@ export class AppFlow extends Component {
         this.showUpgrades();
       },
       () => this.showHome(),
+      this.upgradeNeed,
     );
     this.bindMenuTap(root, buttons);
   }
@@ -512,7 +515,9 @@ export class AppFlow extends Component {
 
   private startDaily(): void {
     this.mode = 'daily';
-    const bundle = buildDailyLevel(todayKey());
+    // 跨午夜仍按开局日的题目结算，重开时再切换种子。
+    this.dailyStarted=new Date();
+    const bundle = buildDailyLevel(todayKey(this.dailyStarted));
     this.dailyTag=bundle.seedTag;
     // 每日无尽爆单榜采用公平竞技（NO_BUFFS + 当日固定种子）
     this.beginGame(new Game(bundle.level, bundle.seed, 'daily', NO_BUFFS), bundle.level.id);
@@ -557,6 +562,7 @@ export class AppFlow extends Component {
     const s = game.settlement;
     if (!s) return;
     this.lastResult = s;
+    this.upgradeNeed = game.upgradeNeed();
     this.lastMetaReward = null;
     this.lastDailySummary = null;
     this.lastSettleMode = game.mode;
@@ -571,19 +577,19 @@ export class AppFlow extends Component {
     if (game.mode === 'relax') {
       recordRelax(this.save, s.packs, s.placed, this.relaxTier);
     } else if (game.mode === 'daily') {
-      const ds = recordDailyEndless(this.save, s, game.encounteredKinds);
+      const ds = recordDailyEndless(this.save, s, game.manualKinds, this.dailyStarted);
       this.lastDailySummary = ds;
       this.lastNewRecord = ds.isNewDailyBest;
     } else {
-      this.discounted=(this.save.levelClears[levelId]??0)>=2;
+      this.discounted=s.cleared&&(this.save.levelClears[levelId]??0)>=2;
       if (s.cleared) {
         this.lastNewRecord = recordResult(this.save, levelId, s.grade, s.stars, s.score);
       }
       const ch = getLevel(levelId)?.chapter ?? 1;
-      const metaRw = grantRunMetaRewards(this.save, ch, levelId, s, game.encounteredKinds);
+      const metaRw = grantRunMetaRewards(this.save, ch, levelId, s, game.manualKinds);
       this.lastMetaReward = metaRw;
 
-      this.chapterPraise=grantChapterPraise(this.save,CHAPTER_CLEAR_PRAISE)*CHAPTER_CLEAR_PRAISE;
+      if (s.cleared) this.chapterPraise=grantChapterPraise(this.save,CHAPTER_CLEAR_PRAISE)*CHAPTER_CLEAR_PRAISE;
     }
     this.homeTime=0;
     this.showSettle();
@@ -594,22 +600,23 @@ export class AppFlow extends Component {
     if(!s)return;
     this.current='settle';
     const mode=this.lastSettleMode, id=this.lastLevelId;
-    const next=mode==='challenge'&&s.cleared?getLevel(id+1):undefined;
-    const gap=next&&!isUnlocked(this.save,id+1)
-      ?Math.max(1,(CHAPTER_STARS[next.chapter-1]??0)-totalStars(this.save)):0;
+    const goal=campaignGoal(this.save);
     const root=this.newScreen(mode==='daily'?'dailySettle':'settle');
     const cash=(this.lastDailySummary??this.lastMetaReward)?.cashEarned??0;
     const ui=drawResult(root,this.frame,{
       mode,levelId:id,tier:getRelaxTier(this.relaxTier).label,save:this.save,s,
-      reward:this.lastMetaReward,daily:this.lastDailySummary,gap,chapterPraise:this.chapterPraise,
-      detail:this.resultDetail,
+      reward:this.lastMetaReward,daily:this.lastDailySummary,goal,chapterPraise:this.chapterPraise,
+      detail:this.resultDetail, need:this.upgradeNeed,
       toggle:()=>{ this.resultDetail=!this.resultDetail; this.showSettle(); },
       record:this.lastNewRecord,discounted:this.discounted,doubled:this.lastDoubleClaimed,
       available:cash>0&&!!this.lastAdQuota?.canUse('double'),note:this.resultNote,
     },{
-      home:()=>this.showHome(),levels:()=>this.showLevels(),board:()=>this.showDailyBoard(),
+      home:()=>this.showHome(),levels:()=>{
+        if(goal.gap||goal.finished)this.chapter=Math.ceil(goal.recommended/10);
+        this.showLevels();
+      },board:()=>this.showDailyBoard(),
       again:()=>mode==='daily'?this.startDaily():mode==='relax'?this.startRelax():this.startLevel(id),
-      next:()=>this.startLevel(id+1),
+      next:()=>this.startLevel(goal.recommended),
       up:()=>{this.metaToast=null;this.showUpgrades();},
       video:()=>this.video.start(root,this.frame,()=>{
         if(this.current!=='settle'||this.lastResult!==s||this.lastDoubleClaimed)return;

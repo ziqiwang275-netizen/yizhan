@@ -36,12 +36,14 @@ import {
   chainMultiplier,
   comboMultiplier,
   effectiveSpawnInterval,
+  gradeTargets,
+  S_MAX_OVERFLOW,
   waveRateAt,
 } from './levels';
 import { getSortTheme, pickZoneItem, type SortTheme } from './categories';
 import { dailyWaveNumber, dailyWaveRateAt, isDailyWaveSurge } from './daily';
 import { Rng } from './rng';
-import { MAX_SLOTS_CAP, NO_BUFFS, type StationBuffs } from './meta';
+import { BELT_PEAK_STEP, MAX_SLOTS_CAP, NO_BUFFS, type FacilityId, type StationBuffs } from './meta';
 import {
   availableSlots,
   canPack,
@@ -78,6 +80,9 @@ import {
 /** 放回传送带时的一次性进度缓冲（占 beltTime 的比例）。 */
 const RELEASE_GRACE = 0.2;
 
+/** 单带积压保护与设施合计最多延长原波次间隔 30%。 */
+const SINGLE_BELT_INTERVAL_CAP = 1.30;
+
 /** 抛锚：传送带停顿 3 秒。 */
 const STALL_DURATION = 3;
 /** 催件：指定分区的兜底出库速度 ×2，持续 10 秒。 */
@@ -110,8 +115,8 @@ export class Game {
   readonly slotsPerZone: number;
   /** 本局溢出失败上限（3..5；不影响 S 级溢出 ≤1 判定）。 */
   readonly overflowLimit: number;
-  /** 本局遇到过的包裹类型（结算时用于图鉴解锁）。 */
-  readonly encounteredKinds = new Set<PackageKind>();
+  /** 仅手动处理成功的种类可解锁图鉴。 */
+  readonly manualKinds = new Set<PackageKind>();
 
   zones: Zone[] = [];
   belt: Package[] = [];
@@ -126,6 +131,7 @@ export class Game {
   maxCombo = 0;
   overflow = 0;
   placed = 0;
+  manualHandled = 0;
   wrong = 0;
   rejected = 0;
   packs = 0;
@@ -163,11 +169,32 @@ export class Game {
   private spawnedCount = 0;
   private pendingVip = 0;
   private clerkTimer = 0;
+  // 只用于本局结束后的经营提示，复活时重新统计。
+  private missedHidden = 0;
+  private normalBacklog = false;
+  private rushBacklog = false;
+  private largeHandled = 0;
+
+  upgradeNeed(): FacilityId | undefined {
+    const s = this.settlement;
+    if (this.mode !== 'challenge' || !s || s.cleared || !s.manualHandled) return;
+    const { B } = gradeTargets(this.level);
+    if (this.missedHidden >= 2) return 'scanner';
+    if (s.failed && s.score >= B) return 'basket';
+    if (this.normalBacklog) return 'clerk';
+    if (this.rushBacklog) return 'conveyor';
+    if (s.failed) return 'basket';
+    if (s.score >= B * .9) return 'shelf';
+    if (this.largeHandled >= 3 && this.largeHandled * 6 >= s.placed) return 'packTable';
+    return;
+  }
   private nextId = 1;
   private nextBelt = 0;
   private readonly itemRng: Rng;
   private readonly scannerRng: Rng;
-  private readonly beltCompensation: number;
+  private readonly beltPackMultiplier: number;
+  private readonly chainWindow: number;
+  private readonly dualBacklogFactor: number;
   private firedEvents = new Set<number>();
   private urgeLeft = new Map<number, number>();
   private stallLeft = 0;
@@ -204,9 +231,12 @@ export class Game {
     // 扫码判定不消耗出件随机数，同种子升级后仍遇到相同的包裹。
     this.scannerRng = new Rng(seed ^ 0x27d4eb2d);
     this.buffs = buffs;
-    // 低级减速也可能少出最后一件。打包分与续链补偿从 9% 起，每级再加 4%，满级仍为 25%。
-    this.beltCompensation = mode === 'challenge' && buffs.peakReduction > 0 && level.waves.some(w => w.rate > 1)
-      ? 1.05 + 0.4 * buffs.peakReduction : 1;
+    // P08.3 只补偿有高峰的闯关。双带积压保护独立按等级计算，仍为每级 6.5%。
+    const beltLevel = buffs.peakReduction / BELT_PEAK_STEP;
+    const compensated = mode === 'challenge' && level.waves.some(w => w.rate > 1) ? beltLevel : 0;
+    this.beltPackMultiplier = 1 + .024 * compensated;
+    this.chainWindow = PACK_CHAIN_WINDOW * (1 + .03 * compensated);
+    this.dualBacklogFactor = 1 + .065 * beltLevel;
     this.slotsPerZone = Math.min(MAX_SLOTS_CAP, level.slotsPerZone);
     this.overflowLimit = Math.max(OVERFLOW_LIMIT, buffs.overflowLimit);
 
@@ -227,7 +257,6 @@ export class Game {
       const zone = this.zones[entry.zone];
       if (!zone) continue;
       for (const kind of entry.kinds) {
-        this.encounteredKinds.add(kind);
         const item = this.resolveItemDisplay(kind, entry.zone);
         push(zone, {
           id: this.nextId++,
@@ -286,17 +315,23 @@ export class Game {
     return this.level.type === 'tutorial';
   }
 
-  /** 当前实际波次倍率。平稳出件不降速，双带积压时例外。 */
+  /** 实际出件倍率。高峰提示仍使用原始波次，积压保护不参与打包分补偿。 */
   get waveRate(): number {
     if (this.mode === 'daily') {
       return dailyWaveRateAt(this.time, this.level.spawnInterval);
     }
     const rate = waveRateAt(this.level.waves, this.time, this.level.duration);
-    if (this.mode !== 'challenge' || !this.buffs.peakReduction) return rate;
+    if (this.mode !== 'challenge') return rate;
     const adjusted = rate - Math.max(0, rate - 1) * this.buffs.peakReduction;
+    // 31–50 关手动处理过包裹后按实时积压保护，降至 3 件即解除。零设施也生效。
+    if (this.beltCount === 1 && this.level.id >= 31 && this.level.id <= 50 &&
+        this.manualHandled > 0 && this.belt.length >= 4) {
+      const extra = Math.min(3, this.belt.length - 3) * 0.05;
+      return Math.max(adjusted / (1 + extra), rate / SINGLE_BELT_INTERVAL_CAP);
+    }
     // 双带同时积压 3 件时保留后期的减速救场。每级延长原间隔 6.5%，清掉积压立即恢复。
     if (this.beltCount === 2 && this.belt.length >= 3) {
-      return Math.min(adjusted, rate / (1 + this.buffs.peakReduction * 0.65));
+      return Math.min(adjusted, rate / this.dualBacklogFactor);
     }
     return adjusted;
   }
@@ -383,6 +418,8 @@ export class Game {
     this.revivedAt = this.time;
     this.belt = [];
     this.overflow = 0;
+    this.missedHidden = 0;
+    this.rushBacklog = this.normalBacklog = false;
     this.stallLeft = Math.max(this.stallLeft, REVIVE_BREATH_DURATION);
     this.phase = 'playing';
     this.settlement = null;
@@ -475,7 +512,7 @@ export class Game {
       return;
     }
     this.scaleSlot = null;
-    this.commitShelfPlacement(pkg, zone, true);
+    this.commitShelfPlacement(pkg, zone, 'scale');
   }
 
   private advanceBelt(dt: number): void {
@@ -486,6 +523,14 @@ export class Game {
       this.spawn();
     }
 
+    if (this.mode === 'challenge' && this.belt.length >= 4) {
+      if (this.rushActive) this.rushBacklog = true;
+      if (!this.normalBacklog) {
+        let normal = 0;
+        for (const p of this.belt) if (!p.dragging && p.kind === 'normal') normal++;
+        this.normalBacklog = normal >= 3;
+      }
+    }
     const step = dt / this.beltTime;
     this.travel += step;
     const remain: Package[] = [];
@@ -510,6 +555,7 @@ export class Game {
       }
 
       if (pkg.progress >= 1) {
+        if (pkg.kind === 'obscured' && !pkg.revealed) this.missedHidden++;
         this.overflow += 1;
       } else {
         remain.push(pkg);
@@ -563,7 +609,6 @@ export class Game {
     } else {
       kind = ALL_KINDS[this.rng.weighted(weights)];
     }
-    this.encounteredKinds.add(kind);
     // 首件仍消耗原来的随机抽取，保证同种子后续分区序列不变。
     const rolledZone = kind === 'return' || kind === 'vip' ? -1 : this.rng.int(0, this.level.zones);
     const zone = openingZone ?? rolledZone;
@@ -597,7 +642,7 @@ export class Game {
 
   /**
    * 局外「店员」设施（策划案 5.2）：
-   * - 按间隔（4.0 / 2.5 / 1.8 秒）自动分拣最靠前的**普通件**
+   * - 按设施表中的间隔自动分拣最靠前的**普通件**
    * - 不处理任何特殊件；正常计连击，不计手动极速奖励
    */
   private advanceClerk(dt: number, reserved?: Package): void {
@@ -714,7 +759,7 @@ export class Game {
   /**
    * 异常箱：处理退货件。计放置分与连击，但**不触发打包、不计打包链**（策划案 3.5）。
    */
-  disposeReturn(id: number): ReturnResult {
+  disposeReturn(id: number, auto = false): ReturnResult {
     if (this.phase !== 'playing') {
       return { accepted: false, reason: 'not_playing', gain: 0, comboBroken: false };
     }
@@ -731,7 +776,7 @@ export class Game {
     }
 
     this.belt.splice(idx, 1);
-    this.placed += 1;
+    this.recordHandled(pkg, !auto);
     this.returnsHandled += 1;
     const gain = this.grantPlaceScore(false);
     return { accepted: true, gain, comboBroken: false };
@@ -751,9 +796,9 @@ export class Game {
 
   /**
    * 使用道具：
-   * - **喘息**：传送带暂停 10 秒（与抛锚取较大值不累加）。
+   * - **喘息**：传送带暂停 5 秒（与抛锚取较大值不累加）。
    * - **清仓（v3.5 方案 B）**：指定非空列**立即打包发货**（计分、计打包链、计打包次数、触发动画，并可立即解冻易碎列）。
-   * - **帮手**：接下来 3 件自动正确处理（含遮挡自动显形、超重自动上架、退货投入异常箱）。
+   * - **帮手**：接下来 5 件自动正确处理（含遮挡自动显形、超重自动上架、退货投入异常箱）。
    */
   useProp(kind: PropKind, zoneIndex?: number): PropResult {
     if (this.phase !== 'playing') return { ok: false, reason: 'not_playing' };
@@ -764,7 +809,7 @@ export class Game {
       // 喘息同时触发 6 秒顺手狂热 ×2：清空传送带绝不亏分，反手打出一波翻盘高分！
       this.flowLeft = Math.max(this.flowLeft, 6);
       this.propsUsed.breath += 1;
-      this.log.push({ time: this.time, shownInHud: true, text: '⏸ 喘息救场：传送带暂停 10 秒 + 6 秒得分 ×2！' });
+      this.log.push({ time: this.time, shownInHud: true, text: `⏸ 喘息救场：传送带暂停 ${BREATH_DURATION} 秒 + 6 秒得分 ×2！` });
       return { ok: true };
     }
 
@@ -795,7 +840,7 @@ export class Game {
       if (pkg === reserved || pkg.dragging) continue;
 
       if (pkg.kind === 'return') {
-        const rr = this.disposeReturn(pkg.id);
+        const rr = this.disposeReturn(pkg.id, true);
         if (rr.accepted) {
           this.helperLeft -= 1;
           return;
@@ -888,7 +933,7 @@ export class Game {
     }
 
     this.belt.splice(idx, 1);
-    return this.commitShelfPlacement(pkg, zone, auto);
+    return this.commitShelfPlacement(pkg, zone, auto ? 'auto' : 'manual');
   }
 
   /** 为 VIP 万能件挑出最优目标列：优先挑选差 1 件即可打包且未锁定的列。 */
@@ -906,10 +951,20 @@ export class Game {
     return bestIdx;
   }
 
-  /** 统一执行货架入列、连击计分与满列打包。 */
-  private commitShelfPlacement(pkg: Package, zone: Zone, auto: boolean): PlaceResult {
-    push(zone, pkg);
+  private recordHandled(pkg: Package, manual: boolean): void {
     this.placed += 1;
+    if (pkg.kind === 'large') this.largeHandled++;
+    if (manual) {
+      this.manualHandled += 1;
+      this.manualKinds.add(pkg.kind);
+    }
+  }
+
+  /** 手动称重只在入列时算一件，自动飞入不享受极速奖励。 */
+  private commitShelfPlacement(pkg: Package, zone: Zone, source: 'auto' | 'manual' | 'scale'): PlaceResult {
+    push(zone, pkg);
+    this.recordHandled(pkg, source !== 'auto');
+    const auto = source !== 'manual';
 
     const fast = !auto && pkg.progress > 0 && pkg.progress <= FAST_PLACE_PROGRESS;
     if (fast) this.fastPlacements += 1;
@@ -958,7 +1013,7 @@ export class Game {
    * free 为 true 表示事件（团购）或清仓道具触发的立即打包（同样计分、计打包链）。
    */
   private doPack(zone: Zone, free: boolean, placeGain = 0, groupOrder = false): number {
-    const chainWindow = PACK_CHAIN_WINDOW * this.beltCompensation;
+    const chainWindow = this.chainWindow;
     const chain = this.time - this.lastPackAt <= chainWindow ? this.chain + 1 : 1;
     this.chain = chain;
     if (chain > this.maxChain) this.maxChain = chain;
@@ -974,7 +1029,7 @@ export class Game {
     const hasLarge = zone.items.some(item => item.kind === 'large');
     const packMult = 1 + this.buffs.packBonus + (hasLarge ? this.buffs.largePackBonus : 0);
     const baseGain = Math.round(
-      PACK_BASE * sizeMult * packMult * this.beltCompensation * chainMult * comboMult * flowMult * alertMult,
+      PACK_BASE * sizeMult * packMult * this.beltPackMultiplier * chainMult * comboMult * flowMult * alertMult,
     );
     const hasVip = zone.items.some((item) => item.kind === 'vip');
     const vipBonus = hasVip ? Math.round(baseGain * VIP_PACK_BONUS_RATE) : 0;
@@ -1011,6 +1066,7 @@ export class Game {
         maxCombo: this.maxCombo,
         overflow: this.overflow,
         placed: this.placed,
+        manualHandled: this.manualHandled,
         wrong: this.wrong,
         rejected: this.rejected,
         packs: this.packs,
@@ -1026,10 +1082,10 @@ export class Game {
       return;
     }
 
-    const { grade, stars } = failed ? { grade: 'C' as Grade, stars: 0 } : this.evaluate();
+    const { grade, stars } = failed || this.manualHandled === 0 ? { grade: 'C' as Grade, stars: 0 } : this.evaluate();
     const cleared = !failed && grade !== 'C';
 
-    const bLine = this.level.targetScore * 0.6;
+    const bLine = gradeTargets(this.level).B;
     const shortfall = cleared ? 0 : Math.max(0, Math.ceil(bLine - this.score));
     const avgPack = this.packs > 0 ? this.packScore / this.packs : PACK_BASE * (this.level.slotsPerZone / 3);
     const packsNeeded = shortfall > 0 ? Math.max(1, Math.ceil(shortfall / Math.max(1, avgPack))) : 0;
@@ -1043,6 +1099,7 @@ export class Game {
       maxCombo: this.maxCombo,
       overflow: this.overflow,
       placed: this.placed,
+      manualHandled: this.manualHandled,
       wrong: this.wrong,
       rejected: this.rejected,
       packs: this.packs,
@@ -1058,10 +1115,10 @@ export class Game {
   }
 
   private evaluate(): { grade: Grade; stars: number } {
-    const target = this.level.targetScore;
-    if (this.score >= target * 1.5 && this.overflow <= 1) return { grade: 'S', stars: 3 };
-    if (this.score >= target) return { grade: 'A', stars: 2 };
-    if (this.score >= target * 0.6) return { grade: 'B', stars: 1 };
+    const { B, A, S } = gradeTargets(this.level);
+    if (this.score >= S && this.overflow <= S_MAX_OVERFLOW) return { grade: 'S', stars: 3 };
+    if (this.score >= A) return { grade: 'A', stars: 2 };
+    if (this.score >= B) return { grade: 'B', stars: 1 };
     return { grade: 'C', stars: 0 };
   }
 }

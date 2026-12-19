@@ -7,7 +7,7 @@ require('../docs/美术预览/v0.0.2/分批制作预览/B39/r01/data.js')
 require('../docs/美术预览/v0.0.2/分批制作预览/B39/r01/time.js')
 const root=process.argv[3],before=process.argv[4]==='before'
 const cases={
- urge:[400,810,1650,3250,10650],manual:[1010,1230],
+ urge:[400,810,1650,2450,3250,4900,10650],manual:[1010,1230],
  stall:[500,1340,3610],overlap:[1430,3610,6400,10350],alarm:[1380,3630],
  group:[480,730,810,950,1470],empty:[810],locked:[810,1640],
  wave:[500,1240,2360,6700,10700],
@@ -32,6 +32,12 @@ async function setup(p,key,low=false) {
   v.toastNode.active=false;v.toastUntil=0;v.particles=[];v.shakeLeft=0;v.node.setPosition(0,0)
   // 保留场景与工作台绑定的同一个 Game 实例，只重置取样状态。
   const g=Object.assign(v.game,new v.game.constructor(v.game.level,a.seed??19,a.mode))
+  // 关卡时长调整后，样本仍从真实事件触发前 600ms 开始。
+  if(a.mode==='challenge'){
+    const event=g.level.events.find(e=>e.kind===a.trigger)
+    if(!event)throw Error('Missing '+a.trigger+' at L'+a.level)
+    a.start=event.at*g.level.duration-.6
+  }
   g.time=a.start;g.spawnTimer=-100
   g.level.events.forEach((e,i)=>{if(e.at*g.level.duration<a.start)g.firedEvents.add(i)})
   g.score=a.mode==='relax'?0:a.mode==='daily'?2060:1860
@@ -94,7 +100,25 @@ async function sample(p,key,t,low,dir){
  const id=key+'-'+t+(low?'-low':'')
  fs.writeFileSync(path.join(dir,id+'.png'),Buffer.from(report.image,'base64'))
  delete report.image
- const s=Time39.read(key,t),a=B39.samples[key]
+ const s={...Time39.read(key,t)},a=B39.samples[key]
+ // B39 旧校样早于首章改速和 5 秒喘息。保留原检查点，按现行规则独立计算预期。
+ if(key==='urge'){
+   // 第 7 关常规解锁 4.86s，催件列减半。
+   s.step={...s.step,locks:[false,t<2430,t<4860,false]}
+   // 包裹从进度 .18 起步，到队尾要走完 82% 的带长，前 8.85s 的倍率为 1.17。
+   s.over=Number(t>=1000*.82*7*1.39/1.17)
+ }
+ if(key==='overlap'||key==='wave'){
+   const start=key==='overlap'?300:600
+   s.stop=t<start?0:Math.max(0,Math.ceil((start+5000-t)/1000))
+   // 样本末帧已走带超过 5s，急件超时一次，普通件也到达末端。
+   if(t>=10000){s.over=2;s.score-=50}
+   // L99 的 .78 抛锚与 .86 团购相距 9.2s。末帧已触发团购，两次溢出使打包分翻倍。
+   if(key==='overlap' && t>=9800){
+     s.score+=400
+     s.step={...s.step,counts:[0,5,0,0,0,0]}
+   }
+ }
  for(const name of ['score','stop','flow','wave','over'])assert.equal(report[name],s[name],id+' '+name)
  for(const name of ['counts','locks'])assert.deepEqual(report[name],s.step[name],id+' '+name)
  if(!before){

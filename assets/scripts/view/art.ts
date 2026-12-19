@@ -10,7 +10,7 @@ import { binPose, easeSpan, packPose, parcelFace, type Dispatch } from './clayMo
 import { SCALE_DURATION, SCAN_DURATION } from '../core/levels';
 import type { Package, ScaleSlot } from '../core/types';
 import type { Rect2D } from './coord';
-import { beltX, DESIGN_W, ICON, type Frame, type Layout } from './layout';
+import { beltX, DESIGN_W, ICON, TREAD_BOTTOM, TREAD_TOP, type Frame, type Layout } from './layout';
 import {
   INK,
   PAL, patch,
@@ -69,13 +69,14 @@ export function conveyor(parent: Node, layout: Layout) {
   const k = layout.frame.k, h = layout.railHeight/k, width = layout.frame.width;
   const step = h*.47, radius = h*.105;
   const door = Math.min(h*1.035,54), right = width-door-.033*h;
-  const lanes = layout.beltYs.map(y => {
-    const root = makeNode('track',parent,0,y-layout.railHeight/2);
+  const treadCenter = (TREAD_TOP+TREAD_BOTTOM)*h/2;
+  const lanes = layout.railTops.map(top => {
+    const root = makeNode('track',parent,0,top);
     root.setScale(k,k,1);
     picture(root,'common','beltRail',.36*h,-.012*h,width-.76*h,.966*h);
     // 一块履板的左右斜边各占 12/64 个节距，交叠处透出底槽。
     const slats = Array.from({length:Math.ceil(width/step)},() =>
-      picture(root,'common','beltTread',0,.1*h,step*76/64,.55*h));
+      picture(root,'common','beltTread',0,TREAD_TOP*h,step*76/64,(TREAD_BOTTOM-TREAD_TOP)*h));
     const arrows = Array.from({length:Math.ceil(width/83)},() =>
       picture(root,'common','beltArrow',0,.255*h,.326*h,.287*h).getComponent(Sprite)!);
     const rollers: Node[] = [];
@@ -105,7 +106,7 @@ export function conveyor(parent: Node, layout: Layout) {
         slats.forEach((node,i) => {
           const x = .38*h+i*step-distance%step;
           node.active = x>=.16*h && x<=right+door*.26;
-          node.setPosition(x+step*38/64,-.375*h);
+          node.setPosition(x+step*38/64,-treadCenter);
         });
         arrows.forEach(({node},i) => {
           const x = 1.395*h+i*83-distance%83;

@@ -3,6 +3,18 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const folder=path.resolve(process.argv[2]||'build/web-mobile')
 require('../docs/美术预览/v0.0.2/分批制作预览/B37/r01/data.js')
+// 按当前关卡还原旧校样的 B/A 评级，固定失败补贴；每日高分样本需要真实处理件数。
+const idle={...B37.results.win,manualHandled:0,placed:16,score:1885,packs:5,maxCombo:16,vipPlaced:0,grade:'C',stars:0,cleared:false,cash:0,total:0,praise:0,book:false}
+const samples={
+ ...B37.results,
+ idle,
+ dailyIdle:{...idle,mode:'daily',id:'daily',failed:true,total:900},
+ gate:{...B37.results.gate,score:5000},
+ daily:{...B37.results.daily,placed:350},
+ overflow:{...B37.results.overflow,cash:60,total:960},
+ burst:{...B37.results.burst,cash:60,total:60},
+ time:{...B37.results.time,cash:60,total:60},
+}
 async function route(page){
  await page.route('**/*',r=>{
   let u=new URL(r.request().url())
@@ -29,7 +41,7 @@ async function open(b,width=390,height=845){
  return p
 }
 async function setup(p,key,hold=false){
- const r=B37.results[({revive:'burst',rescue:'overflow',dailyRevive:'today',dailyPause:'today',relaxPause:'finish'})[key]||key]
+ const r=samples[({revive:'burst',rescue:'overflow',dailyRevive:'today',dailyPause:'today',relaxPause:'finish'})[key]||key]
  await p.evaluate(({key,r})=>{
   const s=flow.save=structuredClone(blank)
   s.lastFreeDate=key==='free'?'':'2026-12-16';s.breathStock=+(key==='stock')
@@ -47,13 +59,16 @@ async function setup(p,key,hold=false){
   else flow.startLevel(r?.id||(key==='pause'?1:99))
  },{key,r})
  await p.waitForFunction(()=>!flow.pending&&!!flow.gameView)
- await p.evaluate(({key,r,hold,result})=>{
+ return p.evaluate(({key,r,hold,result})=>{
   const v=flow.gameView,g=v.game
   g.spawnTimer=-20;g.time=key==='pause'?0:1
   if(r){
    for(const k of ['score','overflow','placed','wrong','rejected','packs','maxChain','maxCombo','packScore','placeScore','vipPlaced'])g[k]=r[k]
-   g.time=r.duration
-   g.encounteredKinds.clear();if(r.book)g.encounteredKinds.add('normal')
+   g.time=r.mode==='challenge'&&!r.failed?g.level.duration:Math.min(r.duration,g.level.duration)
+   if(key==='time')g.score=Math.ceil(g.level.targetScore*.6)-1060
+   if(key==='limit')g.score=g.level.targetScore*2
+   if(key==='overflow')g.time=g.level.duration-7
+   g.manualHandled=r.manualHandled??g.placed;g.manualKinds.clear();if(r.book)g.manualKinds.add('normal')
   }
   if(key==='empty'){v.adQuota.consume('prop');v.adQuota.consume('prop')}
   v.redraw(0,null)
@@ -63,10 +78,14 @@ async function setup(p,key,hold=false){
    else if(r){g.settle(true);v.openReviveModal()}
    else v.onPropClick(['buy','empty','poor','stock','free'].includes(key)?'breath':key)
   }
-  if(!hold)trigger()
- },{key,r,hold,result:!!B37.results[key]})
+  if(!hold){
+   trigger()
+   // 在创建结算单的同一个浏览器任务读取首帧，避免媒体变更事件先结束动画。
+   if(key==='gate')return {time:flow.homeTime,scale:flow.screenNode.getChildByName('grade_B').scale.x}
+  }
+ },{key,r,hold,result:!!samples[key]})
 }
-const cases=['pause','helper','revive','win','daily','rest','gate','limit','time','end','overflow','repeat','behind','finish','top','today','burst','dailyPause','relaxPause','dailyRevive','rescue','clear','buy','poor','empty']
+const cases=['pause','helper','revive','idle','dailyIdle','win','daily','rest','gate','limit','time','end','overflow','repeat','behind','finish','top','today','burst','dailyPause','relaxPause','dailyRevive','rescue','clear','buy','poor','empty']
 async function info(p){
  const rec=await p.evaluate(()=>{
    const v=flow.gameView,f=flow.frame
@@ -96,6 +115,23 @@ async function interact(p) {
  })
  const set=reason=>p.evaluate(r=>outcome(r),reason)
  const done=()=>p.waitForFunction(()=>!flow.video.busy&&!flow.gameView?.video.busy&&!flow.pending)
+ for(const key of ['idle','dailyIdle']){
+   await setup(p,key)
+   const before=await info(p)
+   assert(before.text.includes('本局未计成绩'))
+   assert.deepEqual(before.text.slice(3,9),['手动分拣','0','自动分拣','16','完成打包','5'])
+   assert(!before.text.some(s=>/到账|1885|×2/.test(s)))
+   assert(await p.evaluate(()=>!flow.screenNode.getChildByName('grade_C')&&!flow.screenNode.getChildByName('paper').getChildByName('video')))
+   await button(before.buttons.length-1)
+   const detail=await info(p)
+   assert(detail.text.includes('收起明细'))
+   assert.deepEqual(detail.buttons,before.buttons)
+   await button(before.buttons.length-1)
+   assert.deepEqual(await info(p),before)
+   await button(key==='idle'?0:1);await done()
+   assert.equal((await state()).mode,samples[key].mode)
+ }
+ console.log('idle / daily idle / details / retry passed')
  for(const key of ['free','stock','buy']){
    await setup(p,key)
    if(key==='buy')await button(0)
@@ -133,12 +169,12 @@ async function interact(p) {
      const r=await state()
      assert.equal(r.remaining,reason?3:2,key)
      if(['win','daily'].includes(key)){
-       assert.equal(r.cash,before.cash+(reason?0:B37.results[key].cash))
+       assert.equal(r.cash,before.cash+(reason?0:samples[key].cash))
        assert.equal(r.praise,before.praise);assert.equal(r.bonus,!reason)
        if(reason){
          assert(r.note.includes('未扣'))
          await set(null);await button(0);await done()
-         assert.equal((await state()).cash,before.cash+B37.results[key].cash)
+         assert.equal((await state()).cash,before.cash+samples[key].cash)
        }
        await tap(70,657);await wait(90)
        const after=await state()
@@ -154,7 +190,9 @@ async function interact(p) {
    }
    console.log(key,'cancelled / unavailable / success passed')
  }
- await setup(p,'gate');await button(2);await done();assert.equal((await state()).id,10)
+ await setup(p,'gate');assert((await info(p)).text.includes('补星 · 第 2 关'))
+ await button(2);await done();assert.equal((await state()).id,2)
+ await setup(p,'gate');await button(3);await done();assert.equal((await state()).id,10)
  await setup(p,'end');await button(2);await done();assert.equal((await state()).screen,'dailyBoard')
  await setup(p,'win');await button(1);await done();assert.equal((await state()).id,2)
  await setup(p,'dailyPause');await button(1);await done();assert.equal((await state()).tag,B37.tag)
@@ -167,7 +205,8 @@ async function interact(p) {
  assert((await info(p)).text.includes('视频次数已用完'))
  await tap(90,657);assert(!(await state()).video)
  await p.emulateMedia({reducedMotion:'reduce'})
- await setup(p,'gate');assert(await p.evaluate(()=>flow.homeTime<.33&&flow.screenNode.getChildByName('grade_B').scale.x===1))
+ const first=await setup(p,'gate')
+ assert.deepEqual(first,{time:0,scale:1})
  await p.emulateMedia({reducedMotion:'no-preference'})
  await setup(p,'gate');await button(0)
  await p.setViewportSize({width:360,height:640})
@@ -179,6 +218,27 @@ async function interact(p) {
  assert.deepEqual(p.errors,[])
  console.log('routing / resize / reward once passed')
 }
+async function rollover(p){
+ await setup(p,'daily',true)
+ const oldTag=await p.evaluate(()=>flow.dailyTag)
+ await p.clock.setFixedTime(new Date('2026-12-16T16:00:02Z'))
+ await p.evaluate(()=>trigger())
+ const result=await info(p)
+ assert(result.text.includes('跨日 · 成绩计入开局日'))
+ assert(result.text.includes('挑战新一日'))
+ assert.equal(await p.evaluate(()=>flow.save.dailyEndless.today.date),'2026-12-16')
+ await p.evaluate(()=>hits.at(-4).action())
+ await p.waitForFunction(()=>flow.screen==='game'&&!!flow.gameView)
+ assert.notEqual(await p.evaluate(()=>flow.dailyTag),oldTag)
+ await p.evaluate(()=>flow.gameView.callbacks.onExitToLevels())
+ await p.waitForFunction(()=>flow.screen==='dailyBoard')
+ const state=await p.evaluate(()=>flow.save.dailyEndless)
+ assert.equal(state.today.date,'2026-12-17')
+ assert.equal(state.today.attempts,0)
+ assert.equal(state.allTime.bestScore,samples.daily.score)
+ assert.deepEqual(p.errors,[])
+ console.log('daily rollover / new seed / best retained passed')
+}
 async function main(){
  const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--no-proxy-server']})
  try{
@@ -189,7 +249,7 @@ async function main(){
    for(const key of cases) {
      await setup(page,key)
      // 除定帧截图外，取入场与角色表演中的多帧，覆盖每日榜、重复过关及终章。
-     const samples=await page.evaluate(async()=>{
+     const frames=await page.evaluate(async()=>{
        const tick=()=>new Promise(r=>cc.director.once(cc.Director.EVENT_AFTER_DRAW,()=>r(cc.director.root.device.numDrawCalls)))
        await tick()
        const ns=[]
@@ -202,12 +262,24 @@ async function main(){
        }
        return ns
      })
-     draws[key]=Math.max(...samples)
+     draws[key]=Math.max(...frames)
      peak=Math.max(peak,draws[key])
      assert(draws[key]<=50,key+' '+w+'x'+h+' draw peak '+draws[key])
      const state=await info(page)
-     const r=B37.results[key]
-     if(r&&r.mode!=='relax'){assert.equal(state.cash,r.total);assert.equal(state.praise,r.praise+(r.chapter||0))}
+     const r=samples[key]
+     if(r&&r.mode!=='relax'){assert.equal(state.cash,r.total,key);assert.equal(state.praise,r.praise+(r.chapter||0),key)}
+     if(r){
+       const offsets=await page.evaluate(()=>{
+         const copy=flow.screenNode.getChildByName('copy')
+         return copy.children.filter(n=>n.name!=='metaLabel').flatMap((group,i)=>{
+           if(group.name==='detail')return []
+           const rect=hits[i].rect
+           return group.getComponentsInChildren(cc.Label).map(l=>[group.name,(l.node.position.x-rect.x-rect.w/2)/flow.frame.k])
+         })
+       })
+       assert(offsets.length>=2,key)
+       for(const [name,offset] of offsets)assert(Math.abs(offset)<.01,key+' '+name+' center offset '+offset)
+     }
      const btn=state.buttons
      assert(btn.length>=2)
      for(let i=0;i<btn.length;i++){
@@ -223,7 +295,8 @@ async function main(){
  }
  const p=await open(b);p.setDefaultTimeout(6500)
  await interact(p)
+ await rollover(p)
  }finally{await b.close()}
 }
-module.exports={open,setup,info,cases}
+module.exports={open,setup,info,cases,rollover}
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1})

@@ -16,7 +16,7 @@ async function run(b,width,height){
    window.frame=fn=>new Promise(r=>cc.director.once(cc.Director.EVENT_AFTER_DRAW,()=>r(fn())))
    window.home=()=>{
     flow.mode='challenge';flow.save=structuredClone(blank)
-    flow.save.records=Object.fromEntries(Array.from({length:55},(_,j)=>[j+1,{stars:3,grade:'S',score:130000}]))
+    flow.save.records=Object.fromEntries(Array.from({length:55},(_,j)=>[j+1,{stars:3,grade:'S',bestScore:130000}]))
     flow.save.cash=1280;flow.save.praise=386;flow.chapter=6
     flow.showHome();flow.enabled=false;flow.homeCat.redraw('idle',1.2)
    }

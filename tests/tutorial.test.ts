@@ -75,14 +75,14 @@ test('P01 满级店员只跳过教学件，教学结束后恢复自动上架', (
   const buffs = computeStationBuffs({...emptyFacilities(), clerk: 3});
   const g = new Game(getLevel(1)!, 1, 'challenge', buffs);
   const target = () => tutorialTarget(g);
-  for (let i = 0; i < 38; i++) g.update(.05, target);
+  for (let i = 0; i < 58; i++) g.update(.05, target);
   const first = target()!;
   assert.equal(g.placed, 0);
   g.belt.push(parcel(120, 'normal'));
   g.update(.05, target);
   assert.equal(g.placed, 1);
   assert.equal(target(), first);
-  for (let i = 0; i < 37; i++) g.update(.05);
+  for (let i = 0; i < 57; i++) g.update(.05);
   assert.ok(!g.belt.includes(first));
 });
 
@@ -90,10 +90,16 @@ test('P01 双带只保留下带普通件，帮手在出件当帧也不能取走�
   const g = new Game(getLevel(51)!, 1037);
   assert.ok(g.useProp('helper').ok);
   const target = () => tutorialTarget(g);
-  for (let i = 0; i < 35; i++) g.update(.05, target);
+  // 双带交替出件。按真实间隔推进到第二件出现的当帧，随后再验证一帧。
+  const secondFrame = Math.ceil(2 * g.level.spawnInterval / .05);
+  for (let i = 0; i < secondFrame; i++) g.update(.05, target);
   assert.equal(g.placed, 1);
   assert.equal(target()?.belt, 1);
   assert.equal(target()?.kind, 'normal');
+  const reserved = target();
+  g.update(.05, target);
+  assert.equal(target(), reserved);
+  assert.equal(g.placed, 1);
   g.belt.unshift(parcel(121, 'return', 1), parcel(122, 'vip', 1));
   for (const id of [121, 122]) assert.equal(tutorialTarget(g, -1, id), target());
 });

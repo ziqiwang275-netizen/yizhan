@@ -190,7 +190,10 @@ export interface Settlement {
   failed: boolean;
   maxCombo: number;
   overflow: number;
+  /** 成功处理总数，含店员及帮手。 */
   placed: number;
+  /** 有效手动件数，含手动称重后入列及退货。 */
+  manualHandled: number;
   wrong: number;
   rejected: number;
   packs: number;

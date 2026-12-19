@@ -29,7 +29,9 @@ export interface FacilityDef {
   effectText: (level: number) => string;
 }
 
-export const CLERK_INTERVALS: readonly number[] = [0, 4.0, 2.5, 1.8];
+export const BELT_PEAK_STEP = 0.08;
+const LARGE_PACK_PERCENT = [0, 8, 16, 25] as const;
+export const CLERK_INTERVALS: readonly number[] = [0, 5.0, 3.5, 2.8];
 export const MAX_SLOTS_CAP = 6;
 export const MAX_OVERFLOW_CAP = 5;
 
@@ -50,7 +52,7 @@ export const FACILITIES: readonly FacilityDef[] = [
     maxLevel: 5,
     baseCost: 400,
     costFactor: 1.6,
-    effectText: (lv) => (lv === 0 ? '标准流速' : `高峰额外速度 -${lv * 10}%`),
+    effectText: (lv) => (lv === 0 ? '标准流速' : `高峰额外速度 -${Math.round(lv * BELT_PEAK_STEP * 100)}%`),
   },
   {
     id: 'scanner',
@@ -68,7 +70,7 @@ export const FACILITIES: readonly FacilityDef[] = [
     maxLevel: 3,
     baseCost: 800,
     costFactor: 1.6,
-    effectText: (lv) => (lv === 0 ? '大件占 2 格' : `大件打包分 +${lv * 10}%`),
+    effectText: (lv) => (lv === 0 ? '大件占 2 格' : `大件打包分 +${LARGE_PACK_PERCENT[lv]}%`),
   },
   {
     id: 'clerk',
@@ -121,7 +123,7 @@ export function totalMaxUpgradeCost(): number {
 export interface StationBuffs {
   /** 每次打包的额外得分比例。 */
   packBonus: number;
-  /** 削减超出基础速度的部分，最多削减一半。 */
+  /** 削减超出基础速度的部分，最多削减 40%。 */
   peakReduction: number;
   /** 遮挡件出场即自动显形概率（0..0.75）。 */
   autoRevealChance: number;
@@ -146,9 +148,9 @@ export function computeStationBuffs(levels: FacilityLevels): StationBuffs {
   const clerkLv = Math.max(0, Math.min(3, levels.clerk));
   return {
     packBonus: 0.05 * Math.max(0, Math.min(3, levels.shelf)),
-    peakReduction: 0.10 * Math.max(0, Math.min(5, levels.conveyor)),
+    peakReduction: BELT_PEAK_STEP * Math.max(0, Math.min(5, levels.conveyor)),
     autoRevealChance: 0.15 * Math.max(0, Math.min(5, levels.scanner)),
-    largePackBonus: 0.10 * Math.max(0, Math.min(3, levels.packTable)),
+    largePackBonus: LARGE_PACK_PERCENT[Math.max(0, Math.min(3, levels.packTable))] / 100,
     clerkInterval: CLERK_INTERVALS[clerkLv] ?? 0,
     overflowLimit: Math.min(MAX_OVERFLOW_CAP, OVERFLOW_LIMIT + Math.max(0, Math.min(2, levels.basket))),
   };
@@ -156,14 +158,23 @@ export function computeStationBuffs(levels: FacilityLevels): StationBuffs {
 
 // ---------- 2. 单局钞票产出（策划案 6.2 / 6.3） ----------
 
-const GRADE_CASH_MULT: Record<Grade, number> = { S: 3.0, A: 2.0, B: 1.5, C: 1.0 };
+const GRADE_CASH_MULT: Record<Exclude<Grade, 'C'>, number> = { S: 3.0, A: 2.0, B: 1.5 };
 
 /**
  * 计算挑战模式单局钞票产出。
- * - 基础 100 × 评级系数 × 章节系数(1 + 0.15 × (chapter - 1))
+ * - C 级按有效手动件数发固定补贴，不参与章节倍率和重复通关折扣。
+ * - 通过时基础 100 × 评级系数 × 章节系数(1 + 0.15 × (chapter - 1))
  * - 通胀控制：同一关第 3 次及以上通关（`priorClears >= 2`）钞票 ×0.5
  */
-export function calcRunCash(chapter: number, grade: Grade, priorClears = 0): number {
+export function calcRunCash(chapter: number, grade: Grade, priorClears: number, manualHandled: number): number {
+  if (manualHandled === 0) return 0;
+  if (grade === 'C') {
+    if (manualHandled < 3) return 0;
+    if (manualHandled < 6) return 15;
+    if (manualHandled < 11) return 30;
+    if (manualHandled < 21) return 45;
+    return 60;
+  }
   const ch = Math.max(1, chapter);
   const raw = 100 * GRADE_CASH_MULT[grade] * (1 + 0.15 * (ch - 1));
   const repeatMult = priorClears >= 2 ? 0.5 : 1.0;
@@ -182,8 +193,9 @@ export interface DailyTaskDef {
   rewardCash: number;
 }
 
+export const TASK_MIN_HANDLED = 5;
 export const DAILY_TASKS: readonly DailyTaskDef[] = [
-  { id: 'runs3', title: '勤劳分拣员', desc: '完成 3 局分拣', target: 3, rewardCash: 200 },
+  { id: 'runs3', title: '勤劳分拣员', desc: `完成3局，每局手动≥${TASK_MIN_HANDLED}件`, target: 3, rewardCash: 200 },
   { id: 'combo15', title: '手速起飞', desc: '单局达成 15 连击', target: 15, rewardCash: 200 },
   { id: 'zeroOverflow', title: '零失误值班', desc: '单局零溢出通关', target: 1, rewardCash: 200 },
 ];
