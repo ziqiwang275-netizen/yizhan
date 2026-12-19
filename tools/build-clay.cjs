@@ -104,14 +104,13 @@ async function foundation(frames,common){
   x+=w+4
  }
  const fontDir=path.join(root,'docs/美术预览/v0.0.2/分批制作预览/B27/r01')
- const font=fs.readFileSync(path.join(fontDir,'yizhan-round-b27.ttf'))
- const spec=JSON.parse(fs.readFileSync(path.join(fontDir,'typeface.json'),'utf8'))
- if(require('node:crypto').createHash('sha256').update(font).digest('hex')!==spec.sha256)throw Error('B27 font hash mismatch')
+ // 正式字体含 R03 补字，基础图集重导不能把它还原成 B27 校样。
+ const font=fs.readFileSync(path.join(dir,'round.ttf'))
+ require('./check-fonts.cjs')()
  const license=fs.readFileSync(path.join(fontDir,'OFL.txt'))
  const png=await parcelParts(table,await rackParts(table,pixels,width,height))
  fs.writeFileSync(atlasPath('common'),png)
  fs.writeFileSync(path.join(dir,'frames.json'),JSON.stringify(frames,null,1)+'\n')
- fs.writeFileSync(path.join(dir,'round.ttf'),font)
  fs.writeFileSync(path.join(dir,'OFL.txt'),license)
  console.log('foundation + rack',width+196,height,png.length,font.length)
 }

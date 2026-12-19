@@ -37,8 +37,11 @@ for(let key of fs.readdirSync('assets/scripts',{recursive:true}).sort()){
 const local='闯关挑战 今日爆单 解压分拣 资源加载失败，请点击重试 分类不符 其他区域 开局 继续第 99 关 第 10 章 驿站之巅 满列自动打包 按商品归类 还差 6 件 自动上架 5 件 退货 已处理 指定列打包 还差 1 件 危急 ×2 目标 85300 连击 3 连包 0.8s 125s 免 奶茶 生鲜 饮品 医药 鲜花 烘焙 热食 打包教学 时间已暂停 关卡 第 1 章 开业第一天 驿站升级 包裹图鉴 每日任务 每日签到 已收集 0 种包裹 0/297 松手入架 点非空列清仓，点其他区域取消 再漏 1 件就爆仓 开始第 拖到「东」区，满列就打包！'
 for(const c of local+'≤')all.add(c)
 icons.delete('≤')
-const sorted=[...all].sort()
-const dir=__dirname,save=(p,b)=>fs.writeFileSync(path.join(dir,p),b)
+// --runtime 仅补正式包字体。固定使用已确认的 B27 字集和母版，不回写历史校样。
+const runtime=process.argv.includes('--runtime')
+const baseline=runtime?require('./typeface.json'):null
+const sorted=runtime?[...new Set(baseline.chars+'少段较钱≥')].sort():[...all].sort()
+const dir=__dirname,save=(p,b)=>{if(!runtime)fs.writeFileSync(path.join(dir,p),b)}
 const saveCsv=(name,rs)=>save(name,'\ufeff'+rs.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n')
 saveCsv('coverage.csv',[['来源','文本字符数','相对 B22 新增','字符表','符号与组合'],...rows])
 const rules={'👑':'B05 / crown','📺':'B01 / video','⏸':'B01 / pause_cream','✓':'B01 / check','⚖️':'B05 / 磅秤','📦':'B01 / 普通箱','⭐':'B02 / star','🔥':'B02 / flame','⏳':'B03 / breath','❤️':'B02 / heart','📅':'B02 / calendar','💵':'B02 / cash'}
@@ -46,6 +49,8 @@ saveCsv('symbols.csv',[['完整字符簇','Unicode','建议方式','使用位置
 // 复用 B17 轮廓算法和项目 B22 的母版许可。仅写入本批次独立目录。
 const {GlobalFonts,createCanvas,SvgExportFlag}=require('@napi-rs/canvas')
 const master=process.env.B17_MASTER||'C:/Windows/Fonts/Noto Sans SC Bold (TrueType).otf'
+const sha=p=>require('node:crypto').createHash('sha256').update(fs.readFileSync(p)).digest('hex')
+if(runtime)assert.equal(sha(master),baseline.masterSHA256,'B27 master mismatch')
 assert(GlobalFonts.registerFromPath(master,'StationMaster'))
 const expanded=true,copyright='© 2014-2020 Adobe (http://www.adobe.com/).'
 save('OFL.txt',fs.readFileSync(source+'OFL.txt','utf8').replace(/^[ \t]+$/gm,''))
@@ -147,7 +152,12 @@ const font=cat(L(65536),header(keys.length,16),...records,...tables)
 font.writeUInt32BE((0xb1b0afba-sum(font))>>>0,head+8)
 save('yizhan-round-b27.ttf',font)
 
-const sha=p=>require('node:crypto').createHash('sha256').update(fs.readFileSync(p)).digest('hex')
+if(runtime){
+ const destination='assets/resources/clay/round.ttf'
+ fs.writeFileSync(destination,font)
+ console.log(destination,sorted.length,font.length,sha(destination))
+ return
+}
 const stats={original:old.size,review:sorted.length,added:ordered(sorted.filter(c=>!old.has(c))),master:'Noto Sans SC Bold',masterSHA256:sha(master),previousSHA256:sha('assets/resources/clay/round.ttf'),sha256:sha(path.join(dir,'yizhan-round-b27.ttf')),bytes:font.length,files:rows.length,symbols:icons.size,chars:sorted.join('')}
 save('typeface.json',JSON.stringify(stats,null,2)+'\n')
 console.log({...stats,chars:undefined})

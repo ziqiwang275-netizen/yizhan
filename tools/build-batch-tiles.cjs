@@ -1,7 +1,7 @@
 'use strict'
 // B40 将可重复的小形状放入原图集未占用的像素。逐行写入，绝不重采样原件。
 const path=require('node:path'),fs=require('node:fs'),sharp=require('sharp')
-const {createCanvas}=require('@napi-rs/canvas')
+const {createCanvas,loadImage}=require('@napi-rs/canvas')
 const {dir,atlasPath}=require('./clay-paths.cjs')
 function tile(width,height,radius){
  const c=createCanvas(width,height),g=c.getContext('2d')
@@ -74,6 +74,14 @@ function menuArt(groups){
  groups.common.locked_ticket=bevel(72,54,12,['#d9ead7','#c3dac9','#9dc6b4'])
  groups.common.menu_disk=tile(84,84,42)
 }
+// 易碎箱的三个泡泡预合成一个图块，随公共图集加载。
+async function wrapBubbles(){
+ const bubble=await loadImage(path.resolve(__dirname,'../art-review/B05/v0.0.1/fragile/parts/bubble.png'))
+ const g=createCanvas(64,64).getContext('2d')
+ g.imageSmoothingQuality='high'
+ for(const [x,y,d] of [[8,4,24],[38,1,19],[19,21,43]])g.drawImage(bubble,x,y,d,d)
+ return {data:g.getImageData(0,0,64,64).data,width:64,height:64}
+}
 async function build(){
  const index=path.join(dir,'frames.json'),frames=JSON.parse(fs.readFileSync(index,'utf8'))
  const outputs=[]
@@ -96,6 +104,7 @@ async function build(){
  await require('./build-parcels.cjs')(groups,frames)
  menuArt(groups)
  await require('./build-acting.cjs')(groups,frames)
+ groups.common.wrapBubbles=await wrapBubbles()
  for(const [group,parts] of Object.entries(groups)){
   const table=frames[group],file=atlasPath(group)
   const {data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})

@@ -1,0 +1,16 @@
+完成3局，每局手动≥5件
+zh tasks 13
+{"text":"缠泡泡纸…","done":true,"remaining":0.4,"qty":1,"left":401,"right":679,"startY":848,"actualY":838.5454545454545}
+zh wrap-4-1 40
+{"text":"缠泡泡纸…","done":true,"remaining":0.4,"qty":1,"left":12,"right":290,"startY":887,"actualY":877.5454545454545}
+zh wrap-56-0 32
+{"text":"缠泡泡纸…","done":true,"remaining":0.4,"qty":1,"left":790,"right":1068,"startY":887,"actualY":887}
+zh wrap-56-5 33
+3 runs, 5+ by hand each
+en tasks 13
+{"text":"Wrapping","done":true,"remaining":0.4,"qty":1,"left":405.5600280761719,"right":674.4399719238281,"startY":848,"actualY":838.5454545454545}
+en wrap-4-1 40
+{"text":"Wrapping","done":true,"remaining":0.4,"qty":1,"left":12,"right":280.87994384765625,"startY":887,"actualY":877.5454545454545}
+en wrap-56-0 32
+{"text":"Wrapping","done":true,"remaining":0.4,"qty":1,"left":799.1200561523438,"right":1068,"startY":887,"actualY":887}
+en wrap-56-5 33

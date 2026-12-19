@@ -85,6 +85,7 @@ import {
   addGraphics,
   fillCircle, fillEllipse, fillPoly, strokeCircle,
   fillRoundRect,
+  ensureTransform,
   makeLabel,
   makeNode,
   setDesignPos,
@@ -1139,12 +1140,19 @@ export class GameView extends Component {
     }
   }
 
+  private wrapFeedback(zone: number): void {
+    sfx.playBubbleWrap();
+    const rect = this.layout.zones[zone];
+    this.pushFloat('缠泡泡纸…', rect.x + rect.w / 2, rect.y + 200, PAL.secondary, 40, 'wrapBubbles');
+  }
+
   private pushFloat(
     text: string,
     x: number,
     y: number,
     color: string,
     size: number,
+    symbol?: 'wrapBubbles',
   ): void {
     const score = text.startsWith('+');
     // 退货得分与加固提示分别只留最近一条。
@@ -1154,10 +1162,22 @@ export class GameView extends Component {
       f.node.destroy();
       return false;
     });
-    const margin = Math.min(DESIGN_W/2, size * Array.from(text).length / 2 + 12);
+    const group = symbol ? makeNode('wrapFeedback', this.floatLayer!, 0, 0) : null;
+    const handle = makeLabel(group ?? this.floatLayer!, text, 0, 0, size, color, { lw: 8 });
+    let width = size * Array.from(text).length;
+    if (group && symbol) {
+      // 依译后字宽整体居中，首尾列仍保留边距，图标随文字淡出。
+      handle.label.updateRenderData(true);
+      const diameter = 64, gap = 6;
+      width = diameter + gap + ensureTransform(handle.node).width;
+      icon(group, symbol, (diameter-width)/2, 0, diameter);
+      setDesignPos(handle.node, (diameter+gap)/2, 0);
+    }
+    const margin = Math.min(DESIGN_W/2, width/2 + 12);
     x = Math.max(margin, Math.min(DESIGN_W-margin, x));
-    const handle = makeLabel(this.floatLayer!, text, x, y, size, color, { lw: 8 });
-    this.floats.push({ node: handle.node, born: this.now, startX: x, startY: y, score });
+    const node = group ?? handle.node;
+    setDesignPos(node, x, y);
+    this.floats.push({ node, born: this.now, startX: x, startY: y, score });
   }
 
   private syncFloats(): void {
@@ -1548,7 +1568,7 @@ export class GameView extends Component {
           if (wr.ok) {
             // 只有易碎教学在点击加固时完成。其它教学还需放好原来的目标件。
             if (g.level.tutorial === 'fragile') this.completeTutorial();
-            sfx.playBubbleWrap();
+            this.wrapFeedback(shelfHit);
           }
         } else {
           this.showToast(`请点击亮框里的「${targetName(tutorialStep.targetZone)}」货架缠泡泡纸`);
@@ -1661,11 +1681,9 @@ export class GameView extends Component {
     const shelfHit = hitZone(layout, p.x, p.y);
     if (shelfHit >= 0 && isLocked(g.zones[shelfHit])) {
       const wr = g.wrap(shelfHit);
-      const rect = layout.zones[shelfHit];
       if (wr.ok) {
         if (g.level.tutorial === 'fragile') this.completeTutorial();
-        sfx.playBubbleWrap();
-        this.pushFloat('🫧 缠泡泡纸…', rect.x + rect.w / 2, rect.y + 200, PAL.secondary, 40);
+        this.wrapFeedback(shelfHit);
       }
       return;
     }

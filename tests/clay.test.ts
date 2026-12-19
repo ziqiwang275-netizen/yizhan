@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -17,10 +18,17 @@ import { stampPcm } from '../assets/scripts/platform/sfx';
 const dir = 'assets/resources/clay/';
 const frames: Record<string, Record<string, number[]>> = JSON.parse(readFileSync(dir+'frames.json','utf8'));
 
+test('R03 中英界面和模板均有正文轮廓，数字等宽，B27 原字形不变', () => {
+  execFileSync(process.execPath, ['tools/check-fonts.cjs']);
+  assert.deepEqual(frames.common.wrapBubbles.slice(2,4), [64,64]);
+});
+
 test('基础资源沿用 B27 字库和许可，主键与导航分件可用', () => {
   const source = 'docs/美术预览/v0.0.2/分批制作预览/B27/r01/';
   const spec = JSON.parse(readFileSync(source + 'typeface.json', 'utf8'));
-  const font = readFileSync(dir + 'round.ttf');
+  const font = readFileSync(source + 'yizhan-round-b27.ttf');
+  assert.equal(createHash('sha256').update(readFileSync(dir + 'round.ttf')).digest('hex'),
+    '482224764e5c06b84b1bec6181b239c007e5cc05dea1d952524e813c0cf0c0ef');
   assert.equal(createHash('sha256').update(font).digest('hex'), spec.sha256);
   for (const c of '闯资源符域≤0123456789') assert.ok(spec.chars.includes(c), c);
   assert.equal(readFileSync(dir + 'OFL.txt', 'utf8'), readFileSync(source + 'OFL.txt', 'utf8'));

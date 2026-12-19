@@ -1,0 +1,54 @@
+{
+  "wechatgame": {
+    "mainBytes": 2808130,
+    "total": 23581359,
+    "margin": 391870,
+    "firstScreen": 7396314,
+    "preload": [
+      "resources",
+      "main"
+    ],
+    "sizes": {
+      "collection": 1055238,
+      "fresh": 1322453,
+      "lobby": 3306365,
+      "mega": 1234030,
+      "musicM01": 1281819,
+      "musicM02": 1346496,
+      "musicM03": 1351824,
+      "musicM04": 1401447,
+      "musicM05": 1333947,
+      "night": 1247416,
+      "promo": 815756,
+      "region": 893296,
+      "shared": 2987157,
+      "workshop": 1195985
+    }
+  },
+  "bytedance-mini-game": {
+    "mainBytes": 2707361,
+    "total": 23480590,
+    "margin": 492639,
+    "firstScreen": 7295545,
+    "preload": [
+      "resources",
+      "main"
+    ],
+    "sizes": {
+      "collection": 1055238,
+      "fresh": 1322453,
+      "lobby": 3306365,
+      "mega": 1234030,
+      "musicM01": 1281819,
+      "musicM02": 1346496,
+      "musicM03": 1351824,
+      "musicM04": 1401447,
+      "musicM05": 1333947,
+      "night": 1247416,
+      "promo": 815756,
+      "region": 893296,
+      "shared": 2987157,
+      "workshop": 1195985
+    }
+  }
+}

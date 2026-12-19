@@ -582,7 +582,7 @@ VIP~万能件|VIP~Wild
 点货架~加固|Tap to~wrap
 点非空列清仓，点其他区域取消|Pick stock or tap out
 已取消清仓|Canceled
-🫧 缠泡泡纸…|Wrapping
+缠泡泡纸…|Wrapping
 未执行清仓，请重新选列|Pick a shelf again
 磅秤使用中|Busy
 仅限超重件|Heavy only
