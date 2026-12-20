@@ -5,6 +5,8 @@ import { saveSound, soundEnabled, type SoundChannel } from './storage';
 type Track = 'M01' | 'M02' | 'M03' | 'M04' | 'M05';
 type Voice = { source: AudioSource; until: number };
 type Pending = { id: Cue; at: number; expires: number };
+// 每轮由引擎先完成内部重试。仍失败时，按前台运行时间再尝试两轮。
+const musicRetryDelays = [1, 3];
 
 /** 音轨、音效和偏好跟随 AppRoot，页面重绘不重复发声。 */
 export class GameAudio {
@@ -20,6 +22,9 @@ export class GameAudio {
   private disposed = false;
   private loading = false;
   private sequence = 0;
+  private musicLoading = false;
+  private musicRetryAt = Infinity;
+  private musicRetries = 0;
   private clock = 0;
   private duckUntil = 0;
   music = soundEnabled('music');
@@ -54,6 +59,7 @@ export class GameAudio {
     this.syncMusic();
   }
   private show(): void {
+    if (!this.hidden) return;
     this.hidden = false;
     this.syncMusic();
   }
@@ -116,8 +122,11 @@ export class GameAudio {
   }
 
   update(dt: number): void {
-    if (this.hidden) return;
+    if (this.hidden || this.disposed) return;
     this.clock += dt;
+    if (this.clock >= this.musicRetryAt && this.unlocked && this.music && !this.paused) {
+      this.loadMusic();
+    }
     if (this.pending.length) this.pending = this.pending.filter(item => {
       if (this.clock > item.expires) return false;
       if (item.at > this.clock || !this.samples.has(item.id)) return true;
@@ -148,26 +157,50 @@ export class GameAudio {
   }
 
   private syncMusic(): void {
-    if (!this.source.clip) return;
+    if (this.disposed) return;
     if (!this.unlocked || !this.music || this.hidden || this.paused) {
-      this.source.pause();
+      if (this.source.clip) this.source.pause();
+    } else if (!this.source.clip) {
+      // 首次触摸、恢复前台、解除暂停或重开音乐时，允许重新发起一轮。
+      if (!this.musicLoading) {
+        this.musicRetries = 0;
+        this.loadMusic();
+      }
     } else if (!this.source.playing) this.source.play();
   }
 
   select(id: Track | null): void {
     if (this.disposed) return;
-    if (id === this.target) { this.setPaused(false); return; }
     this.paused = false;
-    const ticket = ++this.sequence;
+    if (id === this.target) { this.syncMusic(); return; }
+    ++this.sequence;
     this.target = id;
+    this.musicLoading = false;
+    this.musicRetryAt = Infinity;
+    this.musicRetries = 0;
     this.clear();
-    if (!id) return;
+    if (this.music && !this.hidden) this.loadMusic();
+  }
+
+  private loadMusic(): void {
+    const id = this.target;
+    if (!id || this.disposed || this.musicLoading || this.source.clip) return;
+    const ticket = this.sequence;
+    this.musicLoading = true;
+    this.musicRetryAt = Infinity;
+    const failed = () => {
+      this.musicLoading = false;
+      if (this.musicRetries < musicRetryDelays.length) {
+        this.musicRetryAt = this.clock + musicRetryDelays[this.musicRetries++];
+      }
+    };
     assetManager.loadBundle('music' + id, (error, bundle) => {
       if (ticket !== this.sequence) return;
-      if (error) { this.target = null; return; }
+      if (error || !bundle) { failed(); return; }
       bundle.load<AudioClip>(id, AudioClip, (err, clip) => {
         if (ticket !== this.sequence) return;
-        if (err || !clip) { this.target = null; return; }
+        if (err || !clip) { failed(); return; }
+        this.musicLoading = false;
         clip.addRef(); this.source.clip = clip;
         this.source.loop = true;
         this.source.volume = 0;

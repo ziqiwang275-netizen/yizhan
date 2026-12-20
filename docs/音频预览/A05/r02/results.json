@@ -1,0 +1,451 @@
+{
+  "scope": "Web Mobile local fault injection and local mini-game build inspection",
+  "unit": {
+    "passed": 251,
+    "failed": 0,
+    "skipped": 0
+  },
+  "before": {
+    "musicM02": {
+      "failed": 4,
+      "continued": true,
+      "auto": false,
+      "toggle": false,
+      "recovered": true
+    }
+  },
+  "recovery": [
+    {
+      "mode": "clip",
+      "blocked": 4,
+      "requests": 5,
+      "playing": "M02"
+    },
+    {
+      "mode": "bundle",
+      "blocked": 4,
+      "requests": 5,
+      "playing": "M02"
+    },
+    {
+      "mode": "foreground",
+      "blocked": 4,
+      "requests": 5,
+      "playing": "M02"
+    },
+    {
+      "mode": "stale",
+      "blocked": 0,
+      "requests": 1,
+      "playing": "M01"
+    },
+    {
+      "mode": "toggle",
+      "blocked": 12,
+      "requests": 13,
+      "playing": "M02"
+    }
+  ],
+  "pause": [
+    {
+      "delay": 500,
+      "before": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "hidden": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "show": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "later": [
+        true,
+        false,
+        0.43199999999999994
+      ]
+    },
+    {
+      "delay": 0,
+      "before": [
+        true,
+        false,
+        0.4349999999999996
+      ],
+      "hidden": [
+        true,
+        false,
+        0.4349999999999996
+      ],
+      "show": [
+        true,
+        false,
+        0.4349999999999996
+      ],
+      "later": [
+        true,
+        false,
+        0.4349999999999996
+      ]
+    },
+    {
+      "delay": 0,
+      "before": [
+        true,
+        false,
+        0.44700000000000006
+      ],
+      "hidden": [
+        true,
+        false,
+        0.44700000000000006
+      ],
+      "show": [
+        true,
+        false,
+        0.44700000000000006
+      ],
+      "later": [
+        true,
+        false,
+        0.44700000000000006
+      ]
+    },
+    {
+      "delay": 500,
+      "before": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "hidden": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "show": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "later": [
+        true,
+        false,
+        0.43199999999999994
+      ]
+    }
+  ],
+  "packages": {
+    "wechatgame": {
+      "mainBytes": 2817013,
+      "total": 18800891,
+      "margin": 382987,
+      "firstScreen": 6433479,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 602396,
+        "fresh": 1278616,
+        "lobby": 3218520,
+        "mega": 864246,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 887880,
+        "promo": 781364,
+        "region": 854950,
+        "shared": 2831414,
+        "workshop": 1334860
+      }
+    },
+    "bytedance-mini-game": {
+      "mainBytes": 2716244,
+      "total": 18700122,
+      "margin": 483756,
+      "firstScreen": 6332710,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 602396,
+        "fresh": 1278616,
+        "lobby": 3218520,
+        "mega": 864246,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 887880,
+        "promo": 781364,
+        "region": 854950,
+        "shared": 2831414,
+        "workshop": 1334860
+      }
+    }
+  },
+  "adapters": {
+    "type": "mock",
+    "success": true,
+    "platforms": {
+      "wechatgame": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM01",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM02",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM03",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM04",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM05",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true
+      },
+      "bytedance-mini-game": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM01",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM02",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM03",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM04",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM05",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true
+      }
+    }
+  }
+}
