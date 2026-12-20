@@ -1,6 +1,6 @@
 'use strict'
 // node tools/check-host-adapters.cjs <Creator 3.8.8 本地构建根目录> [输出 JSON]
-// 只针对本项目可信的 R02 构建。抽取生成的适配函数，注入进程内假宿主，不启动小游戏、不访问手机。
+// 只针对本项目可信的本地构建。抽取生成的适配函数，注入进程内假宿主，不启动小游戏、不访问手机。
 const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
@@ -15,7 +15,9 @@ function inspect(root, platform, key) {
   const storage = web.match(/c\['default'\]=(\{get 'length'\(\)\{return (?:wx|tt)\['getStorageInfoSync'\].+?\}\});\},\{\}\]/)
   assert(loader && storage, platform + ' 适配器结构已变更，请重新核对构建')
   const packages = JSON.parse(read('game.json')).subpackages
-  assert.equal(packages.length, 9)
+  const names = [...Object.keys(require('./clay-paths.cjs').bundles),
+    'musicM01','musicM02','musicM03','musicM04','musicM05']
+  assert.deepEqual(packages.map(p=>p.name).sort(), names.sort())
   const store = new Map()
   let request, progress, fallback
   const host = {

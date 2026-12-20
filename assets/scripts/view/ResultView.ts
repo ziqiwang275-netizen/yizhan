@@ -2,7 +2,7 @@ import type { Node } from 'cc';
 import { buildDailyLeaderboard, dailyRankTier } from '../core/daily';
 import { getLevel, gradeTargets, MAX_STARS, S_MAX_OVERFLOW } from '../core/levels';
 import type { Settlement, Mode } from '../core/types';
-import { getAdBackend } from '../platform/ad';
+import { getAdBackend, rewardedAdsEnabled } from '../platform/ad';
 import type { FacilityId } from '../core/meta';
 import { recommendUpgrade, hasAffordableFacilityUpgrade, todayKey, type campaignGoal, type SaveData, type RunMetaRewardSummary, type DailyEndlessSummary } from '../platform/storage';
 import { resultActor } from './ActorView';
@@ -31,9 +31,16 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
   const gap=win&&mode==='challenge'?data.goal.gap:0;
   const complete=stars===MAX_STARS;
   const idle=!z&&s.manualHandled===0;
-  const card=mode==='challenge'&&!idle?challengeLayout(f):null;
+  const ads=rewardedAdsEnabled();
+  const reward=d??data.reward;
   const up=hasAffordableFacilityUpgrade(save);
-  const {w,n,tiny,bh,last,main,actions,back,hero,topY:legacyTop,boxH}=resultLayout(f,z||(idle&&!up.affordable));
+  const pick=mode==='challenge'&&!idle?recommendUpgrade(save,data.need):null;
+  const showUpgrade=up.affordable||(pick?.id==='clerk' && !save.facilities.clerk && data.goal.latest>=31);
+  // 无现金时仍提示正常补贴条件。关闭广告后不显示翻倍或额度占位。
+  const showOffer=!idle && !!reward && (ads || !reward.cashEarned);
+  const hasActions=showOffer||showUpgrade;
+  const card=mode==='challenge'&&!idle?challengeLayout(f,hasActions):null;
+  const {w,n,tiny,bh,last,main,actions,back,hero,topY:legacyTop,boxH}=resultLayout(f,z||!hasActions);
   const topY=card?.desk??legacyTop;
   const k=f.k,c=w/2,x=14,b=w-28,inner=b-30,cy=n+hero*.5;
   const header=stationery(root,f,false,true);
@@ -197,7 +204,8 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
     ['打包分',s.packScore,'放置分',s.placeScore],packs,placed,
     ['放错 / 弹回',s.wrong+' / '+s.rejected,'万能件',s.vipPlaced??0],
     ['溢出',s.overflow+' 次','用时',s.duration.toFixed(1)+' 秒'],
-    z?['分拣得分',s.score,'节奏',tier]:['本关最佳',save.records[id]?.bestScore??'--','喘息/清仓/帮手',props.breath+' / '+props.clear+' / '+props.helper]
+    z?['分拣得分',s.score,'节奏',tier]:['本关最佳',save.records[id]?.bestScore??'--',
+      ads?'喘息/清仓/帮手':'喘息',ads?props.breath+' / '+props.clear+' / '+props.helper:props.breath]
   ];
   // 结算只读。切换时保留相同的奖励区和底部按钮，不再次调用对局结算。
   if(!data.detail&&!card) {
@@ -230,7 +238,7 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
   }
 
   animate(0);
-  const half=(b-10)/2,reward=d??data.reward;
+  const half=(b-10)/2;
   if(idle) {
     line(x+11,bay-1,w-x-11,bay-1);
     txt('本局未获得奖励',c,bay+credit*.44,16,muted,inner);
@@ -263,14 +271,13 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
       if(notes.length&&dy>23)line(36,first+dy/2,w-36,first+dy/2,'#d89c55');
       notes.forEach((note,i)=>txt(note,c,first+dy*(i+1),short?14:15,i?wine:ink,width-14));
     }
-    const pick=mode==='challenge'?recommendUpgrade(save,data.need):null;
-    const showUpgrade=up.affordable||(pick?.id==='clerk' && !save.facilities.clerk && data.goal.latest>=31);
-    const offer=showUpgrade?(card?half-14:half):card?238:b;
-    const offerX=card?(showUpgrade?x+14:c-offer/2):x;
+    const split=showUpgrade&&showOffer;
+    const offer=split?(card?half-14:half):card?238:b;
+    const offerX=card?(split?x+14:c-offer/2):x;
     const offerY=card?.videoY??actions,offerH=card?44:bh;
-    if(bonus||!data.available) {
+    if(showOffer && (!cash||bonus||!data.available)) {
       txt(bonus?'已追加 +'+bonus:cash?'视频次数已用完':'手动满3件可获补贴',offerX+offer/2,offerY+offerH/2,16,ink,offer-6);
-    } else if(card) {
+    } else if(showOffer && card) {
       const mock=getAdBackend().isMock;
       control('video',offerX,offerY,offer,44,false,go.video,()=>{
         const m=offerX+offer/2;
@@ -284,12 +291,12 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
           icon('cash',m+94,offerY+21,23);
         }
       });
-    } else ticketBtn('video',(getAdBackend().isMock?'模拟':'视频')+' ×2  +'+cash,offerX,offerY,offer,offerH,go.video,'mint','video',false,true,true);
+    } else if(showOffer) ticketBtn('video',(getAdBackend().isMock?'模拟':'视频')+' ×2  +'+cash,offerX,offerY,offer,offerH,go.video,'mint','video',false,true,true);
     if(showUpgrade){
-      const mid=c+5+offer/2;
-      control('up',c+5,offerY,offer,offerH,false,go.up,()=>{
-        slab('mint',c+5,offerY,offer,offerH,16);
-        icon('upgrade',c+26,offerY+offerH*.5,27);
+      const left=split?c+5:c-offer/2,mid=left+offer/2;
+      control('up',left,offerY,offer,offerH,false,go.up,()=>{
+        slab('mint',left,offerY,offer,offerH,16);
+        icon('upgrade',left+21,offerY+offerH*.5,27);
         txt(pick?.saving?'还差 '+(pick.cost-save.cash):'去强化  '+(pick?.cost??up.cheapestCost),mid,offerY+offerH*.28,16,ink,offer-76);
         txt(pick?.name??up.cheapestName??'',mid,offerY+offerH*.697,13,pine,offer-76);
       });

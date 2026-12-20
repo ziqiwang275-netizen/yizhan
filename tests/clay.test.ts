@@ -28,7 +28,7 @@ test('基础资源沿用 B27 字库和许可，主键与导航分件可用', () 
   const spec = JSON.parse(readFileSync(source + 'typeface.json', 'utf8'));
   const font = readFileSync(source + 'yizhan-round-b27.ttf');
   assert.equal(createHash('sha256').update(readFileSync(dir + 'round.ttf')).digest('hex'),
-    '482224764e5c06b84b1bec6181b239c007e5cc05dea1d952524e813c0cf0c0ef');
+    'eea5884d23042e6a10c532f25852823a65e041dcb6d46d0d3e6e06297daeaae9');
   assert.equal(createHash('sha256').update(font).digest('hex'), spec.sha256);
   for (const c of '闯资源符域≤0123456789') assert.ok(spec.chars.includes(c), c);
   assert.equal(readFileSync(dir + 'OFL.txt', 'utf8'), readFileSync(source + 'OFL.txt', 'utf8'));

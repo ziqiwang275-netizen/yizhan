@@ -1,5 +1,5 @@
 import type { Node } from 'cc';
-import { getAdBackend } from '../platform/ad';
+import { getAdBackend, rewardedAdsEnabled } from '../platform/ad';
 import { inRect, type Point2D } from './coord';
 import type { Frame } from './layout';
 import { makeNode, setNodeAlpha, setDesignPos } from './style';
@@ -92,7 +92,7 @@ export class VideoWait {
   private progress?:Node;
   get busy() { return !!this.complete; }
   start(parent:Node,f:Frame,complete:()=>void) {
-    if(this.busy)return;
+    if(this.busy || !rewardedAdsEnabled())return;
     if(!getAdBackend().isMock) { complete(); return; }
     this.complete=complete;
     this.remaining=1.2;

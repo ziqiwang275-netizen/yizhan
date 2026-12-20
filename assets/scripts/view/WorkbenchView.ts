@@ -9,6 +9,7 @@ import { deskActor } from './ActorView';
 import { createHelper, createReturnBin, createScaleStation } from './art';
 import { icon, picture } from './clay';
 import { propBadgeInfo } from './coord';
+import { rewardedAdsEnabled } from '../platform/ad';
 import { DESIGN_W, type Layout } from './layout';
 import { col, patch, INK, makeLabel, makeNode, PAL, setNodeAlpha } from './style';
 
@@ -32,13 +33,13 @@ function propCard(parent: Node, labels:Node, layout: Layout, b: Layout['frame'][
   const desc=deskText(text,'desc','',w/2,h*.745,(compact?14:helper?15:16)*k,w-8*k,INK);
   const tag = makeNode('badge',root,w-13*k,11*k);
   const badge=patch(tag,-12*k,-11*k,24*k,22*k,'#145743',11*k);
-  const video = icon(tag,'pkg_video',0,0,18*k);
+  const video = rewardedAdsEnabled() ? icon(tag,'pkg_video',0,0,18*k) : null;
   const count = makeLabel(text,'',0,0,Math.round(14*k),PAL.white,{name:'count'}).label;
   let previous = '';
   return (now: number, game: Game, stock: number, free: boolean, selecting: boolean) => {
     const helping = helper ? game.helperLeft : 0;
     helper?.(now,helping>0);
-    const info = propBadgeInfo(key,game.propLeft(key),stock,free);
+    const info = propBadgeInfo(key,game.propLeft(key),stock,free,rewardedAdsEnabled());
     const state = [info.mode,info.text,helping,selecting].join('|');
     if (previous===state) return;
     previous = state;
@@ -47,9 +48,9 @@ function propCard(parent: Node, labels:Node, layout: Layout, b: Layout['frame'][
     tile.active = !used;
     off.active = used;
     setNodeAlpha(symbol,used ? .62 : 1);
-    video.active = ad;
+    if (video) video.active = ad;
     count.string = ad ? '' : uiText(info.text);
-    const bw = !ad && count.string.length>1 ? Math.min(56,10+count.string.length*8) : 24;
+    const bw = info.mode==='praise' ? 46 : !ad && count.string.length>1 ? Math.min(56,10+count.string.length*8) : 24;
     tag.setPosition(w-bw*k/2-3*k,-15*k);
     count.node.setPosition(tag.position);
     badge.getComponent(UITransform)!.setContentSize(bw*k/badge.scale.x,22*k/badge.scale.y);

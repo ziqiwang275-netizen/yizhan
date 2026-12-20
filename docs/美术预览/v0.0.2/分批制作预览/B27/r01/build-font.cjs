@@ -40,7 +40,7 @@ icons.delete('≤')
 // --runtime 仅补正式包字体。固定使用已确认的 B27 字集和母版，不回写历史校样。
 const runtime=process.argv.includes('--runtime')
 const baseline=runtime?require('./typeface.json'):null
-const sorted=runtime?[...new Set(baseline.chars+'少段较钱≥')].sort():[...all].sort()
+const sorted=runtime?[...new Set(baseline.chars+'少段较钱≥乐')].sort():[...all].sort()
 const dir=__dirname,save=(p,b)=>{if(!runtime)fs.writeFileSync(path.join(dir,p),b)}
 const saveCsv=(name,rs)=>save(name,'\ufeff'+rs.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n')
 saveCsv('coverage.csv',[['来源','文本字符数','相对 B22 新增','字符表','符号与组合'],...rows])

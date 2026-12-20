@@ -5,6 +5,7 @@
  */
 
 import type { Rect2D } from './coord';
+import { rewardedAdsEnabled } from '../platform/ad';
 
 export const DESIGN_W = 1080;
 export const DESIGN_H = 2340;
@@ -36,9 +37,12 @@ export function makeFrame(width: number, height: number, insets: Insets = {}) {
   const end = tray - mix(64,73,83,74);
   const pause = rect(width-57, nav + (hud-50)/2 - 1, 50, 50);
   const station = rect(10,end+8,(width-28)/2,tray-end-16);
-  const propW = (width - 50)/3;
-  const props = (['breath','clear','helper'] as const).map((key,i) =>
-    ({ key, ...rect(16+i*(propW+9),tray,propW,bottom-6-tray) }));
+  // 清仓和帮手仅通过广告获取。绘制、触点和推荐共用同一组可用道具。
+  const keys = rewardedAdsEnabled() ? ['breath','clear','helper'] as const : ['breath'] as const;
+  const propW = keys.length === 1 ? (width - 32)*.6 : (width - 50)/3;
+  const propX = keys.length === 1 ? (width - propW)/2 : 16;
+  const props = keys.map((key,i) =>
+    ({ key, ...rect(propX+i*(propW+9),tray,propW,bottom-6-tray) }));
   // B31 R02 保留 B28 键帽，首页热区按后确认的四档中心和间距。
   const modesH = mix(67,90,101,88);
   const foot = bottom - mix(94,103,118,107);

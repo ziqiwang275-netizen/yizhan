@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { MOCK_AD_BACKEND, RunAdQuota, setAdBackend } from '../assets/scripts/platform/ad';
+import { getAdBackend, MOCK_AD_BACKEND, rewardedAdsEnabled, RunAdQuota, setAdBackend } from '../assets/scripts/platform/ad';
 import {
   APP_ROOT_OFFSET,
   chainCalloutFor,
@@ -71,9 +71,12 @@ describe('坐标系换算（coord.ts）', () => {
     assert.ok(inRect({x:pause.x,y:pause.y},pause));
     assert.ok(!inRect({x:pause.x+pause.w,y:pause.y},pause));
     assert.ok(!inRect({x:pause.x,y:pause.y+pause.h},pause));
-    const btns = f.props;
-    assert.equal(btns.length, 3);
-    for (const b of btns) {
+    assert.equal(f.props.length, 1);
+    setAdBackend(MOCK_AD_BACKEND);
+    const mockProps = makeFrame(390,845).props;
+    setAdBackend(null);
+    assert.deepEqual(mockProps.map(b=>b.key), ['breath','clear','helper']);
+    for (const b of [...f.props,...mockProps]) {
       assert.ok(b.y >= f.shelfEnd && b.y+b.h <= f.bottom);
       assert.ok(b.x >= 0 && b.x + b.w <= DESIGN_W);
     }
@@ -81,6 +84,38 @@ describe('坐标系换算（coord.ts）', () => {
 });
 
 describe('激励广告单局额度池（platform/ad.ts）', () => {
+  it('默认关闭广告，三个入口均不可用，重新开局和取消注入也不回退到模拟发奖', () => {
+    const quota = new RunAdQuota();
+    const checkDisabled = () => {
+      assert.equal(rewardedAdsEnabled(), false);
+      assert.equal(quota.remainingTotal(), 0);
+      for (const key of ['prop','revive','double'] as const) {
+        assert.equal(quota.canUse(key), false);
+        assert.equal(getAdBackend().showRewarded(key).completed, false);
+        assert.deepEqual(quota.consume(key), {ok:false, mock:false, reason:'unavailable'});
+      }
+    };
+    checkDisabled();
+    setAdBackend(MOCK_AD_BACKEND);
+    assert.equal(quota.canUse('revive'), true);
+    setAdBackend(null);
+    quota.reset();
+    checkDisabled();
+  });
+
+  it('无广告道具栏仅保留居中的喘息触点，非广告获取方式不变', () => {
+    for (const [w,h] of [[360,640],[390,844],[430,932],[360,840]]) {
+      const {props,k} = makeFrame(w,h);
+      assert.deepEqual(props.map(p=>p.key), ['breath']);
+      assert.ok(Math.abs(props[0].x*2+props[0].w-DESIGN_W)<.001);
+      assert.ok(props[0].h>=44*k);
+    }
+    assert.equal(propBadgeInfo('breath',2,1,true,false).mode,'direct_stock');
+    assert.equal(propBadgeInfo('breath',2,0,true,false).mode,'direct_free');
+    assert.equal(propBadgeInfo('breath',1,0,false,false).mode,'praise');
+    for(const key of ['clear','helper'] as const) assert.equal(propBadgeInfo(key,1,0,false,false).mode,'empty');
+  });
+
   it('共享总上限 3 次、道具子上限 2 次，且取消播放不扣额度', () => {
     setAdBackend(MOCK_AD_BACKEND);
     const quota = new RunAdQuota();
@@ -110,7 +145,7 @@ describe('激励广告单局额度池（platform/ad.ts）', () => {
     assert.equal(cancelled.reason, 'cancelled');
     assert.equal(quota.remainingTotal(), 3);
 
-    setAdBackend(MOCK_AD_BACKEND);
+    setAdBackend(null);
   });
 });
 
@@ -194,23 +229,23 @@ describe('街机连包大字呼号与连击里程碑斩击（view/coord.ts）', 
 
 describe('道具角标一键直放状态与 Rush/Boss 开场横幅（view/coord.ts）', () => {
   it('propBadgeInfo 准确区分库存直放、今日免费直放、看广告与次数用尽', () => {
-    const stock = propBadgeInfo('breath', 2, 3, true);
+    const stock = propBadgeInfo('breath', 2, 3, true, true);
     assert.equal(stock.mode, 'direct_stock');
     assert.equal(stock.text, '×3');
 
-    const free = propBadgeInfo('breath', 2, 0, true);
+    const free = propBadgeInfo('breath', 2, 0, true, true);
     assert.equal(free.mode, 'direct_free');
     assert.equal(free.text, '免');
 
-    const adBreath = propBadgeInfo('breath', 1, 0, false);
+    const adBreath = propBadgeInfo('breath', 1, 0, false, true);
     assert.equal(adBreath.mode, 'ad');
     assert.equal(adBreath.text, '📺');
 
-    const adClear = propBadgeInfo('clear', 1, 5, true);
+    const adClear = propBadgeInfo('clear', 1, 5, true, true);
     assert.equal(adClear.mode, 'ad');
     assert.equal(adClear.text, '📺');
 
-    const empty = propBadgeInfo('helper', 0, 5, true);
+    const empty = propBadgeInfo('helper', 0, 5, true, true);
     assert.equal(empty.mode, 'empty');
     assert.equal(empty.text, '0');
   });

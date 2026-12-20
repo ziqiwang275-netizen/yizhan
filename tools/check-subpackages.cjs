@@ -1,16 +1,21 @@
 'use strict'
-// node tools/check-subpackages.cjs <Creator 构建根目录> [输出 JSON]
+// node tools/check-subpackages.cjs <Creator 构建根目录> [输出 JSON] [图集来源工程]
 // 目录全量计数，只有 game.json 声明且引擎登记的包才从主包扣除。
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const assert=require('node:assert/strict')
 const {atlasPath,bundles}=require('./clay-paths.cjs')
+const rootDir=path.resolve(__dirname,'..')
+const source=path.resolve(process.argv[4]||rootDir)
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'))
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 function inspect(root,platform){
  const folder=path.join(root,platform)
  const manifest=read(path.join(folder,'game.json')),settings=read(path.join(folder,'src/settings.json'))
  const packages=manifest.subpackages??manifest.subPackages??[]
- const names=Object.keys(bundles).sort()
+ const effects=fs.readdirSync(path.resolve(__dirname,'../assets/resources/clay/workshop')).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4))
+ assert.equal(effects.length,49)
+ const music=['M01','M02','M03','M04','M05']
+ const names=[...Object.keys(bundles),...music.map(id=>'music'+id)].sort()
  assert.deepEqual(packages.map(p=>p.name).sort(),names)
  assert.deepEqual(settings.assets.subpackages.slice().sort(),names)
  assert.equal(settings.engine.debug,false)
@@ -35,8 +40,17 @@ function inspect(root,platform){
    assert.deepEqual(config.deps,[])
    assert(bytes(path.join(sub,'game.js'))>0)
    const part=files.filter(f=>path.resolve(f).startsWith(sub+path.sep))
-   for(const group of bundles[name]){
-     const src=atlasPath(group)
+   const tracks=name==='workshop'?effects:music.filter(id=>name==='music'+id)
+   for(const id of tracks){
+     const src=path.resolve(__dirname,'../assets',name==='workshop'?'resources/clay/workshop':'music/'+name,id+'.mp3')
+     assert(bytes(src)<=(name==='workshop'?50000:1500000),id+' 超出音频预算')
+     const matches=hashes.get(hash(src))
+     assert.equal(matches?.length,1,id+' 重复或未打包')
+     assert(part.includes(matches[0]),id+' 分包位置有误')
+   }
+   for(const group of bundles[name]??[]){
+     let src=path.join(source,path.relative(rootDir,atlasPath(group)))
+     if(!fs.existsSync(src)&&['night','mega','book'].includes(group))src=src.replace(/\.png$/,'.webp')
      const matches=hashes.get(hash(src))
      assert.equal(matches?.length,1,group+' 重复或未打包')
      assert(part.includes(matches[0]),group+' 分包位置有误')
@@ -49,7 +63,7 @@ function inspect(root,platform){
  const mainBytes=[...main].reduce((a,f)=>a+bytes(f),0)
  assert.equal(mainBytes+Object.values(sizes).reduce((a,b)=>a+b),total)
  assert(mainBytes<=3200000,platform+' 超出 3.2 MB 预算 '+mainBytes)
- return {mainBytes,total,margin:3200000-mainBytes,firstScreen:mainBytes+sizes.lobby,preload,sizes}
+ return {mainBytes,total,margin:3200000-mainBytes,firstScreen:mainBytes+sizes.lobby+sizes.musicM01,preload,sizes}
 }
 const report={}
 for(const platform of ['wechatgame','bytedance-mini-game']){

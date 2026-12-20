@@ -41,6 +41,19 @@ function kv(): KVBackend | null {
   return backend;
 }
 
+// 声音偏好与关卡进度分开保存，旧存档默认两项都开启。
+export type SoundChannel = 'music' | 'effects';
+
+export function soundEnabled(channel: SoundChannel): boolean {
+  try { return kv()?.getItem('yizhan.audio.' + channel) !== 'off'; }
+  catch { return true; }
+}
+
+export function saveSound(channel: SoundChannel, enabled: boolean): void {
+  try { kv()?.setItem('yizhan.audio.' + channel, enabled ? 'on' : 'off'); }
+  catch { /* 存储不可用时仍保留本次运行的选择。 */ }
+}
+
 export interface LevelRecord {
   grade: Grade;
   stars: number;

@@ -2,8 +2,7 @@
  * 激励广告平台适配层与单局额度池管理（策划案 13.2）。
  *
  * - 业务层与视图层只调用本模块接口，不直接接触微信 `wx` / 抖音 `tt` SDK。
- * - 默认注入本地模拟后端（MockAdBackend），用于编辑器预览与单元测试；
- *   接入真实小游戏 SDK 时只需在 Boot 中调用 `setAdBackend(...)`。
+ * - 未配置后端时关闭所有广告入口，模拟后端仅供测试显式注入。
  */
 
 import { AD_QUOTA_PER_RUN, PROP_AD_LIMIT } from '../core/levels';
@@ -22,7 +21,7 @@ export interface AdBackend {
   showRewarded(placement: AdPlacement): AdShowResult;
 }
 
-/** 默认本地模拟后端：直接完成并标注 mock=true，便于预览期跑通流程。 */
+/** 本地测试后端，直接完成并标注 mock=true。 */
 export const MOCK_AD_BACKEND: AdBackend = {
   isMock: true,
   showRewarded(_placement: AdPlacement): AdShowResult {
@@ -30,10 +29,19 @@ export const MOCK_AD_BACKEND: AdBackend = {
   },
 };
 
-let backend: AdBackend = MOCK_AD_BACKEND;
+const DISABLED_AD_BACKEND: AdBackend = {
+  isMock: false,
+  showRewarded: () => ({ completed: false, mock: false, reason: 'unavailable' }),
+};
+
+let backend: AdBackend = DISABLED_AD_BACKEND;
 
 export function setAdBackend(next: AdBackend | null): void {
-  backend = next ?? MOCK_AD_BACKEND;
+  backend = next ?? DISABLED_AD_BACKEND;
+}
+
+export function rewardedAdsEnabled(): boolean {
+  return backend !== DISABLED_AD_BACKEND;
 }
 
 export function getAdBackend(): AdBackend {
@@ -59,6 +67,7 @@ export class RunAdQuota {
   }
 
   remainingTotal(): number {
+    if (!rewardedAdsEnabled()) return 0;
     return Math.max(0, AD_QUOTA_PER_RUN - this.totalUsed);
   }
 
@@ -76,6 +85,7 @@ export class RunAdQuota {
 
   /** 请求播放激励广告；若额度不足直接拒绝，不触发 SDK。 */
   consume(placement: AdPlacement): { ok: boolean; mock: boolean; reason?: 'quota_exceeded' | 'cancelled' | 'unavailable' } {
+    if (!rewardedAdsEnabled()) return { ok: false, mock: false, reason: 'unavailable' };
     if (!this.canUse(placement)) {
       return { ok: false, mock: backend.isMock, reason: 'quota_exceeded' };
     }

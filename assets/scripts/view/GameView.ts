@@ -26,7 +26,8 @@ import { isLocked, isWrapping, occupiedSlots, packageSlots } from '../core/shelf
 import type { Mode, Package, PropKind, Zone } from '../core/types';
 import { VideoWait } from './Dialog';
 import { videoFailure } from './resultLayout';
-import { RunAdQuota } from '../platform/ad';
+import { RunAdQuota, rewardedAdsEnabled } from '../platform/ad';
+import type { GameAudio } from '../platform/gameAudio';
 import { sfx } from '../platform/sfx';
 import {
   buyBreath,
@@ -99,6 +100,7 @@ import {
 const { ccclass } = _decorator;
 
 export interface GameViewCallbacks {
+  audio: GameAudio;
   dailyTag: string;
   onFinish: (adQuota: RunAdQuota, note?:string) => void;
   onRestart: () => void;
@@ -336,6 +338,10 @@ export class GameView extends Component {
     input.off(Input.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
   }
 
+  get musicPaused(): boolean {
+    return Boolean(this.pauseOverlay?.visible || this.reviveOverlay?.visible);
+  }
+
   override update(dt: number): void {
     this.feedback.update(dt);
     const g = this.game;
@@ -377,9 +383,12 @@ export class GameView extends Component {
         this.dragging = null;
       }
 
+      const scanning = g.belt.find(pkg => pkg.scanningLeft > 0 && pkg.scanningLeft <= clampedDt);
       const weighed = g.scaleSlot?.pkg;
       g.update(clampedDt, this.tutorialDone ? undefined : this.findTutorialTarget);
+      if (scanning?.revealed) sfx.cue('D02');
       if (weighed && !g.scaleSlot) {
+        sfx.cue('D04');
         this.arrivals.set(weighed.id, scaleOrigin(this.frame.station,this.frame.k));
       }
       this.consumePackEvents();
@@ -399,7 +408,7 @@ export class GameView extends Component {
       this.lastRushActive = g.rushActive;
 
       if (g.mode !== 'relax' && !g.noFail && g.overflow > this.lastOverflow) {
-        sfx.playWrong();
+        sfx.cue('S08');
         this.markHud('#ae271e');
       }
       this.lastOverflow = g.overflow;
@@ -1007,6 +1016,11 @@ export class GameView extends Component {
       g.belt.some((p) => p.progress >= 0.68);
     if (!danger) return null;
 
+    if (!rewardedAdsEnabled()) {
+      const save = this.save;
+      return !g.stalled && g.propLeft('breath') > 0 && save &&
+        (save.breathStock > 0 || save.praise >= BREATH_PRICE || canClaimFreeBreath(save)) ? 'breath' : null;
+    }
     if (g.zones.some((z) => isLocked(z)) && g.propLeft('clear') > 0) return 'clear';
     if (!g.stalled && g.propLeft('breath') > 0 && (g.belt.length >= 4 || g.belt.some((p) => p.progress >= 0.68))) {
       return 'breath';
@@ -1253,6 +1267,7 @@ export class GameView extends Component {
     for (const b of active) {
       if (strikeOnce(b,this.now)) {
         sfx.playPack(b.chain,b.vip,b.alert);
+        if (b.chain >= 2) sfx.playArcadeCallout(b.chain - 1);
         this.hud?.triggerComboPop(this.now,b.chain>1);
       }
     }
@@ -1586,7 +1601,7 @@ export class GameView extends Component {
             if (sr.ok) {
               if(this.toastNode)this.toastNode.active=false;
               this.tutorialTrackedPkgId = pkg.id;
-              sfx.playGrab();
+              sfx.cue('D01');
             }
             return;
           }
@@ -1667,7 +1682,7 @@ export class GameView extends Component {
           if (g.level.tutorial === 'obscured' && !this.tutorialDone && !g.belt.some(p => p.id === this.tutorialTrackedPkgId)) {
             this.tutorialTrackedPkgId = pkg.id;
           }
-          sfx.playGrab();
+          sfx.cue('D01');
         }
         return;
       }
@@ -1759,10 +1774,8 @@ export class GameView extends Component {
         else g.releaseToBelt(id);
         return back('reject',wr.reason==='scale_busy' ? '磅秤使用中' : '仅限超重件');
       }
-      if (teaching) {
-        this.completeTutorial();
-        sfx.playPlace(g.combo+1,false);
-      }
+      if (teaching) this.completeTutorial();
+      sfx.cue('D03');
       return this.clearDraggingNode();
     }
     if (g.hasReturn && inRect(p,this.frame.bin)) {
@@ -1772,10 +1785,8 @@ export class GameView extends Component {
         else g.releaseToBelt(id);
         return back('reject','不是退货件');
       }
-      if (teaching) {
-        this.completeTutorial();
-        sfx.playPlace(g.combo,false);
-      }
+      if (teaching) this.completeTutorial();
+      sfx.cue('D05');
       const {x,y,w} = this.frame.bin;
       this.pushFloat('+'+rr.gain,x+w-76,y-4,PAL.flow,36);
       return this.clearDraggingNode();
@@ -1795,9 +1806,9 @@ export class GameView extends Component {
       if (tutorialStep?.mode === 'drag' && id === tutorialStep.pkgId && g.level.tutorial !== 'fragile') {
         this.completeTutorial();
       }
+      if (r.vip) sfx.playVipPlace();
+      else sfx.playPlace(g.combo,Boolean(r.fast));
       if (!r.packed) {
-        if (r.vip) sfx.playVipPlace();
-        else sfx.playPlace(g.combo,Boolean(r.fast));
         this.entries.delete(zi);
         this.entries.set(zi,{born:this.now,points:r.gain});
       }
@@ -1838,7 +1849,7 @@ export class GameView extends Component {
 
   private openPause(): void {
     const g = this.game;
-    if (!g || !this.pauseOverlay) return;
+    if (!g || !this.pauseOverlay || !this.callbacks) return;
     // 打开暂停时如正在拖拽，先安全放回（教学时停期间原位放回不回退）
     if (this.dragging) {
       const tutorialStep = this.resolveTutorialStep();
@@ -1856,6 +1867,7 @@ export class GameView extends Component {
     }
     this.syncTutorial(null);
     this.pauseOverlay.open(g, this.relaxTierLabel, this.callbacks?.dailyTag ?? '', {
+      audio: this.callbacks.audio,
       onResume: () => this.pauseOverlay?.close(),
       onRestart: () => {
         this.pauseOverlay?.close();
@@ -1893,7 +1905,8 @@ export class GameView extends Component {
     }
 
     // 道具一键直放：有库存或今日免费时点击直接发动，无需二次弹窗确认
-    const badgeInfo = propBadgeInfo(kind, left, save.breathStock, canClaimFreeBreath(save));
+    const badgeInfo = propBadgeInfo(kind, left, save.breathStock, canClaimFreeBreath(save), rewardedAdsEnabled());
+    if (badgeInfo.mode === 'empty') return;
     if (badgeInfo.mode === 'direct_stock') {
       this.applyPropAcquire(kind, 'stock');
       return;

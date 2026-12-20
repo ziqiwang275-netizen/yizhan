@@ -1,0 +1,1559 @@
+{
+  "scope": "A04 local packages, mock adapters and desktop Web Mobile only",
+  "unit": {
+    "passed": 251,
+    "failed": 0,
+    "skipped": 0
+  },
+  "packages": {
+    "wechatgame": {
+      "mainBytes": 2816370,
+      "total": 18800248,
+      "margin": 383630,
+      "firstScreen": 6432836,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 602396,
+        "fresh": 1278616,
+        "lobby": 3218520,
+        "mega": 864246,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 887880,
+        "promo": 781364,
+        "region": 854950,
+        "shared": 2831414,
+        "workshop": 1334860
+      }
+    },
+    "bytedance-mini-game": {
+      "mainBytes": 2715601,
+      "total": 18699479,
+      "margin": 484399,
+      "firstScreen": 6332067,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 602396,
+        "fresh": 1278616,
+        "lobby": 3218520,
+        "mega": 864246,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 887880,
+        "promo": 781364,
+        "region": 854950,
+        "shared": 2831414,
+        "workshop": 1334860
+      }
+    }
+  },
+  "adapters": {
+    "type": "mock",
+    "success": true,
+    "platforms": {
+      "wechatgame": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM01",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM02",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM03",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM04",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM05",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true
+      },
+      "bytedance-mini-game": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM01",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM02",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM03",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM04",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM05",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true
+      }
+    }
+  },
+  "png-adapters": {
+    "type": "mock",
+    "success": true,
+    "platforms": {
+      "wechatgame": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM01",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM02",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM03",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM04",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "musicM05",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true
+      },
+      "bytedance-mini-game": {
+        "packages": [
+          {
+            "name": "collection",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "fresh",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "lobby",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "mega",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM01",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM02",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM03",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM04",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "musicM05",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "night",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "promo",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "region",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "shared",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          },
+          {
+            "name": "workshop",
+            "sequence": [
+              "success",
+              "fail",
+              "retry",
+              "fallbackPath"
+            ]
+          }
+        ],
+        "memoryStorageRoundTrip": true
+      }
+    }
+  },
+  "windows": {
+    "browser": "159.0.8154.108",
+    "type": "Web Mobile local synthetic window and lifecycle",
+    "output": [
+      {
+        "api": "wx",
+        "width": 393,
+        "height": 852,
+        "top": 59,
+        "inset": 34,
+        "left": 287,
+        "bottom": 101,
+        "legacy": false,
+        "geom": {
+          "width": 393,
+          "height": 852,
+          "top": 59.00000000000001,
+          "bottom": 818,
+          "titleRight": 239.99999999999997,
+          "pauseY": 115.225,
+          "pauseSize": 50,
+          "minTap": 77.525,
+          "footer": 812,
+          "start": [
+            196.5,
+            649.5000000000001
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "wx",
+        "width": 360,
+        "height": 640,
+        "top": 24,
+        "inset": 16,
+        "left": 230,
+        "bottom": 66,
+        "legacy": true,
+        "geom": {
+          "width": 360,
+          "height": 640,
+          "top": 24,
+          "bottom": 624,
+          "titleRight": 222,
+          "pauseY": 75,
+          "pauseSize": 50,
+          "minTap": 64,
+          "footer": 618,
+          "start": [
+            180,
+            480
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "tt",
+        "width": 430,
+        "height": 932,
+        "top": 59,
+        "inset": 34,
+        "left": 304,
+        "bottom": 106,
+        "legacy": false,
+        "geom": {
+          "width": 430,
+          "height": 932,
+          "top": 59.00000000000001,
+          "bottom": 898,
+          "titleRight": 240.00000000000003,
+          "pauseY": 123,
+          "pauseSize": 50,
+          "minTap": 84,
+          "footer": 892,
+          "start": [
+            215,
+            711
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      },
+      {
+        "api": "tt",
+        "width": 360,
+        "height": 840,
+        "top": 31,
+        "inset": 24,
+        "left": 232,
+        "bottom": 76,
+        "legacy": true,
+        "geom": {
+          "width": 360,
+          "height": 840,
+          "top": 31,
+          "bottom": 816,
+          "titleRight": 224,
+          "pauseY": 90,
+          "pauseSize": 50,
+          "minTap": 74,
+          "footer": 810,
+          "start": [
+            180,
+            642
+          ]
+        },
+        "tap": true,
+        "double": true,
+        "cancel": true,
+        "noDrop": true,
+        "readSave": true,
+        "passed": true,
+        "errors": 0
+      }
+    ]
+  },
+  "lang": [
+    {
+      "api": "wx",
+      "width": 393,
+      "height": 852,
+      "r": [
+        12,
+        59.00000000000001,
+        72,
+        44,
+        239.99999999999997
+      ],
+      "persist": true,
+      "fonts": [
+        "round",
+        "score"
+      ]
+    },
+    {
+      "api": "wx",
+      "width": 360,
+      "height": 640,
+      "r": [
+        12,
+        24,
+        72,
+        44,
+        222
+      ],
+      "persist": true,
+      "fonts": [
+        "round",
+        "score"
+      ]
+    },
+    {
+      "api": "tt",
+      "width": 430,
+      "height": 932,
+      "r": [
+        12,
+        59.00000000000001,
+        72,
+        44,
+        240.00000000000003
+      ],
+      "persist": true,
+      "fonts": [
+        "round",
+        "score"
+      ]
+    },
+    {
+      "api": "tt",
+      "width": 360,
+      "height": 840,
+      "r": [
+        12,
+        31,
+        72,
+        44,
+        224
+      ],
+      "persist": true,
+      "fonts": [
+        "round",
+        "score"
+      ]
+    }
+  ],
+  "limited": {
+    "before": [
+      {
+        "ms": 4842,
+        "groups": [
+          "lobby"
+        ],
+        "pngBytes": 3304992
+      },
+      {
+        "ms": 4848,
+        "groups": [
+          "lobby"
+        ],
+        "pngBytes": 3304992
+      },
+      {
+        "ms": 4863,
+        "groups": [
+          "lobby"
+        ],
+        "pngBytes": 3304992
+      },
+      {
+        "ms": 4831,
+        "groups": [
+          "lobby"
+        ],
+        "pngBytes": 3304992
+      }
+    ],
+    "after": [
+      {
+        "ms": 4778,
+        "groups": [
+          "lobby"
+        ],
+        "pngBytes": 3217147
+      },
+      {
+        "ms": 4796,
+        "groups": [
+          "lobby"
+        ],
+        "pngBytes": 3217147
+      },
+      {
+        "ms": 4786,
+        "groups": [
+          "lobby"
+        ],
+        "pngBytes": 3217147
+      },
+      {
+        "ms": 4747,
+        "groups": [
+          "lobby"
+        ],
+        "pngBytes": 3217147
+      }
+    ]
+  },
+  "hardware": {
+    "mode": "hardware",
+    "scope": "Web Mobile local synthetic windows",
+    "status": "measured",
+    "windows": [
+      {
+        "api": "wx",
+        "width": 393,
+        "height": 852,
+        "canvas": [
+          786,
+          1704,
+          2
+        ],
+        "browser": "159.0.8154.108",
+        "gpu": {
+          "context": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "processRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2140)"
+        },
+        "samples": [
+          {
+            "scene": "home",
+            "frames": 210,
+            "minDraws": 39,
+            "medianDraws": 39,
+            "peakDraws": 39,
+            "texturePeakBytes": 12010616,
+            "result": null,
+            "elapsedMs": 4020,
+            "fps": 52.23880597014925,
+            "p95Ms": 32,
+            "maxMs": 42,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "rush",
+            "frames": 116,
+            "minDraws": 29,
+            "medianDraws": 31,
+            "peakDraws": 41,
+            "texturePeakBytes": 53163660,
+            "result": [
+              56790,
+              3,
+              3
+            ],
+            "elapsedMs": 2112,
+            "fps": 54.92424242424242,
+            "p95Ms": 31,
+            "maxMs": 35,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "peak",
+            "frames": 229,
+            "minDraws": 22,
+            "medianDraws": 31,
+            "peakDraws": 36,
+            "texturePeakBytes": 53492756,
+            "result": [
+              8447,
+              5,
+              21
+            ],
+            "elapsedMs": 4223,
+            "fps": 54.22685294814113,
+            "p95Ms": 31,
+            "maxMs": 34,
+            "framesAtLeast50ms": 0
+          }
+        ]
+      },
+      {
+        "api": "wx",
+        "width": 360,
+        "height": 640,
+        "canvas": [
+          720,
+          1280,
+          2
+        ],
+        "browser": "159.0.8154.108",
+        "gpu": {
+          "context": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "processRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2140)"
+        },
+        "samples": [
+          {
+            "scene": "home",
+            "frames": 218,
+            "minDraws": 39,
+            "medianDraws": 39,
+            "peakDraws": 39,
+            "texturePeakBytes": 11963724,
+            "result": null,
+            "elapsedMs": 4018,
+            "fps": 54.25584868093579,
+            "p95Ms": 31,
+            "maxMs": 44,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "rush",
+            "frames": 108,
+            "minDraws": 29,
+            "medianDraws": 31,
+            "peakDraws": 41,
+            "texturePeakBytes": 53209664,
+            "result": [
+              56790,
+              3,
+              3
+            ],
+            "elapsedMs": 2119,
+            "fps": 50.967437470504954,
+            "p95Ms": 33,
+            "maxMs": 47,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "peak",
+            "frames": 219,
+            "minDraws": 22,
+            "medianDraws": 31,
+            "peakDraws": 36,
+            "texturePeakBytes": 53537360,
+            "result": [
+              8447,
+              5,
+              21
+            ],
+            "elapsedMs": 4202,
+            "fps": 52.118039029033795,
+            "p95Ms": 32,
+            "maxMs": 45,
+            "framesAtLeast50ms": 0
+          }
+        ]
+      },
+      {
+        "api": "tt",
+        "width": 430,
+        "height": 932,
+        "canvas": [
+          860,
+          1864,
+          2
+        ],
+        "browser": "159.0.8154.108",
+        "gpu": {
+          "context": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "processRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2140)"
+        },
+        "samples": [
+          {
+            "scene": "home",
+            "frames": 217,
+            "minDraws": 39,
+            "medianDraws": 39,
+            "peakDraws": 39,
+            "texturePeakBytes": 11881696,
+            "result": null,
+            "elapsedMs": 4015,
+            "fps": 54.047322540473225,
+            "p95Ms": 32,
+            "maxMs": 40,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "rush",
+            "frames": 126,
+            "minDraws": 29,
+            "medianDraws": 31,
+            "peakDraws": 41,
+            "texturePeakBytes": 53084276,
+            "result": [
+              56790,
+              3,
+              3
+            ],
+            "elapsedMs": 2112,
+            "fps": 59.65909090909091,
+            "p95Ms": 18,
+            "maxMs": 33,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "peak",
+            "frames": 244,
+            "minDraws": 22,
+            "medianDraws": 31,
+            "peakDraws": 36,
+            "texturePeakBytes": 53417084,
+            "result": [
+              8447,
+              5,
+              21
+            ],
+            "elapsedMs": 4208,
+            "fps": 57.98479087452471,
+            "p95Ms": 31,
+            "maxMs": 35,
+            "framesAtLeast50ms": 0
+          }
+        ]
+      },
+      {
+        "api": "tt",
+        "width": 360,
+        "height": 840,
+        "canvas": [
+          720,
+          1680,
+          2
+        ],
+        "browser": "159.0.8154.108",
+        "gpu": {
+          "context": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "processRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2140)"
+        },
+        "samples": [
+          {
+            "scene": "home",
+            "frames": 211,
+            "minDraws": 39,
+            "medianDraws": 39,
+            "peakDraws": 39,
+            "texturePeakBytes": 12180032,
+            "result": null,
+            "elapsedMs": 4008,
+            "fps": 52.644710578842314,
+            "p95Ms": 32,
+            "maxMs": 46,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "rush",
+            "frames": 114,
+            "minDraws": 29,
+            "medianDraws": 31,
+            "peakDraws": 41,
+            "texturePeakBytes": 53258956,
+            "result": [
+              56790,
+              3,
+              3
+            ],
+            "elapsedMs": 2130,
+            "fps": 53.521126760563384,
+            "p95Ms": 32,
+            "maxMs": 35,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "peak",
+            "frames": 223,
+            "minDraws": 22,
+            "medianDraws": 31,
+            "peakDraws": 36,
+            "texturePeakBytes": 53586652,
+            "result": [
+              8447,
+              5,
+              21
+            ],
+            "elapsedMs": 4209,
+            "fps": 52.98170586837729,
+            "p95Ms": 32,
+            "maxMs": 46,
+            "framesAtLeast50ms": 0
+          }
+        ]
+      }
+    ]
+  },
+  "isolated": {
+    "mode": "hardware",
+    "scope": "Web Mobile local synthetic windows",
+    "status": "measured",
+    "windows": [
+      {
+        "api": "wx",
+        "width": 393,
+        "height": 852,
+        "canvas": [
+          786,
+          1704,
+          2
+        ],
+        "browser": "159.0.8154.108",
+        "gpu": {
+          "context": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "processRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2140)"
+        },
+        "samples": [
+          {
+            "scene": "home",
+            "frames": 215,
+            "minDraws": 39,
+            "medianDraws": 39,
+            "peakDraws": 39,
+            "texturePeakBytes": 12010616,
+            "result": null,
+            "elapsedMs": 4003,
+            "fps": 53.709717711716216,
+            "p95Ms": 31,
+            "maxMs": 34,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "rush",
+            "frames": 113,
+            "minDraws": 29,
+            "medianDraws": 31,
+            "peakDraws": 41,
+            "texturePeakBytes": 53163660,
+            "result": [
+              56790,
+              3,
+              3
+            ],
+            "elapsedMs": 2130,
+            "fps": 53.051643192488264,
+            "p95Ms": 32,
+            "maxMs": 34,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "peak",
+            "frames": 222,
+            "minDraws": 22,
+            "medianDraws": 31,
+            "peakDraws": 38,
+            "texturePeakBytes": 53492756,
+            "result": [
+              8447,
+              5,
+              21
+            ],
+            "elapsedMs": 4212,
+            "fps": 52.706552706552706,
+            "p95Ms": 32,
+            "maxMs": 39,
+            "framesAtLeast50ms": 0
+          }
+        ]
+      },
+      {
+        "api": "wx",
+        "width": 360,
+        "height": 640,
+        "canvas": [
+          720,
+          1280,
+          2
+        ],
+        "browser": "159.0.8154.108",
+        "gpu": {
+          "context": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "processRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2140)"
+        },
+        "samples": [
+          {
+            "scene": "home",
+            "frames": 216,
+            "minDraws": 39,
+            "medianDraws": 39,
+            "peakDraws": 39,
+            "texturePeakBytes": 11963724,
+            "result": null,
+            "elapsedMs": 4014,
+            "fps": 53.81165919282511,
+            "p95Ms": 32,
+            "maxMs": 40,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "rush",
+            "frames": 111,
+            "minDraws": 29,
+            "medianDraws": 31,
+            "peakDraws": 41,
+            "texturePeakBytes": 53209664,
+            "result": [
+              56790,
+              3,
+              3
+            ],
+            "elapsedMs": 2115,
+            "fps": 52.4822695035461,
+            "p95Ms": 32,
+            "maxMs": 34,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "peak",
+            "frames": 230,
+            "minDraws": 22,
+            "medianDraws": 31,
+            "peakDraws": 36,
+            "texturePeakBytes": 53537360,
+            "result": [
+              8447,
+              5,
+              21
+            ],
+            "elapsedMs": 4209,
+            "fps": 54.6448087431694,
+            "p95Ms": 32,
+            "maxMs": 47,
+            "framesAtLeast50ms": 0
+          }
+        ]
+      },
+      {
+        "api": "tt",
+        "width": 430,
+        "height": 932,
+        "canvas": [
+          860,
+          1864,
+          2
+        ],
+        "browser": "159.0.8154.108",
+        "gpu": {
+          "context": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "processRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2140)"
+        },
+        "samples": [
+          {
+            "scene": "home",
+            "frames": 213,
+            "minDraws": 39,
+            "medianDraws": 39,
+            "peakDraws": 39,
+            "texturePeakBytes": 11881696,
+            "result": null,
+            "elapsedMs": 4012,
+            "fps": 53.09072781655035,
+            "p95Ms": 33,
+            "maxMs": 40,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "rush",
+            "frames": 114,
+            "minDraws": 29,
+            "medianDraws": 31,
+            "peakDraws": 41,
+            "texturePeakBytes": 53084276,
+            "result": [
+              56790,
+              3,
+              3
+            ],
+            "elapsedMs": 2126,
+            "fps": 53.62182502351835,
+            "p95Ms": 32,
+            "maxMs": 44,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "peak",
+            "frames": 222,
+            "minDraws": 22,
+            "medianDraws": 31,
+            "peakDraws": 36,
+            "texturePeakBytes": 53416876,
+            "result": [
+              8447,
+              5,
+              21
+            ],
+            "elapsedMs": 4208,
+            "fps": 52.756653992395435,
+            "p95Ms": 32,
+            "maxMs": 46,
+            "framesAtLeast50ms": 0
+          }
+        ]
+      },
+      {
+        "api": "tt",
+        "width": 360,
+        "height": 840,
+        "canvas": [
+          720,
+          1680,
+          2
+        ],
+        "browser": "159.0.8154.108",
+        "gpu": {
+          "context": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "processRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2140)"
+        },
+        "samples": [
+          {
+            "scene": "home",
+            "frames": 211,
+            "minDraws": 39,
+            "medianDraws": 39,
+            "peakDraws": 39,
+            "texturePeakBytes": 12180032,
+            "result": null,
+            "elapsedMs": 4005,
+            "fps": 52.68414481897628,
+            "p95Ms": 32,
+            "maxMs": 41,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "rush",
+            "frames": 107,
+            "minDraws": 29,
+            "medianDraws": 31,
+            "peakDraws": 41,
+            "texturePeakBytes": 53258956,
+            "result": [
+              56790,
+              3,
+              3
+            ],
+            "elapsedMs": 2102,
+            "fps": 50.903901046622266,
+            "p95Ms": 32,
+            "maxMs": 36,
+            "framesAtLeast50ms": 0
+          },
+          {
+            "scene": "peak",
+            "frames": 224,
+            "minDraws": 22,
+            "medianDraws": 31,
+            "peakDraws": 36,
+            "texturePeakBytes": 53586904,
+            "result": [
+              8447,
+              5,
+              21
+            ],
+            "elapsedMs": 4222,
+            "fps": 53.055423969682614,
+            "p95Ms": 32,
+            "maxMs": 37,
+            "framesAtLeast50ms": 0
+          }
+        ]
+      }
+    ]
+  },
+  "pause": [
+    {
+      "delay": 500,
+      "before": [
+        true,
+        false,
+        0.43500000000000005
+      ],
+      "hidden": [
+        true,
+        false,
+        0.43500000000000005
+      ],
+      "show": [
+        true,
+        false,
+        0.43500000000000005
+      ],
+      "later": [
+        true,
+        false,
+        0.43500000000000005
+      ]
+    },
+    {
+      "delay": 0,
+      "before": [
+        true,
+        false,
+        0.4289999999999998
+      ],
+      "hidden": [
+        true,
+        false,
+        0.4289999999999998
+      ],
+      "show": [
+        true,
+        false,
+        0.4289999999999998
+      ],
+      "later": [
+        true,
+        false,
+        0.4289999999999998
+      ]
+    },
+    {
+      "delay": 0,
+      "before": [
+        true,
+        false,
+        0.41800000000000015
+      ],
+      "hidden": [
+        true,
+        false,
+        0.41800000000000015
+      ],
+      "show": [
+        true,
+        false,
+        0.41800000000000015
+      ],
+      "later": [
+        true,
+        false,
+        0.41800000000000015
+      ]
+    },
+    {
+      "delay": 500,
+      "before": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "hidden": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "show": [
+        true,
+        false,
+        0.43199999999999994
+      ],
+      "later": [
+        true,
+        false,
+        0.43199999999999994
+      ]
+    }
+  ],
+  "fault": {
+    "musicM02": {
+      "failed": 4,
+      "continued": true,
+      "auto": false,
+      "recovered": true
+    },
+    "night": {
+      "failed": 4,
+      "recovered": true
+    },
+    "mega": {
+      "failed": 4,
+      "recovered": true
+    },
+    "collection": {
+      "failed": 4,
+      "recovered": true
+    }
+  },
+  "music-retry": {
+    "musicM02": {
+      "failed": 4,
+      "continued": true,
+      "auto": false,
+      "toggle": false,
+      "recovered": true
+    }
+  },
+  "cycles": [
+    {
+      "j": 1,
+      "usedSize": 15083168,
+      "texture": 29760952,
+      "clips": 49,
+      "voices": 1,
+      "assets": 80
+    },
+    {
+      "j": 2,
+      "usedSize": 15751392,
+      "texture": 29760952,
+      "clips": 49,
+      "voices": 1,
+      "assets": 79
+    },
+    {
+      "j": 3,
+      "usedSize": 15519584,
+      "texture": 29760952,
+      "clips": 49,
+      "voices": 1,
+      "assets": 80
+    },
+    {
+      "j": 4,
+      "usedSize": 16184204,
+      "texture": 29760952,
+      "clips": 49,
+      "voices": 1,
+      "assets": 79
+    },
+    {
+      "j": 5,
+      "usedSize": 15925604,
+      "texture": 25603512,
+      "clips": 49,
+      "voices": 1,
+      "assets": 78
+    },
+    {
+      "j": 6,
+      "usedSize": 16068992,
+      "texture": 29760952,
+      "clips": 49,
+      "voices": 1,
+      "assets": 79
+    }
+  ]
+}

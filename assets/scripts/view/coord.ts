@@ -291,7 +291,7 @@ export function comboPulseScale(age: number, duration = 0.28): number {
   return 1 + Math.sin(t * Math.PI) * (1 - t * 0.35) * 0.42;
 }
 
-export type PropBadgeMode = 'direct_stock' | 'direct_free' | 'ad' | 'empty';
+export type PropBadgeMode = 'direct_stock' | 'direct_free' | 'praise' | 'ad' | 'empty';
 
 export interface PropBadgeInfo {
   text: string;
@@ -304,13 +304,14 @@ export interface PropBadgeInfo {
  * - 剩余次数为 0：显示 '0' 并置灰
  * - 喘息有库存：显示 '×N'，点击一键直放
  * - 喘息无库存但今日免费未领：显示 '免'，点击一键领免并直放
- * - 其余无库存道具（喘息/清仓/帮手）：角标显示 '📺' 明确引导激励广告/兑换弹窗
+ * - 关闭广告后只保留喘息的好评兑换。
  */
 export function propBadgeInfo(
   kind: 'breath' | 'clear' | 'helper',
   leftInRun: number,
   breathStock: number,
   canFreeBreathToday: boolean,
+  adsEnabled: boolean,
 ): PropBadgeInfo {
   if (leftInRun <= 0) {
     return { text: '0', mode: 'empty', color: '#555C8A' };
@@ -322,7 +323,9 @@ export function propBadgeInfo(
     if (canFreeBreathToday) {
       return { text: '免', mode: 'direct_free', color: '#1FD6A8' };
     }
+    if (!adsEnabled) return { text: '兑换', mode: 'praise', color: '#145743' };
   }
+  if (!adsEnabled) return { text: '0', mode: 'empty', color: '#555C8A' };
   return { text: '📺', mode: 'ad', color: '#FF5C77' };
 }
 

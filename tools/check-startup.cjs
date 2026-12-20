@@ -4,6 +4,7 @@
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs')
 const {launch}=require('./check-modes.cjs')
 const limited=process.argv[5]==='limited'
+const isAtlas=k=>k.startsWith('assets/')&&/\.(png|webp)$/.test(k)
 const old=path.resolve(process.argv[2]),current=path.resolve(process.argv[3]),out=process.argv[4]
 fs.mkdirSync(out,{recursive:true})
 async function open(b,root,fail=''){
@@ -21,8 +22,8 @@ async function open(b,root,fail=''){
      state.rejected++;return route.fulfill({status:503,body:'unavailable'})
    }
    files.set(rel,fs.statSync(f).size)
-   // 对美术 PNG 共用一个 10 Mbit/s 队列，模拟传输耗时。引擎脚本、解码与触控路径不变。
-   if(limited&&rel.endsWith('.png')&&rel.startsWith('assets/')){
+   // 对图集共用一个 10 Mbit/s 队列，模拟传输耗时。引擎脚本、解码与触控路径不变。
+   if(limited&&isAtlas(rel)){
      freeAt=Math.max(freeAt,Date.now())+files.get(rel)*8/10000
      await new Promise(done=>setTimeout(done,Math.max(0,freeAt-Date.now())))
    }
@@ -39,8 +40,8 @@ async function open(b,root,fail=''){
  })
  return state
 }
-const groups=s=>[...new Set([...s.files.keys()].filter(k=>k.endsWith('.png')&&k.startsWith('assets/')).map(k=>k.split('/')[1]))].sort()
-const bytes=s=>[...s.files.entries()].filter(([k])=>k.endsWith('.png')&&k.startsWith('assets/')).reduce((t,[,n])=>t+n,0)
+const groups=s=>[...new Set([...s.files.keys()].filter(isAtlas).map(k=>k.split('/')[1]))].sort()
+const bytes=s=>[...s.files.entries()].filter(([k])=>isAtlas(k)).reduce((t,[,n])=>t+n,0)
 async function cold(b){
  const r={before:[],after:[]}
  for(let j=0;j<(limited?4:7);j++)for(const k of j%2?['after','before']:['before','after']){

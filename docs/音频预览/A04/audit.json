@@ -1,0 +1,455 @@
+{
+  "atlases": [
+    {
+      "k": "home",
+      "px": 2374560,
+      "original": 2897048,
+      "png": 2820970,
+      "final": 2820970
+    },
+    {
+      "k": "entry",
+      "px": 411768,
+      "original": 407944,
+      "png": 396177,
+      "final": 396177
+    },
+    {
+      "k": "common",
+      "px": 2481480,
+      "original": 2682034,
+      "png": 2596341,
+      "final": 2596341
+    },
+    {
+      "k": "tickets",
+      "px": 279936,
+      "original": 303738,
+      "png": 233688,
+      "final": 233688
+    },
+    {
+      "k": "actor",
+      "px": 360192,
+      "original": 247158,
+      "png": 240437,
+      "final": 240437
+    },
+    {
+      "k": "daylight",
+      "px": 861952,
+      "original": 884425,
+      "png": 849754,
+      "final": 849754
+    },
+    {
+      "k": "book",
+      "px": 1039360,
+      "original": 1054016,
+      "png": 748422,
+      "final": 601174
+    },
+    {
+      "k": "region",
+      "px": 911360,
+      "original": 892086,
+      "png": 853740,
+      "final": 853740
+    },
+    {
+      "k": "promo",
+      "px": 1012736,
+      "original": 814552,
+      "png": 780160,
+      "final": 780160
+    },
+    {
+      "k": "fresh",
+      "px": 1441792,
+      "original": 1321249,
+      "png": 1277412,
+      "final": 1277412
+    },
+    {
+      "k": "night",
+      "px": 1859584,
+      "original": 1246212,
+      "png": 1192873,
+      "final": 886676
+    },
+    {
+      "k": "mega",
+      "px": 1480704,
+      "original": 1232832,
+      "png": 1187186,
+      "final": 863048
+    }
+  ],
+  "png": {
+    "wechatgame": {
+      "mainBytes": 2816370,
+      "total": 19577831,
+      "margin": 383630,
+      "firstScreen": 6432836,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 749644,
+        "fresh": 1278616,
+        "lobby": 3218520,
+        "mega": 1188384,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 1194077,
+        "promo": 781364,
+        "region": 854950,
+        "shared": 2831414,
+        "workshop": 1334860
+      },
+      "files": 202,
+      "types": {
+        ".js": {
+          "count": 27,
+          "bytes": 2184473
+        },
+        ".json": {
+          "count": 104,
+          "bytes": 169240
+        },
+        ".png": {
+          "count": 14,
+          "bytes": 13203138
+        },
+        ".bin": {
+          "count": 1,
+          "bytes": 5755
+        },
+        ".mp3": {
+          "count": 54,
+          "bytes": 3559977
+        },
+        ".ttf": {
+          "count": 2,
+          "bytes": 455248
+        }
+      },
+      "unchanged": 188,
+      "changed": [
+        "book",
+        "fresh",
+        "home",
+        "entry",
+        "mega",
+        "night",
+        "promo",
+        "region",
+        "tickets",
+        "common",
+        "actor",
+        "daylight"
+      ],
+      "pixels": 14515424,
+      "other": [
+        "game.js",
+        ".runtime-bridge/config.snapshot.json"
+      ]
+    },
+    "bytedance-mini-game": {
+      "mainBytes": 2715601,
+      "total": 19477062,
+      "margin": 484399,
+      "firstScreen": 6332067,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 749644,
+        "fresh": 1278616,
+        "lobby": 3218520,
+        "mega": 1188384,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 1194077,
+        "promo": 781364,
+        "region": 854950,
+        "shared": 2831414,
+        "workshop": 1334860
+      },
+      "files": 199,
+      "types": {
+        ".js": {
+          "count": 26,
+          "bytes": 2093411
+        },
+        ".json": {
+          "count": 103,
+          "bytes": 185466
+        },
+        ".bin": {
+          "count": 1,
+          "bytes": 5755
+        },
+        "": {
+          "count": 1,
+          "bytes": 45
+        },
+        ".png": {
+          "count": 12,
+          "bytes": 13177160
+        },
+        ".mp3": {
+          "count": 54,
+          "bytes": 3559977
+        },
+        ".ttf": {
+          "count": 2,
+          "bytes": 455248
+        }
+      },
+      "unchanged": 187,
+      "changed": [
+        "book",
+        "fresh",
+        "home",
+        "entry",
+        "mega",
+        "night",
+        "promo",
+        "region",
+        "tickets",
+        "common",
+        "actor",
+        "daylight"
+      ],
+      "pixels": 14515424,
+      "other": []
+    }
+  },
+  "final": {
+    "wechatgame": {
+      "mainBytes": 2816370,
+      "total": 18800248,
+      "margin": 383630,
+      "firstScreen": 6432836,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 602396,
+        "fresh": 1278616,
+        "lobby": 3218520,
+        "mega": 864246,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 887880,
+        "promo": 781364,
+        "region": 854950,
+        "shared": 2831414,
+        "workshop": 1334860
+      },
+      "files": 202,
+      "types": {
+        ".js": {
+          "count": 27,
+          "bytes": 2184473
+        },
+        ".json": {
+          "count": 104,
+          "bytes": 169240
+        },
+        ".png": {
+          "count": 11,
+          "bytes": 10074657
+        },
+        ".bin": {
+          "count": 1,
+          "bytes": 5755
+        },
+        ".webp": {
+          "count": 3,
+          "bytes": 2350898
+        },
+        ".mp3": {
+          "count": 54,
+          "bytes": 3559977
+        },
+        ".ttf": {
+          "count": 2,
+          "bytes": 455248
+        }
+      },
+      "unchanged": 185,
+      "changed": [
+        "book",
+        "fresh",
+        "home",
+        "entry",
+        "mega",
+        "night",
+        "promo",
+        "region",
+        "tickets",
+        "common",
+        "actor",
+        "daylight"
+      ],
+      "pixels": 14515424,
+      "other": [
+        "game.js",
+        ".runtime-bridge/config.snapshot.json",
+        "subpackages/collection/import/4a/4a87c9b2-280b-42fe-9b30-d5c1eb015105.json",
+        "subpackages/mega/import/9e/9ef5ff21-eeb1-4daa-807f-29b73b4b7ca2.json",
+        "subpackages/night/import/c0/c07ea2bc-6320-4ac0-8a21-0e5b7227217b.json"
+      ]
+    },
+    "bytedance-mini-game": {
+      "mainBytes": 2715601,
+      "total": 18699479,
+      "margin": 484399,
+      "firstScreen": 6332067,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 602396,
+        "fresh": 1278616,
+        "lobby": 3218520,
+        "mega": 864246,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 887880,
+        "promo": 781364,
+        "region": 854950,
+        "shared": 2831414,
+        "workshop": 1334860
+      },
+      "files": 199,
+      "types": {
+        ".js": {
+          "count": 26,
+          "bytes": 2093411
+        },
+        ".json": {
+          "count": 103,
+          "bytes": 185466
+        },
+        ".bin": {
+          "count": 1,
+          "bytes": 5755
+        },
+        "": {
+          "count": 1,
+          "bytes": 45
+        },
+        ".webp": {
+          "count": 3,
+          "bytes": 2350898
+        },
+        ".png": {
+          "count": 9,
+          "bytes": 10048679
+        },
+        ".mp3": {
+          "count": 54,
+          "bytes": 3559977
+        },
+        ".ttf": {
+          "count": 2,
+          "bytes": 455248
+        }
+      },
+      "unchanged": 184,
+      "changed": [
+        "book",
+        "fresh",
+        "home",
+        "entry",
+        "mega",
+        "night",
+        "promo",
+        "region",
+        "tickets",
+        "common",
+        "actor",
+        "daylight"
+      ],
+      "pixels": 14515424,
+      "other": [
+        "subpackages/collection/import/4a/4a87c9b2-280b-42fe-9b30-d5c1eb015105.json",
+        "subpackages/mega/import/9e/9ef5ff21-eeb1-4daa-807f-29b73b4b7ca2.json",
+        "subpackages/night/import/c0/c07ea2bc-6320-4ac0-8a21-0e5b7227217b.json"
+      ]
+    }
+  },
+  "base": {
+    "wechatgame": {
+      "mainBytes": 2816370,
+      "total": 20383965,
+      "margin": 383630,
+      "firstScreen": 6520681,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 1055238,
+        "fresh": 1322453,
+        "lobby": 3306365,
+        "mega": 1234030,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 1247416,
+        "promo": 815756,
+        "region": 893296,
+        "shared": 2987157,
+        "workshop": 1376252
+      }
+    },
+    "bytedance-mini-game": {
+      "mainBytes": 2715601,
+      "total": 20283196,
+      "margin": 484399,
+      "firstScreen": 6419912,
+      "preload": [
+        "resources",
+        "main"
+      ],
+      "sizes": {
+        "collection": 1055238,
+        "fresh": 1322453,
+        "lobby": 3306365,
+        "mega": 1234030,
+        "musicM01": 397946,
+        "musicM02": 416089,
+        "musicM03": 961868,
+        "musicM04": 828903,
+        "musicM05": 724826,
+        "night": 1247416,
+        "promo": 815756,
+        "region": 893296,
+        "shared": 2987157,
+        "workshop": 1376252
+      }
+    }
+  }
+}

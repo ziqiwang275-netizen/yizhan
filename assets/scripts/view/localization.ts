@@ -71,6 +71,10 @@ function catalog(){return `剩余奖励 # 钞票|# cash left to earn
 特殊|Rare
 奇葩|Odd
 第 # 关 · 剩 # 秒|Level # · #s left
+音乐 · 开|Music · On
+音乐 · 关|Music · Off
+音效 · 开|Sound FX · On
+音效 · 关|Sound FX · Off
 停带加分|Freeze & boost
 道具剩余 1 次 · 好评 #|1 use left · # likes
 道具剩余 # 次 · 好评 #|# uses left · # likes
@@ -466,6 +470,7 @@ VIP 发货|VIP
 店员|Staff
 种子 @|@
 免|Free
+兑换|Trade
 解压分拣 · @|Relax · @
 挑战 · 第 # 关|Level #
 已暂停|Paused

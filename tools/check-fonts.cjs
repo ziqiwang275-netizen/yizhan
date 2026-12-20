@@ -64,7 +64,7 @@ function check(){
  const original=readFont(path.join(b27,'yizhan-round-b27.ttf'))
  assert.equal(original.size,1075)
  for(const [ch,g] of original)assert.deepEqual(round.get(ch),g,'B27 原字形或字宽变化 '+ch)
- for(const ch of '少段较钱≥')assert(round.has(ch),ch)
+ for(const ch of '少段较钱≥乐')assert(round.has(ch),ch)
  for(const ch of ' +,-./0123456789:s')assert(score.has(ch),'数字字体缺少 '+ch)
  for(const ch of '0123456789')assert.equal(score.get(ch).advance,620)
  console.log('round',round.size,'source characters',uses.size,'B27 unchanged',original.size,'score',score.size)

@@ -1,0 +1,14 @@
+{
+  "importer": "audio-clip",
+  "files": [
+    ".json",
+    ".mp3"
+  ],
+  "ver": "1.0.0",
+  "uuid": "a997cdb2-04dd-4369-9eff-e315697ffdff",
+  "subMetas": {},
+  "imported": true,
+  "userData": {
+    "duration": 0.28
+  }
+}

@@ -18,6 +18,7 @@ import {
 import { NO_BUFFS, computeStationBuffs, type DailyTaskId, type FacilityId } from '../core/meta';
 import type { Mode, Settlement } from '../core/types';
 import { RunAdQuota } from '../platform/ad';
+import { GameAudio } from '../platform/gameAudio';
 import { sfx } from '../platform/sfx';
 import {
   campaignGoal,
@@ -126,6 +127,7 @@ function readFrame(): Frame {
 
 @ccclass('AppFlow')
 export class AppFlow extends Component {
+  private audio!: GameAudio;
   private appRoot: Node | null = null;
   private save: SaveData = loadSave();
   private current: Screen = 'home';
@@ -177,6 +179,7 @@ export class AppFlow extends Component {
   private frame = makeFrame(390,845);
 
   override onLoad(): void {
+    this.audio = new GameAudio(this.node);
     this.unwatch=watchGestureChanges(this.finishEntry);
     engine.on(EngineGame.EVENT_HIDE,this.finishEntry,this);
     view.on('canvas-resize', this.queueFit, this);
@@ -184,6 +187,7 @@ export class AppFlow extends Component {
   }
 
   override onDestroy(): void {
+    this.audio.dispose();
     this.unwatch?.();
     engine.off(EngineGame.EVENT_HIDE,this.finishEntry,this);
     view.off('canvas-resize', this.queueFit, this);
@@ -274,6 +278,8 @@ export class AppFlow extends Component {
   }
 
   override update(dt: number): void {
+    this.audio.setPaused(Boolean(this.view?.musicPaused));
+    this.audio.update(dt);
     this.video.update(dt);
     if (this.homeCat) {
       this.homeTime += Math.min(0.05, Math.max(0, dt));
@@ -298,6 +304,9 @@ export class AppFlow extends Component {
   }
 
   private newScreen(name: string, group = name): Node {
+    if (!['game','settle','dailySettle'].includes(name)) this.audio.select('M01');
+    if ((this.screenNode?.name === 'settle' || this.screenNode?.name === 'dailySettle') &&
+        this.screenNode.name !== name) this.audio.silence();
     const entering = name !== this.screenNode?.name;
     this.clearScreen();
     this.fit();
@@ -379,7 +388,7 @@ export class AppFlow extends Component {
       this.metaToast,
       (id: FacilityId) => {
         const res = upgradeFacility(this.save, id);
-        if (res.ok) this.upgradeNeed = undefined;
+        if (res.ok) { this.upgradeNeed = undefined; sfx.cue('J07'); }
         this.metaToast = res.ok
           ? `升级成功！已升至 Lv.${res.newLevel}（消耗 ${res.cost} 钞票）`
           : res.reason === 'max_level'
@@ -404,6 +413,7 @@ export class AppFlow extends Component {
       this.metaToast,
       (id: DailyTaskId) => {
         const reward = claimDailyTask(this.save, id);
+        if (reward > 0) sfx.cue('J05');
         if (reward > 0) this.metaToast = `领取成功！钞票 +${reward}`;
         this.showTasks();
       },
@@ -427,6 +437,7 @@ export class AppFlow extends Component {
       this.metaToast,
       () => {
         const rw = claimCheckIn(this.save);
+        if (rw) sfx.cue(rw.currency === 'cash' ? 'J05' : 'J06');
         if (rw) this.metaToast = `签到成功！获得 ${rw.label}`;
         this.showCheckIn();
       },
@@ -530,12 +541,18 @@ export class AppFlow extends Component {
   private mountGame(game: Game, levelId: number): void {
     this.current = 'game';
     const root = this.newScreen('game', game.sortTheme.id);
+    this.audio.silence();
+    this.audio.prepareSamples();
+    const theme = game.sortTheme.id;
+    this.audio.select(game.mode === 'relax' ? 'M04'
+      : game.mode === 'daily' || game.level.type === 'rush' || game.level.type === 'boss' ? 'M03'
+      : theme === 'promo' || theme === 'mega' ? 'M05' : 'M02');
     const view = root.addComponent(GameView);
     this.view = view;
     const tierLabel = getRelaxTier(this.relaxTier).label;
 
     view.beginGame(this.appRoot!, this.frame, game, this.save, tierLabel, {
-      dailyTag:this.dailyTag,
+      audio:this.audio, dailyTag:this.dailyTag,
       onFinish: (adQuota,note) => this.finish(game, levelId, adQuota,note),
       onRestart: () => {
         if (game.mode === 'relax') this.startRelax();
@@ -561,6 +578,8 @@ export class AppFlow extends Component {
   private finish(game: Game, levelId: number, adQuota: RunAdQuota,note=''): void {
     const s = game.settlement;
     if (!s) return;
+    this.audio.select(null);
+    this.audio.silence();
     this.lastResult = s;
     this.upgradeNeed = game.upgradeNeed();
     this.lastMetaReward = null;
@@ -591,6 +610,18 @@ export class AppFlow extends Component {
 
       if (s.cleared) this.chapterPraise=grantChapterPraise(this.save,CHAPTER_CLEAR_PRAISE)*CHAPTER_CLEAR_PRAISE;
     }
+    // 只在实际结算时发声，明细切换与画幅重排不会重复播报。
+    if (game.mode === 'relax') sfx.cue('J10');
+    else if (game.mode === 'daily') sfx.cue('J09');
+    else if (!s.cleared) sfx.cue(s.failed ? 'J03' : 'J02');
+    else {
+      sfx.cue('J01');
+      (['J04','J11','J12'] as const).slice(0,s.stars).forEach((id,i)=>sfx.cue(id,i*.09));
+    }
+    const reward = this.lastDailySummary ?? this.lastMetaReward;
+    if (reward?.cashEarned) sfx.cue('J05', .65);
+    if (reward?.unlockedCodex.length) sfx.cue('J08', 1.05);
+    else if (this.chapterPraise) sfx.cue('J06', 1.05);
     this.homeTime=0;
     this.showSettle();
   }
@@ -656,7 +687,10 @@ export class AppFlow extends Component {
       held = undefined;
       const valid = !!p && !!b && !this.pending && b === find(p);
       comp.feedback.release(valid);
-      if (valid) b.action();
+      if (valid) {
+        sfx.cue('S04');
+        b.action();
+      }
     };
   }
 

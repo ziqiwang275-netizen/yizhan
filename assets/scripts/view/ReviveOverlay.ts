@@ -1,7 +1,7 @@
 import type { Node } from 'cc';
 import { REVIVE_BREATH_DURATION } from '../core/levels';
 import type { Game } from '../core/game';
-import { getAdBackend } from '../platform/ad';
+import { getAdBackend, rewardedAdsEnabled } from '../platform/ad';
 import { Dialog } from './Dialog';
 import type { Frame } from './layout';
 import { ink, pine, wine } from './MetaSurface';
@@ -10,6 +10,7 @@ import { rescueHint } from './resultLayout';
 export class ReviveOverlay extends Dialog {
   constructor(parent:Node,frame:Frame) { super(parent,frame,'reviveOverlay'); }
   open(g:Game,cb:{onRevive:()=>void;onGiveUp:()=>void}) {
+    if(!rewardedAdsEnabled())return;
     const daily=g.mode==='daily';
     const caption=(daily?'今日爆单':'第 '+g.level.id+' 关')+'  ·  '+g.score+' 分';
     const {action,txt,icon,c,base,ax,aw,info,tiny}=this.draw('revive',2,'receipt_buoy','爆仓了',caption);

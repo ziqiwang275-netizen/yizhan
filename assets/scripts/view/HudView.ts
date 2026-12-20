@@ -2,6 +2,7 @@ import { english, uiText } from './localization';
 import { Graphics, Node, UITransform } from 'cc';
 import type { Game } from '../core/game';
 import { FLOW_COMBO_STEP, FLOW_DURATION } from '../core/levels';
+import { rewardedAdsEnabled } from '../platform/ad';
 import { icon, picture } from './clay';
 import { comboPulseScale } from './coord';
 import { nextDailyTier } from '../core/daily';
@@ -182,7 +183,7 @@ export class HudView {
     const title = game.mode === 'daily' ? '今日爆单' : game.mode === 'relax' ? '解压分拣' : `第 ${game.level.id} 关`;
     const nextTier=game.mode==='daily'?nextDailyTier(game.score):undefined;
     const dailyGoal=nextTier?nextTier.name+' '+nextTier.min:'已达最高段位';
-    const caption = risk === 'failed' ? (game.canRevive ? '等待救场' : '已爆仓') :
+    const caption = risk === 'failed' ? (rewardedAdsEnabled() && game.canRevive ? '等待救场' : '已爆仓') :
       risk === 'critical' ? '再漏 1 件就爆仓' : risk === 'protected' ? '教学保护' :
       timeout ? '急件超时' : urged || (game.mode==='relax' ? game.level.label+'档' :
       game.mode==='daily' ? (game.time<4?game.level.label??title:dailyGoal) : order ? '团购发货' :

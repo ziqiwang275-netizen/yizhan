@@ -1,0 +1,14 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "29fe9eee-249f-4e86-b294-682676ef73f7",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "musicM03",
+    "bundleConfigID": "clayLocal",
+    "priority": 9
+  }
+}
