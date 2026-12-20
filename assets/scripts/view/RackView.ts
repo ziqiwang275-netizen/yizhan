@@ -83,27 +83,30 @@ export function buildRack(parent: Node, layout: Layout, zones: Zone[], theme: So
     const check = icon(fx,'rack_check',m,0,18*k);
     const plate=makeNode(name,plaques,x,y);
     const sign = makeNode(name,signsLayer,x,y);
+    const header = makeNode('category',plate), title = makeNode('category',sign);
     const sw=Math.min(w+k,Math.max(58*k,w*.75));
     const backing=patch(plate,m-sw/2,top-20*k,sw,17*k,'#fff1d2',6*k).getComponent(Sprite)!;
-    const capH = top-23*k;
+    const minTab=Math.min(w-4*k,64*k);
+    const tab=patch(plate,m-minTab/2,top-k,minTab,16*k,'#ffe4a1',6*k);
+    const capH = top-8*k;
     const region = theme.id === 'region', stack = !region && dense && !compact;
     const six = n===6 && !region;
-    if (six) picture(plate,'common','rack_plaque'+i,-.5*k,k,w+k,top-21*k,'slice');
-    else picture(plate,'common','rack_plaque'+i,-.6*k,4*k,w+1.2*k,capH,'slice');
+    if (six) picture(header,'common','rack_plaque'+i,-.5*k,k,w+k,top-5*k,'slice');
+    else picture(header,'common','rack_plaque'+i,-.6*k,4*k,w+1.2*k,capH,'slice');
     const label = theme.zones[i].name+(region?'区':'');
     let textX = m, textY = 4*k+capH*.45;
     let font = (compact?21:24)*k;
     if (six) {
-      const size = (compact?16.5:22)*k;
-      icon(plate,'rack_'+signs[theme.id][i],m,2.1*k+size/2,size);
+      const size = (compact?18:26)*k;
+      icon(header,'rack_'+signs[theme.id][i],m,(compact?3:6)*k+size/2,size);
       const pt = english() ? (compact?14:15) : (compact?15:16);
-      const {node,label:word} = makeLabel(sign,label,m,top-(compact?29.8:31.5)*k,Math.round(pt*k),'#2f201c',{name:'sign'});
+      const {node,label:word} = makeLabel(title,label,m,top-(compact?15:19)*k,Math.round(pt*k),'#2f201c',{name:'sign'});
       word.enableWrapText = false;
       word.updateRenderData(true);
       const scale = Math.min(1,(w-3*k)/Math.max(1,node.getComponent(UITransform)!.width));
       node.setScale(scale,scale,1);
     } else if (region) {
-      for (const px of [9*k,w-9*k]) icon(plate,'rack_rivet',px,textY,6*k);
+      for (const px of [9*k,w-9*k]) icon(header,'rack_rivet',px,textY,6*k);
     } else {
       font = (dense && compact ? 16 : 18)*k;
       if (stack) textY = capH-10*k;
@@ -117,10 +120,10 @@ export function buildRack(parent: Node, layout: Layout, zones: Zone[], theme: So
         textX=m+(stack||!showIcon?0:10*k);
         if(stack)textY=capH-9*k;
       }
-      if (key&&showIcon) icon(plate,'rack_'+key,stack?m:english()?12*k:m-font-k,stack?14*k:textY,
+      if (key&&showIcon) icon(header,'rack_'+key,stack?m:english()?12*k:m-font-k,stack?18*k:textY,
         (stack?19:english()?18:dense?16:23)*k);
     }
-    if (!six) makeLabel(sign,label,textX,textY,Math.floor(english()?(region?17*k:font):Math.min(font,(w-50)/2)),PAL.text,{name:'sign'});
+    if (!six) makeLabel(title,label,textX,textY,Math.floor(english()?(region?17*k:font):Math.min(font,(w-50)/2)),PAL.text,{name:'sign'});
     const status = makeLabel(sign,'',m,top-12*k,Math.round(14*k),PAL.text,{name:'status'});
     const urge = makeNode('urge',overlay,m,top+20*k);
     const bell = picture(urge,'daylight','event_bell',-17*k,-17*k,34*k,34*k);
@@ -140,7 +143,16 @@ export function buildRack(parent: Node, layout: Layout, zones: Zone[], theme: So
       setDesignPos(urge,small?w-10*k:m,top+(small?11:20)*k);
     };
     const itemsLayer = makeNode(name,goods,x,y);
-    return { backing, graphics, lock, progress, crown, check, status, ring, itemsLayer };
+    // 仅操作提示占用列头下沿，货格和命中框始终不动。
+    let reserved=false;
+    const reserve=(needed:boolean)=>{
+      if(reserved===needed)return;
+      reserved=needed;
+      const sy=needed?(top-20*k)/top:1;
+      header.setScale(1,sy,1);
+      title.setPosition(0,needed?(six||stack?12:9)*k:0);
+    };
+    return { backing, tab, graphics, lock, progress, crown, check, status, ring, itemsLayer, reserve };
   });
 }
 
@@ -155,23 +167,28 @@ export function drawColumn(view: Column, layout: Layout, zone: Zone,
   const w = rect.w, m = w/2, bar = (layout.zones.length<=3 ? 8 : 5)*k;
   const dark = tone !== 'idle' && tone !== 'last';
   const bg = tone === 'locked' || tone === 'blocked' ? '#a32c21' : tone === 'clear' ? '#63358d' :
-    tone === 'aim' ? '#245e88' : dark ? '#14624f' : last ? '#ffda73' : '#fff1d2';
+    tone === 'aim' ? '#245e88' : '#14624f';
   const sw = Math.min(w+k,Math.max(58*k,w*.75));
   g.clear();
-  view.backing.color=col(bg);
-  // 常态只读已占格数。满列前一格、设备、锁列和瞄准仍给动作提示。
-  const label=tone==='idle'? (zone.slots-state.free)+' / '+zone.slots : state.status;
-  const text = uiText(label);
-  const changed = status.label.string!==text;
+  // 余量只贴在列头，虚线格专用于手势瞄准。
+  view.reserve(dark);
+  view.backing.node.active=dark;
+  status.node.active=dark||last;
+  view.tab.active=last;
+  if(dark)view.backing.color=col(bg);
+  const label=status.node.active?state.status:'';
+  const text=uiText(label);
+  const changed=status.label.string!==text;
+  if(status.node.active)setDesignPos(status.node,m,last?top+7*k:top-12*k);
   status.label.string=text;
-  status.label.fontSize=Math.floor(Math.min((tone==='idle'?13:14)*k,(sw-2*k)/label.replace(/ /g,'').length));
+  status.label.fontSize=Math.floor(Math.min((last?13:14)*k,(sw-2*k)/Math.max(1,label.replace(/ /g,'').length)));
   // 邻列同时发货时，按英文实际字宽留出间距。状态切换后恢复原比例。
-  if (changed && english()) {
+  if (changed && label && english()) {
     status.label.updateRenderData(true);
     const scale = Math.min(1,(sw-5*k)/Math.max(1,status.node.getComponent(UITransform)!.width));
     status.node.setScale(scale,scale,1);
   }
-  status.label.color = col(dark?PAL.white:tone==='idle'?'#684333':PAL.text);
+  status.label.color = col(dark?PAL.white:PAL.text);
   if (imprint || (urged && !landing && !crown.active))
     strokeRoundRect(g,2*k,top+2*k,w-4*k,bottom-top-4*k,5*k,imprint?'#fff3ab':'#f9db8c',2*k);
   lock.active = locked && tone !== 'clear';
@@ -200,12 +217,12 @@ export function drawColumn(view: Column, layout: Layout, zone: Zone,
       fillRoundRect(progress,m-w*.34,y,Math.max(k,w*.68*(wrap>0?1-wrap/WRAP_DURATION:rescue)),4*k,k,'#a1f9cd');
     }
   }
-  if (landing || last) {
+  if (landing) {
     const b = top+state.free*rowH-bar*.8-k;
-    const y = top+(state.free-(landing||1))*rowH+2*k;
-    const accent = last ? '#a65e18' : tone==='aim' ? '#633c23' : bg;
+    const y = top+(state.free-landing)*rowH+2*k;
+    const accent = tone==='aim' ? '#633c23' : bg;
     const dashColor = tone==='aim' ? '#ffdf62' : '#fff9cb';
-    fillRoundRect(g,3*k,y,w-6*k,b-y,3*k,last?'#ffe682':'#ffefb4',88);
+    fillRoundRect(g,3*k,y,w-6*k,b-y,3*k,'#ffefb4',88);
     strokeRoundRect(g,3*k,y,w-6*k,b-y,3*k,accent,3*k);
     const dash = 4*k;
     for (let x=5*k;x<w-6*k;x+=dash+3*k) {
@@ -214,7 +231,6 @@ export function drawColumn(view: Column, layout: Layout, zone: Zone,
     for (let dy=y+2*k;dy<b-2*k;dy+=dash+3*k) {
       for (const x of [3*k,w-3*k]) fillRect(g,x-.75*k,dy,1.5*k,Math.min(dash,b-k-dy),dashColor);
     }
-    if (last) fillRoundRect(g,m-9*k,b-6*k,18*k,3*k,1.5*k,'#fff7b0');
     if (check.active) setDesignPos(check,m,b-10*k);
   }
 }

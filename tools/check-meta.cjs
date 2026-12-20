@@ -102,15 +102,25 @@ async function validate(p){
      assert.equal(s.buttons[1][4],ch===1)
      assert.equal(s.buttons[2][4],ch===10)
      assert.equal(s.buttons.length,ch===10?12:13)
+     // UI v0.0.3：每张票按实际开关状态检查图标、星级和目标，不再要求隐藏的旧分数。
+     const tickets=await p.evaluate(()=>Array.from(flow.screenNode.getChildByName('copy').children)
+       .filter(n=>/^go\d+$/.test(n.name)).map(n=>{
+         const icons=['paper','cards','marks'].flatMap(layer=>flow.screenNode.getChildByName(layer)
+           .getChildByName(n.name).getComponentsInChildren(cc.Sprite).map(s=>s.node.name))
+         return {icons,labels:n.getComponentsInChildren(cc.Label).map(l=>l.string)}
+       }))
+     const replay=profile==='gate'?Object.keys(pr.records).sort((a,b)=>pr.records[a].stars-pr.records[b].stars||a-b)[0]:null
+     const current=Number(replay||pr.current)
      B36.chapters[ch-1].levels.forEach((l,i)=>{
-       assert.equal(s.buttons[i+3][4],!pr.unlocked[l.id-1])
-       const record=pr.records[l.id],{B,A,S}=targets[l.id-1]
-       const target=!record?'B '+B:record.stars===1?'A '+A:
-          record.stars===2?'S '+S:'最佳 '+record.bestScore
-       assert(s.text.includes(target),profile+' '+l.id+' '+target)
+       const open=pr.unlocked[l.id-1],rec=pr.records[l.id],{B}=targets[l.id-1]
+       const {icons,labels}=tickets[i],tag=profile+' '+l.id
+       assert.equal(s.buttons[i+3][4],!open,tag)
+       assert.equal(icons.includes('lock'),!open,tag+' lock')
+       assert.equal(icons.includes('play'),l.id===current,tag+' current')
+       assert.equal(icons.filter(x=>x==='full').length,open&&rec?rec.stars:0,tag+' stars')
+       assert.equal(labels[0],l.id===99?'第 99 关 · 终极总 Boss':'第 '+l.id+' 关',tag)
+       assert.deepEqual(labels.slice(1),open&&!rec?.stars?['过关分 '+B]:[],tag+' target')
      })
-     const marker=profile==='gate'?'补星':'当前'
-     assert.equal(s.text.includes(marker),Math.ceil(pr.current/10)===ch)
    }
  }
  console.log('chapters',report.length)
@@ -127,6 +137,9 @@ async function validate(p){
  for(const key of ['zero','short','max','rich','mix']){
     await setup(p,'up',key);const a=await check('up'+key)
     const old=await save()
+    assert(a.text.includes(String(old.cash)),key+' balance')
+    const intermediate=B36.facilities.filter(d=>old.facilities[d.id]>0&&old.facilities[d.id]<d.maxLevel)
+    assert.equal(a.text.filter(line=>line.startsWith('当前 ')).length,intermediate.length)
     for(const [i,def] of B36.facilities.entries()){
       const cost=def.states[old.facilities[def.id]].cost
       assert.equal(a.buttons[i+1][4],cost===null||cost>old.cash)
@@ -147,7 +160,9 @@ async function validate(p){
  }
  console.log('upgrades',cash)
  for(const key of ['none','all','ready','mix']){
-   await setup(p,'task',key);await check('task'+key)
+   await setup(p,'task',key);const tasks=await check('task'+key)
+   assert(!tasks.text.includes('进行中'))
+   assert.equal(tasks.text.filter(t=>t==='领取').length,tasks.buttons.slice(2).filter(b=>!b[4]).length)
  }
  await tap(p,2);await tap(p,2);await tap(p,3);await tap(p,4)
  assert.equal((await save()).cash,1480)
@@ -196,7 +211,9 @@ async function validate(p){
  assert.equal((await save()).codexUnlocked.length,2)
  console.log('book ok')
  for(const key of ['none','zero','out','top','mid']){
-   await setup(p,'rank',key);await check('rank'+key)
+   await setup(p,'rank',key);const rank=await check('rank'+key)
+   assert(rank.text.includes(B36.days[0].key+' · 模拟榜 · 无设施加成')&&rank.text.includes('得分'))
+   assert(!rank.text.includes('存活')&&!rank.text.includes('连击'))
    const b=B36.days[0].boards[key]
    await match(key,b.rank?'第 '+b.rank+' 名':b.attempts?'未上榜':'未挑战')
 
@@ -226,6 +243,7 @@ async function validate(p){
    await setup(p,'rank','none',{day})
    await check('day'+day)
    await match('title',item.title);await match('tag',item.tag)
+   await match('date',item.key+' · 模拟榜 · 无设施加成')
    await p.evaluate(()=>{
      if(!window.origBegin){
        window.origBegin=flow.beginGame.bind(flow)

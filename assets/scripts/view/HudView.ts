@@ -56,6 +56,7 @@ export class HudView {
   private readonly timeStart: number;
   private readonly frame: Frame;
   private navKey = '';
+  private quietScore = false;
   private panelKey = '';
   private charge = -1;
   private lastSeconds: boolean;
@@ -178,7 +179,6 @@ export class HudView {
     const seconds = zone ? Math.ceil(game.urgeRemaining(zone.index)) : 0;
     const last=game.packEvents[game.packEvents.length-1];
     const order=last?.groupOrder && game.time-last.at<.78;
-    const rule = game.sortTheme.id === 'region' ? '满列自动打包' : game.sortTheme.subItemMode ? '按大类归档' : '按商品归类';
     const title = game.mode === 'daily' ? '今日爆单' : game.mode === 'relax' ? '解压分拣' : `第 ${game.level.id} 关`;
     const nextTier=game.mode==='daily'?nextDailyTier(game.score):undefined;
     const dailyGoal=nextTier?nextTier.name+' '+nextTier.min:'已达最高段位';
@@ -186,7 +186,7 @@ export class HudView {
       risk === 'critical' ? '再漏 1 件就爆仓' : risk === 'protected' ? '教学保护' :
       timeout ? '急件超时' : urged || (game.mode==='relax' ? game.level.label+'档' :
       game.mode==='daily' ? (game.time<4?game.level.label??title:dailyGoal) : order ? '团购发货' :
-      urgent ? '急件优先' : game.rushActive ? '爆单高峰' : rule);
+      urgent ? '急件优先' : game.rushActive ? '爆单高峰' : '');
     const key = [title,caption,seconds,stop,flow,van,game.reviveBreath].join('|');
     if (this.navKey === key) return;
     this.navKey = key;
@@ -201,7 +201,7 @@ export class HudView {
     const x = w+(event?13:14), space = end-x, unit = (space-5)/2;
     g.clear();
     this.titleCaps.forEach((plate,i)=>plate.active=i===(event?2:compact?1:0));
-    this.captionCap.active = !event && !busy && !danger;
+    this.captionCap.active = !!caption && !event && !busy && !danger;
     for (const [id,plate] of this.plates) plate.active = paired ? id==='freeze' || id==='double' : id===event;
     this.themeMark.active = !compact;
     this.vehicle.active = van;
@@ -255,7 +255,7 @@ export class HudView {
   }
 
   private syncRisk(game: Game, risk: ReturnType<typeof overflowState>, busy: boolean) {
-    const key = [risk,game.overflow,game.overflowLimit,busy,game.mode,game.mode==='challenge' ? game.score : 0,game.manualHandled>0].join('|');
+    const key = [risk,game.overflow,game.overflowLimit,busy,this.quietScore,game.mode,game.mode==='challenge' ? game.score : 0,game.manualHandled>0].join('|');
     if (this.panelKey === key) return;
     this.panelKey = key;
     const g = this.panel, start = this.comboEnd, span = this.timeStart-start;
@@ -264,7 +264,7 @@ export class HudView {
     // 固定分隔线和风险底图共用顶栏坐标，合为一次绘制。连击和计时仍独立缩放。
     const h = this.frame.hud/this.frame.k;
     bars(g,this.frame.width-32,-1,18,white);
-    const dividers = [this.scoreEnd,this.comboEnd];
+    const dividers = this.quietScore ? [this.comboEnd] : [this.scoreEnd,this.comboEnd];
     if (game.mode !== 'relax') dividers.push(this.timeStart);
     for (const x of dividers) {
       fillRect(g,x,10-h/2,1.2,h-20,'#d1a77c');
@@ -273,12 +273,11 @@ export class HudView {
     if (game.mode==='daily') fillRoundRect(g,16,5,this.scoreEnd-27,18,8,pine);
     if(game.mode==='challenge'){
       const track=scoreTrack(game);
-      const w=this.scoreEnd-18,y=this.frame.compact?18:21;
+      const w=this.quietScore?this.comboEnd-24:this.scoreEnd-18,y=this.frame.compact?18:21;
       fillRoundRect(g,11,y,w,3.5,1.7,'#c9ad87');
       if(track.ratio>0)fillRoundRect(g,11,y,Math.max(3.5,w*track.ratio),3.5,1.7,'#16725a');
       for(const mark of track.marks){
-        fillCircle(g,11+w*mark.at,y+1.7,3.1,'#70412a');
-        fillCircle(g,11+w*mark.at,y+1.7,2.1,mark.lit?'#ffe582':'#fffcf2');
+        fillRoundRect(g,10+w*mark.at,y-1,2.5,5.5,1,mark.lit?'#ffe582':'#8b6241');
       }
     }
     let title = '溢出', sub = '', color = ink, cx = x, cy = -10, width = span-4;
@@ -328,17 +327,23 @@ export class HudView {
     if (notice && this.labels.get('penalty')?.label.string !== uiText(notice))
       this.text(this.notice,'penalty',notice,0,-1,15,white,255);
     this.syncNav(game,risk,stop,flow,!!notice);
+    // 无连击时合并读数区。营业事件和连包需要空间时恢复双栏。
+    const quiet=game.mode==='challenge'&&!game.combo&&game.chain<2&&!stop&&!flow&&!game.rushActive;
+    const reflow=quiet!==this.quietScore;
+    this.quietScore=quiet;
     this.syncRisk(game,risk,!!(stop || flow));
     const short = this.frame.compact, sx = this.scoreEnd-7;
     const score = String(game.score);
-    if (this.labels.get('score')?.label.string !== score)
-      this.text(this.root,'score',score,sx,short?-11:-12,short?29:33,pine,sx-6,true);
+    if (reflow || this.labels.get('score')?.label.string !== score)
+      this.text(this.root,'score',score,quiet?this.comboEnd*.32:sx,quiet?-4:short?-11:-12,
+        quiet?35:short?29:33,pine,quiet?this.comboEnd*.28:sx-6,true);
     const track=scoreTrack(game);
     const detail = game.mode === 'daily' ? `第 ${game.dailyWave} 波` :
       game.mode === 'relax' ? '分拣得分' : track.label;
-    if(this.labels.get('target')?.label.string!==uiText(detail)){
+    if(reflow||this.labels.get('target')?.label.string!==uiText(detail)){
       const challenge=game.mode==='challenge';
       if (game.mode==='daily') this.text(this.root,'target',detail,(this.scoreEnd+5)/2,14,14.5,white,this.scoreEnd-32);
+      else if(quiet)this.text(this.root,'target',detail,this.comboEnd-14,-2,16,track.passed?pine:'#614028',this.comboEnd*.57,true);
       else this.text(this.root,'target',detail,sx,challenge?(short?8:10):14,challenge?15:16,
         track.passed&&challenge?pine:ink,sx-6,true);
     }
@@ -347,7 +352,7 @@ export class HudView {
       risk!=='critical' && !failed && game.rushActive ? '加速' : '';
     // 速度变化时连击数仍在。短提示只替换「连击」位置。
     const replace=game.mode==='relax'||!!pace&&game.combo===0&&game.chain<2;
-    this.combo.active=!replace;
+    this.combo.active=!replace&&!quiet;
     this.state.active=!!pace;
     // 常态下给英文使用整行。连包把左半行留给数字，右侧改用短单位。
     const unitWidth=english()&&game.chain<2?this.comboEnd-this.scoreEnd-8:28;

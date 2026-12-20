@@ -50,9 +50,9 @@ export class Dialog {
     txt(caption,left+room/2,sy+hh*.185,tiny?14:16,'#fff0be',room);
 
     let index=0;
-    function action(key:string,text:string,handler:()=>void,material:'quiet'|'coral'|'mint'='quiet',sym='',off=false) {
+    function action(key:string,text:string,handler:()=>void,material:'quiet'|'coral'|'mint'|'cream'='quiet',sym='',off=false) {
       const pos=by+index*(bh+10);
-      ticketBtn(key,text,ax,pos,aw,bh,handler,material,sym,off);
+      ticketBtn(key,text,ax,pos,aw,bh,handler,material,sym,off,false,true);
       index++;
     }
     this.elapsed=0;

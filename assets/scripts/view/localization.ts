@@ -48,6 +48,7 @@ export function uiText(value:string):string {
 function translate(source:string):string{
   const literal=exact.get(source);
   if(literal!==undefined)return literal;
+  if(source.startsWith('图鉴解锁 '))return 'Unlocked: '+source.slice(5).split('、').map(uiText).join(', ');
   if(source.startsWith('图鉴「')) {
     const reward=/^图鉴「(.+)」好评 \+(\d+)$/.exec(source);
     if(reward)return reward[1].split('、').map(uiText).join(', ')+' · +'+reward[2]+' likes';
@@ -62,7 +63,34 @@ function translate(source:string):string{
   return source;
 }
 
-function catalog(){return `选择关卡|Levels
+function catalog(){return `剩余奖励 # 钞票|# cash left to earn
+已全部领取|All claimed
+立即签到|Check in
+全部|All
+普通|Basic
+特殊|Rare
+奇葩|Odd
+第 # 关 · 剩 # 秒|Level # · #s left
+停带加分|Freeze & boost
+道具剩余 1 次 · 好评 #|1 use left · # likes
+道具剩余 # 次 · 好评 #|# uses left · # likes
+道具剩余 1 次|1 use left
+道具剩余 # 次|# uses left
+看完视频自动使用|Starts after the video
+选择非空货架，看视频打包|Pick a shelf, then watch to ship
+取消选列不扣次数|Cancel before picking at no cost
+称重|Weigh
+退货|Returns
+选列打包|Ship a shelf
+自动上架 # 件|Auto-sort #
+第 # 关 · 时间到|Lv. # · Time up
+第 # 关 · 爆仓了|Lv. # · Overflow
+还差 # 分过关|# pts short
+本局 #|Score #
+模拟视频 · 再领 #|Demo · Get #
+看视频 · 再领 #|Watch · Get #
+本章首通|Chapter clear
+选择关卡|Levels
 今日爆单|Daily
 解压分拣|Relax
 驿站升级|Upgrades

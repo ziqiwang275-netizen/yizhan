@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { makeFrame } from '../assets/scripts/view/layout';
-import { arrive, dialogLayout, rescueHint, resultLayout, videoFailure } from '../assets/scripts/view/resultLayout';
+import { arrive, challengeLayout, dialogLayout, rescueHint, resultLayout, videoFailure } from '../assets/scripts/view/resultLayout';
 
 test('B37 三种弹窗从徽章至末键均在安全区，连续画幅不挤占触点',()=>{
   for(let h=640;h<=940;h+=5){
@@ -44,4 +44,15 @@ test('B37 章与星的入场时序可直接落稳，时间越界不反弹',()=>{
   assert.equal(arrive(195,195),1);
   assert.equal(arrive(330-2*90,150),1);
   assert.equal(arrive(1000,170),1);
+});
+
+test('UI 0.0.3 · 闯关成绩单和明细共用安全区内的操作位置',()=>{
+  for(const w of [360,375,390,430])for(let h=640;h<=940;h+=5){
+    const f=makeFrame(w,h), a=challengeLayout(f);
+    assert.ok(a.desk-a.dogW*.85>=f.nav/f.k-1);
+    assert.ok(a.divider-a.cardY>=140);
+    assert.ok(a.videoY+44+8<=a.main);
+    assert.ok(a.mainH>=44&&a.main+a.mainH+8<=a.last+.001);
+    assert.ok(a.last+45<=f.bottom/f.k);
+  }
 });

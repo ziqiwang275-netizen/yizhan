@@ -1,7 +1,4 @@
 import { DynamicAtlasManager, Label, type Node, UITransform } from 'cc';
-import type { SaveData } from '../platform/storage';
-import { totalStars } from '../platform/storage';
-import { MAX_STARS } from '../core/levels';
 import type { Frame } from './layout';
 import type { Rect2D } from './coord';
 import { dimensions, picture } from './clay';
@@ -158,10 +155,10 @@ export function stationery(root: Node,f: Frame,menu=false,cacheText=menu) {
   return {buttons,box,disk,txt,icon,tile,slab,control,btn,ticketBtn,line,chip,paper};
 }
 
-export function surface(root: Node,f: Frame,save: SaveData,title: string,symbol: string,back: ()=>void,
+export function surface(root: Node,f: Frame,title: string,symbol: string,back: ()=>void,
   extra?: {label:string;symbol:string;action:()=>void}) {
   const layout=metaLayout(f);
-  const {w,n,foot,tiny,rh,titleW}=layout;
+  const {w,n,foot,tiny,titleW}=layout;
   const {k}=f,c=w/2;
   const {buttons,box,disk,txt,icon,tile,slab,control,btn,line,chip,paper}=stationery(root,f,true);
   function banner(title:string,sub:string,sym:string,h:number) {
@@ -186,17 +183,6 @@ export function surface(root: Node,f: Frame,save: SaveData,title: string,symbol:
   icon(symbol,32,y+16,28);
   txt(title,45+(titleW-40)/2,y+16,symbol==='flag'?20:22,pine,titleW-43,'center',16);
   picture(paper,'home','counter_top',0,(foot-6)*k,w*k,f.height-(foot-6)*k);
-  if(symbol!=='flag') {
-    const values=[save.cash,save.praise,totalStars(save)+'/'+MAX_STARS];
-    const a=Math.round((w-38)*.355),b=Math.round((w-38)*.30);
-    let x=12;
-    [a,b,w-38-a-b].forEach((width,i)=>{
-      slab('pill',x,n,width,rh,rh/2);
-      icon(['cash','heart','star'][i],x+17,n+rh*.45,tiny?22:25);
-      txt(values[i],x+width-10,n+rh*.45,tiny?17:19,ink,width-41,'right',16);
-      x+=width+7;
-    });
-  }
   if(extra) {
     btn('back','首页',12,foot,w*.30,48,back,'cream','back');
     btn('forward',extra.label,20+w*.30,foot,w*.70-32,48,extra.action,'coral',extra.symbol,false,19);

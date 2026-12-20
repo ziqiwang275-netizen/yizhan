@@ -119,12 +119,15 @@ async function interact(p) {
    await setup(p,key)
    const before=await info(p)
    assert(before.text.includes('本局未计成绩'))
-   assert.deepEqual(before.text.slice(3,9),['手动分拣','0','自动分拣','16','完成打包','5'])
+   assert(before.text.includes('0 / 1')&&before.text.includes('手动分拣'))
+   assert(before.text.includes('手动分拣至少 1 件才计成绩'))
+   assert(!before.text.includes('自动分拣'))
    assert(!before.text.some(s=>/到账|1885|×2/.test(s)))
    assert(await p.evaluate(()=>!flow.screenNode.getChildByName('grade_C')&&!flow.screenNode.getChildByName('paper').getChildByName('video')))
    await button(before.buttons.length-1)
    const detail=await info(p)
    assert(detail.text.includes('收起明细'))
+   for(const label of ['手动分拣','0','自动分拣','16','打包','5 次'])assert(detail.text.includes(label),label)
    assert.deepEqual(detail.buttons,before.buttons)
    await button(before.buttons.length-1)
    assert.deepEqual(await info(p),before)
@@ -279,6 +282,19 @@ async function main(){
        })
        assert(offsets.length>=2,key)
        for(const [name,offset] of offsets)assert(Math.abs(offset)<.01,key+' '+name+' center offset '+offset)
+     }
+     if(!r){
+       const offsets=await page.evaluate(()=>{
+         const v=flow.gameView
+         const m=[v.pauseOverlay,v.reviveOverlay,v.propModal].find(x=>x.visible)
+         const group=m.root.getChildByName('card').getChildByName('sheet').getChildByName('copy')
+         return group.children.filter(n=>n.name!=='metaLabel').map((n,i)=>{
+           const rect=m.buttons[i].rect
+           return (n.getComponentInChildren(cc.Label).node.position.x-rect.x-rect.w/2)/flow.frame.k
+         })
+       })
+       assert.equal(offsets.length,state.buttons.length,key)
+       assert(offsets.every(offset=>Math.abs(offset)<.01),key+' labels centered')
      }
      const btn=state.buttons
      assert(btn.length>=2)

@@ -13,9 +13,21 @@ export function resultLayout(f: Frame,rest: boolean) {
   return {w,n,tiny,bh,last,main,actions,back,hero,topY,boxH:back-topY};
 }
 
+/** 闯关结算从底部向上排，明细切换、视频回调都不移动按钮。 */
+export function challengeLayout(f:Frame){
+  const {width:w,k}=f, bottom=f.bottom/k-10, nav=f.nav/k;
+  const t=Math.max(0,Math.min(1,(bottom-nav-536)/170));
+  const last=bottom-45, mainH=50+17*t, main=last-8-5*t-mainH;
+  const cardEnd=main-10-8*t, height=258+61*t;
+  const cardY=cardEnd-height, desk=cardY-26;
+  const dogW=Math.min(w*.64,(desk-nav+12)*1.09);
+  const videoY=cardEnd-56, divider=videoY-60-11*t;
+  return {w,desk,dogW,main,mainH,last,videoY,divider,cardY,height,t};
+}
+
 export function dialogLayout(f:Frame,kind:'pause'|'revive'|'prop',rows:number) {
   const {width:w,k}=f,h=f.height/k,tiny=f.compact;
-  const bh=tiny?48:56,info=kind==='revive'?(tiny?136:160):kind==='pause'?58:88;
+  const bh=tiny?48:56,info=kind==='revive'?(tiny?136:160):kind==='pause'?34:rows===2?66:83;
   const height=(tiny?100:115)+info+rows*(bh+10)+22;
   const y=Math.min(f.bottom/k-height-4,Math.max(f.nav/k+35,Math.round((h-height)/2)+10));
   const base=y+(tiny?88:103);

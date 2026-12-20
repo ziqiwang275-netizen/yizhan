@@ -7,7 +7,7 @@ import { dimensions, icon, picture } from './clay';
 import { urgentClock } from './hudState';
 import { Graphics, Label, Node, Sprite, UITransform } from 'cc';
 import { binPose, easeSpan, packPose, parcelFace, type Dispatch } from './clayMotion';
-import { SCALE_DURATION, SCAN_DURATION } from '../core/levels';
+import { SCAN_DURATION } from '../core/levels';
 import type { Package, ScaleSlot } from '../core/types';
 import type { Rect2D } from './coord';
 import { beltX, DESIGN_W, ICON, TREAD_BOTTOM, TREAD_TOP, type Frame, type Layout } from './layout';
@@ -278,10 +278,15 @@ function station(parent: Node, name: string, rect: Rect2D, k: number, isBin: boo
   };
   const mx = w*.668;
   const caption = makeNode(name+'Caption',copy,x,y);
-  makeLabel(caption,isBin ? '异常箱' : '磅秤',mx,h*.29,Math.round((h/k<52 ? 16 : 18)*k),accent,{name:isBin?'returnTitle':'scaleTitle'});
+  const heading=makeLabel(caption,isBin ? '退货' : '称重',mx,h*.47,Math.round((h/k<52 ? 16 : 18)*k),accent,{name:isBin?'returnTitle':'scaleTitle'});
   const status = makeLabel(caption,'',mx,h*.676,Math.round((w/k<150 || h/k<52 ? 13 : 14)*k),INK,
     {name:isBin ? 'returnCount' : 'scaleStatus'}).label;
-  return {root,focus,status,cx,cy,s};
+  const describe=(value:string)=>{
+    status.node.active=!!value;
+    heading.node.setPosition(mx,-h*(value ? .29 : .47));
+    status.string=uiText(value);
+  };
+  return {root,focus,status,describe,cx,cy,s};
 }
 
 function scaleLoad(rect: Rect2D, k: number) {
@@ -298,7 +303,7 @@ export function scaleOrigin(rect: Rect2D, k: number) {
 }
 
 export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme, k: number, copy: Node) {
-  const {root,focus,status,cx,cy,s} = station(parent,'scaleStation',rect,k,false,copy);
+  const {root,focus,status,describe,cx,cy,s} = station(parent,'scaleStation',rect,k,false,copy);
   const unit = s/256, load = scaleLoad(rect,k);
   icon(root,'weighDial',cx,cy,s);
   const pivot = makeNode('needle',root,cx,cy+13*unit);
@@ -331,9 +336,9 @@ export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme,
     const waiting = slot && slot.timeLeft<=0;
     focus(slot ? '#144b65' : hover ? '#f29b34' : '');
     status.color = col(waiting ? '#a11e1b' : INK);
-    status.string = uiText(slot ? waiting ? '等待'+theme.zones[slot.pkg.zone].name+'解锁'
+    describe(slot ? waiting ? '等待'+theme.zones[slot.pkg.zone].name+'解锁'
       : '称重中 '+(Math.ceil(slot.timeLeft*10)/10).toFixed(1)+'s'
-      : hover ? '松手称重' : '超重件 · '+SCALE_DURATION+'s');
+      : hover ? '松手称重' : '');
     progress.clear();
     if (slot && !waiting) {
       fillRoundRect(progress,-35*k,0,70*k,3*k,k,'#b0b7ab');
@@ -343,7 +348,7 @@ export function createScaleStation(parent: Node, rect: Rect2D, theme: SortTheme,
 }
 
 export function createReturnBin(parent: Node, rect: Rect2D, count: number, k: number, copy: Node) {
-  const {root,focus,status,cx,cy,s} = station(parent,'returnBin',rect,k,true,copy);
+  const {root,focus,describe,cx,cy,s} = station(parent,'returnBin',rect,k,true,copy);
   const box = makeNode('bin',root,cx,cy);
   const unit = s/256;
   icon(box,'rtnBed',0,0,s);
@@ -380,7 +385,7 @@ export function createReturnBin(parent: Node, rect: Rect2D, count: number, k: nu
       mail.setScale(scale,scale,1);
     }
     check.active = pose.check && !hover;
-    status.string = uiText(hover ? '松手收件' : check.active ? '已收 '+count+' 件' : '退货 · '+count+' 件');
+    describe(hover ? '松手收件' : check.active ? '已收 '+count+' 件' : '');
     idle = !hover && t===1 && age>=.42;
   };
 }

@@ -31,17 +31,17 @@ export function briefEffect(id: FacilityId,level: number): string {
 export function metaLayout(f: Frame) {
   const {width:w,k}=f, n=f.nav/k, foot=f.bottom/k-56;
   const tiny=foot-n<585;
-  const rh=tiny?30:f.brand.resources;
+  const rh=tiny?36:44;
   const levelH=(foot-n-96)/5;
-  const upY=n+rh+(tiny?28:36);
-  const top=n+rh+23;
+  const upY=n+rh+9;
+  const top=n+3;
   const detail=foot-(tiny?76:109);
   const pageY=detail-56;
   const cellY=top+52;
   return {
     w,n,foot,tiny,rh,levelH,upY,upH:(foot-upY-48)/6,
     top,detail,pageY,cellY,cellH:(pageY-cellY-32)/4,
-    bannerY:n+rh+5,taskH:tiny?63:89,signH:tiny?61:85,
+    bannerY:n+3,taskH:tiny?70:96,signH:tiny?70:96,
     titleW:Math.min(w-30,f.titleRight/k-13),
   };
 }

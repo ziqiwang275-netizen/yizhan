@@ -19,17 +19,17 @@ function propCard(parent: Node, labels:Node, layout: Layout, b: Layout['frame'][
   const {k,compact} = layout.frame;
   const {key,w,h} = b;
   const root = makeNode(key,parent,b.x,b.y);
-  const tile = picture(root,'common',TINT[key],0,0,w,h,'slice');
+  const tile = picture(root,'common',TINT[key],0,4*k,w,h-7*k,'slice');
+  setNodeAlpha(tile,.49);
   const text=makeNode(key,labels,b.x,b.y);
   const off=patch(root,0,0,w,h,'#d0c7bd',14*k);
-  const size = Math.min(w*.6,h*(compact ? .37 : .43));
-  const symbol = makeNode('symbol',root,w/2-3*k,h*.219);
+  const size = Math.min(w*.6,h*(compact ? .40 : .47));
+  const symbol = makeNode('symbol',root,w/2-2*k,h*.328);
   const body = makeNode('content',symbol,0,-size*53/90);
   body.setScale(size/90,size/90,1);
   const helper = key==='helper' ? createHelper(body,0) : undefined;
   if (!helper) icon(body,key,0,53,90);
-  makeLabel(text,PROP_LABEL[key],w/2,h*.55,Math.round((compact ? 16 : 18)*k),INK,{name:'name'});
-  const desc = makeLabel(text,'',w/2,h*.80,Math.round((compact ? 12 : 14)*k),INK,{name:'desc'}).label;
+  const desc=deskText(text,'desc','',w/2,h*.745,(compact?14:helper?15:16)*k,w-8*k,INK);
   const tag = makeNode('badge',root,w-13*k,11*k);
   const badge=patch(tag,-12*k,-11*k,24*k,22*k,'#145743',11*k);
   const video = icon(tag,'pkg_video',0,0,18*k);
@@ -50,13 +50,13 @@ function propCard(parent: Node, labels:Node, layout: Layout, b: Layout['frame'][
     video.active = ad;
     count.string = ad ? '' : uiText(info.text);
     const bw = !ad && count.string.length>1 ? Math.min(56,10+count.string.length*8) : 24;
-    tag.setPosition(w-bw*k/2-k,-11*k);
+    tag.setPosition(w-bw*k/2-3*k,-15*k);
     count.node.setPosition(tag.position);
     badge.getComponent(UITransform)!.setContentSize(bw*k/badge.scale.x,22*k/badge.scale.y);
     badge.getComponent(Sprite)!.color=col(info.mode==='empty' ? '#534858' : ad ? '#8e3928' : '#145743');
-    desc.string = uiText(helping ? '还剩 '+helping+' 件' : used ? '本局已用尽'
-      : key==='clear' ? (selecting ? '点货架外取消' : '指定列打包')
-      : helper ? '自动处理 '+HELPER_COUNT+' 件'
+    desc(helping ? '还剩 '+helping+' 件' : used ? '本局已用尽'
+      : key==='clear' ? (selecting ? '点货架外取消' : '选列打包')
+      : helper ? '自动上架 '+HELPER_COUNT+' 件'
       : '停带 '+BREATH_DURATION+' 秒');
   };
 }
@@ -161,23 +161,15 @@ export function buildWorkbench(parent: Node, layout: Layout, game: Game, dailyTa
     makeLabel(badge,'店员',0,11.6*k,Math.round(12.4*k),'#fff9e8');
   }
   let actor: ReturnType<typeof deskActor> | null = null;
-  let progress:ReturnType<typeof makeLabel>|undefined;
   let updateDaily: (() => void) | undefined;
   if (!both && game.mode==='daily' && guide) {
     updateDaily = dailyDesk(parent,layout,game,guide,dailyTag);
   } else if (!both) {
-    // 只占用空闲台面。单设备时摘要在同侧分两行，保留原设备和工牌触点。
+    // 只在空闲台面显示阿柴，保留设备和工牌触点。
     const side = scale ? bin : station;
     const size = Math.min((compact ? 54 : 68)*k,(y-shelfEnd-10*k)*950/850);
     const ax = scale ? side.x+side.w-size/2 : side.x+size/2;
     actor = deskActor(parent,ax,y-9*k,size);
-    const w = single ? side.w-size-4*k : 192*k;
-    const cx = single ? (scale ? side.x+w/2 : side.x+side.w-w/2) : DESIGN_W/2;
-    picture(parent,'common','cream',cx-w/2,mid-21*k,w,42*k,'slice');
-    const theme = {region:'片区派送',promo:'大促',fresh:'鲜活',night:'夜市',mega:'云仓'}[game.sortTheme.id];
-    if(single) {
-      makeLabel(parent,theme,cx,mid-k,Math.round(15*k),'#145743',{name:'summary'});
-    } else progress=makeLabel(parent,'',cx,mid-k,Math.round(15*k),'#145743',{name:'summary'});
   }
   picture(parent,'common','cream',-2*k,y-7*k,DESIGN_W+4*k,f.props[0].h+17*k,'slice');
   const tiles = makeNode('propTiles',parent);
@@ -189,7 +181,6 @@ export function buildWorkbench(parent: Node, layout: Layout, game: Game, dailyTa
     scale, returns, tiles, actor,
     sync(now: number, save: SaveData | null, selecting: boolean) {
       updateDaily?.();
-      if(progress)progress.label.string=uiText('上架 '+game.placed+' 件  ·  打包 '+game.packs+' 次');
       const free = !!save && canClaimFreeBreath(save);
       for (const update of cards) update(now,game,save?.breathStock ?? 0,free,selecting);
     },

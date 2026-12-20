@@ -67,3 +67,36 @@ test('P07 · 中英文追分、补星和模拟榜提示',()=>{
     }
   }finally{setLanguage('zh');}
 });
+
+test('UI 0.0.3 · 关卡、设备、结算与视频收益均按当前语言显示',()=>{
+  const pairs=[
+    ['称重','Weigh'],['退货','Returns'],['选列打包','Ship a shelf'],['自动上架 5 件','Auto-sort 5'],
+    ['第 56 关 · 时间到','Lv. 56 · Time up'],['第 56 关 · 爆仓了','Lv. 56 · Overflow'],
+    ['本局 8540','Score 8540'],['还差 1060 分过关','1060 pts short'],
+    ['图鉴解锁 标准纸箱、文件袋','Unlocked: Box, Mail'],
+    ['模拟视频 · 再领 300','Demo · Get 300'],['看视频 · 再领 60','Watch · Get 60']
+  ];
+  try {
+    setLanguage('en');
+    for(const [source,label] of pairs)assert.equal(uiText(source),label);
+  }finally{setLanguage('zh');}
+  for(const [source] of pairs)assert.equal(uiText(source),source);
+});
+
+test('UI 0.0.3 R02 · 经营、暂停与道具说明保留数值和操作条件',()=>{
+  setLanguage('en');
+  try{
+    const pairs=[
+      ['剩余奖励 400 钞票','400 cash left to earn'],['已全部领取','All claimed'],
+      ['第 56 关 · 剩 35 秒','Level 56 · 35s left'],['立即签到','Check in'],
+      ['2026-12-16 · 模拟榜 · 无设施加成','2026-12-16 · NPCs · No boosts'],
+      ['选择非空货架，看视频打包','Pick a shelf, then watch to ship'],
+      ['取消选列不扣次数','Cancel before picking at no cost'],
+      ['选货架 · 余 1/2 · 模拟','Pick shelf · 1/2 · Demo'],
+      ['停带时关卡计时继续','The timer keeps running'],
+      ['道具剩余 1 次','1 use left'],['道具剩余 2 次 · 好评 49','2 uses left · 49 likes'],
+      ['看完视频自动使用','Starts after the video'],
+    ];
+    for(const [source,expected] of pairs)assert.equal(uiText(source),expected);
+  }finally{setLanguage('zh');}
+});

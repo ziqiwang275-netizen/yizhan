@@ -19,8 +19,8 @@ export class PropModal extends Dialog {
     cb:{onConfirm:(kind:PropKind,method:PropAcquireMethod)=>void;onCancel:()=>void}) {
     this.kind=kind;
     const buy=kind==='breath',helper=kind==='helper',gap=BREATH_PRICE-save.praise;
-    const title=buy?'喘息救场':helper?'帮手无人机':'清仓打包';
-    const caption='本局还可用 '+left+' 次'+(buy?'    ·    好评 '+save.praise:'');
+    const title=buy?'停带加分':helper?'自动上架 '+HELPER_COUNT+' 件':'选列打包';
+    const caption='道具剩余 '+left+' 次'+(buy?' · 好评 '+save.praise:'');
     const {txt,box,icon,c,base,ax,aw,action}=this.draw('prop',buy?3:2,kind,title,caption);
     if(buy) {
       const cell=(aw-6)/2,en=english();
@@ -31,12 +31,10 @@ export class PropModal extends Dialog {
         txt(text,x+cell/2+(en?0:16),base+(en?39:26),en?14:16,ink,cell-(en?5:40));
       });
     } else {
-      box(ax,base,aw,55,10,'#d6ebef');
-      txt(helper?'接下来 '+HELPER_COUNT+' 件自动上架':'选择一列有包裹的货架',c,base+15,17,pine,aw-10);
-      txt(helper?'计得分和连击':'看完视频后打包，计分计链',c,base+38,15,ink,aw-10);
+      txt(helper?'计得分和连击':'选择非空货架，看视频打包',c,base+16,18,pine,aw-6);
     }
-    box(ax,base+60,aw,31,9,'#ffdfc5');
-    txt(buy?'停带时关卡计时继续':helper?'立即使用  ·  消耗 1 次道具视频':'选列前取消不扣次数',c,base+75,15,wine,aw-11);
+    const note=buy?'停带时关卡计时继续':helper?'看完视频自动使用':'取消选列不扣次数';
+    txt(note,c,base+(buy?73:49),15,buy?wine:ink,aw-6);
     if(buy)action('buy',gap>0?'还差 '+gap+' 好评':'用 '+BREATH_PRICE+' 好评兑换',()=>cb.onConfirm(kind,'praise'),'coral','heart',gap>0);
     const n=quota.remainingFor('prop');
     const label=(kind==='clear'?'选货架':'看视频获取')+' · 余 '+n+'/'+PROP_AD_LIMIT+(getAdBackend().isMock?' · 模拟':'');

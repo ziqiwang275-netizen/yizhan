@@ -10,7 +10,7 @@ import { picture } from './clay';
 import type { Frame } from './layout';
 import { stationery, ink, white, pine, wine, muted } from './MetaSurface';
 import { reducedMotion } from './TapProxy';
-import { arrive, resultLayout } from './resultLayout';
+import { arrive, challengeLayout, resultLayout } from './resultLayout';
 
 type Action='home'|'levels'|'again'|'next'|'board'|'up'|'video';
 export interface ResultData {
@@ -31,24 +31,27 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
   const gap=win&&mode==='challenge'?data.goal.gap:0;
   const complete=stars===MAX_STARS;
   const idle=!z&&s.manualHandled===0;
+  const card=mode==='challenge'&&!idle?challengeLayout(f):null;
   const up=hasAffordableFacilityUpgrade(save);
-  const {w,n,tiny,bh,last,main,actions,back,hero,topY,boxH}=resultLayout(f,z||(idle&&!up.affordable));
+  const {w,n,tiny,bh,last,main,actions,back,hero,topY:legacyTop,boxH}=resultLayout(f,z||(idle&&!up.affordable));
+  const topY=card?.desk??legacyTop;
   const k=f.k,c=w/2,x=14,b=w-28,inner=b-30,cy=n+hero*.5;
   const header=stationery(root,f,false,true);
   // 街景保持原比例，柜台遮住街景下缘。阿柴位于台面和结算单之间。
   const side=Math.max(w,topY+12),lip=tiny?22:30;
   picture(root,'home','street',0,(topY+12-side)*k,side*k,side*k);
-  if(idle) {
-    const van=w*.21;
+  if(card||idle) {
+    const van=w*(card ? .25 : .21);
     picture(root,'home','van',(w-van-5)*k,(topY-van*.91-18)*k,van*k,van*.91*k);
   }
   picture(root,'home','counter_top',0,topY*k,w*k,f.height-topY*k);
   picture(root,'home','counter',-4*k,(topY-lip*.48)*k,(w+8)*k,lip*k);
   picture(root,'home','counter_lip',0,f.height-15*k,w*k,16*k);
-  if(idle)picture(root,'home','flowers',21*k,(topY-64)*k,63*k,68*k,'fit');
+  if(card)picture(root,'home','leaf',-17*k,-4*k,113*k,89*k,'fit');
+  if(card||idle)picture(root,'home','flowers',21*k,(topY-64)*k,63*k,68*k,'fit');
   const cap=Math.min(188,f.titleRight/k-14);
   if(data.note)header.chip(data.note,14,f.top/k+5,cap,wine);
-  else header.chip(d?'今日爆单':z?'解压分拣':'闯关挑战',14,f.top/k+5,Math.min(108,cap),'#083a32','#fff2d6');
+  else if(idle)header.chip(d?'今日爆单':'闯关挑战',14,f.top/k+5,Math.min(108,cap),'#083a32','#fff2d6');
 
   // 评级取本局，榜单取当日最好成绩。重排不再进入发奖流程。
   const today=save.dailyEndless.today;
@@ -58,35 +61,32 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
   const medals:Record<string,string>={'👑':'legend','💎':'platinum','🥇':'gold','🥈':'silver','🥉':'bronze'};
   const record=d?.isNewAllTimeBest?'刷新历史最佳':d?.isNewDailyBest?'刷新今日最佳':'';
   const title=d?'今日爆单':z?'整理完成':win?end?'全部通关':'第 '+id+' 关通过':s.failed?'爆仓了':'时间到';
-  const dogW=idle?Math.min(hero*1.42,w*.64):Math.min(hero*1.12,w*(z?.51:.39));
-  const dogCenter=idle?c:w-dogW/2-2;
-  const actor=resultActor(root,idle?'loss':z?'rest':win||d?'win':'loss',dogCenter*k,(topY+3)*k,dogW*k);
-  const med=tiny?56:70,mx=x+med/2+8,panelW=w*(z?.49:.59);
-  const tt=panelW-(z?16:med+20),textX=x+panelW-tt/2-8;
+  const dogW=card?card.dogW:idle?Math.min(hero*1.42,w*.64):Math.min(hero*1.12,w*(z?.51:.39));
+  const dogCenter=idle||card?c:w-dogW/2-2;
+  const actor=resultActor(root,idle?'loss':z?'rest':win||d?'win':'loss',dogCenter*k,(topY+(card?9:3))*k,dogW*k);
   const stamps:Array<(ms:number)=>void>=[];
-  if(!idle)header.slab('jade',x,n+2,panelW,hero-7,18);
-  if(!z&&!idle) {
-    const grade=header.icon(d?'grade_'+medals[rank.icon]:s.grade,mx,cy,med);
+  const gradeMark=(key:string,mx:number,my:number,size:number)=>{
+    const grade=header.icon(key,mx,my,size);
     stamps.push(ms=>{const t=arrive(ms,195),a=.67+.33*t+.12*Math.sin(Math.PI*t);
       grade.setScale(a,a,1);grade.angle=(1-t)*10;});
-  }
-  if(!idle) {
+  };
+  if(card) {
+    if(win)for(const [gx,gy,sz,rot] of [[-.49,.54,22,-6],[-.39,.66,13,5],[.31,.73,23,-14],[.41,.65,13,10]]){
+      const spark=picture(root,'actor','shine',(c+gx*dogW)*k,(topY-gy*dogW)*k,sz*k,sz*k,'fit');
+      spark.angle=rot;
+      stamps.push(ms=>{const f=arrive(ms-70,260);spark.setScale(f,f,1);});
+    }
+    header.slab('cream',18,card.cardY,w-36,card.height,24);
+    header.slab(win?'jade':'apricot',c-125,card.cardY-26,250,57,22);
+    header.txt(win?title:'第 '+id+' 关 · '+title,c,card.cardY+1,25,win?white:'#592411',224);
+  } else if(!idle) {
+    const med=tiny?56:70,panelW=w*(z?.49:.59);
+    const tt=panelW-(z?16:med+20),textX=x+panelW-tt/2-8;
+    header.slab('jade',x,n+2,panelW,hero-7,18);
+    if(d)gradeMark('grade_'+medals[rank.icon],x+med/2+8,cy,med);
     header.txt(title,textX,cy-hero*.29,tiny?18:22,white,tt,'center',16);
     header.txt(z?s.placed:s.score,textX,cy-2,tiny?30:39,'#ffea95',tt,'center',24);
-    if(z||d)header.txt(z?tier+'  ·  已上架':rank.name,textX,cy+hero*.26,tiny?16:18,white,tt);
-  }
-  if(!idle&&!z&&!d)for(let i=0;i<3;i++) {
-    const sx=textX+(i-1)*(tiny?29:36),sy=cy+hero*.275,size=tiny?26:32;
-    const empty=header.icon('empty',sx,sy,size);
-    if(i>=s.stars)continue;
-    const full=header.icon('full',sx,sy,size);
-    stamps.push(ms=>{
-      const a=arrive(ms-i*90,150);
-      full.active=a>0;
-      empty.active=!full.active;
-      const scale=.62+.38*a+.18*Math.sin(a*Math.PI);
-      full.setScale(scale,scale,1);
-    });
+    header.txt(z?tier+'  ·  已上架':rank.name,textX,cy+hero*.26,tiny?16:18,white,tt);
   }
   let done=false;
   const animate=(ms:number)=>{
@@ -95,13 +95,12 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
     stamps.forEach(draw=>draw(ms));
     done=ms>=330;
   };
-  animate(0);
 
   const {buttons,box,slab,ticketBtn,control,line,icon,txt}=stationery(root,f,true);
-  slab('cream',x,topY,b,boxH,18);
+  if(!card)slab('cream',x,topY,b,boxH,18);
   const bad=!z&&!d&&!win;
   const remain=Math.max(1,Math.ceil((level?.duration??0)-s.duration));
-  const hint=z?'慢慢来，轻松整理':board?
+  const hint=board?
     rollover?'跨日 · 成绩计入开局日':(board.playerRank===1?'模拟榜首 · '+(record||'保持第一'):board.playerRank?'模拟榜第 '+board.playerRank+' 名 · 超越 '+board.beatPercent+'%':'本局未得分，暂未上榜'):
     gap?'还差 '+gap+' 颗星章解锁第 '+nextChapter+' 章':win&&complete?'全 '+MAX_STARS+' 星达成！':
     end?'已通关 · 还差 '+(MAX_STARS-stars)+' 星满星':
@@ -113,15 +112,53 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
   const basic=!chapterPraise&&!data.reward?.unlockedCodex.length&&!data.daily?.unlockedCodex.length&&!data.doubled&&!data.discounted;
   const credit=z?0:basic?45:Math.max(boxH*.255,data.reward?.unlockedCodex.length&&chapterPraise?73:60);
   const bay=back-credit;
-  const toggleY=bay-(z?55:48);
+  const toggleY=card?card.divider-3:bay-(z?55:48);
   const short=f.compact||tiny,head=topY+(short&&data.detail?5:8),headH=short?(data.detail?28:35):47;
   const badge=bad?(s.failed?'receipt_overflow':'clock'):gap?'star':d?'crown':z?'cup':'receipt_medal';
   const badgeSize=headH+3,warm='#73371f';
   let y=head+headH+(data.detail?3:5);
-  if(idle) {
+  if(card){
+    const {cardY,divider,t}=card;
+    const top=cardY+34,room=divider-top;
+    if(data.detail)y=top;
+    else if(win){
+      const sy=top+room*.28;
+      gradeMark(s.grade,c-81,sy,48+19*t);
+      txt(s.score,c+29,sy,35+12*t,pine,161);
+      for(let i=0;i<3;i++){
+        const earned=i<s.stars;
+        const star=icon(earned?'full':'empty',c+(i-1)*(35+8*t),top+room*.625-(i===1?5:0),(i===1?34:27)+10*t);
+        if(earned)stamps.push(ms=>{
+          const a=arrive(ms-i*90,150),scale=.62+.38*a+.18*Math.sin(a*Math.PI);
+          star.active=a>0;star.setScale(scale,scale,1);
+        });
+      }
+      const hy=top+room*.865;
+      const showCrown=data.record&&s.grade==='S'&&!gap&&!end;
+      const labelW=txt(hint,c+(showCrown?15:0),hy,15+2*t,warm,w-88);
+      if(showCrown)icon('crown',c-labelW/2-3,hy,23);
+    }else if(s.failed){
+      // 爆仓即使得分过线仍失败，不把已满的分数条当作通关进度。
+      icon(badge,c,top+room*.20,29+10*t);
+      txt(hint,c,top+room*.53,18+4*t,wine,w-70);
+      txt('本局 '+s.score,c,top+room*.80,17,pine,w-70);
+    }else{
+      const center=top+room*.29;
+      icon(badge,c-116,center,36+9*t);
+      txt('还差 '+s.shortfall+' 分过关',c+24,center,20+5*t,wine,w-144);
+      const labelY=top+room*.60;
+      txt('本局 '+s.score,c-121,labelY,16,pine,115,'left');
+      txt('过关分 '+B,c+121,labelY,16,warm,120,'right');
+      box(c-121,labelY+18,242,10,5,'#ddc6a0');
+      if(s.score>0)box(c-121,labelY+18,Math.min(242,242*s.score/B),10,5,'#22866a');
+    }
+    line(x+24,divider,w-x-24,divider,'#c8a875');
+  } else if(idle) {
     txt('本局未计成绩',c,head+(short?18:26),short?23:29,pine,inner);
     txt('手动分拣至少 1 件才计成绩',c,head+(short?47:62),short?15:17,muted,inner);
     y=head+(short?65:85);
+  } else if(z) {
+    y=head+8;
   } else {
     box(25,head,w-50,headH,12,bad?'#9f3926':gap?'#85431c':d?'#1e5871':pine);
     icon(badge,33+badgeSize/2,head+headH*.47,badgeSize);
@@ -137,10 +174,9 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
       txt(d.dateKey+'   '+board.seedTag+'   ·   第 '+d.attemptsToday+' 次',c,y+h*.4,14,warm,inner);
       y+=h;
     }
-  } else if(data.detail&&!idle) {
-    const h=short?17:26;
-    if(z)txt('解压分拣   ·   '+tier+'档',c,y+h*.4,15,pine,inner);
-    else ['B 线 '+B,'A 线 '+A,'S 线 '+S].forEach((val,i)=>
+  } else if(data.detail&&!idle&&!z) {
+    const h=short?17:card?23:26;
+    ['B 线 '+B,'A 线 '+A,'S 线 '+S].forEach((val,i)=>
       txt(val,c+(i-1)*(w-51)/3,y+h*.4,short?14:15,warm,(w-62)/3));
     y+=h;
   }
@@ -164,20 +200,20 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
     z?['分拣得分',s.score,'节奏',tier]:['本关最佳',save.records[id]?.bestScore??'--','喘息/清仓/帮手',props.breath+' / '+props.clear+' / '+props.helper]
   ];
   // 结算只读。切换时保留相同的奖励区和底部按钮，不再次调用对局结算。
-  if(!data.detail) {
-    const stats=idle ? [['手动分拣',s.manualHandled,'shelf'],['自动分拣',s.placed-s.manualHandled,'helper'],['完成打包',s.packs,'clear']] as const
-      : d ? [['存活',s.duration.toFixed(1)+' 秒','clock'],['今日最佳',d.todayBest,'crown'],['历史最佳',d.allTimeBest,'star']] as const
-      : [['上架',s.placed,'shelf'],['打包',s.packs,'clear'],['最高连击',s.maxCombo,'flame']] as const;
-    const top=y+2,h=toggleY-top-5,step=(w-54)/3,cell=step-5;
+  if(!data.detail&&!card) {
+    // 只把首屏需要的数字放大，完整统计仍在明细。
+    const stats=idle ? [['手动分拣',s.manualHandled+' / 1','shelf']] as const
+      : d ? [['存活',s.duration.toFixed(1)+' 秒','clock'],['最高连击',s.maxCombo,'flame']] as const
+      : [['打包',s.packs,'clear'],['最高连击',s.maxCombo,'flame']] as const;
+    const top=y+2,h=toggleY-top-5,step=(w-64)/stats.length;
     stats.forEach(([label,value,symbol],i)=>{
-      const cx=c+(i-1)*step;
-      box(cx-cell/2,top,cell,h,12,'#f6e4be');
-      box(cx-cell/2+1,top+1,cell-2,h-4,11,'#fff8e7');
-      icon(symbol,cx,top+h*.255,Math.min(52,h*.355));
-      txt(label,cx,top+h*.537,h<100?14:16,muted,cell-6);
-      txt(value,cx,top+h*.774,h<100?20:25,pine,cell-8);
+      const cx=32+(i+.5)*step;
+      if(i)line(cx-step/2,top+h*.15,cx-step/2,top+h*.85,'#c8a875');
+      icon(symbol,cx,top+h*.235,Math.min(74,h*.39));
+      txt(value,cx,top+h*.575,Math.min(32,h*.24),pine,step-15);
+      txt(label,cx,top+h*.82,h<100?14:17,muted,step-9);
     });
-  } else {
+  } else if(data.detail) {
     const step=(toggleY-y-4)/rows.length,span=(w-72)/2,pt=Math.min(16,step*.81);
     rows.forEach(([a,v,m,l],i)=>{
       const cy=y+step*(i+.5);
@@ -193,6 +229,7 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
     line(c,y,c,toggleY-4,'#c08e56');
   }
 
+  animate(0);
   const half=(b-10)/2,reward=d??data.reward;
   if(idle) {
     line(x+11,bay-1,w-x-11,bay-1);
@@ -201,34 +238,73 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
   } else if(!z&&reward) {
     const cash=reward.cashEarned,bonus=data.doubled?cash:0;
     const book=reward.unlockedCodex.map(e=>e.name).join('、');
-    const notes:string[]=[];
-    if(book)notes.push('图鉴「'+book+'」好评 +'+reward.praiseFromCodex);
-    if(chapterPraise)notes.push('章节首通  ·  好评 +'+chapterPraise);
-    if(!notes.length&&(bonus||data.discounted))notes.push(bonus?'视频奖励 +'+bonus:'重复通关  ·  钞票为一半');
-    const top=bay+3,h=credit-12,width=w-54,dy=(h-4)/(notes.length+1),first=top+2+dy/2;
-    line(x+11,bay-1,w-x-11,bay-1);
-    box(27,top,width,h,10,'#ffdf99');
-    icon('cash',45,first,Math.min(26,dy+3));
-    txt('到账 +'+(cash+bonus),62,first,short?16:19,pine,width*.48-30,'left',15);
-    txt('共 '+save.cash+' 钞票',w-37,first,short?14:16,warm,width*.52-16,'right',14);
-    if(notes.length&&dy>23)line(36,first+dy/2,w-36,first+dy/2,'#d89c55');
-    notes.forEach((note,i)=>txt(note,c,first+dy*(i+1),short?14:15,i?wine:ink,width-14));
+    if(card) {
+      const praise=reward.praiseFromCodex+chapterPraise;
+      const note=book?'图鉴解锁 '+book:chapterPraise?'本章首通':data.discounted?'重复通关  ·  钞票为一半':'';
+      const rewardY=card.divider+(card.videoY-card.divider)*(note ? .36 : .5);
+      const cashX=praise?c-41:c+17;
+      icon('cash',cashX-51,rewardY,29);
+      txt('+'+(cash+bonus),cashX,rewardY,22,pine,70);
+      if(praise){
+        icon('heart',c+30,rewardY,27);
+        txt('+'+praise,c+77,rewardY,22,pine,69);
+      }
+      if(note)txt(note,c,card.videoY-15,15,warm,w-80);
+    }else{
+      const notes:string[]=[];
+      if(book)notes.push('图鉴「'+book+'」好评 +'+reward.praiseFromCodex);
+      if(chapterPraise)notes.push('章节首通  ·  好评 +'+chapterPraise);
+      if(!notes.length&&(bonus||data.discounted))notes.push(bonus?'视频奖励 +'+bonus:'重复通关  ·  钞票为一半');
+      const top=bay+3,h=credit-12,width=w-54,dy=(h-4)/(notes.length+1),first=top+2+dy/2;
+      line(x+11,bay-1,w-x-11,bay-1);
+      box(27,top,width,h,10,'#ffdf99');
+      const rewardWidth=txt('+'+(cash+bonus),c+16,first,short?18:22,pine,width-92);
+      icon('cash',c-rewardWidth/2-5,first,Math.min(26,dy+3));
+      if(notes.length&&dy>23)line(36,first+dy/2,w-36,first+dy/2,'#d89c55');
+      notes.forEach((note,i)=>txt(note,c,first+dy*(i+1),short?14:15,i?wine:ink,width-14));
+    }
     const pick=mode==='challenge'?recommendUpgrade(save,data.need):null;
     const showUpgrade=up.affordable||(pick?.id==='clerk' && !save.facilities.clerk && data.goal.latest>=31);
-    const offer=showUpgrade?half:b;
+    const offer=showUpgrade?(card?half-14:half):card?238:b;
+    const offerX=card?(showUpgrade?x+14:c-offer/2):x;
+    const offerY=card?.videoY??actions,offerH=card?44:bh;
     if(bonus||!data.available) {
-      txt(bonus?'已追加 +'+bonus:cash?'视频次数已用完':'手动满3件可获补贴',x+offer/2,actions+bh/2,16,ink,offer-6);
-    } else ticketBtn('video',(getAdBackend().isMock?'模拟':'视频')+' ×2  +'+cash,x,actions,offer,bh,go.video,'mint','video',false,true,true);
-    if(showUpgrade)control('up',c+5,actions,half,bh,false,go.up,()=>{
-      slab('mint',c+5,actions,half,bh,16);
-      icon('upgrade',c+26,actions+bh*.5,27);
-      txt(pick?.saving?'还差 '+(pick.cost-save.cash):'去强化  '+(pick?.cost??up.cheapestCost),c+5+half/2,actions+bh*.28,16,ink,half-76);
-      txt(pick?.name??up.cheapestName??'',c+5+half/2,actions+bh*.697,13,pine,half-76);
-    });
+      txt(bonus?'已追加 +'+bonus:cash?'视频次数已用完':'手动满3件可获补贴',offerX+offer/2,offerY+offerH/2,16,ink,offer-6);
+    } else if(card) {
+      const mock=getAdBackend().isMock;
+      control('video',offerX,offerY,offer,44,false,go.video,()=>{
+        const m=offerX+offer/2;
+        box(offerX,offerY+3,offer,42,16,'#c6a970');
+        box(offerX,offerY+1,offer,41,16,'#e4efd7');
+        icon('video',offerX+20,offerY+21,21);
+        if(showUpgrade){
+          txt((mock?'模拟':'视频')+' ×2  +'+cash,m,offerY+21,15,pine,offer-62);
+        }else{
+          txt((mock?'模拟视频 · 再领 ':'看视频 · 再领 ')+cash,m,offerY+21,15,pine,156);
+          icon('cash',m+94,offerY+21,23);
+        }
+      });
+    } else ticketBtn('video',(getAdBackend().isMock?'模拟':'视频')+' ×2  +'+cash,offerX,offerY,offer,offerH,go.video,'mint','video',false,true,true);
+    if(showUpgrade){
+      const mid=c+5+offer/2;
+      control('up',c+5,offerY,offer,offerH,false,go.up,()=>{
+        slab('mint',c+5,offerY,offer,offerH,16);
+        icon('upgrade',c+26,offerY+offerH*.5,27);
+        txt(pick?.saving?'还差 '+(pick.cost-save.cash):'去强化  '+(pick?.cost??up.cheapestCost),mid,offerY+offerH*.28,16,ink,offer-76);
+        txt(pick?.name??up.cheapestName??'',mid,offerY+offerH*.697,13,pine,offer-76);
+      });
+    }
   }
-  const full=(key:Action,title:string,sym:string)=>ticketBtn(key,title,x,main,b,bh,go[key],'coral',sym,false,false,true);
-  const secondary=(key:Action,title:string,sym:string,left=x,width=b)=>
-    ticketBtn(key,title,left,last,width,bh,go[key],'cream',sym,false,width===half,true);
+  const full=(key:Action,title:string,sym:string)=>ticketBtn(key,title,card?23:x,card?.main??main,card?w-46:b,card?.mainH??bh,go[key],'coral',sym,false,false,true);
+  const slots=win&&replay!==id?3:2;
+  const cell=(w-38)/slots,footY=card?.last??last;
+  function footButton(i:number,key:string,title:string,action:()=>void){
+    ticketBtn(key,title,23+i*cell,footY,cell-8,45,action,'cream','',false,true,true);
+  }
+  const secondary=(key:Action,title:string,sym:string,left=x,width=b)=>{
+    if(card)footButton(key==='levels'?0:2,key,title,go[key]);
+    else ticketBtn(key,title,left,last,width,bh,go[key],'cream',sym,false,width===half,true);
+  };
   if(z) {
     full('again','再来一次 · '+tier,'retry');
     secondary('home','返回首页','back');
@@ -248,6 +324,10 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
     if(end&&!complete)secondary('board','今日爆单榜','crown',x,half);
     else secondary('again','重玩本关','retry',x,half);
     secondary('levels','返回选关','back',c+5,half);
+  }
+  if(card){
+    footButton(1,'detail',data.detail?'收起明细':'查看明细',data.toggle);
+    return {buttons,actor,animate};
   }
   const toggleW=Math.min(inner,162);
   control('detail',c-toggleW/2,toggleY,toggleW,44,false,data.toggle,()=>{
