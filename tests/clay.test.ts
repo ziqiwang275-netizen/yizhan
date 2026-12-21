@@ -7,7 +7,7 @@ import { getSortTheme } from '../assets/scripts/core/categories';
 import { DAILY_THEMES, buildDailyLevel } from '../assets/scripts/core/daily';
 import { LEVELS, RELAX_TIERS, relaxLevel } from '../assets/scripts/core/levels';
 import { FACILITIES, CODEX_ENTRIES, NO_BUFFS } from '../assets/scripts/core/meta';
-import { arrivalTime, binPose, flightLift, guideRows, heldPose, landingSquash, returnPose, RETURN_TIME, ButtonPress, homeIdle, parcelFace, PACK_TIME, packPose, remaining, shelfHint, shelfState } from '../assets/scripts/view/clayMotion';
+import { arrivalTime, binPose, flightLift, guidePath, guideRows, heldPose, landingSquash, returnPose, RETURN_TIME, ButtonPress, homeIdle, parcelFace, PACK_TIME, packPose, remaining, shelfHint, shelfState } from '../assets/scripts/view/clayMotion';
 import { DESIGN_W, TREAD_TOP, TREAD_BOTTOM, makeFrame, computeLayout, hitZone, modalBounds, workbenchFrame, guideSource, urgentBadges } from '../assets/scripts/view/layout';
 import { hudClock, modeGuide, overflowState, urgentClock } from '../assets/scripts/view/hudState';
 import { Game } from '../assets/scripts/core/game';
@@ -765,4 +765,23 @@ test('B34 落章木击有清晰音头，普通、危急、VIP 和连包尾音区
     assert.ok(pcm.subarray(-100).every(x=>Math.abs(x)<.01));
   }
   assert.equal(new Set(cues.map(s=>createHash('sha256').update(s).digest('hex'))).size,4);
+});
+
+test('教学连线贴合包裹并穿过列缝，短距离拖动不丢起点', () => {
+  for (const frame of [makeFrame(320,568),makeFrame(390,844),makeFrame(430,932)]) {
+    for (const columns of [2,3,4,5,6]) {
+      const layout = computeLayout(columns,3,1,frame);
+      const spot = guideSource(frame,{x:850,y:layout.beltY,size:layout.beltParcelSize});
+      for (const z of layout.zones) {
+        const x = z.x+z.w/2, y = z.stackTop+z.rowH/2;
+        const path = guidePath(layout,850,spot.y+spot.h,x,y);
+        assert.deepEqual(path[0],[850,spot.y+spot.h]);
+        assert.deepEqual(path.at(-1),[x,y]);
+        const crossing = path.filter(p=>p[1]>=layout.shelfTop && p[1]<=z.stackTop+3*frame.k);
+        assert.ok(crossing.length>=2);
+        for (const [cx] of crossing) assert.ok(layout.zones.every(r=>cx<r.x || cx>r.x+r.w));
+        assert.deepEqual(guidePath(layout,850,y+1,x,y),[[850,y+1],[x,y]]);
+      }
+    }
+  }
 });

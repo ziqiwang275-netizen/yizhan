@@ -269,6 +269,33 @@ export function homeIdle(seconds: number, reduced = false) {
   return {breath, blink, flick, grip, tilt, headDip, look, settle, tail};
 }
 
+/** 包裹到落点的连续路径。在列牌之间穿过，拖到货架内部后直接指向落点。 */
+export function guidePath(layout: Layout, x: number, y: number, toX: number, toY: number) {
+  const { zones, shelfTop, frame: { k } } = layout;
+  const points: Array<[number, number]> = [[x, y]];
+  const below = zones[0].stackTop + 3*k;
+  if (zones.length > 1 && y < shelfTop && toY > below) {
+    const middle = (x + toX)/2;
+    let gap = zones[1].x - 3*k;
+    for (let i=2; i<zones.length; i++) {
+      const candidate = zones[i].x - 3*k;
+      if (Math.abs(candidate-middle) < Math.abs(gap-middle)) gap = candidate;
+    }
+    // 让曲线在列缝处垂直衔接，避免覆盖列名。
+    for (let i=1; i<=12; i++) {
+      const t = i/12;
+      points.push([x+(gap-x)*t*(2-t), y+(shelfTop-y)*t*t]);
+    }
+    points.push([gap, below]);
+    for (let i=1; i<12; i++) {
+      const t = i/12;
+      points.push([gap+(toX-gap)*t*t, below+(toY-below)*t*(2-t)]);
+    }
+  }
+  points.push([toX,toY]);
+  return points;
+}
+
 /** 拖入时只标记能填入的格数。点击加固时指向已占用的顶格。 */
 export function guideRows(zone: Zone, item: Package | undefined) {
   const free = zone.slots-occupiedSlots(zone);

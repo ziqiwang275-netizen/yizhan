@@ -1,7 +1,7 @@
 import { uiText, english } from './localization';
 import {
   collectDispatch, easeSpan, RECEIPT_LIFE, reserveReceipt, STAMP_AT, strikeOnce, type Dispatch,
-  ButtonPress, LANDING_TIME, PACK_TIME, RETURN_TIME, arrivalTime, guideRows,
+  ButtonPress, LANDING_TIME, PACK_TIME, RETURN_TIME, arrivalTime, guidePath, guideRows,
   heldPose, headerLift, flightLift, landingSquash, remaining, returnPose, shelfState, type ParcelPose,
 } from './clayMotion';
 import { DAILY_THEMES } from '../core/daily';
@@ -1418,9 +1418,10 @@ export class GameView extends Component {
       if (!pkg) setDesignPos(hand,targetX+(17-pulse*3)*k,targetY+(18-pulse*3)*k);
     }
     if (pkg && !returning && targetY && !aligned) {
-      const startY=layout.zones[0].stackTop+5*k;
-      const startX=drag?.x??px;
-      drawFlowArrow(gr,startX,startY,targetX,targetY,k,reducedMotion()?0:this.now%1.15/1.15);
+      // 拖拽层在引导线上方，从箱体中心起笔，露出的部分始终贴合箱体边缘。
+      const held = drag && this.heldAt(drag);
+      const path = guidePath(layout,held?.x ?? px,held?.y ?? (spot!.y+spot!.h),targetX,targetY);
+      drawFlowArrow(gr,path,k,reducedMotion()?0:this.now%1.15/1.15);
     }
     const title = aligned ? '已对准，松手放下包裹' : step.title;
     const badge = this.tutorialBadge!.label;

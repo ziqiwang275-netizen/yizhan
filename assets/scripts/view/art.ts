@@ -563,24 +563,30 @@ export function drawSparkle(g: Graphics, cx: number, cy: number, r: number, hex:
   strokePoly(g, pts, INK, 2.5, true);
 }
 
-/** 引导从列牌下方进入，短距离用直线，箭头收在实际落格或设备上缘。 */
-export function drawFlowArrow(g: Graphics, x: number, y: number, toX: number, toY: number, k: number, phase=0) {
-  const points: Array<[number,number]> = [];
-  const dx = toY-y<38*k ? 0 : x-toX;
-  for (let i=0;i<=20;i++) {
-    const t = i/20;
-    points.push([toX+dx*(1-t*t*(3-2*t)),y+(toY-y)*t]);
-  }
+/** 箭头顺着末段方向，光点按整条路径的长度匀速移动。 */
+export function drawFlowArrow(g: Graphics, points: Array<[number,number]>, k: number, phase=0) {
+  const end = points.length-1;
+  const [x,y] = points[end], [px,py] = points[end-1];
+  const length = Math.hypot(x-px,y-py);
+  if (!length) return;
+  const dx = (x-px)*7*k/length, dy = (y-py)*7*k/length;
   for (const [color,width] of [['#613414',7],['#ffe67c',3.6]] as const) {
     strokePoly(g,points,color,width*k,false);
-    strokePoly(g,[[toX-7*k,toY-7*k],[toX,toY],[toX+7*k,toY-7*k]],color,width*k,false);
+    strokePoly(g,[[x-dx-dy,y-dy+dx],[x,y],[x-dx+dy,y-dy-dx]],color,width*k,false);
   }
-  if(phase>0){
-    const t=.04+.87*phase;
-    const sx=toX+dx*(1-t*t*(3-2*t)),sy=y+(toY-y)*t;
-    fillCircle(g,sx,sy,5*k,'#955923');
-    fillCircle(g,sx,sy,3.6*k,'#fffde9');
+  if (phase<=0) return;
+  const distances = [0];
+  for (let i=1;i<=end;i++) {
+    const [a,b] = points[i-1], [c,d] = points[i];
+    distances.push(distances[i-1]+Math.hypot(c-a,d-b));
   }
+  const at = distances[end]*(.04+.87*phase);
+  const i = distances.findIndex(distance=>distance>=at);
+  const t = (at-distances[i-1])/(distances[i]-distances[i-1]);
+  const [a,b] = points[i-1], [c,d] = points[i];
+  const sx = a+(c-a)*t, sy = b+(d-b)*t;
+  fillCircle(g,sx,sy,5*k,'#955923');
+  fillCircle(g,sx,sy,3.6*k,'#fffde9');
 }
 
 export function drawGuideSlot(g: Graphics, x: number, y: number, w: number, h: number, k: number) {
