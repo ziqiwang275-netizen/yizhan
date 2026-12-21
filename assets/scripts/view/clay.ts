@@ -3,6 +3,7 @@ import { assetManager, type AssetManager, Font, JsonAsset, Layers, Node, Rect, r
 
 type Table = Record<string, Record<string, number[]>>;
 let table: Table;
+let sharedEntry = false;
 let face: Font;
 let displayDigits: Font;
 export function scoreFont():Font {return displayDigits;}
@@ -43,6 +44,7 @@ function load(group: string): Promise<void> {
       resources.load('clay/frames', JsonAsset, (err, asset) => {
         if (err) return reject(err);
         table = asset.json as Table;
+        sharedEntry = Object.keys(table.entry).some(key => !table.common[key]);
         resolve();
       });
     } else if (group === 'round' || group === 'score') {
@@ -72,9 +74,9 @@ export function menuReady(): boolean {
 }
 
 export function loadClay(group = 'home'): Promise<void[]> {
-  // 主场景先与首页包并行取字库和索引。首页不依赖经营页、图鉴或任何关卡。
+  // 微信精简图集让常用分件只保留在 entry，其他构建仍可复用 common 的副本。
   const groups = ['frames', 'round', 'score', 'home'];
-  if (group === 'home' && !textures.has('common')) groups.push('entry');
+  if (sharedEntry || (group === 'home' && !textures.has('common'))) groups.push('entry');
   if (group !== 'home') groups.push('common', 'tickets');
   if (group === 'book') groups.push('book');
   else if (group !== 'home' && group !== 'menu') groups.push('actor', 'daylight', group);
@@ -84,8 +86,7 @@ export function loadClay(group = 'home'): Promise<void[]> {
 export function releaseScenes(keep: string): void {
   for (const [group, texture] of textures) {
     if (group === keep || group === 'home' || group === 'common' || group === 'tickets') continue;
-    // 首页副本只用于冷启。销毁旧首页后即可复用常驻通用图集的同尺寸原件。
-    if (group === 'entry' && !textures.has('common')) continue;
+    if (group === 'entry' && (!textures.has('common') || sharedEntry)) continue;
     if (group === 'daylight' && table[keep]?.window) continue;
     if (group === 'actor' && (table[keep]?.window || keep === 'settle' || keep === 'dailySettle')) continue;
     for (const [id, frame] of frames) {
@@ -100,12 +101,13 @@ export function releaseScenes(keep: string): void {
 }
 
 export function dimensions(group: string, key: string): number[] {
-  return table[group][key];
+  return group === 'common' ? table.common[key] ?? table.entry[key] : table[group][key];
 }
 
 export function picture(parent: Node, group: string, key: string, x: number, y: number,
   w: number, h: number, mode: 'stretch' | 'fit' | 'slice' = 'stretch'): Node {
-  if (group === 'entry' && textures.has('common')) group = 'common';
+  if (group === 'entry' && textures.has('common') && table.common[key]) group = 'common';
+  if (group === 'common' && !table.common[key] && table.entry[key]) group = 'entry';
   const id = group + '/' + key + (mode === 'slice' ? ':9' : '');
   const [u, v, width, height] = dimensions(group, key);
   let frame = frames.get(id);

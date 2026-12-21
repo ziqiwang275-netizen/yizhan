@@ -50,6 +50,10 @@ function inspect(root,platform){
    }
    for(const group of bundles[name]??[]){
      let src=path.join(source,path.relative(rootDir,atlasPath(group)))
+     if(platform==='wechatgame'){
+       assert(part.some(f=>f.endsWith('.png')) && !part.some(f=>f.endsWith('.webp')),name+' 微信图集须使用 PNG')
+       if(group!=='common')src=atlasPath(group)
+     }
      if(!fs.existsSync(src)&&['night','mega','book'].includes(group))src=src.replace(/\.png$/,'.webp')
      const matches=hashes.get(hash(src))
      assert.equal(matches?.length,1,group+' 重复或未打包')
@@ -63,6 +67,7 @@ function inspect(root,platform){
  const mainBytes=[...main].reduce((a,f)=>a+bytes(f),0)
  assert.equal(mainBytes+Object.values(sizes).reduce((a,b)=>a+b),total)
  assert(mainBytes<=3200000,platform+' 超出 3.2 MB 预算 '+mainBytes)
+ if(platform==='wechatgame')assert(total<19000000,'微信包体须小于 19 MB，实际 '+total)
  return {mainBytes,total,margin:3200000-mainBytes,firstScreen:mainBytes+sizes.lobby+sizes.musicM01,preload,sizes}
 }
 const report={}
