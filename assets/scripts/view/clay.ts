@@ -1,5 +1,10 @@
 /** 原生资源按场景加载。跨屏共用首页角色、材质和字体，其余图集随页面释放。 */
-import { assetManager, type AssetManager, Font, JsonAsset, Layers, Node, Rect, resources, Size, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
+import { assetManager, type AssetManager, BitmapFont, Font, JsonAsset, Layers, Node, Rect, resources, Size, Sprite, SpriteFrame, Texture2D, UITransform } from 'cc';
+
+import { resolveWechatFont, wechatAtlas } from '../platform/wechatFont';
+
+const boldFonts = new WeakSet<Font>();
+export function needsBold(font: Font): boolean { return boldFonts.has(font); }
 
 type Table = Record<string, Record<string, number[]>>;
 let table: Table;
@@ -36,6 +41,34 @@ function bundleFor(group: string): Promise<AssetManager.Bundle> {
   return request;
 }
 
+function gameFont(group: 'round' | 'score', font: Font): Font {
+  try {
+    const atlas = wechatAtlas(font.nativeUrl, group==='score');
+    if (atlas) {
+      const texture = new Texture2D();
+      texture.reset({width:atlas.width, height:atlas.height, format:Texture2D.PixelFormat.RGBA8888});
+      texture.uploadData(atlas.pixels);
+      const frame = new SpriteFrame();
+      frame.reset({texture});
+      frame.packable = false;
+      const bitmap = new BitmapFont();
+      bitmap.name = group;
+      bitmap.spriteFrame = frame;
+      bitmap.fontSize = atlas.config.fontSize;
+      bitmap.fntConfig = atlas.config;
+      bitmap.onLoaded();
+      return bitmap;
+    }
+  } catch (error) {
+    console.warn('Font atlas unavailable',group,error);
+  }
+  // 画布或文件读取不可用时，保留原来的字体适配。
+  const resolved = resolveWechatFont(group, font._nativeAsset, font.nativeUrl);
+  if (resolved.family && resolved.family !== font._nativeAsset) font._nativeAsset = resolved.family;
+  if (resolved.bold) boldFonts.add(font);
+  return font;
+}
+
 function load(group: string): Promise<void> {
   const existing = loading.get(group);
   if (existing) return existing;
@@ -50,8 +83,9 @@ function load(group: string): Promise<void> {
     } else if (group === 'round' || group === 'score') {
       resources.load('clay/'+group, Font, (err, font) => {
         if (err) return reject(err);
-        if(group==='round')face=font.addRef();
-        else displayDigits=font.addRef();
+        const ready = gameFont(group, font).addRef();
+        if (group==='round') face=ready;
+        else displayDigits=ready;
         resolve();
       });
     } else {

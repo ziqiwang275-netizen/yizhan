@@ -6,6 +6,7 @@
  */
 
 import {
+  BitmapFont,
   Color,
   EventTouch,
   Graphics,
@@ -25,7 +26,7 @@ import {
 import { toLocalPoint, toLocalRect, uiLocationToDesign, type Point2D, type Rect2D } from './coord';
 
 import { uiText, english } from './localization';
-import { scoreFont, clayFont, icon, picture } from './clay';
+import { scoreFont, clayFont, needsBold, icon, picture } from './clay';
 
 export const INK = '#533321';
 export const OUTLINE = 6;
@@ -594,12 +595,14 @@ export function makeLabel(
     (o.name==='metaLabel' && size>=44 && /^[+]?\d+[\d /.:]*s?$/.test(text));
   const font = digits?scoreFont():clayFont();
   if (font) l.font = font;
-  if(o.name&&readings.has(o.name))l.cacheMode=Label.CacheMode.CHAR;
+  // Creator 3.8 的 CHAR 绘制固定忽略 isBold，补粗时走整段绘制。
+  const bold = (o.weight ?? (font && !needsBold(font) ? 500 : 900)) >= 700;
+  if(!(font instanceof BitmapFont) && !bold && o.name && readings.has(o.name))l.cacheMode=Label.CacheMode.CHAR;
   else if(o.name&&pageWords.has(o.name))l.cacheMode=Label.CacheMode.BITMAP;
   l.string = uiText(text);
   l.fontSize = size;
   l.lineHeight = Math.round(size * 1.2);
-  l.isBold = (o.weight ?? (font ? 500 : 900)) >= 700;
+  l.isBold = bold;
   l.color = col(fill);
   l.horizontalAlign =
     align === 'left'
