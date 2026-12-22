@@ -11,9 +11,10 @@
  * 本组件不依赖任何预制体 UUID——全部界面节点由代码创建并严格挂载在 `AppRoot` 下。
  */
 
-import { _decorator, Component, Layers, Node, sys, Vec3 } from 'cc';
+import { _decorator, Component, game, Game, Layers, Node, sys, Vec3 } from 'cc';
 import { setAdBackend } from './platform/ad';
 import { setStorageBackend } from './platform/storage';
+import { createTapLogin, type TapLogin } from './platform/tapLogin';
 import { AppFlow } from './view/AppFlow';
 import { APP_ROOT_OFFSET } from './view/coord';
 import { DESIGN_H, DESIGN_W } from './view/layout';
@@ -24,6 +25,7 @@ const { ccclass } = _decorator;
 @ccclass('Boot')
 export class Boot extends Component {
   private flow: AppFlow | null = null;
+  private login?: TapLogin;
 
   override onLoad(): void {
     // 当前版本所有平台均关闭激励广告。
@@ -42,9 +44,24 @@ export class Boot extends Component {
     // 3. 启动全局界面状态机
     this.flow = root.addComponent(AppFlow);
     this.flow.begin(root);
+
+    // 本地存档与登录独立，网络异常不阻塞首页和关卡。
+    this.login = createTapLogin();
+    if (this.login) {
+      game.on(Game.EVENT_SHOW, this.refreshLogin, this);
+      this.refreshLogin();
+    }
+  }
+
+  private refreshLogin(): void {
+    void this.login?.refresh();
   }
 
   override onDestroy(): void {
+    if (this.login) {
+      game.off(Game.EVENT_SHOW, this.refreshLogin, this);
+      this.login.dispose();
+    }
     this.flow = null;
   }
 }

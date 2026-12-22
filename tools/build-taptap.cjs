@@ -1,6 +1,6 @@
 'use strict'
 // TAP_MINIAPP_ID=<小游戏 ID> node tools/build-taptap.cjs <Creator 微信包目录> [输出父目录]
-// 使用官方 Cocos 扩展的构建钩子。仅在临时副本中设置 TapTap 标识，不改微信包。
+// 可选 TAP_LOGIN_ORIGIN 设置登录服务地址。仅写入 TapTap 副本，不改微信包。
 const fs = require('node:fs')
 const path = require('node:path')
 const assert = require('node:assert/strict')
@@ -8,6 +8,12 @@ const root = path.resolve(__dirname, '..')
 
 async function build() {
   const id = process.env.TAP_MINIAPP_ID?.trim()
+  const origin = process.env.TAP_LOGIN_ORIGIN?.trim()
+  if (origin) {
+    const url = new URL(origin)
+    assert(url.origin === origin && (url.protocol === 'https:' ||
+      (url.protocol === 'http:' && url.hostname === '127.0.0.1')), '登录服务仅允许 HTTPS 源或本机回环地址')
+  }
   assert(id && /^tapm[\w-]+$/.test(id), '请提供 TAP_MINIAPP_ID，不能使用商店数字编号')
   assert(process.argv[2], '缺少 Creator 微信包路径')
   const input = fs.realpathSync(process.argv[2])
@@ -33,6 +39,7 @@ async function build() {
     const entry = path.join(copy, 'game.js')
     // SystemJS 在没有 self 时读取 global。竖屏游戏在缺少横屏方向事件时无需监听。
     const bridge = `(function (root) {
+  ${origin ? 'root.__yizhanTapLoginOrigin = ' + JSON.stringify(origin) + ';' : ''}
   if (typeof global === 'undefined' && typeof self === 'undefined') root.global = root;
   if (typeof wx !== 'undefined' || typeof tap === 'undefined') return;
   var adapter = tap;
