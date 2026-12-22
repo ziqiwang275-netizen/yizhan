@@ -1,5 +1,5 @@
 'use strict'
-// node tools/check-host-adapters.cjs <Creator 3.8.8 本地构建根目录> [输出 JSON]
+// node tools/check-host-adapters.cjs <Creator 3.8.8 本地构建根目录> [输出 JSON] [--wechat-tap]
 // 只针对本项目可信的本地构建。抽取生成的适配函数，注入进程内假宿主，不启动小游戏、不访问手机。
 const fs = require('node:fs')
 const path = require('node:path')
@@ -10,9 +10,10 @@ function inspect(root, platform, key) {
   const base = path.join(root, platform)
   const read = name => fs.readFileSync(path.join(base, name), 'utf8')
   const web = read('web-adapter.js')
-  const adapter = key === 'wx' ? web : read('engine-adapter.js')
-  const loader = adapter.match(/'loadSubpackage':(function\(.+?\}),'unzip':/)
-  const storage = web.match(/c\['default'\]=(\{get 'length'\(\)\{return (?:wx|tt)\['getStorageInfoSync'\].+?\}\});\},\{\}\]/)
+  const adapter = key === 'tt' ? read('engine-adapter.js') : web
+  // TapTap 转换器会格式化代码，并给匿名函数补上名称。
+  const loader = adapter.match(/'loadSubpackage':\s*(function(?: loadSubpackage)?\([^]*?\}),\s*'unzip':/)
+  const storage = web.match(/c\['default'\]\s*=\s*(\{\s*get 'length'\(\)\s*\{\s*return (?:wx|tt)\['getStorageInfoSync'\][^]*?\}\s*\});\s*\},\s*\{\}\]/)
   assert(loader && storage, platform + ' 适配器结构已变更，请重新核对构建')
   const packages = JSON.parse(read('game.json')).subpackages
   const names = [...Object.keys(require('./clay-paths.cjs').bundles),
@@ -32,6 +33,24 @@ function inspect(root, platform, key) {
     },
   }
   const globals = { [key]: host, console: { warn() {} }, b: name => { fallback = name } }
+  if (key === 'tap') {
+    // 用实际入口执行到 Android 的首帧调度，验证纯 tap 和已有 wx 兼容层两种宿主。
+    host.getSystemInfoSync = () => ({ platform: 'android' })
+    for (const existing of [undefined, { ...host }]) {
+      let frame
+      const env = { tap: host, wx: existing, fetch() {}, requestAnimationFrame(fn) { frame = fn } }
+      env.GameGlobal = env
+      vm.runInNewContext(read('game.js'), env, { timeout: 1500 })
+      assert.equal(typeof frame, 'function')
+      if (existing) assert.equal(env.wx, existing)
+      else {
+        assert(Object.keys(env.wx).includes('getSystemInfoSync'))
+        assert.equal(typeof env.wx.onDeviceOrientationChange, 'function')
+        assert.equal(host.onDeviceOrientationChange, undefined)
+        globals.wx = env.wx
+      }
+    }
+  }
   const compile = text => vm.runInNewContext('(' + text + ')', globals, {timeout: 500})
   const load = compile(loader[1])
   const results = []
@@ -81,9 +100,10 @@ function inspect(root, platform, key) {
   return {packages:results, memoryStorageRoundTrip:true}
 }
 const report = {type:'mock', success:true, platforms:{}}
-for (const [platform, key] of [['wechatgame','wx'], ['bytedance-mini-game','tt']]) {
+const other = process.argv.includes('--wechat-tap') ? ['TapBuild/game','tap'] : ['bytedance-mini-game','tt']
+for (const [platform, key] of [['wechatgame','wx'], other]) {
   const result = inspect(path.resolve(process.argv[2]), platform, key)
   report.platforms[platform] = result
   console.log(platform, 'mock callbacks:', result.packages.reduce((n,p) => n + p.sequence.length, 0), 'storage:', result.memoryStorageRoundTrip)
 }
-if (process.argv[3]) fs.writeFileSync(process.argv[3], JSON.stringify(report,null,2) + '\n')
+if (process.argv[3] && process.argv[3] !== '--wechat-tap') fs.writeFileSync(process.argv[3], JSON.stringify(report,null,2) + '\n')

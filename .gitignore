@@ -16,3 +16,6 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Local Cocos Creator extension distributed by TapTap
+/extensions/taptap-minigame-tools/

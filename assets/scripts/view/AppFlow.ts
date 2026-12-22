@@ -17,6 +17,7 @@ import {
 } from '../core/levels';
 import { NO_BUFFS, computeStationBuffs, type DailyTaskId, type FacilityId } from '../core/meta';
 import type { Mode, Settlement } from '../core/types';
+import { miniGameHost } from '../platform/miniGameHost';
 import { RunAdQuota } from '../platform/ad';
 import { GameAudio } from '../platform/gameAudio';
 import { sfx } from '../platform/sfx';
@@ -105,8 +106,8 @@ interface HostWindow {
 }
 
 function readFrame(): Frame {
-  const env = globalThis as { wx?: HostWindow; tt?: HostWindow; innerWidth?: number; innerHeight?: number };
-  const host = env.tt ?? env.wx;
+  const env = globalThis as { tt?: HostWindow; innerWidth?: number; innerHeight?: number };
+  const host = env.tt ?? (miniGameHost() as HostWindow | undefined);
   const size = view.getFrameSize();
   let info, menu;
   try { info = host?.getWindowInfo?.() ?? host?.getSystemInfoSync?.(); } catch { /* 低版本宿主 */ }

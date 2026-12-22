@@ -1,9 +1,8 @@
 import { planAtlas } from './fontAtlas';
+import { miniGameHost } from './miniGameHost';
 
-// 真机可能仅提供小游戏全局变量，开发者工具也会把接口放在 globalThis 上。
-declare const wx: AtlasHost & FontHost;
-function wechatHost() {
-  return typeof wx !== 'undefined' ? wx : (globalThis as { wx?: AtlasHost & FontHost }).wx;
+function fontHost() {
+  return miniGameHost() as (AtlasHost & FontHost) | undefined;
 }
 
 // 微信适配器会把 loadFont 失败转换为成功返回 Arial。首次绘制前检查，
@@ -23,7 +22,7 @@ interface FontHost {
 
 export function resolveWechatFont(
   kind: 'round' | 'score', family: string | null, url: string,
-  host: FontHost | undefined = wechatHost(),
+  host: FontHost | undefined = fontHost(),
 ): { family: string | null; bold: boolean } {
   if (!host) return { family, bold: false };
   let ctx: MeasureContext | null = null;
@@ -73,7 +72,7 @@ interface AtlasHost {
 }
 
 // 引擎已创建主画布，此处创建的画布仅在启动时用来栅格化本地字形。
-export function wechatAtlas(url: string, numeric: boolean, host: AtlasHost | undefined = wechatHost()) {
+export function wechatAtlas(url: string, numeric: boolean, host: AtlasHost | undefined = fontHost()) {
   if (!host) return null;
   const atlas = planAtlas(host.getFileSystemManager().readFileSync(url),numeric);
   const { width, height, config } = atlas;

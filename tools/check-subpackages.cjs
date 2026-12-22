@@ -1,11 +1,12 @@
 'use strict'
-// node tools/check-subpackages.cjs <Creator 构建根目录> [输出 JSON] [图集来源工程]
+// node tools/check-subpackages.cjs <Creator 构建根目录> [输出 JSON] [图集来源工程] [--wechat-tap]
 // 目录全量计数，只有 game.json 声明且引擎登记的包才从主包扣除。
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const assert=require('node:assert/strict')
 const {atlasPath,bundles}=require('./clay-paths.cjs')
 const rootDir=path.resolve(__dirname,'..')
-const source=path.resolve(process.argv[4]||rootDir)
+const args=process.argv.slice(2).filter(arg=>arg!=='--wechat-tap')
+const source=path.resolve(args[2]||rootDir)
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'))
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 function inspect(root,platform){
@@ -19,7 +20,8 @@ function inspect(root,platform){
  assert.deepEqual(packages.map(p=>p.name).sort(),names)
  assert.deepEqual(settings.assets.subpackages.slice().sort(),names)
  assert.equal(settings.engine.debug,false)
- assert.equal(settings.engine.platform,platform)
+ const engine=platform==='TapBuild/game'?'wechatgame':platform
+ assert.equal(settings.engine.platform,engine)
  const preload=settings.assets.preloadBundles.map(o=>o.bundle)
  const sizes={},files=fs.readdirSync(folder,{recursive:true,withFileTypes:true})
    .filter(f=>f.isFile()).map(f=>path.join(f.parentPath,f.name))
@@ -50,7 +52,7 @@ function inspect(root,platform){
    }
    for(const group of bundles[name]??[]){
      let src=path.join(source,path.relative(rootDir,atlasPath(group)))
-     if(platform==='wechatgame'){
+     if(engine==='wechatgame'){
        assert(part.some(f=>f.endsWith('.png')) && !part.some(f=>f.endsWith('.webp')),name+' 微信图集须使用 PNG')
        if(group!=='common')src=atlasPath(group)
      }
@@ -71,8 +73,8 @@ function inspect(root,platform){
  return {mainBytes,total,margin:3200000-mainBytes,firstScreen:mainBytes+sizes.lobby+sizes.musicM01,preload,sizes}
 }
 const report={}
-for(const platform of ['wechatgame','bytedance-mini-game']){
- report[platform]=inspect(path.resolve(process.argv[2]),platform)
+for(const platform of ['wechatgame',process.argv.includes('--wechat-tap')?'TapBuild/game':'bytedance-mini-game']){
+ report[platform]=inspect(path.resolve(args[0]),platform)
  console.log(platform,report[platform])
 }
-if(process.argv[3])fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n')
+if(args[1])fs.writeFileSync(args[1],JSON.stringify(report,null,2)+'\n')

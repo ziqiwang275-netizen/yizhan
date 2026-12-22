@@ -1,7 +1,7 @@
 /**
  * 激励广告平台适配层与单局额度池管理（策划案 13.2）。
  *
- * - 业务层与视图层只调用本模块接口，不直接接触微信 `wx` / 抖音 `tt` SDK。
+ * - 业务层与视图层只调用本模块接口，不直接接触微信 `wx` / 抖音 `tt` / TapTap `tap` SDK。
  * - 未配置后端时关闭所有广告入口，模拟后端仅供测试显式注入。
  */
 
@@ -14,6 +14,28 @@ export interface AdShowResult {
   /** 是否为未接 SDK 的本地模拟发放。 */
   mock: boolean;
   reason?: 'cancelled' | 'unavailable';
+}
+
+// TapTap 视频需等待 onClose，不能接入当前同步扣额度流程。未配置的广告位不请求广告。
+export interface TapRewardedPort {
+  readonly adUnitIds: Partial<Record<AdPlacement, string>>;
+  show(adUnitId: string): Promise<{ isEnded: boolean }>;
+}
+
+export async function requestTapRewarded(
+  placement: AdPlacement, port?: TapRewardedPort,
+): Promise<AdShowResult> {
+  const unavailable: AdShowResult = { completed: false, mock: false, reason: 'unavailable' };
+  const id = port?.adUnitIds[placement]?.trim();
+  if (!port || !id) return unavailable;
+  try {
+    const result = await port.show(id);
+    return result?.isEnded === true
+      ? { completed: true, mock: false }
+      : { completed: false, mock: false, reason: 'cancelled' };
+  } catch {
+    return unavailable;
+  }
 }
 
 export interface AdBackend {
