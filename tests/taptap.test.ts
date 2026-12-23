@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { miniGameHost } from '../assets/scripts/platform/miniGameHost';
+import { miniGameHost, reportTapHomeReady } from '../assets/scripts/platform/miniGameHost';
 import { resolveWechatFont } from '../assets/scripts/platform/wechatFont';
 import { requestTapRewarded, rewardedAdsEnabled, RunAdQuota } from '../assets/scripts/platform/ad';
 
@@ -56,4 +56,25 @@ test('TapTap 预留接口只接受完整观看回调，取消或加载失败不�
   const failed = await requestTapRewarded('prop', { adUnitIds, async show() { throw Error('offline'); } });
   assert.deepEqual(failed, { completed: false, mock: false, reason: 'unavailable' });
   assert.equal(rewardedAdsEnabled(), false);
+});
+
+test('仅 TapTap 启动计时生效，首页可交互只报一次，宿主异常不影响游戏', (t) => {
+  const env = globalThis as { tap?: unknown; wx?: unknown; __yizhanTapStart?: number };
+  t.after(() => { delete env.tap; delete env.wx; delete env.__yizhanTapStart; });
+  const reports: { sceneId: number; costTime: number }[] = [];
+  env.wx = { reportScene: () => reports.push({sceneId: 0, costTime: 0}) };
+  reportTapHomeReady();
+  env.tap = { reportScene(event: typeof reports[number]) { reports.push(event); throw Error('unsupported'); } };
+  reportTapHomeReady();
+  assert.equal(reports.length, 0);
+  env.__yizhanTapStart = Date.now() - 120;
+  reportTapHomeReady();
+  reportTapHomeReady();
+  assert.equal(reports.length, 1);
+  assert.equal(reports[0].sceneId, 7);
+  assert.ok(reports[0].costTime >= 120);
+  env.tap = {};
+  env.__yizhanTapStart = Date.now();
+  reportTapHomeReady();
+  assert.equal(reports.length, 1);
 });

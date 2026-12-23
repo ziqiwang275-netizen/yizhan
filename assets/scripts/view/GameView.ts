@@ -182,6 +182,9 @@ export class GameView extends Component {
   private tutorialCardLayer: Node | null = null;
   private tutorialBadge?:LabelHandle;
   private guideHand: Node | null = null;
+  private guideDot!: Node;
+  private guideKey = '';
+  private moveGuideDot?: (phase: number) => void;
   private tutorialTitleText: LabelHandle | null = null;
   private tutorialSubText: LabelHandle | null = null;
   private floatLayer: Node | null = null;
@@ -545,6 +548,13 @@ export class GameView extends Component {
     this.tutorialLayer = makeNode('tutorial', this.node);
     this.tutorialGraphics = addGraphics(this.tutorialLayer, DESIGN_W, this.frame.height);
     this.tutorialLayer.active = false;
+    this.guideKey = '';
+    this.moveGuideDot = undefined;
+    this.guideDot = makeNode('guideDot', this.tutorialLayer);
+    const dot = addGraphics(this.guideDot, 10*this.frame.k, 10*this.frame.k);
+    fillCircle(dot,0,0,5*this.frame.k,'#955923');
+    fillCircle(dot,0,0,3.6*this.frame.k,'#fffde9');
+    this.guideDot.active = false;
 
     this.buildTutorialCard();
     this.dragLayer = makeNode('drag', this.node);
@@ -1370,12 +1380,11 @@ export class GameView extends Component {
     card.active = layer.active = visible;
     // 首件进场至首次拖放结束都保留预置列，避免聚光出现前误用清仓。
     this.bench.tiles.active = !visible && (game.level.tutorial !== 'drag' || this.tutorialDone);
-    if (!step || !visible) return;
+    if (!step || !visible) { this.guideKey = ''; return; }
 
     const {k,station,bin,compact} = this.frame;
     const drag = this.dragging;
     let aligned = false;
-    gr.clear();
     const returning = pkg && this.returning.has(pkg.id);
     hand.active = !drag && !returning;
     const source = pkg && !drag && !returning ? this.visiblePose(pkg) : undefined;
@@ -1384,17 +1393,32 @@ export class GameView extends Component {
     const spot = source && guideSource(this.frame,source,timer);
     const target = step.mode==='tap_pkg' ? undefined : step.mode==='drag_station'
       ? (step.station==='scale' ? station : bin) : layout.zones[step.targetZone];
-    drawSpotlight(gr,this.frame,spot,target);
     if (spot) {
-      for (const [color,line] of [['#713909',4.8],['#ffda53',3.1],['#fff7c7',1]] as const) {
-        strokeRoundRect(gr,spot.x,spot.y,spot.w,spot.h,11*k,color,line*k);
-      }
       const handSize = (compact?32:40)*k;
       const right = spot.x+spot.w+handSize*.60 <= DESIGN_W;
       const offset = handSize*.095 - pulse*2*k;
       setDesignPos(hand,right ? spot.x+spot.w+offset : spot.x-offset,py+d*.29+pulse*3*k);
     }
     // 遮挡件尚未揭面时只显示问号和手势，不查询目标列。
+    // 教学时停时目标静止。拖动、回弹、换目标和重排布局都必须重新生成遮罩与连线。
+    const phase = reducedMotion() ? 0 : this.now%1.15/1.15;
+    const key = spot && step.mode==='drag' && pkg
+      ? [step.pkgId,step.targetZone,px,py,d,spot.x,spot.y,spot.w,spot.h,
+         occupiedSlots(game.zones[step.targetZone]),step.title,step.sub].join('|') : '';
+    if (key && key === this.guideKey) {
+      this.moveGuideDot?.(phase);
+      return;
+    }
+    this.guideKey = key;
+    this.guideDot.active = false;
+    this.moveGuideDot = undefined;
+    gr.clear();
+    drawSpotlight(gr,this.frame,spot,target);
+    if (spot) {
+      for (const [color,line] of [['#713909',4.8],['#ffda53',3.1],['#fff7c7',1]] as const) {
+        strokeRoundRect(gr,spot.x,spot.y,spot.w,spot.h,11*k,color,line*k);
+      }
+    }
     let targetX = 0, targetY = 0;
     if (step.mode==='drag_station') {
       const rect = step.station==='scale' ? station : bin;
@@ -1421,7 +1445,8 @@ export class GameView extends Component {
       // 拖拽层在引导线上方，从箱体中心起笔，露出的部分始终贴合箱体边缘。
       const held = drag && this.heldAt(drag);
       const path = guidePath(layout,held?.x ?? px,held?.y ?? (spot!.y+spot!.h),targetX,targetY);
-      drawFlowArrow(gr,path,k,reducedMotion()?0:this.now%1.15/1.15);
+      this.moveGuideDot = drawFlowArrow(gr,path,k,this.guideDot);
+      this.moveGuideDot?.(phase);
     }
     const title = aligned ? '已对准，松手放下包裹' : step.title;
     const badge = this.tutorialBadge!.label;

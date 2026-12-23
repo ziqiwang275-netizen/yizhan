@@ -10,6 +10,8 @@ export interface TapLoginResponse {
 }
 
 export interface TapHost extends MiniHost {
+  createImage?(): { width: number; height: number; src: string; onload: (() => void) | null; onerror: (() => void) | null };
+  reportScene?(options: { sceneId: 7; costTime: number; fail(): void }): void;
   login?(options: {
     timeout: number;
     success(result: { code?: string }): void;
@@ -39,4 +41,15 @@ export function miniGameHost(): MiniHost | undefined {
   const native = tapHost();
   if (native?.createCanvas || native?.getWindowInfo || native?.getSystemInfoSync) return native;
   return typeof wx !== 'undefined' ? wx : (globalThis as { wx?: MiniHost }).wx;
+}
+
+// 从 TapTap 包入口计时，不把宿主进程和下载主包的时间计入脚本耗时。
+export function reportTapHomeReady(): void {
+  const env = globalThis as { __yizhanTapStart?: number };
+  const start = env.__yizhanTapStart;
+  if (typeof start !== 'number') return;
+  delete env.__yizhanTapStart;
+  try {
+    tapHost()?.reportScene?.({ sceneId: 7, costTime: Math.max(0, Date.now() - start), fail() {} });
+  } catch { /* 旧版宿主不支持上报时照常进入游戏。 */ }
 }

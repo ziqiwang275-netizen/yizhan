@@ -70,4 +70,5 @@ function check(){
  console.log('round',round.size,'source characters',uses.size,'B27 unchanged',original.size,'score',score.size)
 }
 module.exports=check
+module.exports.readFont=readFont
 if(require.main===module)check()

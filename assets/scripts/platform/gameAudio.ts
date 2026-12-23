@@ -1,4 +1,5 @@
 import { assetManager, AudioClip, AudioSource, Node, game, Game, input, Input } from 'cc';
+import { loadGameBundle } from './gameBundles';
 import { cueGain, sfx, type Cue } from './sfx';
 import { saveSound, soundEnabled, type SoundChannel } from './storage';
 
@@ -80,8 +81,8 @@ export class GameAudio {
     const ids = (Object.keys(cueGain) as Cue[]).filter(id => !this.samples.has(id));
     if (!ids.length) return;
     this.loading = true;
-    assetManager.loadBundle('workshop', (error, bundle) => {
-      if (error || this.disposed) { this.loading = false; return; }
+    void loadGameBundle('workshop').then(bundle => {
+      if (this.disposed) { this.loading = false; return; }
       let left = ids.length;
       for (const id of ids) {
         bundle.load<AudioClip>(id, AudioClip, (err, clip) => {
@@ -89,7 +90,7 @@ export class GameAudio {
           if (--left === 0) this.loading = false;
         });
       }
-    });
+    }, () => { this.loading = false; });
   }
 
   private enqueue(id: Cue, delay: number): boolean {
@@ -169,7 +170,7 @@ export class GameAudio {
     } else if (!this.source.playing) this.source.play();
   }
 
-  select(id: Track | null): void {
+  select(id: Track | null, preload = true): void {
     if (this.disposed) return;
     this.paused = false;
     if (id === this.target) { this.syncMusic(); return; }
@@ -179,7 +180,7 @@ export class GameAudio {
     this.musicRetryAt = Infinity;
     this.musicRetries = 0;
     this.clear();
-    if (this.music && !this.hidden) this.loadMusic();
+    if ((preload || this.unlocked) && this.music && !this.hidden) this.loadMusic();
   }
 
   private loadMusic(): void {

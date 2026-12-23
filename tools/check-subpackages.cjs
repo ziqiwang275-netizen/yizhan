@@ -16,8 +16,9 @@ function inspect(root,platform){
  const effects=fs.readdirSync(path.resolve(__dirname,'../assets/resources/clay/workshop')).filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4))
  assert.equal(effects.length,49)
  const music=['M01','M02','M03','M04','M05']
- const names=[...Object.keys(bundles),...music.map(id=>'music'+id)].sort()
- assert.deepEqual(packages.map(p=>p.name).sort(),names)
+ const names=[...Object.keys(bundles),...music.map(id=>'music'+id)]
+ if (platform === 'TapBuild/game') names.push('starter')
+ assert.deepEqual(packages.map(p=>p.name).sort(),names.sort())
  assert.deepEqual(settings.assets.subpackages.slice().sort(),names)
  assert.equal(settings.engine.debug,false)
  const engine=platform==='TapBuild/game'?'wechatgame':platform
@@ -65,10 +66,35 @@ function inspect(root,platform){
    sizes[name]=part.reduce((a,f)=>a+bytes(f),0)
    for(const file of part)assert(main.delete(file))
  }
+ if(platform==='TapBuild/game'){
+   const {readFont}=require('./check-fonts.cjs')
+   assert.equal(manifest.productVersion,'0.2.6')
+   assert(settings.assets.projectBundles.includes('starter'))
+   assert(sizes.starter<930328,'首关分包未小于 0.2.5')
+   for (const group of [...bundles.lobby,...bundles.shared,...bundles.workshop,...bundles.region]) {
+     const png = fs.readFileSync(group==='common' ? path.join(source,path.relative(rootDir,atlasPath(group))) : atlasPath(group))
+     const preview = fs.readFileSync(path.join(folder,bundles.lobby.includes(group)?'':'subpackages/starter',group+'.webp'))
+     assert.equal(preview.toString('ascii',8,16),'WEBPVP8X',group)
+     assert.equal(preview.readUIntLE(24,3)+1,png.readUInt32BE(16),group+' 宽度变化')
+     assert.equal(preview.readUIntLE(27,3)+1,png.readUInt32BE(20),group+' 高度变化')
+   }
+   const original=path.join(rootDir,'assets/resources/clay/round.ttf')
+   const full=hashes.get(hash(original))
+   assert.equal(full?.length,1,'完整字体必须仅保留一份')
+   assert(full[0].startsWith(path.join(folder,'subpackages/starter')+path.sep))
+   const home=[...main].find(f=>path.basename(f)==='round.ttf')
+   assert(home && bytes(home)<bytes(original)/2,'缺少精简首页字体')
+   const sourceGlyphs=readFont(original),glyphs=readFont(home)
+   for(const [ch,glyph] of glyphs)assert.deepEqual(glyph,sourceGlyphs.get(ch),'首页字形变化 '+ch)
+   for(const ch of '中文EN 0123456789/选择关卡今日爆单解压分拣驿站升级包裹图鉴每日任务签到第章开业第一天开始继续补星 · 满星重玩终章正在整理驿站…资源加载失败，请点击重试'){
+     assert(glyphs.has(ch),'首页缺字 '+ch)
+   }
+ }
  const total=files.reduce((a,f)=>a+bytes(f),0)
  const mainBytes=[...main].reduce((a,f)=>a+bytes(f),0)
  assert.equal(mainBytes+Object.values(sizes).reduce((a,b)=>a+b),total)
  assert(mainBytes<=3200000,platform+' 超出 3.2 MB 预算 '+mainBytes)
+ if(platform==='TapBuild/game')assert(mainBytes<2593958,'主包未小于 0.2.5')
  if(platform==='wechatgame')assert(total<19000000,'微信包体须小于 19 MB，实际 '+total)
  return {mainBytes,total,margin:3200000-mainBytes,firstScreen:mainBytes+sizes.lobby+sizes.musicM01,preload,sizes}
 }

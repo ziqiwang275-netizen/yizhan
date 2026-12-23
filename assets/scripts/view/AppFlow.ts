@@ -4,7 +4,8 @@
  */
 
 import { english, languageKey, setLanguage, uiText } from './localization';
-import { _decorator, sys, Component, Node, view, game as engine, Game as EngineGame } from 'cc';
+import { _decorator, sys, Component, Node, director, Director, view, game as engine, Game as EngineGame } from 'cc';
+import { sortThemeForChapter } from '../core/categories';
 import { buildDailyLevel } from '../core/daily';
 import { Game } from '../core/game';
 import {
@@ -17,7 +18,7 @@ import {
 } from '../core/levels';
 import { NO_BUFFS, computeStationBuffs, type DailyTaskId, type FacilityId } from '../core/meta';
 import type { Mode, Settlement } from '../core/types';
-import { miniGameHost } from '../platform/miniGameHost';
+import { miniGameHost, reportTapHomeReady, tapHost } from '../platform/miniGameHost';
 import { RunAdQuota } from '../platform/ad';
 import { GameAudio } from '../platform/gameAudio';
 import { sfx } from '../platform/sfx';
@@ -43,7 +44,7 @@ import {
   type RunMetaRewardSummary,
   type SaveData,
 } from '../platform/storage';
-import { loadClay, menuReady, releaseScenes } from './clay';
+import { loadClay, menuReady, releaseScenes, restoreTapImages, warmTapLevel } from './clay';
 import type { CatWidget } from './art';
 import { drawResult } from './ResultView';
 import { VideoWait } from './Dialog';
@@ -236,7 +237,20 @@ export class AppFlow extends Component {
     this.save = loadSave();
     this.relaxTier = this.save.relax.lastTier || 'easy';
     this.chapter = Math.min(CHAPTER_COUNT, Math.ceil(highestUnlockedLevel(this.save) / 10));
-    this.prepare('home', () => this.showHome());
+    this.prepare('home', () => {
+      this.showHome();
+      if (!tapHost()) return;
+      // 首屏纹理就绪、触摸已绑定，等这帧绘制完成再上报。
+      const home = this.screenNode;
+      director.once(Director.EVENT_AFTER_DRAW, () => {
+        if (!this.isValid || this.screenNode !== home) return;
+        reportTapHomeReady();
+        const level = getLevel(campaignGoal(this.save).recommended);
+        if (level) warmTapLevel(level.sortTheme ?? sortThemeForChapter(level.chapter));
+        // 首次触摸前不能播放，避免首页音乐与 starter 同时占用下载带宽。
+        this.audio.select('M01', false);
+      });
+    });
   }
 
   private pending = false;
@@ -260,6 +274,7 @@ export class AppFlow extends Component {
       this.pending = false;
       status.destroy();
       show();
+      if (group !== 'home' && tapHost()) director.once(Director.EVENT_AFTER_DRAW, restoreTapImages);
     }, error => {
       console.error(error);
       if (!this.isValid) return;
@@ -305,7 +320,8 @@ export class AppFlow extends Component {
   }
 
   private newScreen(name: string, group = name): Node {
-    if (!['game','settle','dailySettle'].includes(name)) this.audio.select('M01');
+    const firstTapHome = name === 'home' && !this.screenNode && tapHost();
+    if (!firstTapHome && !['game','settle','dailySettle'].includes(name)) this.audio.select('M01');
     if ((this.screenNode?.name === 'settle' || this.screenNode?.name === 'dailySettle') &&
         this.screenNode.name !== name) this.audio.silence();
     const entering = name !== this.screenNode?.name;

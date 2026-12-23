@@ -17,7 +17,6 @@ import {
   addGraphics,
   setDesignPos,
   col,
-  fillCircle,
   fillPoly,
   fillRect,
   fillRoundRect,
@@ -564,7 +563,7 @@ export function drawSparkle(g: Graphics, cx: number, cy: number, r: number, hex:
 }
 
 /** 箭头顺着末段方向，光点按整条路径的长度匀速移动。 */
-export function drawFlowArrow(g: Graphics, points: Array<[number,number]>, k: number, phase=0) {
+export function drawFlowArrow(g: Graphics, points: Array<[number,number]>, k: number, dot: Node) {
   const end = points.length-1;
   const [x,y] = points[end], [px,py] = points[end-1];
   const length = Math.hypot(x-px,y-py);
@@ -574,19 +573,21 @@ export function drawFlowArrow(g: Graphics, points: Array<[number,number]>, k: nu
     strokePoly(g,points,color,width*k,false);
     strokePoly(g,[[x-dx-dy,y-dy+dx],[x,y],[x-dx+dy,y-dy-dx]],color,width*k,false);
   }
-  if (phase<=0) return;
   const distances = [0];
   for (let i=1;i<=end;i++) {
     const [a,b] = points[i-1], [c,d] = points[i];
     distances.push(distances[i-1]+Math.hypot(c-a,d-b));
   }
-  const at = distances[end]*(.04+.87*phase);
-  const i = distances.findIndex(distance=>distance>=at);
-  const t = (at-distances[i-1])/(distances[i]-distances[i-1]);
-  const [a,b] = points[i-1], [c,d] = points[i];
-  const sx = a+(c-a)*t, sy = b+(d-b)*t;
-  fillCircle(g,sx,sy,5*k,'#955923');
-  fillCircle(g,sx,sy,3.6*k,'#fffde9');
+  // 路径不动时只移动光点，复用折线、箭头和累计距离。
+  return (phase: number) => {
+    dot.active = phase > 0;
+    if (!dot.active) return;
+    const at = distances[end]*(.04+.87*phase);
+    const i = distances.findIndex(distance=>distance>=at);
+    const t = (at-distances[i-1])/(distances[i]-distances[i-1]);
+    const [a,b] = points[i-1], [c,d] = points[i];
+    dot.setPosition(a+(c-a)*t, -(b+(d-b)*t));
+  };
 }
 
 export function drawGuideSlot(g: Graphics, x: number, y: number, w: number, h: number, k: number) {

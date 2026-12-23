@@ -55,23 +55,32 @@ function mascot(parent: Node, f: Frame): CatWidget {
   picture(head,'home','head',(294-630)*u,(22-607)*u,699*u,629*u);
   const eyeL=makeEye(head,25,false,0),eyeR=makeEye(head,25,false,1);
   const deg=-180/Math.PI;
+  let previous: ReturnType<typeof lobbyPose> | undefined;
   return {node, redraw(_mood, time) {
     const a=lobbyPose(time,reducedMotion());
     body.setPosition(0,-a.bob);
     tail.angle=deg*a.wag;
     head.setPosition(X(630)+a.shift,-607*u-a.dip);
     head.angle=deg*a.turn;
-    ear.angle=deg*a.ear;
+    if (previous?.ear !== a.ear) ear.angle=deg*a.ear;
     eyeL(182.6-X(630)+a.gx,133.9-607*u+a.gy,a.blink);
     eyeR(268.7-X(630)+a.gx,121-607*u+a.gy,a.blink);
-    hold.setPosition(158.4-4*a.tilt,-374+15*a.lift-2*a.land);
-    hold.angle=deg*(-.108*a.tilt+.028*a.land);
-    left.setPosition(4*a.grip,-2*a.prep);
-    right.angle=deg*.16*a.lift;
-    wrist.setPosition(-4*a.grip,-9*a.lift);
-    shadow.setScale(1-20*a.lift/183,1-8*a.lift/19,1);
-    shadow.setPosition(219.5,-372.5+4*a.lift);
-    setNodeAlpha(shadow,1-.49*a.lift);
+    // 接箱动作只占待机循环的一小段，静止时不重复标脏整棵手臂和包裹节点。
+    if (!previous || previous.tilt !== a.tilt || previous.land !== a.land || previous.lift !== a.lift) {
+      hold.setPosition(158.4-4*a.tilt,-374+15*a.lift-2*a.land);
+      hold.angle=deg*(-.108*a.tilt+.028*a.land);
+    }
+    if (!previous || previous.grip !== a.grip || previous.prep !== a.prep || previous.lift !== a.lift) {
+      left.setPosition(4*a.grip,-2*a.prep);
+      right.angle=deg*.16*a.lift;
+      wrist.setPosition(-4*a.grip,-9*a.lift);
+    }
+    if (previous?.lift !== a.lift) {
+      shadow.setScale(1-20*a.lift/183,1-8*a.lift/19,1);
+      shadow.setPosition(219.5,-372.5+4*a.lift);
+      setNodeAlpha(shadow,1-.49*a.lift);
+    }
+    previous = a;
     // 落叶始终止于柜台上沿，短屏也不穿过模式按钮。
     light.active=a.light>0;
     if(light.active){
