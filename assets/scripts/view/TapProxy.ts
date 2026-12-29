@@ -82,7 +82,7 @@ export class TapProxy extends Component {
     }
   }
 
-  private interrupt(): void {
+  interrupt(): void {
     if (this.pointer !== null && !this.movedOutside) this.handler?.(null);
     this.pointer = null;
     this.feedback.clear();

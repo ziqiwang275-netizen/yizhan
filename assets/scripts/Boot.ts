@@ -13,7 +13,7 @@
 
 import { _decorator, Component, game, Game, Layers, Node, sys, Vec3 } from 'cc';
 import { setAdBackend } from './platform/ad';
-import { setStorageBackend } from './platform/storage';
+import { setStorageBackend, type KVBackend } from './platform/storage';
 import { createTapLogin, type TapLogin } from './platform/tapLogin';
 import { AppFlow } from './view/AppFlow';
 import { APP_ROOT_OFFSET } from './view/coord';
@@ -29,7 +29,11 @@ export class Boot extends Component {
 
   override onLoad(): void {
     // 当前版本所有平台均关闭激励广告。
-    setStorageBackend(sys.localStorage);
+    // Creator probes with a write. A full browser store may still be readable.
+    try {
+      setStorageBackend(sys.isBrowser ? (globalThis as unknown as {localStorage:KVBackend}).localStorage : sys.localStorage);
+    }
+    catch { setStorageBackend(null); }
     setAdBackend(null);
 
     // 2. 创建统一设计稿根节点：将 (0, 0) 对齐到居中 Canvas 的左上角 (-540, +1170)

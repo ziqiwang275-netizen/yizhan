@@ -100,6 +100,7 @@ import {
 const { ccclass } = _decorator;
 
 export interface GameViewCallbacks {
+  player?: import('../platform/BuzzoGame').BuzzoGame;
   audio: GameAudio;
   dailyTag: string;
   onFinish: (adQuota: RunAdQuota, note?:string) => void;
@@ -324,7 +325,7 @@ export class GameView extends Component {
   // 浏览器失焦后不让玩家在后台漏件。教学、兑换等已时停的界面保留原状。
   private leaveWindow = () => {
     this.interrupt();
-    if (!sys.isBrowser || this.game?.phase !== 'playing' || this.video.busy ||
+    if (this.callbacks?.player || !sys.isBrowser || this.game?.phase !== 'playing' || this.video.busy ||
         this.pauseOverlay?.visible || this.propModal?.visible || this.reviveOverlay?.visible ||
         this.resolveTutorialStep()) return;
     this.openPause();
@@ -355,6 +356,7 @@ export class GameView extends Component {
   }
 
   override update(dt: number): void {
+    if (this.callbacks?.player?.held) return;
     this.feedback.update(dt);
     const g = this.game;
     const layout = this.layout;
@@ -1589,6 +1591,7 @@ export class GameView extends Component {
   }
 
   private onTouchStart(e: EventTouch): void {
+    if (this.callbacks?.player?.held) return;
     if (this.video.busy || this.finger !== null || this.dragging || this.pressed) return;
     this.finger = e.getID() ?? -1;
     const g = this.game;
@@ -1878,7 +1881,7 @@ export class GameView extends Component {
     if (this.finger === (e.getID() ?? -1)) this.interrupt();
   }
 
-  private interrupt(): void {
+  interrupt(): void {
     this.finger = null;
     this.pressed = null;
     this.feedback.clear();
@@ -1914,9 +1917,10 @@ export class GameView extends Component {
       this.syncBelt();
     }
     this.syncTutorial(null);
+    this.callbacks.player?.pauseDialog(true);
     this.pauseOverlay.open(g, this.relaxTierLabel, this.callbacks?.dailyTag ?? '', {
       audio: this.callbacks.audio,
-      onResume: () => this.pauseOverlay?.close(),
+      onResume: () => { this.pauseOverlay?.close(); this.callbacks?.player?.pauseDialog(false); },
       onRestart: () => {
         this.pauseOverlay?.close();
         this.callbacks?.onRestart();
@@ -1931,6 +1935,7 @@ export class GameView extends Component {
       },
       onEndRelax: () => {
         this.pauseOverlay?.close();
+        this.callbacks?.player?.pauseDialog(false);
         g.end();
       },
     });

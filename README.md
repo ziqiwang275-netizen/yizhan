@@ -1,5 +1,16 @@
 # 《驿站不慌》独立主工程（Cocos Creator 3.8.8）
 
+## BuzzoGame 网站构建
+
+在本地 `release/buzzogame` 工作树根目录运行 `node tools/resume_web.cjs --buzzogame`。固定 Windows、Node 24.22.3、Creator 3.8.8 与内置 cwebp 1.0.2。沿用项目 TypeScript 5.9.3、@types/node 和美术工具 sharp。Creator 可由 `COCOS_CREATOR` 指定。更换环境须重新双构建逐文件比对。
+
+命令先做严格类型检查和全量测试，再在独立的 `build/bz-*/project` 中构建竖屏 Web Mobile。仅副本的 night、mega、book 使用无损 WebP，转换后核对 RGBA 和分包。失败时检查对应的 creator.log 和退出码。
+
+- 有未提交改动时只生成 `build/local-candidates/<version>/UNCOMMITTED-base-<HEAD>/`。**仅供本机验证**，release.json 中的 commit 仅记录起点。保留目录标记，不能作为干净来源交付。
+- 干净工作树从指定提交归档构建，输出 `build/releases/<version>/<commit>/`。同一来源同一内容只复核，短版本冲突停止。两份清单在交付根，只有 `game-assets/parcel-pal/<version>/` 下的文件用于浏览器运行。
+- 站内采用 Bridge 1.0 启动语言，手动选择优先。独立预览可用本地静态服务打开运行目录。存档仍为 `yizhan-buhuang-save-v1`，跨版本测试须使用同源隔离浏览器上下文。
+- 历史 5e00c0b-bz1 仅查到平台登记，未找到完整包及增强适配源码。新包须独立核验，运行、托管与音频分发许可由平台另行确认。
+
 > **美术分支换机接续**　请先看[跨设备交接](docs/美术跨设备交接.md)、[迭代总览](docs/美术迭代总览.md)和 [B31 首页对比](docs/美术预览/v0.0.2/分批制作预览/B31/r01/overview.png)。本分支已有 10 章 99 关、三种模式与五套主题。下文的 60 关、双模式及场景创建步骤为早期说明，现有场景见 [Main.scene](assets/scenes/Main.scene)。
 
 面向 **微信小游戏 / 抖音小游戏** 的竖屏休闲分拣 + 轻经营项目，采用 **Cocos Creator 3.8.8 + TypeScript**，为当前唯一主开发工程。

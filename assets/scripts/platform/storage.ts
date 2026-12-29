@@ -34,24 +34,30 @@ export interface KVBackend {
 let backend: KVBackend | null = null;
 
 export function setStorageBackend(b: KVBackend | null): void {
+  resetWriter();
+  readFailed = false;
   backend = b;
 }
 
-function kv(): KVBackend | null {
-  return backend;
+export function readPreference(key: string): string | null {
+  try { return backend?.getItem(key) ?? null; }
+  catch { return null; }
+}
+
+export function writePreference(key: string, value: string): void {
+  try { backend?.setItem(key,value); }
+  catch { /* 仍保留本次运行的选择。 */ }
 }
 
 // 声音偏好与关卡进度分开保存，旧存档默认两项都开启。
 export type SoundChannel = 'music' | 'effects';
 
 export function soundEnabled(channel: SoundChannel): boolean {
-  try { return kv()?.getItem('yizhan.audio.' + channel) !== 'off'; }
-  catch { return true; }
+  return readPreference('yizhan.audio.' + channel) !== 'off';
 }
 
 export function saveSound(channel: SoundChannel, enabled: boolean): void {
-  try { kv()?.setItem('yizhan.audio.' + channel, enabled ? 'on' : 'off'); }
-  catch { /* 存储不可用时仍保留本次运行的选择。 */ }
+  writePreference('yizhan.audio.' + channel, enabled ? 'on' : 'off');
 }
 
 export interface LevelRecord {
@@ -175,56 +181,126 @@ function emptySave(): SaveData {
 
 const GRADE_RANK: Record<Grade, number> = { S: 3, A: 2, B: 1, C: 0 };
 
-export function loadSave(): SaveData {
-  try {
-    const raw = kv()?.getItem(KEY) ?? null;
-    if (!raw) return emptySave();
-    const parsed = JSON.parse(raw) as Partial<SaveData>;
-    if (parsed.version !== 1 || typeof parsed.records !== 'object' || parsed.records === null) {
-      return emptySave();
+// A read failure locks this session, including lifecycle flushes. Compare before
+// writing so a stale tab cannot replace a newer save or a future schema.
+let blocked = true;
+let readFailed = false;
+let previous: string | null = null;
+let pending: SaveData | undefined;
+let retry: ReturnType<typeof setTimeout> | undefined;
+let attempts = 0;
+function resetWriter(): void {
+  clearTimeout(retry);
+  retry = undefined;
+  pending = undefined;
+  attempts = 0;
+  previous = null;
+  blocked = true;
+}
+
+function object(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+function count(value: unknown, max = Number.MAX_SAFE_INTEGER): number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= max ? value : 0;
+}
+function duration(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : 0;
+}
+function date(value: unknown): string {
+  return typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) ? value : '';
+}
+function known<T>(values: unknown, ids: T[]): T[] {
+  return Array.isArray(values) ? Array.from(new Set(values.filter((v): v is T => ids.includes(v)))) : [];
+}
+const tutorials: TutorialKind[] = ['drag','combo','overflow','pack','large','fragile','obscured',
+  'overweight','urgent','return','dual_belt'];
+
+function restore(p: Partial<SaveData>): SaveData {
+  const data = emptySave();
+  for (let id=1; id<=TOTAL_LEVELS; id++) {
+    const rec = p.records?.[id];
+    if (object(rec)) {
+      const grade = typeof rec.grade === 'string' && Object.hasOwn(GRADE_RANK,rec.grade) ? rec.grade : undefined;
+      const stars = count(rec.stars,3);
+      if (grade || stars || count(rec.bestScore)) {
+        data.records[id] = {
+          grade: grade ?? (['C','B','A','S'] as const)[stars],
+          stars: (!Number.isInteger(rec.stars) || rec.stars < 0 || rec.stars > 3) && grade ? GRADE_RANK[grade] : stars,
+          bestScore: count(rec.bestScore),
+        };
+      }
     }
-    const base = emptySave();
-    return {
-      ...base,
-      ...parsed,
-      relax: { ...base.relax, ...(parsed.relax ?? {}) },
-      facilities: { ...base.facilities, ...(parsed.facilities ?? {}) },
-      dailyTasks: {
-        ...base.dailyTasks,
-        ...(parsed.dailyTasks ?? {}),
-        progress: {
-          ...base.dailyTasks.progress,
-          ...(parsed.dailyTasks?.progress ?? {}),
-        },
-        claimed: Array.isArray(parsed.dailyTasks?.claimed) ? parsed.dailyTasks.claimed : [],
-      },
-      checkIn: { ...base.checkIn, ...(parsed.checkIn ?? {}) },
-      levelClears: { ...base.levelClears, ...(parsed.levelClears ?? {}) },
-      praiseChapters: Array.isArray(parsed.praiseChapters) ? parsed.praiseChapters : [],
-      codexUnlocked: Array.isArray(parsed.codexUnlocked) ? parsed.codexUnlocked : [],
-      dailyEndless: {
-        today: {
-          ...base.dailyEndless.today,
-          ...(parsed.dailyEndless?.today ?? {}),
-        },
-        allTime: {
-          ...base.dailyEndless.allTime,
-          ...(parsed.dailyEndless?.allTime ?? {}),
-        },
-      },
-      tutorialsSeen: Array.isArray(parsed.tutorialsSeen) ? parsed.tutorialsSeen : [],
-    };
+    if (p.levelClears?.[id] !== undefined) data.levelClears[id] = count(p.levelClears[id]);
+  }
+  for (const key of ['cash','praise','breathStock'] as const) data[key] = count(p[key]);
+  data.lastFreeDate = date(p.lastFreeDate);
+  data.praiseChapters = known(p.praiseChapters,Array.from({length:CHAPTER_COUNT},(_,i)=>i+1));
+  for (const def of FACILITIES) data.facilities[def.id] = count(p.facilities?.[def.id],def.maxLevel);
+  const tasks = p.dailyTasks;
+  data.dailyTasks.date = date(tasks?.date);
+  for (const {id} of DAILY_TASKS) data.dailyTasks.progress[id] = count(tasks?.progress?.[id]);
+  data.dailyTasks.claimed = known(tasks?.claimed,DAILY_TASKS.map(t=>t.id));
+  data.checkIn = {totalDays:count(p.checkIn?.totalDays),lastDate:date(p.checkIn?.lastDate)};
+  data.codexUnlocked = known(p.codexUnlocked,CODEX_ENTRIES.map(e=>e.id));
+  data.tutorialsSeen = known(p.tutorialsSeen,tutorials);
+  for (const key of ['sessions','totalPacks','totalPlaced'] as const) data.relax[key] = count(p.relax?.[key]);
+  const tier = p.relax?.lastTier;
+  if (tier === 'easy' || tier === 'mild' || tier === 'brisk') data.relax.lastTier = tier;
+  const today = p.dailyEndless?.today;
+  const all = p.dailyEndless?.allTime;
+  data.dailyEndless.today.date = date(today?.date);
+  data.dailyEndless.today.bestDuration = duration(today?.bestDuration);
+  for (const key of ['bestScore','bestCombo','bestPacks','attempts'] as const)
+    data.dailyEndless.today[key] = count(today?.[key]);
+  data.dailyEndless.allTime = {bestScore:count(all?.bestScore),date:date(all?.date),duration:duration(all?.duration)};
+  return data;
+}
+
+export function loadSave(): SaveData {
+  if (pending) return pending;
+  if (!backend || readFailed) return emptySave();
+  try {
+    const raw = backend.getItem(KEY);
+    let data = emptySave();
+    if (raw !== null) {
+      const p = JSON.parse(raw);
+      if (!object(p) || p.version !== 1 || !object(p.records)) throw Error('Unknown save');
+      data = restore(p);
+    }
+    previous = raw;
+    blocked = false;
+    return data;
   } catch {
+    blocked = readFailed = true;
     return emptySave();
   }
 }
 
-export function writeSave(data: SaveData): void {
+export function flushSave(): void {
+  if (!backend || blocked || !pending) return;
   try {
-    kv()?.setItem(KEY, JSON.stringify(data));
+    if (backend.getItem(KEY) !== previous) { resetWriter(); readFailed = true; return; }
+  } catch { resetWriter(); readFailed = true; return; }
+  try {
+    const value = JSON.stringify(pending);
+    if (value !== previous) backend.setItem(KEY,value);
+    previous = value;
+    pending = undefined;
+    attempts = 0;
+    clearTimeout(retry);
+    retry = undefined;
   } catch {
-    // 存档失败不阻塞游戏流程（12.4：本地为辅，云端为主）。
+    if (!retry && attempts < 3) {
+      retry = setTimeout(() => { retry = undefined; flushSave(); }, 500 * 4 ** attempts++);
+    }
   }
+}
+
+export function writeSave(data: SaveData): void {
+  if (blocked || !backend) return;
+  pending = data;
+  if (!retry) flushSave();
 }
 
 /** 记录一局结果，返回是否刷新了最佳成绩。 */

@@ -3,6 +3,7 @@
  * 主界面 ⇄ 关卡选择 / 驿站升级 / 每日任务 / 7 日签到 / 包裹图鉴 → 局内 → 结算。
  */
 
+import { BuzzoGame } from '../platform/BuzzoGame';
 import { english, languageKey, setLanguage, uiText } from './localization';
 import { _decorator, sys, Component, Node, director, Director, view, game as engine, Game as EngineGame } from 'cc';
 import { sortThemeForChapter } from '../core/categories';
@@ -33,6 +34,9 @@ import {
   hasAffordableFacilityUpgrade,
   hasClaimableDailyTask,
   highestUnlockedLevel,
+  readPreference,
+  writePreference,
+  flushSave,
   loadSave,
   recordDailyEndless,
   recordRelax,
@@ -131,7 +135,8 @@ function readFrame(): Frame {
 export class AppFlow extends Component {
   private audio!: GameAudio;
   private appRoot: Node | null = null;
-  private save: SaveData = loadSave();
+  private save!: SaveData;
+  private player?: BuzzoGame;
   private current: Screen = 'home';
   private mode: Mode = 'challenge';
   private chapter = 1;
@@ -182,6 +187,8 @@ export class AppFlow extends Component {
 
   override onLoad(): void {
     this.audio = new GameAudio(this.node);
+    engine.on(EngineGame.EVENT_HIDE,flushSave,this);
+    if (sys.isBrowser) (globalThis as {addEventListener?:(type:string,fn:()=>void)=>void}).addEventListener?.('pagehide',flushSave);
     this.unwatch=watchGestureChanges(this.finishEntry);
     engine.on(EngineGame.EVENT_HIDE,this.finishEntry,this);
     view.on('canvas-resize', this.queueFit, this);
@@ -189,6 +196,10 @@ export class AppFlow extends Component {
   }
 
   override onDestroy(): void {
+    flushSave();
+    engine.off(EngineGame.EVENT_HIDE,flushSave,this);
+    if (sys.isBrowser) (globalThis as {removeEventListener?:(type:string,fn:()=>void)=>void}).removeEventListener?.('pagehide',flushSave);
+    this.player?.dispose(false);
     this.audio.dispose();
     this.unwatch?.();
     engine.off(EngineGame.EVENT_HIDE,this.finishEntry,this);
@@ -235,12 +246,33 @@ export class AppFlow extends Component {
 
   begin(appRoot: Node): void {
     this.appRoot = appRoot;
-    try { setLanguage(sys.localStorage.getItem(languageKey)); } catch { setLanguage('zh'); }
+    if (sys.isBrowser) this.player = BuzzoGame.connect({
+      start: language => this.startHome(language),
+      cancel: () => {
+        this.view?.interrupt();
+        this.screenNode?.getComponent(TapProxy)?.interrupt();
+      },
+      sync: (held, silent) => { if (held) flushSave(); this.audio.setPlatformMuted(silent); },
+      destroy: () => {
+        this.audio.setPlatformMuted(true);
+        this.node.active = false;
+        this.audio.dispose();
+        this.node.destroy();
+        engine.pause();
+      },
+    });
+    if (!this.player) this.startHome('zh');
+  }
+
+  private startHome(fallback: 'en' | 'zh') {
+    const saved = readPreference(languageKey);
+    setLanguage(saved === 'en' || saved === 'zh' ? saved : fallback);
     this.save = loadSave();
     this.relaxTier = this.save.relax.lastTier || 'easy';
     this.chapter = Math.min(CHAPTER_COUNT, Math.ceil(highestUnlockedLevel(this.save) / 10));
     this.prepare('home', () => {
       this.showHome();
+      if (this.player) director.once(Director.EVENT_AFTER_DRAW, () => this.player?.playable());
       if (!tapHost()) return;
       // 首屏纹理就绪、触摸已绑定，等这帧绘制完成再上报。
       const home = this.screenNode;
@@ -253,6 +285,7 @@ export class AppFlow extends Component {
         this.audio.select('M01', false);
       });
     });
+    return english() ? 'en' as const : 'zh' as const;
   }
 
   private pending = false;
@@ -280,6 +313,7 @@ export class AppFlow extends Component {
       show();
       if (group !== 'home' && tapHost()) director.once(Director.EVENT_AFTER_DRAW, restoreTapImages);
     }, error => {
+      if (group === 'home') this.player?.failed();
       console.error(error);
       if (!this.isValid) return;
       this.pending = false;
@@ -384,7 +418,7 @@ export class AppFlow extends Component {
     buttons.push({...home.language,action:()=>{
       const next=english()?'zh':'en';
       setLanguage(next);
-      try {sys.localStorage.setItem(languageKey,next);} catch { /* 仍可在本次运行切换。 */ }
+      writePreference(languageKey,next);
       this.showHome();
     }});
     this.bindMenuTap(root, buttons);
@@ -574,18 +608,21 @@ export class AppFlow extends Component {
     const tierLabel = getRelaxTier(this.relaxTier).label;
 
     view.beginGame(this.appRoot!, this.frame, game, this.save, tierLabel, {
-      audio:this.audio, dailyTag:this.dailyTag,
+      player:this.player, audio:this.audio, dailyTag:this.dailyTag,
       onFinish: (adQuota,note) => this.finish(game, levelId, adQuota,note),
       onRestart: () => {
+        this.player?.end('abandoned');
         if (game.mode === 'relax') this.startRelax();
         else if (game.mode === 'daily') this.startDaily();
         else this.startLevel(levelId);
       },
       onExitToLevels: () => {
+        this.player?.end('abandoned');
         if (game.mode === 'daily') this.showDailyBoard();
         else this.showLevels();
       },
       onSwitchRelaxTier: () => {
+        this.player?.end('abandoned');
         const idx = RELAX_TIERS.findIndex((t) => t.key === this.relaxTier);
         this.relaxTier = RELAX_TIERS[(idx + 1) % RELAX_TIERS.length].key;
         this.save.relax.lastTier = this.relaxTier;
@@ -593,6 +630,7 @@ export class AppFlow extends Component {
         this.startRelax();
       },
     });
+    this.player?.begin();
   }
 
   // ---------- 4. 结算（发放钞票 / 图鉴好评 / 每日任务进度 / 章节首通好评 / 每日无尽榜） ----------
@@ -600,6 +638,7 @@ export class AppFlow extends Component {
   private finish(game: Game, levelId: number, adQuota: RunAdQuota,note=''): void {
     const s = game.settlement;
     if (!s) return;
+    this.player?.end(game.mode === 'challenge' ? (s.cleared ? 'win' : 'lose') : 'completed');
     this.audio.select(null);
     this.audio.silence();
     this.lastResult = s;

@@ -1,0 +1,22 @@
+{
+  "platform": "web-mobile",
+  "buildPath": "project://build",
+  "outputName": "web-mobile",
+  "mainBundleCompressionType": "merge_dep",
+  "debug": false,
+  "sourceMaps": false,
+  "md5Cache": false,
+  "startScene": "4eafdf20-ead6-4b88-8d7b-46d573f4cfaf",
+  "scenes": [
+    {
+      "url": "db://assets/scenes/Main.scene",
+      "uuid": "4eafdf20-ead6-4b88-8d7b-46d573f4cfaf"
+    }
+  ],
+  "packages": {
+    "web-mobile": {
+      "orientation": "portrait",
+      "embedWebDebugger": false
+    }
+  }
+}

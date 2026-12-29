@@ -17,6 +17,16 @@ export class GameAudio {
   private pending: Pending[] = [];
   private readonly last = new Map<Cue, number>();
   private target: Track | null = null;
+  private platformMuted = false;
+
+  setPlatformMuted(value: boolean): void {
+    if (this.platformMuted === value) return;
+    this.platformMuted = value;
+    sfx.enabled = this.effects && !value;
+    if (value) this.silence();
+    this.syncMusic();
+  }
+
   private paused = false;
   private hidden = false;
   private unlocked = false;
@@ -33,7 +43,7 @@ export class GameAudio {
 
   constructor(private readonly node: Node) {
     this.source = this.createSource('Music');
-    sfx.enabled = this.effects;
+    sfx.enabled = this.effects && !this.platformMuted;
     sfx.sample = (id, delay) => this.enqueue(id, delay);
     input.on(Input.EventType.TOUCH_START, this.unlock, this);
     game.on(Game.EVENT_HIDE, this.hide, this);
@@ -70,7 +80,7 @@ export class GameAudio {
     saveSound(channel, this[channel]);
     if (channel === 'music') this.syncMusic();
     else {
-      sfx.enabled = this.effects;
+      sfx.enabled = this.effects && !this.platformMuted;
       if (!this.effects) this.silence();
       else { this.prepareSamples(); sfx.cue('S04'); }
     }
@@ -159,7 +169,7 @@ export class GameAudio {
 
   private syncMusic(): void {
     if (this.disposed) return;
-    if (!this.unlocked || !this.music || this.hidden || this.paused) {
+    if (this.platformMuted || !this.unlocked || !this.music || this.hidden || this.paused) {
       if (this.source.clip) this.source.pause();
     } else if (!this.source.clip) {
       // 首次触摸、恢复前台、解除暂停或重开音乐时，允许重新发起一轮。
@@ -219,6 +229,7 @@ export class GameAudio {
   }
 
   dispose(): void {
+    if (this.disposed) return;
     this.disposed = true;
     ++this.sequence;
     input.off(Input.EventType.TOUCH_START, this.unlock, this);
