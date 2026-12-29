@@ -1,0 +1,64 @@
+<%- include(versionCheckTemplate, { version: '1.0.0'}) %>
+
+// 普通浏览器直接使用窗口。仅接受本机播放器本次加载的尺寸和画布输入。
+function fitPlayer() {
+    const site = 'http://localhost:3100';
+    const delivery = new URLSearchParams(location.search).get('delivery');
+    const [key, w, h] = location.hash.split(',');
+    const valid = n => Number.isInteger(n) && n > 0 && n <= 16384;
+    if (parent === window || !delivery || key !== '#size' || !valid(Number(w)) || !valid(Number(h))) return false;
+
+    const frame = document.getElementById('GameDiv');
+    const canvas = document.getElementById('GameCanvas');
+    // M2-C 旧资源服务会在启动前设置尺寸并绑定事件，避免同一次点击被处理两次。
+    if (frame.style.width && frame.style.height) return true;
+
+    let scaled;
+    function reportScale() {
+        const x = innerWidth / frame.clientWidth;
+        const y = innerHeight / frame.clientHeight;
+        const mismatch = Math.abs(x - 1) > .05 && Math.abs(x - y) < .02;
+        if (scaled === mismatch) return;
+        scaled = mismatch;
+        parent.postMessage({ type: 'PLAYER_SCALE', delivery, scaled }, site);
+    }
+    function fit(width, height) {
+        if (!valid(width) || !valid(height)) return;
+        if (frame.style.width === width + 'px' && frame.style.height === height + 'px') return;
+        frame.style.width = width + 'px';
+        frame.style.height = height + 'px';
+        window.dispatchEvent(new Event('resize'));
+    }
+    window.addEventListener('resize', reportScale);
+    window.addEventListener('message', ({ source, origin, data }) => {
+        if (source !== parent || origin !== site || !data || data.delivery !== delivery) return;
+        if (data.type === 'PLAYER_SIZE') return fit(data.width, data.height);
+        if (data.type !== 'PLAYER_POINTER' || !['mousedown','mousemove','mouseup'].includes(data.action)
+            || !Number.isFinite(data.x) || !Number.isFinite(data.y)) return;
+        canvas.dispatchEvent(new MouseEvent(data.action, {
+            view: window, bubbles: true, cancelable: true, buttons: data.action === 'mouseup' ? 0 : 1,
+            clientX: data.x, clientY: data.y,
+        }));
+    });
+    fit(Number(w), Number(h));
+    return true;
+}
+
+export class Application {
+    init(engine) {
+        this.engine = engine;
+    }
+
+    start() {
+        const game = this.engine.game;
+        const embedded = fitPlayer();
+        return game.init({
+            debugMode: <%= debugMode %> ? this.engine.DebugMode.INFO : this.engine.DebugMode.ERROR,
+            settingsPath: '<%= settingsJsonPath %>',
+            overrideSettings: {
+                screen: { exactFitScreen: !embedded },
+                profiling: { showFPS: <%= showFPS %> },
+            },
+        }).then(() => game.run());
+    }
+}

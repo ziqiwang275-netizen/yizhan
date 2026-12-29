@@ -9,23 +9,32 @@ export const RETURN_TIME = { cancel: .14, retry: .145, reject: .16, wrong: .19 }
 export const LANDING_TIME = .178;
 
 /** 只偏移画面，投放始终使用原始触点。静按先压后抬，快速移动无需等待。 */
-export function heldPose(at: Point2D, down: Point2D, origin: ParcelPose, age: number, layout: Layout, reduced: boolean): ParcelPose {
+export function heldPose(at: Point2D, down: Point2D, origin: ParcelPose, age: number, layout: Layout, reduced: boolean, web = false): ParcelPose {
   const { frame: { k, nav, hud }, shelfTop, zones } = layout;
   const dx = at.x-down.x, dy = at.y-down.y;
   const lift = Math.max(easeSpan(Math.hypot(dx,dy)/k,0,30),easeSpan(age,.06,.16));
   const x = Math.min(DESIGN_W-ICON*.54,Math.max(ICON*.54,at.x));
-  let y = Math.max(nav+hud+ICON*.49, at.y-42*k-ICON*.09);
-  const top = shelfTop-ICON*.48, bottom = zones[0].stackTop+ICON*.95;
-  if (y>top && y<bottom) y = top+(y-top)*easeSpan(y,shelfTop+8*k,bottom);
   const rest = 1-lift;
   const squash = age>0 && age<.105 ? .064*Math.sin(Math.PI*age/.105) : 0;
-  y = (origin.y+dy)*rest+y*lift;
   let size = origin.size*rest+ICON*(reduced ? 1 : 1.07)*lift;
   const sy = reduced ? 1 : 1+(origin.sy-1-squash)*rest;
-  // 经过列头时让出图标、列名和数量行。重抓回带件的首帧仍沿用原姿态。
-  if (lift>0 && y<zones[0].stackTop+size*.52) {
-    size *= 1-.225*lift*headerLift(at.y,layout);
-    y = Math.min(y,shelfTop-size*.451*sy-9*k);
+  let y: number;
+  if (web) {
+    // Web 保持按下时的相对位置。逐渐让出指尖空间，穿过列头只缩小，不锁定纵坐标。
+    const offset = (42*k+ICON*.09)*easeSpan(dy,0,144*k);
+    y = Math.max(nav+hud+ICON*.49,origin.y+dy-offset);
+    const overHeader = headerLift(at.y,layout)*(1-easeSpan(y,zones[0].stackTop-ICON*.5,zones[0].stackTop+ICON*.5));
+    size *= 1-.225*lift*overHeader;
+  } else {
+    y = Math.max(nav+hud+ICON*.49, at.y-42*k-ICON*.09);
+    const top = shelfTop-ICON*.48, bottom = zones[0].stackTop+ICON*.95;
+    if (y>top && y<bottom) y = top+(y-top)*easeSpan(y,shelfTop+8*k,bottom);
+    y = (origin.y+dy)*rest+y*lift;
+    // 经过列头时让出图标、列名和数量行。重抓回带件的首帧仍沿用原姿态。
+    if (lift>0 && y<zones[0].stackTop+size*.52) {
+      size *= 1-.225*lift*headerLift(at.y,layout);
+      y = Math.min(y,shelfTop-size*.451*sy-9*k);
+    }
   }
   return {
     x: (origin.x+dx)*rest+x*lift, y, size, sy,

@@ -636,6 +636,31 @@ test('B32 店员工牌不接收投放，设备下沿和教学卡不侵入彼此'
   }
 });
 
+test('Web 拖动包裹连续穿过列头，触点投放与减动模式均保留', () => {
+  for (const [w,h] of [[393,800],[360,688],[384,712]]) {
+    for (const belts of [1,2] as const) {
+      const layout = computeLayout(2,3,belts,makeFrame(w,h));
+      const { k } = layout.frame, zone = layout.zones[0];
+      const down = {x:zone.x+zone.w/2,y:layout.beltY,size:layout.beltParcelSize,angle:0,sy:1};
+      for (const low of [true,false]) {
+        let last = down.y;
+        for (let i=1; i<=300; i++) {
+          const at = {x:down.x,y:down.y+i*k};
+          const pose = heldPose(at,down,down,i/240,layout,low,true);
+          const step = (pose.y-last)/k;
+          assert.ok(step>0 && step<=1.001, `Web ${w}×${h} 第 ${i} 步偏移 ${step}`);
+          last = pose.y;
+        }
+        const touch = {x:down.x,y:zone.stackTop};
+        const held = heldPose(touch,down,down,.3,layout,low,true);
+        assert.ok(held.size<140);
+        assert.equal(hitZone(layout,touch.x,touch.y),0);
+        if (low) assert.equal(held.angle,0);
+      }
+    }
+  }
+});
+
 test('B45 拖动经过列头时让出图标和数量，深入货架后恢复跟手', () => {
   for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
     for (const belts of [1,2] as const) {

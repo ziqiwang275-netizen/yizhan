@@ -18,7 +18,7 @@ import { icon, picture } from './clay';
  * 4. 沿用原有判定：`hitZone` 校验 y、`releaseToBelt` 一次性缓冲、`TOUCH_CANCEL` 只放回、拖拽状态自愈
  */
 
-import { _decorator, Component, EventTouch, Graphics, Input, input, Node, Vec3, game as engine, Game as EngineGame, view } from 'cc';
+import { _decorator, Component, EventTouch, Graphics, Input, input, Node, Vec3, game as engine, Game as EngineGame, sys, view } from 'cc';
 import { Game } from '../core/game';
 import { tutorialStep, tutorialTarget, type ActiveTutorialStep } from './tutorial';
 import { BREATH_PRICE, PROP_LIMIT } from '../core/levels';
@@ -726,7 +726,7 @@ export class GameView extends Component {
   }
 
   private heldAt(p: { x: number; y: number }): ParcelPose {
-    return heldPose(p,this.down,this.original,this.now-this.dragBorn,this.layout,reducedMotion());
+    return heldPose(p,this.down,this.original,this.now-this.dragBorn,this.layout,reducedMotion(),sys.isBrowser);
   }
 
   private syncDragged(): void {
