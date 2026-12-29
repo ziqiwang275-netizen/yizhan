@@ -3,17 +3,17 @@ import { uiText, english } from './localization';
 import type { Node } from 'cc';
 import { getSortTheme, sortThemeForChapter } from '../core/categories';
 import { buildDailyLeaderboard, buildDailyLevel, dailyRankTier, nextDailyTier } from '../core/daily';
-import { chapterLevels, CHAPTER_COUNT, gradeTargets, MAX_STARS } from '../core/levels';
+import { chapterLevels, CHAPTER_COUNT, gradeTargets } from '../core/levels';
 import {
   CHECK_IN_REWARDS, CODEX_ENTRIES, DAILY_TASKS, FACILITIES,
   upgradeCost, type DailyTaskId, type FacilityId,
 } from '../core/meta';
 import {
-  canCheckInToday, checkInCycleDay, CHAPTER_STARS, ensureDailyEndlessToday, ensureDailyTasks,
-  recommendUpgrade, campaignGoal, isDailyTaskClaimable, isUnlocked, todayKey, type SaveData,
+  canCheckInToday, checkInCycleDay, ensureDailyEndlessToday, ensureDailyTasks,
+  recommendUpgrade, isDailyTaskClaimable, isUnlocked, todayKey, type SaveData,
 } from '../platform/storage';
 import type { Frame } from './layout';
-import { briefEffect, shelf, tabs, type CodexFilter } from './metaLayout';
+import { briefEffect, chapterProgress, shelf, tabs, type CodexFilter } from './metaLayout';
 import { gold, ink, muted, pine, surface, white, wine } from './MetaSurface';
 
 export type { CodexFilter } from './metaLayout';
@@ -23,20 +23,16 @@ export function buildLevelsScreen(root: Node,f: Frame,save: SaveData,ch: number,
   change: (chapter:number)=>void, start: (id:number)=>void,back: ()=>void) {
   const {w,c,n,tiny,levelH:h,buttons,btn,txt,icon,box,disk,tile,slab,control}=
     surface(root,f,'第 '+ch+' 章 · '+name,'flag',back);
-  const {stars,recommended:current,gap}=campaignGoal(save);
-  const threshold=CHAPTER_STARS[ch-1], need=max(0,threshold-stars);
   const chapter=chapterLevels(ch);
   const earned=chapter.reduce((sum,l)=>sum+(save.records[l.id]?.stars??0),0);
+  const {label,recommended:current,needsStars,fraction}=chapterProgress(save,ch,earned,chapter.length*3);
   const theme=getSortTheme(sortThemeForChapter(ch)).badge.split(' ').pop()!;
   btn('prior','上章',12,n,83,48,()=>change(ch-1),'cream','prev',ch===1);
   btn('later','下章',w-95,n,83,48,()=>change(ch+1),'cream','next',ch===CHAPTER_COUNT);
   box(101,n,w-202,48,12,'#124a3d');
   txt(theme,c,n+11,15,white,w-212);
-  icon('star',c-(need?64:50),n+30,17);
-  const progress=need?stars+' / '+threshold+' · 差 '+need:gap?'补星 · 差 '+gap:
-    stars===MAX_STARS?'全 '+MAX_STARS+' 星':'本章 '+earned+' / '+chapter.length*3;
-  txt(progress,c+10,n+30,14,gold,w-232);
-  const fraction=need?stars/threshold:earned/(chapter.length*3);
+  icon('star',c-min(needsStars?64:50,c-112),n+30,17);
+  txt(label,c+10,n+30,14,gold,w-232);
   box(c-59,n+41,118,3,1.5,'#427968');
   if(fraction>0)box(c-59,n+41,118*fraction,3,1.5,gold);
   chapter.forEach((level,i)=>{
@@ -133,7 +129,7 @@ export function buildTasksScreen(root:Node,f:Frame,save:SaveData,toast:string|nu
     surface(root,f,'每日任务','task',back,{label:'前往每日签到',symbol:'calendar',action:sign});
   const state=ensureDailyTasks(save);
   const remaining=DAILY_TASKS.filter(t=>!state.claimed.includes(t.id)).reduce((n,t)=>n+t.rewardCash,0);
-  const top=banner(toast||(remaining?'剩余奖励 '+remaining+' 钞票':'已全部领取'),'每日 0 点刷新','task',taskH);
+  const top=banner(toast||(remaining?'剩余奖励 '+remaining+' 钞票':'已全部领取'),'闯关和今日爆单 · 0 点刷新','task',taskH);
   const rh=(foot-top-24)/3;
   DAILY_TASKS.forEach((t,i)=>{
     const y=top+i*(rh+8),x=w-110,ok=isDailyTaskClaimable(save,t.id),done=state.claimed.includes(t.id);
@@ -252,7 +248,7 @@ export function buildCodexScreen(root:Node,f:Frame,save:SaveData,filter:CodexFil
   slab('cream',12,detail,w-24,bh,17);
   if(!tiny)icon((known?'card_':'lock_')+active.id,53,detail+bh/2,65);
   const title=known?active.name+'  ·  '+active.trait:'尚未收集  ·  '+active.name;
-  const tip=known?active.quip:'手动处理对应包裹，结算时解锁，好评 +'+active.rewardPraise;
+  const tip=known?active.quip:'闯关或今日爆单手动分拣该类，好评 +'+active.rewardPraise;
   const a=dx+(w-dx-20)/2;
   txt(title,a,detail+bh*(tiny?.29:.268),16,pine,w-dx-20);
   const detailText=english()&&known?'Collected  ·  +'+active.rewardPraise+' likes':uiText(tip);

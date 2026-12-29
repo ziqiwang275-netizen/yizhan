@@ -109,6 +109,11 @@ function catalog(){return `剩余奖励 # 钞票|# cash left to earn
 继续第 # 关|Continue #
 开始第 # 关|Play #
 第 # 关|Lv. #
+先过第 # 关|Clear Lv. # first
+闯关和今日爆单 · 0 点刷新|Levels & Daily · Resets at midnight
+闯关或今日爆单手动分拣该类，好评 +#|Sort this type in Levels or Daily · +# likes
+停带 # 秒 · 6 秒得分 ×2|Freeze #s · 2× score for 6s
+闯关升级 #|Level boosts #
 第 # 章|Ch. #
 第 # 章 · @|Ch. # · @
 三波高峰|3 waves

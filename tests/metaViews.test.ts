@@ -5,7 +5,8 @@ import { DAILY_THEMES } from '../assets/scripts/core/daily';
 import { chapterLevels } from '../assets/scripts/core/levels';
 import { FACILITIES, CODEX_ENTRIES, CLERK_INTERVALS } from '../assets/scripts/core/meta';
 import { makeFrame } from '../assets/scripts/view/layout';
-import { briefEffect, entries, metaLayout, shelf, tabs } from '../assets/scripts/view/metaLayout';
+import { loadSave } from '../assets/scripts/platform/storage';
+import { chapterProgress, briefEffect, entries, metaLayout, shelf, tabs } from '../assets/scripts/view/metaLayout';
 
 test('B36 四档配送票、升级和收藏格保留 44 像素触点与 8 像素间隔',()=>{
   for (const [w,h] of [[360,640],[390,845],[430,932],[360,840]]) {
@@ -57,4 +58,18 @@ test('B36 配送票标记、五题徽标和三十对收藏分件均在正式图�
     assert.ok(frames.book['card_'+id] && frames.book['lock_'+id]);
     assert.notDeepEqual(frames.book['card_'+id],frames.book['lock_'+id]);
   }
+});
+
+test('选关区分缺星、前章未过和补星推荐，其他章保留本章进度',()=>{
+  const save=loadSave();
+  assert.equal(chapterProgress(save,2,0,30).label,'0 / 12 · 差 12');
+  for(let id=1;id<=4;id++)save.records[id]={grade:'S',stars:3,bestScore:9000};
+  assert.equal(chapterProgress(save,2,0,30).label,'先过第 10 关');
+  for(let id=1;id<=20;id++)save.records[id]={grade:'B',stars:1,bestScore:9000};
+  const first=chapterProgress(save,1,10,30);
+  assert.equal(first.recommended,1);
+  assert.equal(first.label,'补星 · 差 10');
+  assert.equal(first.fraction,20/30);
+  assert.equal(chapterProgress(save,2,10,30).label,'本章 10 / 30');
+  assert.equal(chapterProgress(save,3,0,30).label,'20 / 30 · 差 10');
 });

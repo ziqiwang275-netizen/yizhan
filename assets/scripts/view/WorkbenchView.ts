@@ -58,7 +58,7 @@ function propCard(parent: Node, labels:Node, layout: Layout, b: Layout['frame'][
     desc(helping ? '还剩 '+helping+' 件' : used ? '本局已用尽'
       : key==='clear' ? (selecting ? '点货架外取消' : '选列打包')
       : helper ? '自动上架 '+HELPER_COUNT+' 件'
-      : '停带 '+BREATH_DURATION+' 秒');
+      : '停带 '+BREATH_DURATION+' 秒'+(layout.frame.props.length===1?' · 6 秒得分 ×2':''));
   };
 }
 

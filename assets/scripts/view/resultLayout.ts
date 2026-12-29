@@ -14,14 +14,16 @@ export function resultLayout(f: Frame,rest: boolean) {
 }
 
 /** 没有追加操作时，把该行空间还给成绩和奖励。 */
-export function challengeLayout(f:Frame,hasOffer=true){
+export function challengeLayout(f:Frame,hasOffer=true,rows=6){
   const {width:w,k}=f, bottom=f.bottom/k-10, nav=f.nav/k;
   const t=Math.max(0,Math.min(1,(bottom-nav-536)/170));
   const last=bottom-45, mainH=50+17*t, main=last-8-5*t-mainH;
-  const cardEnd=main-10-8*t, height=258+61*t;
+  // 明细预留评级线和每行 18 像素。向上借用街景，展开时不移动奖励和操作区。
+  const reserved=(hasOffer?56:12)+60+11*t;
+  const cardEnd=main-10-8*t, height=Math.max(258+61*t,reserved+34+23+7+rows*18);
   const cardY=cardEnd-height, desk=cardY-26;
-  const dogW=Math.min(w*.64,(desk-nav+12)*1.09);
-  const videoY=cardEnd-(hasOffer?56:12), divider=videoY-60-11*t;
+  const dogW=Math.min(w*.64,(desk-nav+12)*1.09,(desk-nav)/.85);
+  const videoY=cardEnd-(hasOffer?56:12), divider=cardEnd-reserved;
   return {w,desk,dogW,main,mainH,last,videoY,divider,cardY,height,t};
 }
 

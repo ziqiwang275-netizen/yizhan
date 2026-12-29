@@ -35,11 +35,14 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
   const reward=d??data.reward;
   const up=hasAffordableFacilityUpgrade(save);
   const pick=mode==='challenge'&&!idle?recommendUpgrade(save,data.need):null;
-  const showUpgrade=up.affordable||(pick?.id==='clerk' && !save.facilities.clerk && data.goal.latest>=31);
+  const upgradeLabel = pick?.saving ? '还差 '+(pick.cost-save.cash) :
+    (d?'闯关升级 ':'去强化  ')+(pick?.cost??up.cheapestCost);
+  const showUpgrade=up.affordable||pick?.targeted||(pick?.id==='clerk' && !save.facilities.clerk && data.goal.latest>=31);
   // 无现金时仍提示正常补贴条件。关闭广告后不显示翻倍或额度占位。
   const showOffer=!idle && !!reward && (ads || !reward.cashEarned);
   const hasActions=showOffer||showUpgrade;
-  const card=mode==='challenge'&&!idle?challengeLayout(f,hasActions):null;
+  const loss = s.packScore + s.placeScore - s.score;
+  const card=mode==='challenge'&&!idle?challengeLayout(f,hasActions,loss>0?7:6):null;
   const {w,n,tiny,bh,last,main,actions,back,hero,topY:legacyTop,boxH}=resultLayout(f,z||!hasActions);
   const topY=card?.desk??legacyTop;
   const k=f.k,c=w/2,x=14,b=w-28,inner=b-30,cy=n+hero*.5;
@@ -207,6 +210,8 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
     z?['分拣得分',s.score,'节奏',tier]:['本关最佳',save.records[id]?.bestScore??'--',
       ads?'喘息/清仓/帮手':'喘息',ads?props.breath+' / '+props.clear+' / '+props.helper:props.breath]
   ];
+  // 急件超时扣分后，分项合计应与本局总分一致。
+  if (card && loss > 0) rows.splice(1, 0, ['急件超时', '-'+loss, '本局', s.score]);
   // 结算只读。切换时保留相同的奖励区和底部按钮，不再次调用对局结算。
   if(!data.detail&&!card) {
     // 只把首屏需要的数字放大，完整统计仍在明细。
@@ -242,7 +247,7 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
   if(idle) {
     line(x+11,bay-1,w-x-11,bay-1);
     txt('本局未获得奖励',c,bay+credit*.44,16,muted,inner);
-    if(up.affordable)ticketBtn('up','去强化  '+up.cheapestCost,x,actions,b,bh,go.up,'mint','upgrade',false,false,true);
+    if(up.affordable)ticketBtn('up',upgradeLabel,x,actions,b,bh,go.up,'mint','upgrade',false,false,true);
   } else if(!z&&reward) {
     const cash=reward.cashEarned,bonus=data.doubled?cash:0;
     const book=reward.unlockedCodex.map(e=>e.name).join('、');
@@ -297,7 +302,7 @@ export function drawResult(root:Node,f:Frame,data:ResultData,go:Record<Action,()
       control('up',left,offerY,offer,offerH,false,go.up,()=>{
         slab('mint',left,offerY,offer,offerH,16);
         icon('upgrade',left+21,offerY+offerH*.5,27);
-        txt(pick?.saving?'还差 '+(pick.cost-save.cash):'去强化  '+(pick?.cost??up.cheapestCost),mid,offerY+offerH*.28,16,ink,offer-76);
+        txt(upgradeLabel,mid,offerY+offerH*.28,16,ink,offer-76);
         txt(pick?.name??up.cheapestName??'',mid,offerY+offerH*.697,13,pine,offer-76);
       });
     }

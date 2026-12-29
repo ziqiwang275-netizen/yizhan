@@ -1,5 +1,21 @@
 import type { Frame } from './layout';
+import { chapterBossLevelId, MAX_STARS } from '../core/levels';
+import { campaignGoal, CHAPTER_STARS, type SaveData } from '../platform/storage';
 import { CODEX_ENTRIES, type CodexCategory, type FacilityId, FACILITIES } from '../core/meta';
+
+/** 先说明未达到的解锁条件。补星只标在推荐章，其他章保留各自的进度。 */
+export function chapterProgress(save: SaveData, chapter: number, earned: number, total: number) {
+  const { stars, recommended, gap } = campaignGoal(save);
+  const threshold = CHAPTER_STARS[chapter-1];
+  const need = threshold - stars;
+  const prior = chapter > 1 ? chapterBossLevelId(chapter-1) : 0;
+  const locked = prior > 0 && !save.records[prior]?.stars;
+  const active = Math.ceil(recommended / 10) === chapter;
+  const label = need > 0 ? stars+' / '+threshold+' · 差 '+need :
+    locked ? '先过第 '+prior+' 关' : gap && active ? '补星 · 差 '+gap :
+    stars === MAX_STARS ? '全 '+MAX_STARS+' 星' : '本章 '+earned+' / '+total;
+  return { label, recommended, needsStars: need > 0, fraction: need > 0 ? stars / threshold : gap && active ? stars / (stars + gap) : earned / total };
+}
 
 export type CodexFilter = 'all' | CodexCategory;
 export const tabs: readonly [CodexFilter,string][] = [

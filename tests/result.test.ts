@@ -52,6 +52,11 @@ test('UI 0.0.3 · 闯关成绩单和明细共用安全区内的操作位置',()=
     assert.ok(a.desk-a.dogW*.85>=f.nav/f.k-1);
     assert.ok(a.divider-a.cardY>=140);
     assert.ok(a.videoY+44+8<=a.main);
+    const penalty=challengeLayout(f,true,7);
+    assert.ok(penalty.divider-penalty.cardY-34-23-7>=7*18-.001);
+    assert.equal(penalty.main,a.main);
+    assert.equal(penalty.videoY,a.videoY);
+    assert.ok(penalty.desk-penalty.dogW*.85>=f.nav/f.k-1);
     const plain=challengeLayout(f,false);
     assert.equal(plain.main,a.main);
     assert.equal(plain.last,a.last);
