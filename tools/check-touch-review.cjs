@@ -57,6 +57,16 @@ async function run(b){
     assert(r.help&&r.badge===(id===14?(en?'Tap':'点击'):(en?'Hold':'按住')),key)
     await snap(key)
    }
+   if(id===1){
+    const restored=await p.evaluate(()=>{
+     const original=v.tutorialSubText.label.string
+     v.onTouchStart(touch(0,0));v.onTouchEnd(touch(0,0));review()
+     const note=v.tutorialSubText.label.string
+     v.now+=2;review();review()
+     return original!==note&&v.tutorialSubText.label.string===original&&g.placed===0
+    })
+    assert(restored,'误触后应恢复教学说明')
+   }
    if(id===14){
     assert.equal(r.mode,'tap_pkg')
     assert.equal(r.zone,undefined)
@@ -115,7 +125,8 @@ async function run(b){
   report.press=await p.evaluate(()=>{
    const v=flow.gameView,m=v.pauseOverlay
    m.advance(1)
-   const r=m.buttons[0].rect
+   // 音乐和音效开关在前，继续分拣是第一个通栏按钮。
+   const r=m.buttons.find(b=>b.rect.w>v.frame.width*v.frame.k/2).rect
    window.v=v
    v.onTouchStart(touch(r.x+r.w/2,r.y+r.h/2))
    const mark=m.root.getChildByName('card').getChildByName('sheet').getChildByName('copy').getChildByName('resume').getChildByName('contactEdge')
@@ -125,6 +136,19 @@ async function run(b){
    return {...check,cancelled:!mark.active&&m.visible}
   })
   assert.deepEqual(report.press,{edge:true,scale:1,cancelled:true})
+  const away=await p.evaluate(()=>{
+   const v=flow.gameView,g=v.game
+   v.pauseOverlay.close()
+   v.tutorialDone=true
+   const before=g.time
+   window.dispatchEvent(new Event('blur'))
+   v.update(.05)
+   const paused=v.pauseOverlay.visible && g.time===before
+   v.pauseOverlay.close()
+   v.update(.05)
+   return paused && g.time>before
+  })
+  assert(away,'失焦应暂停，继续后恢复计时')
   assert.deepEqual(p.errors,[])
   console.log('9 lessons, 11 steps, alignment, wrong drop, combined risk and reduced press passed')
   fs.writeFileSync(path.join(dest,'touch.json'),JSON.stringify(report,null,2)+'\n')

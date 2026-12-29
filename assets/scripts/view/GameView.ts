@@ -321,9 +321,18 @@ export class GameView extends Component {
     }
   }
 
-  override onLoad(): void {
-    this.unwatch = watchGestureChanges(() => this.interrupt());
-    engine.on(EngineGame.EVENT_HIDE, this.interrupt, this);
+  // 浏览器失焦后不让玩家在后台漏件。教学、兑换等已时停的界面保留原状。
+  private leaveWindow = () => {
+    this.interrupt();
+    if (!sys.isBrowser || this.game?.phase !== 'playing' || this.video.busy ||
+        this.pauseOverlay?.visible || this.propModal?.visible || this.reviveOverlay?.visible ||
+        this.resolveTutorialStep()) return;
+    this.openPause();
+  };
+
+  override onEnable(): void {
+    this.unwatch = watchGestureChanges(() => this.interrupt(), this.leaveWindow);
+    engine.on(EngineGame.EVENT_HIDE, this.leaveWindow, this);
     view.on('canvas-resize', this.interrupt, this);
     input.on(Input.EventType.TOUCH_START, this.onTouchStart, this);
     input.on(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
@@ -331,9 +340,9 @@ export class GameView extends Component {
     input.on(Input.EventType.TOUCH_CANCEL, this.onTouchCancel, this);
   }
 
-  override onDestroy(): void {
+  override onDisable(): void {
     this.unwatch?.();
-    engine.off(EngineGame.EVENT_HIDE, this.interrupt, this);
+    engine.off(EngineGame.EVENT_HIDE, this.leaveWindow, this);
     view.off('canvas-resize', this.interrupt, this);
     input.off(Input.EventType.TOUCH_START, this.onTouchStart, this);
     input.off(Input.EventType.TOUCH_MOVE, this.onTouchMove, this);
@@ -477,6 +486,8 @@ export class GameView extends Component {
     else if (paused) this.openPause();
     else if (revive) this.openReviveModal();
     else if (prop) this.openPropModal(prop);
+    // 调整窗口只重排已有弹窗，不重播弹出动画。
+    for (const modal of [this.pauseOverlay,this.propModal,this.reviveOverlay]) modal?.advance(1);
   }
 
   private redraw(clampedDt: number, tutorialStep: ActiveTutorialStep | null): void {
@@ -1406,6 +1417,8 @@ export class GameView extends Component {
       ? [step.pkgId,step.targetZone,px,py,d,spot.x,spot.y,spot.w,spot.h,
          occupiedSlots(game.zones[step.targetZone]),step.title,step.sub].join('|') : '';
     if (key && key === this.guideKey) {
+      // 缓存的引导线仍需恢复被临时纠错消息替换的说明。
+      if (!this.toastNode?.active) this.fitTutorialLabel(this.tutorialSubText!.label, uiText(step.sub));
       this.moveGuideDot?.(phase);
       return;
     }
@@ -1452,10 +1465,9 @@ export class GameView extends Component {
     const badge = this.tutorialBadge!.label;
     badge.string=uiText(aligned?'松手':step.mode==='tap_pkg'||step.mode==='tap_shelf'?'点击':drag?'拖动':'按住');
     const label = this.tutorialTitleText!.label;
-    label.fontSize = Math.floor(Math.min((compact ? 16 : 18)*k,(DESIGN_W-101*k)/title.length));
-    label.string = uiText(title);
+    this.fitTutorialLabel(label, uiText(title));
     const extra=aligned?'':uiText(step.sub);
-    this.tutorialSubText!.label.string=extra;
+    this.fitTutorialLabel(this.tutorialSubText!.label, extra);
     const cardHeight=this.tutorialSubText!.node.position.y/-.675;
     label.node.setPosition(label.node.position.x,-cardHeight*(extra ? .294 : .48));
     if(aligned&&targetY) {
@@ -1463,6 +1475,16 @@ export class GameView extends Component {
       fillCircle(gr,targetX,targetY,radius,'#12624f');
       strokePoly(gr,[[targetX-5*k,targetY],[targetX-k,targetY+4*k],[targetX+5*k,targetY-4*k]],PAL.white,2.5*k,false);
     }
+  }
+
+  private fitTutorialLabel(label: LabelHandle['label'], text: string): void {
+    if (label.string === text) return;
+    label.string = text;
+    if (!text) return;
+    label.updateRenderData(true);
+    const available = DESIGN_W - 101 * this.frame.k;
+    const scale = Math.min(1, available / Math.max(1, ensureTransform(label.node).width));
+    label.node.setScale(scale, scale, 1);
   }
 
   private syncCat(lesson: boolean): void {
@@ -1498,7 +1520,7 @@ export class GameView extends Component {
     if(!this.pickingClear&&age>=1.75){node.active=false;return;}
     // 教学只留一处动作说明，误触原因就地写入副行。
     if(this.tutorialLayer?.active){
-      this.tutorialSubText!.label.string=uiText(message);
+      this.fitTutorialLabel(this.tutorialSubText!.label, uiText(message));
       setNodeAlpha(node,0);
       return;
     }

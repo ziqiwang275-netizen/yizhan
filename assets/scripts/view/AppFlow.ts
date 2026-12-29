@@ -197,6 +197,8 @@ export class AppFlow extends Component {
   }
 
   private queueFit(): void {
+    // Web 的 canvas-resize 已应用新分辨率。绘制前同步热区，避免旧布局在窄窗中被裁切。
+    if (sys.isBrowser) return this.reflow();
     this.unschedule(this.reflow);
     this.scheduleOnce(this.reflow);
   }
@@ -259,6 +261,8 @@ export class AppFlow extends Component {
     this.pending = true;
     const previous = this.screenNode?.getComponent(TapProxy);
     if (previous) previous.enabled = false;
+    // 重开、换档和返回列表时，旧局不能在加载或等待重试期间继续收件、计时或发奖。
+    if (this.view) this.view.enabled = false;
     // 只在首页实际等待进局资源时覆盖主键，失败仍走原来的重试入口。
     const start = group!=='book' && group!=='menu' ? this.screenNode?.getChildByName('start') : null;
     const status = makeNode('loading',start ?? this.node,start ? 0 : DESIGN_W/2,start ? 0 : this.frame.height/2);
@@ -309,6 +313,7 @@ export class AppFlow extends Component {
   private clearScreen(): void {
     this.entry?.stop();
     this.entry=undefined;
+    if (this.view) this.view.enabled = false;
     this.view = null;
     this.homeCat = null;
     this.stamps=undefined;

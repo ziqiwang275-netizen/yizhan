@@ -17,13 +17,13 @@ type Signal = {
 const host = globalThis as Signal & { matchMedia?: (q: string) => Signal & { matches: boolean } };
 const motion = host.matchMedia?.('(prefers-reduced-motion: reduce)');
 export const reducedMotion = () => !!motion?.matches;
-export function watchGestureChanges(cancel: () => void) {
-  host.addEventListener?.('blur',cancel);
-  host.addEventListener?.('pagehide',cancel);
+export function watchGestureChanges(cancel: () => void, leave = cancel) {
+  host.addEventListener?.('blur',leave);
+  host.addEventListener?.('pagehide',leave);
   motion?.addEventListener?.('change',cancel);
   return () => {
-    host.removeEventListener?.('blur',cancel);
-    host.removeEventListener?.('pagehide',cancel);
+    host.removeEventListener?.('blur',leave);
+    host.removeEventListener?.('pagehide',leave);
     motion?.removeEventListener?.('change',cancel);
   };
 }
