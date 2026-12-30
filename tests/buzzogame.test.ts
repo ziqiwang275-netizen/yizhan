@@ -20,7 +20,8 @@ test('单会话顺序、回执、活动开关、暂停叠加、回合与销毁',
     assert.equal(target,site);
     events.push(data);
   }};
-  const canvas = {style:{}};
+  let captured = 0, cancelled = 0;
+  const canvas = {style:{},setPointerCapture(id:number){captured=id;}};
   const env = globalThis as Record<string,unknown>;
   env.window = {parent,addEventListener:(name:string,fn:(payload:object)=>void)=>handlers.set(name,fn),
     removeEventListener:(name:string)=>handlers.delete(name)};
@@ -28,7 +29,7 @@ test('单会话顺序、回执、活动开关、暂停叠加、回合与销毁',
   env.document = {getElementById:()=>canvas,documentElement:{},hidden:false};
   let stopped = 0;
   try {
-    const bridge = BuzzoGame.connect({start:lang=>lang,sync(){},cancel(){},destroy(){stopped++;}})!;
+    const bridge = BuzzoGame.connect({start:lang=>lang,sync(){},cancel(){cancelled++;},destroy(){stopped++;}})!;
     const send = (seq:number,type:string,fields={},origin=site,source:object=parent) =>
       handlers.get('message')?.({origin,source,data:{version:1,type,seq,session,...fields}});
     const init = {width:393,height:852,language:'en',blocked:false,muted:true};
@@ -41,13 +42,24 @@ test('单会话顺序、回执、活动开关、暂停叠加、回合与销毁',
     send(3,'DESTROY');
     assert.equal(events.length,2);
     bridge.playable(); bridge.playable();
-    const press = {type:'pointerdown',target:canvas,pointerId:1,isPrimary:true,button:0};
+    const press = {type:'pointerdown',target:canvas,pointerId:1,isPrimary:true,button:0,pointerType:'mouse'};
     handlers.get('pointerdown')!({...press,isTrusted:false});
     assert.equal(events.length,3);
     handlers.get('pointerdown')!({...press,isTrusted:true});
+    assert.equal(captured,1);
+    handlers.get('pointerup')!({...press,type:'pointerup',isTrusted:true,clientX:-1});
+    assert.equal(cancelled,1);
+    handlers.get('pointerdown')!({...press,isTrusted:true});
+    handlers.get('pointermove')!({...press,type:'pointermove',isTrusted:true,buttons:1});
+    assert.equal(cancelled,1);
+    handlers.get('pointermove')!({...press,type:'pointermove',isTrusted:true,buttons:0});
+    assert.equal(cancelled,2);
+    handlers.get('pointerdown')!({...press,isTrusted:true});
     bridge.begin(); bridge.begin();
     send(2,'SET_ACTIVITY',{enabled:true});
-    handlers.get('pointerup')!({...press,type:'pointerup',isTrusted:true});
+    env.innerWidth=393; env.innerHeight=852;
+    handlers.get('pointerup')!({...press,type:'pointerup',isTrusted:true,clientX:20,clientY:40});
+    assert.equal(cancelled,2);
     bridge.pauseDialog(true);
     send(3,'PAUSE',{reason:'menu'});
     send(4,'RESUME');
@@ -67,5 +79,6 @@ test('单会话顺序、回执、活动开关、暂停叠加、回合与销毁',
       'GAME_START','GAME_END','ACK']);
   } finally {
     delete env.window; delete env.location; delete env.document;
+    delete env.innerWidth; delete env.innerHeight;
   }
 });

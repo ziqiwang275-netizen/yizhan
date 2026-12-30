@@ -1,6 +1,6 @@
 // Module-local browser types keep the mini-game typecheck independent of lib.dom.
-interface Canvas { style: {touchAction:string}; dispatchEvent(e: unknown): void }
-interface Pointer {type:string; target:unknown; isTrusted:boolean; isPrimary:boolean; pointerType:string; pointerId:number; button:number}
+interface Canvas { style: {touchAction:string}; dispatchEvent(e: unknown): void; setPointerCapture(id:number): void }
+interface Pointer {type:string; target:unknown; isTrusted:boolean; isPrimary:boolean; pointerType:string; pointerId:number; button:number; buttons:number; clientX:number; clientY:number}
 interface Frame {
   parent: Frame;
   postMessage(message: object, origin: string): void;
@@ -61,7 +61,7 @@ export class BuzzoGame {
     window.addEventListener('pagehide', this.leave);
     window.addEventListener('error', this.error);
     for (const type of this.events) window.addEventListener(type, this.gate, true);
-    for (const type of ['pointerdown','pointerup','pointercancel'])
+    for (const type of ['pointerdown','pointermove','pointerup','pointercancel'])
       window.addEventListener(type, this.input, true);
     window.parent.postMessage({version:1, type:'BRIDGE_READY',
       capabilities:['PAUSE','RESUME','DESTROY','RESIZE','SET_MUTED','SET_ACTIVITY','PLAYER_POINTER']}, site);
@@ -123,15 +123,23 @@ export class BuzzoGame {
   };
   private input = (e: Pointer) => {
     if (!e.isTrusted || !e.isPrimary || this.held || !this.ready || document.hidden || this.forwarded) return;
+    // A cross-origin frame may never receive the release. Reconcile on re-entry.
+    if (e.pointerType === 'mouse' && this.native === e.pointerId &&
+        (e.type === 'pointerdown' || (e.type === 'pointermove' && !(e.buttons & 1)))) this.cancel();
+    if (e.type === 'pointermove') return;
     if (e.pointerType === 'touch') this.lastTouch = performance.now();
     else if (e.pointerType === 'mouse' && e.type === 'pointerdown') this.lastTouch = -Infinity;
     if (e.type === 'pointerdown') {
       if (e.target !== this.canvas || e.button !== 0 || this.native !== null) return;
+      // Keep the release inside this frame even when the mouse crosses the iframe edge.
+      if (e.pointerType === 'mouse') this.canvas.setPointerCapture(e.pointerId);
       this.native = e.pointerId;
       this.activity();
     } else if (e.pointerId === this.native) {
       this.native = null;
-      if (e.type === 'pointercancel') this.adapter.cancel();
+      const outside = e.pointerType === 'mouse' &&
+        (e.clientX < 0 || e.clientY < 0 || e.clientX >= innerWidth || e.clientY >= innerHeight);
+      if (e.type === 'pointercancel' || outside) this.adapter.cancel();
       else this.activity();
     }
   };
@@ -226,7 +234,7 @@ export class BuzzoGame {
     window.removeEventListener('pagehide', this.leave);
     window.removeEventListener('error', this.error);
     for (const type of this.events) window.removeEventListener(type, this.gate, true);
-    for (const type of ['pointerdown','pointerup','pointercancel'])
+    for (const type of ['pointerdown','pointermove','pointerup','pointercancel'])
       window.removeEventListener(type, this.input, true);
     if (stop) this.adapter.destroy();
   }
