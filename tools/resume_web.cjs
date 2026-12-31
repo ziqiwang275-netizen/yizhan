@@ -88,11 +88,15 @@ async function main() {
       assert(fs.statSync(src).size>0 && !fs.readFileSync(src).subarray(0,50).toString().startsWith('version https://git-lfs.'),file)
     }
   }
-  for (const key of ['night','mega','book']) {
+  for (const key of ['home','entry','night','mega','book']) {
     const png = path.join(copy,path.relative(root,atlasPath(key)))
     const webp = png.replace(/\.png$/,'.webp')
     run(encoder,...webpArgs,png,'-o',webp)
     await verify(png,webp)
+    if (fs.statSync(webp).size >= fs.statSync(png).size) {
+      fs.unlinkSync(webp)
+      continue
+    }
     const meta = read(png+'.meta')
     meta.files = meta.files.map(x=>x==='.png'?'.webp':x)
     fs.writeFileSync(webp+'.meta',JSON.stringify(meta,null,2))
@@ -108,6 +112,15 @@ async function main() {
   if (result.error) throw result.error
   assert([0,36].includes(result.status) && /build Task \(web-mobile\) Finished/i.test(fs.readFileSync(log,'utf8')),
     'Creator 构建未完成，退出码 '+result.status+'，检查 '+log)
+  // The website already displays a loading cover. Keep the Creator logo at
+  // its minimum display time, only in this disposable web-mobile export.
+  const settings = path.join(copy,'build/web-mobile/src/settings.json')
+  const web = read(settings)
+  assert.equal(web.engine.platform,'web-mobile')
+  assert.equal(web.CocosEngine,creatorVersion)
+  assert.equal(web.splashScreen.totalTime,2000)
+  web.splashScreen.totalTime = 500
+  fs.writeFileSync(settings,JSON.stringify(web))
   assert.deepEqual(source(),origin,'构建期间来源改变')
   require('./buzzogame.cjs').deliver(work, { ...origin, gameVersion:pkg.version,creatorVersion,nodeVersion,webpVersion,webpArgs })
 }
