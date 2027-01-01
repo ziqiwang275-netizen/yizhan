@@ -102,6 +102,19 @@ function deliver(work,{candidate,...source}) {
   const html = fs.readFileSync(page,'utf8')
   const boot = ['src/polyfills.bundle.js','src/system.bundle.js','cocos-js/cc.js']
     .map(src=>'<link rel="preload" href="'+src+'" as="script" fetchpriority="high">')
+  // Resolve the level's small bundle and texture descriptors in parallel.
+  // Avoid downloading level art or sounds until the player asks for them.
+  const filesOnDisk = index(output).files
+  const textures = new Set(filesOnDisk.filter(f=>/^assets\/(shared|workshop|region)\/native\/.*\.webp$/.test(f.path))
+    .map(f=>path.basename(f.path,'.webp')))
+  let budget = 12 * 1024
+  for (const file of filesOnDisk) {
+    const m = /^assets\/(shared|workshop|region)\/(config\.json|index\.js|import\/[a-f0-9]{2}\/([a-f0-9-]+)\.json)$/.exec(file.path)
+    if (!m || (m[1]==='workshop' && !m[3]) || (m[3] && m[3].length!==9 && !textures.has(m[3]))) continue
+    if (file.bytes>budget) continue
+    budget-=file.bytes
+    boot.push('<link rel="preload" href="'+file.path+'" as="'+(file.path.endsWith('.js')?'script':'fetch')+'" crossorigin fetchpriority="low">')
+  }
   assert(html.includes('<head>'))
   fs.writeFileSync(page,html.replace('<head>','<head>\n'+boot.join('\n')))
   const {files,sha256} = index(output)

@@ -27,6 +27,72 @@ function source() {
   return {branch,repository,commit,candidate}
 }
 
+// Web build copy only. Preserve exact alpha, dimensions and fully transparent RGB.
+async function webPixels(png) {
+    const sharp = require('sharp')
+    assert.equal(sharp.versions.sharp, '0.34.5')
+    const { data, info: { width, height } } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject:true })
+    const pixels = Buffer.from(data)
+    for (let i=0; i<data.length; i+=4) {
+        if (!data[i+3]) continue
+        for (let j=i; j<i+3; j++) pixels[j] = Math.min(255, (data[j]+2) & ~3)
+    }
+    const encoded = await sharp(pixels, {raw:{width,height,channels:4}}).png().toBuffer()
+    async function check(file) {
+        const out = await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+        assert.equal(out.info.width,width)
+        assert.equal(out.info.height,height)
+        assert(out.data.equals(pixels),'Unexpected encoder pixel changes')
+        let error=0, count=0
+        for (let i=0; i<data.length; i+=4) {
+            assert.equal(out.data[i+3],data[i+3])
+            if (!data[i+3]) continue
+            for (let j=i; j<i+3; j++) {
+                const diff = Math.abs(out.data[j]-data[j])
+                assert(diff<=2)
+                error += diff*diff
+                count++
+            }
+        }
+        const psnr = 10*Math.log10(255*255*count/error)
+        assert(psnr>=46,'RGB quality check failed')
+        console.log('Web RGB',path.basename(png),width,height,'PSNR',psnr.toFixed(2))
+    }
+    return { encoded, check }
+}
+
+// The engine resolves absent common sprites from entry. Include the one-pixel
+// bilinear sampling border in the equality test and preserve every other rect.
+async function reuseEntry(copy) {
+  const sharp = require('sharp')
+  const file = key => path.join(copy,path.relative(root,atlasPath(key)))
+  const json = path.join(copy,'assets/resources/clay/frames.json')
+  const frames = read(json)
+  const decode = key => sharp(file(key)).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+  const common = await decode('common'), entry = await decode('entry')
+  const raw = Buffer.from(common.data)
+  const line = (image,x,y) => ((y*image.info.width+x)*4)
+  for (const [key,[u,v,...size]] of Object.entries(frames.entry)) {
+    const [x,y,...dims] = frames.common[key]
+    assert.deepEqual(dims,size)
+    const [w,h] = size
+    for(let i=-1;i<=h;i++) {
+      const a=line(common,x-1,y+i), b=line(entry,u-1,v+i), bytes=(w+2)*4
+      assert(common.data.subarray(a,a+bytes).equals(entry.data.subarray(b,b+bytes)),key)
+      raw.fill(0,a,a+bytes)
+    }
+    delete frames.common[key]
+  }
+  for (const [x,y,w,h] of Object.values(frames.common)) {
+    for(let i=-1;i<=h;i++) {
+      const a=line(common,x-1,y+i), end=a+(w+2)*4
+      assert(raw.subarray(a,end).equals(common.data.subarray(a,end)))
+    }
+  }
+  await sharp(raw,{raw:common.info}).png().toFile(file('common'))
+  fs.writeFileSync(json,JSON.stringify(frames))
+}
+
 async function main() {
   assert.deepEqual(process.argv.slice(2),['--buzzogame'])
   const origin = source()
@@ -88,10 +154,15 @@ async function main() {
       assert(fs.statSync(src).size>0 && !fs.readFileSync(src).subarray(0,50).toString().startsWith('version https://git-lfs.'),file)
     }
   }
-  for (const key of ['home','entry','night','mega','book']) {
+  await reuseEntry(copy)
+  const opening = ['home','entry','common','tickets','actor','daylight','region']
+  for (const key of [...opening,'night','mega','book']) {
     const png = path.join(copy,path.relative(root,atlasPath(key)))
     const webp = png.replace(/\.png$/,'.webp')
+    const rgb = opening.includes(key) ? await webPixels(png) : null
+    if (rgb) fs.writeFileSync(png,rgb.encoded)
     run(encoder,...webpArgs,png,'-o',webp)
+    if (rgb) await rgb.check(webp)
     await verify(png,webp)
     if (fs.statSync(webp).size >= fs.statSync(png).size) {
       fs.unlinkSync(webp)
