@@ -97,6 +97,13 @@ function check(dir,project,files) {
 function deliver(work,{candidate,...source}) {
   const project = path.join(work,'project')
   const output = path.join(project,'build/web-mobile')
+  // Start parser-blocking scripts before lobby artwork on the Web export.
+  const page = path.join(output,'index.html')
+  const html = fs.readFileSync(page,'utf8')
+  const boot = ['src/polyfills.bundle.js','src/system.bundle.js','cocos-js/cc.js']
+    .map(src=>'<link rel="preload" href="'+src+'" as="script" fetchpriority="high">')
+  assert(html.includes('<head>'))
+  fs.writeFileSync(page,html.replace('<head>','<head>\n'+boot.join('\n')))
   const {files,sha256} = index(output)
   check(output,project,files)
   const version = sha256.slice(0,12)
