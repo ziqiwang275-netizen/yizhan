@@ -1,0 +1,25 @@
+{
+  "event": "push",
+  "repository": "ziqiwang275-netizen/yizhan",
+  "ref": "refs/heads/release/buzzogame",
+  "stage": "preview",
+  "slug": "parcel-pal",
+  "gameVersion": "0.1.0",
+  "nodeVersion": "24.22.3",
+  "creatorVersion": "3.8.8",
+  "webpVersion": "1.0.2",
+  "webpArgs": [
+    "-quiet",
+    "-lossless",
+    "-exact",
+    "-m",
+    "6",
+    "-q",
+    "100"
+  ],
+  "command": [
+    "node",
+    "tools/resume_web.cjs",
+    "--buzzogame"
+  ]
+}
