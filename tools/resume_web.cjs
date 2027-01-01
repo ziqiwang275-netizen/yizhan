@@ -155,6 +155,24 @@ async function main() {
     }
   }
   await reuseEntry(copy)
+  // Merge descriptors, not the native textures or sounds. Otherwise the first
+  // tap queues dozens of workshop JSON requests ahead of the level textures.
+  const builder = path.join(copy,'settings/v2/packages/builder.json')
+  const settingsJSON = read(builder)
+  const custom = settingsJSON.bundleConfig.custom
+  assert.equal(custom.clayLocal.configs.web.preferredOptions.compressionType,'merge_dep')
+  custom.webOpening = {displayName:'webOpening',configs:{web:{
+    preferredOptions:{compressionType:'merge_all_json',isRemote:false}
+  }}}
+  fs.writeFileSync(builder,JSON.stringify(settingsJSON))
+  for (const group of ['lobby','shared','workshop','region']) {
+    const file = path.join(copy,'assets/resources/clay',group+'.meta')
+    const meta = read(file)
+    assert.equal(meta.userData.bundleName,group)
+    assert.equal(meta.userData.bundleConfigID,'clayLocal')
+    meta.userData.bundleConfigID = 'webOpening'
+    fs.writeFileSync(file,JSON.stringify(meta))
+  }
   const opening = ['home','entry','common','tickets','actor','daylight','region']
   for (const key of [...opening,'night','mega','book']) {
     const png = path.join(copy,path.relative(root,atlasPath(key)))

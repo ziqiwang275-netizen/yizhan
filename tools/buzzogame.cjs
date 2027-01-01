@@ -105,15 +105,19 @@ function deliver(work,{candidate,...source}) {
   // Resolve the level's small bundle and texture descriptors in parallel.
   // Avoid downloading level art or sounds until the player asks for them.
   const filesOnDisk = index(output).files
-  const textures = new Set(filesOnDisk.filter(f=>/^assets\/(shared|workshop|region)\/native\/.*\.webp$/.test(f.path))
-    .map(f=>path.basename(f.path,'.webp')))
-  let budget = 12 * 1024
-  for (const file of filesOnDisk) {
-    const m = /^assets\/(shared|workshop|region)\/(config\.json|index\.js|import\/[a-f0-9]{2}\/([a-f0-9-]+)\.json)$/.exec(file.path)
-    if (!m || (m[1]==='workshop' && !m[3]) || (m[3] && m[3].length!==9 && !textures.has(m[3]))) continue
-    if (file.bytes>budget) continue
-    budget-=file.bytes
-    boot.push('<link rel="preload" href="'+file.path+'" as="'+(file.path.endsWith('.js')?'script':'fetch')+'" crossorigin fetchpriority="low">')
+  let budget = 16 * 1024
+  for (const bundle of ['lobby','workshop','shared','region']) {
+    const base = 'assets/'+bundle+'/'
+    const imports = filesOnDisk.filter(f=>f.path.startsWith(base+'import/'))
+    assert.equal(imports.length,1,bundle+' needs one merged descriptor')
+    assert(imports[0].bytes <= 16*1024)
+    // The gateway already hints lobby and workshop. Avoid a second request.
+    if (bundle === 'lobby' || bundle === 'workshop') continue
+    for (const name of [base+'config.json',base+'index.js',imports[0].path]) {
+      budget -= filesOnDisk.find(f=>f.path===name).bytes
+      assert(budget>=0,'Opening descriptor budget exceeded')
+      boot.push('<link rel="preload" href="'+name+'" as="'+(name.endsWith('.js')?'script':'fetch')+'" crossorigin fetchpriority="low">')
+    }
   }
   assert(html.includes('<head>'))
   fs.writeFileSync(page,html.replace('<head>','<head>\n'+boot.join('\n')))
